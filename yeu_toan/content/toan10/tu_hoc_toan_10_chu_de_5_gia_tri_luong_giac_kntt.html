@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CHỦ ĐỀ 5. GIÁ TRỊ LƯỢNG GIÁC CỦA MỘT GÓC TỪ 0° ĐẾN 180°</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      padding: 12px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .no-js-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+    }
+    html.no-js .no-js-banner { display: block; }
+    html.no-js .page-content { display: block !important; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 800; margin-top: 8px; }
+    .hero-subtitle { font-size: 0.93rem; opacity: 0.92; margin-top: 4px; }
+
+    /* Topic Tabs Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #ffffff;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--gray-100); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .teacher-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #c4b5fd;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .teacher-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Student bar */
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.88rem;
+    }
+    .student-strip input {
+      padding: 7px 10px;
+      min-height: 38px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .student-strip input:focus { border-color: var(--primary); }
+
+    /* Pages */
+    .page-content {
+      padding: 20px 24px 28px;
+      display: none;
+    }
+    .page-content.active { display: block; }
+
+    .topic-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      background: var(--primary-light);
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0 12px;
+    }
+
+    /* Method card */
+    .method-card {
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .method-card p { margin-bottom: 6px; }
+
+    /* Example card */
+    .example-card {
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .example-header {
+      background: var(--primary-light);
+      padding: 9px 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .example-body { padding: 14px 16px; overflow-x: auto; }
+    details.example-details {
+      margin-top: 10px;
+      background: var(--success-light);
+      border-left: 3.5px solid var(--success);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #14532d;
+    }
+    details.example-details summary {
+      font-weight: 700;
+      color: var(--success);
+      cursor: pointer;
+      list-style: none;
+      min-height: 30px;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details[open] summary { margin-bottom: 6px; }
+
+    /* Practice toolbar */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Buttons */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; min-height: 38px; font-size: 0.84rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+    .btn-outline:hover { background: var(--gray-100); }
+
+    /* Exercise cards */
+    .q-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .q-card.correct { border-left: 5px solid var(--success); }
+    .q-card.incorrect { border-left: 5px solid var(--danger); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    .q-text { margin-bottom: 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+    .opt-label.selected { background: var(--primary-light); border-color: var(--primary); }
+    .opt-label.is-correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-label.is-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .short-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 7px;
+      font-size: 1rem;
+      width: 210px;
+      max-width: 100%;
+    }
+    .short-input.is-correct { border-color: var(--success); background: var(--success-light); }
+    .short-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Multi-short grid (mobile 2-col friendly for Statistics) */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .multi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .multi-field label { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); }
+    .multi-input { width: 100%; min-height: 40px; padding: 7px 10px; font-size: 0.96rem; }
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .freq-table th, .freq-table td {
+      border: 1px solid var(--gray-300);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .freq-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+
+    .q-check-row { margin-bottom: 8px; }
+
+    /* Feedback toast: Green background when right (khích lệ), Red background when wrong (động viên) */
+    .praise-toast {
+      display: none;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    .praise-toast.show-ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .praise-toast.show-err {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Native <details> drawers for 2 shortcuts: Gợi ý & Lời giải chi tiết */
+    .q-drawers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    details.q-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.q-drawer summary::-webkit-details-marker { display: none; }
+    details.q-drawer-hint summary { background: var(--warning-light); border: 1px solid #fcd34d; color: var(--warning); }
+    details.q-drawer-sol summary { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+    details.q-drawer .drawer-body {
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    details.q-drawer-hint .drawer-body { background: var(--warning-light); border-left: 3.5px solid #f59e0b; color: #78350f; }
+    details.q-drawer-sol .drawer-body { background: var(--success-light); border-left: 3.5px solid var(--success); color: #14532d; }
+
+    /* Completion Slogan Banner when all exercises on a page are completed */
+    .slogan-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: popIn 0.35s ease;
+    }
+    .slogan-banner.show { display: block; }
+    .slogan-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .slogan-text { font-size: 1.18rem; font-weight: 900; color: #92400e; }
+    .slogan-sub { font-size: 0.94rem; color: var(--gray-700); margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box.modal-wide { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--gray-600); padding: 2px 8px; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; min-height: 18px; font-weight: 600; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 12px; }
+    .data-table th, .data-table td { border: 1px solid var(--gray-200); padding: 8px; text-align: left; }
+    .data-table th { background: var(--gray-100); font-weight: 700; }
+    .file-btn-wrap { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+    .file-btn-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+    math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; font-size: 1.05em; }
+    math[display="block"] { display: block; overflow-x: auto; padding: 6px 0; text-align: center; }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: 0.82rem;
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      .hero-header, .page-content { padding: 14px; }
+      .nav-bar { padding: 8px 10px; }
+      .teacher-btn { width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phần 1: Lí thuyết trọng tâm */
+    .theory-goal-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .theory-goal-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 0.98rem; }
+    .theory-card {
+      background: #ffffff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .theory-card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .theory-note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .theory-table th, .theory-table td {
+      border: 1px solid var(--gray-300);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .theory-table th { background: #eff6ff; color: var(--primary-dark); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="no-js-banner">
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem tệp hiện đang tắt JavaScript, em vẫn xem được đầy đủ Cách giải, Ví dụ, Bài tập và Gợi ý / Lời giải chi tiết. Hãy mở bằng <strong>Chrome / Safari</strong> để dùng tính năng <em>Kiểm tra nhận lời động viên</em> và <em>Sinh bài tập tương tự</em>!
+  </div>
+
+  <header class="hero-header">
+    <div class="hero-top">
+      <span>Chương trình GDPT 2018 • Kết nối tri thức với cuộc sống</span>
+      <span class="hero-tag">Toán 10 • Tập 1</span>
+    </div>
+    <div class="hero-title">CHỦ ĐỀ 5. GIÁ TRỊ LƯỢNG GIÁC CỦA MỘT GÓC TỪ 0° ĐẾN 180°</div>
+    <div class="hero-subtitle">Phiếu Tự Học Tương Tác • Lí thuyết trọng tâm & 3 Dạng bài cốt lõi</div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-tabs"><button class="tab-btn active" id="tab-theory" onclick="switchTopic('theory')">📖 Phần 1: Lí thuyết</button>
+<button class="tab-btn " id="tab-t-0" onclick="switchTopic(0)">📘 Dạng 1</button>
+<button class="tab-btn " id="tab-t-1" onclick="switchTopic(1)">📘 Dạng 2</button>
+<button class="tab-btn " id="tab-t-2" onclick="switchTopic(2)">📘 Dạng 3</button></div>
+    <button class="teacher-btn" onclick="openPasswordModal()">🔒 Giáo viên: Xem kết quả</button>
+  </nav>
+
+  <div class="student-strip">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%; align-items:center;">
+      <input type="text" id="stu-name" placeholder="Họ và tên học sinh..." style="flex:1; min-width:160px;">
+      <input type="text" id="stu-class" placeholder="Lớp (VD: 11A1)" style="width:125px;">
+      <button class="btn btn-outline btn-sm" onclick="downloadMyProgress()">📥 Tải bài làm</button>
+    </div>
+  </div>
+
+  <!-- CÁC TRANG DẠNG BÀI (MỖI TRANG = 1 DẠNG BÀI) -->
+  
+      <main id="page-theory" class="page-content active">
+        <div class="topic-banner">PHẦN 1. LÍ THUYẾT TRỌNG TÂM CHỦ ĐỀ 5</div>
+        <div class="theory-goal-box"><div class="theory-goal-title">🎯 Mục tiêu tự học &amp; Yêu cầu cần đạt (Chuẩn CV 5512)</div><p style="margin:4px 0;">• Nhận biết được định nghĩa giá trị lượng giác của góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>≤</mo><mi>α</mi><mo>≤</mo><msup><mn>180</mn><mo>°</mo></msup></math>) trên nửa đường tròn đơn vị.</p><p style="margin:4px 0;">• Thuộc bảng giá trị lượng giác của các góc đặc biệt và vận dụng quan hệ hai góc bù nhau, hai góc phụ nhau.</p><p style="margin:4px 0;">• Sử dụng thành thạo các hệ thức lượng giác cơ bản để tính giá trị lượng giác còn lại và rút gọn biểu thức.</p></div>
+        <div class="theory-card"><div class="theory-card-title">1. Định nghĩa trên nửa đường tròn đơn vị</div><p>Trên nửa đường tròn đơn vị tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math>, bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>=</mo><mn>1</mn></math>, lấy điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></mrow></math> sao cho góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mi>O</mi><mi>M</mi></math> bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>≤</mo><mi>α</mi><mo>≤</mo><msup><mn>180</mn><mo>°</mo></msup></math>). Khi đó:</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>sin</mi><mi>α</mi><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.9em"/><mi>cos</mi><mi>α</mi><mo>=</mo><msub><mi>x</mi><mn>0</mn></msub><mo>,</mo><mspace width="0.9em"/><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mn>0</mn></msub></mrow><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></mfrac><mspace width="0.2em"/><mrow><mo>(</mo><mi>α</mi><mo>≠</mo><msup><mn>90</mn><mo>°</mo></msup><mo>)</mo></mrow><mo>,</mo><mspace width="0.9em"/><mi>cot</mi><mi>α</mi><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow><mrow><msub><mi>y</mi><mn>0</mn></msub></mrow></mfrac><mspace width="0.2em"/><mrow><mo>(</mo><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup><mo>)</mo></mrow></math></p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Với mọi góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> thì luôn có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>. Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> là góc nhọn (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>90</mn><mo>°</mo></msup></math>) thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>tan</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>cot</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>. Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> là góc tù (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>) thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>tan</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>cot</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math>.</div></div>
+<div class="theory-card"><div class="theory-card-title">2. Hai góc bù nhau & Các hệ thức lượng giác cơ bản</div><p>**Hai góc bù nhau (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi></math>):** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mi>sin</mi><mi>α</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>cos</mi><mi>α</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>tan</mi><mi>α</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi><mo>≠</mo><msup><mn>90</mn><mo>°</mo></msup></math>); <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>cot</mi><mi>α</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>).</p><p>**Hai góc phụ nhau (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi></math>):** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mrow><mo>(</mo><msup><mn>90</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mi>cos</mi><mi>α</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><msup><mn>90</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mi>sin</mi><mi>α</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mrow><mo>(</mo><msup><mn>90</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mi>cot</mi><mi>α</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mrow><mo>(</mo><msup><mn>90</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mi>tan</mi><mi>α</mi></math>.</p><p>**Hệ thức cơ bản:** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>·</mo><mi>cot</mi><mi>α</mi><mo>=</mo><mn>1</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>+</mo><msup><mi>cot</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Mẹo nhớ nhanh hai góc bù nhau: "Sin bù" — chỉ có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi></math> giữ nguyên dấu, còn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>,</mo><mi>tan</mi><mo>,</mo><mi>cot</mi></math> đều đổi dấu!</div></div>
+<div class="theory-card"><div class="theory-card-title">3. Bảng giá trị lượng giác của các góc đặc biệt</div><p>Học sinh cần nắm vững bảng giá trị lượng giác từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup></math> dưới đây (ký hiệu KXĐ là không xác định):</p><div style="overflow-x:auto;"><table class="theory-table"><thead><tr><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>135</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>150</mn><mo>°</mo></msup></math></th><th><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup></math></th></tr></thead><tbody><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1</mn></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mn>3</mn></mrow></msqrt></math></td><td>KXĐ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi></math></td><td>KXĐ</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mn>3</mn></mrow></msqrt></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1</mn></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></math></td><td>KXĐ</td></tr></tbody></table></div></div>
+        <div style="text-align:right; margin-top:18px;">
+          <button class="btn btn-primary" onclick="switchTopic(0)">Đã nắm vững lí thuyết → Sang Dạng 1 →</button>
+        </div>
+      </main>
+    
+
+      <main id="page-t-0" class="page-content ">
+        <div class="topic-banner">DẠNG 1. TÍNH GIÁ TRỊ LƯỢNG GIÁC GÓC ĐẶC BIỆT & GÓC BÙ NHAU</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>**Bước 1:** Với góc tù <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi><mo>∈</mo><mrow><mo>(</mo><msup><mn>90</mn><mo>°</mo></msup><mo>;</mo><msup><mn>180</mn><mo>°</mo></msup><mo>)</mo></mrow></math>, đưa về góc nhọn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi></math> bằng công thức: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mi>sin</mi><mi>α</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>cos</mi><mi>α</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>tan</mi><mi>α</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>cot</mi><mi>α</mi></math>.</p><p>**Bước 2:** Thay giá trị trong bảng góc đặc biệt (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>,</mo><msup><mn>30</mn><mo>°</mo></msup><mo>,</mo><msup><mn>45</mn><mo>°</mo></msup><mo>,</mo><msup><mn>60</mn><mo>°</mo></msup><mo>,</mo><msup><mn>90</mn><mo>°</mo></msup></math>) hoặc ghép các cặp góc bù nhau / phụ nhau để triệt tiêu nhanh.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Tính giá trị biểu thức chứa góc đặc biệt</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Tính giá trị biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mn>2</mn><mi>sin</mi><msup><mn>150</mn><mo>°</mo></msup><mo>+</mo><mn>4</mn><mi>cos</mi><msup><mn>120</mn><mo>°</mo></msup><mo>-</mo><mn>3</mn><mi>tan</mi><msup><mn>135</mn><mo>°</mo></msup></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Áp dụng công thức hai góc bù nhau: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><msup><mn>150</mn><mo>°</mo></msup><mo>=</mo><mi>sin</mi><msup><mn>30</mn><mo>°</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>120</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>cos</mi><msup><mn>60</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><msup><mn>135</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>tan</mi><msup><mn>45</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>.</p><p>Thay vào biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mn>4</mn><mo>·</mo><mrow><mo>(</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>-</mo><mn>3</mn><mo>·</mo><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>2</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. Rút gọn tổng các cặp góc bù nhau</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Tính giá trị của tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>=</mo><mi>cos</mi><msup><mn>10</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>40</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>140</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>170</mn><mo>°</mo></msup></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Nhận xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>170</mn><mo>°</mo></msup><mo>+</mo><msup><mn>10</mn><mo>°</mo></msup><mo>=</mo><msup><mn>180</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>140</mn><mo>°</mo></msup><mo>+</mo><msup><mn>40</mn><mo>°</mo></msup><mo>=</mo><msup><mn>180</mn><mo>°</mo></msup></math>.</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>170</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>cos</mi><msup><mn>10</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>140</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>cos</mi><msup><mn>40</mn><mo>°</mo></msup></math>.</p><p>Do đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>=</mo><mrow><mo>(</mo><mi>cos</mi><msup><mn>10</mn><mo>°</mo></msup><mo>-</mo><mi>cos</mi><msup><mn>10</mn><mo>°</mo></msup><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mi>cos</mi><msup><mn>40</mn><mo>°</mo></msup><mo>-</mo><mi>cos</mi><msup><mn>40</mn><mo>°</mo></msup><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-0">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-0" style="display:none;" onclick="restoreOriginal(0)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-0">
+    <div class="q-card" id="card-cd5_t1_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>120</mn><mo>°</mo></msup></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t1_q1-0">
+        <input type="radio" name="ans-cd5_t1_q1" value="0" onchange="setMC(0, 'cd5_t1_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q1-1">
+        <input type="radio" name="ans-cd5_t1_q1" value="1" onchange="setMC(0, 'cd5_t1_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q1-2">
+        <input type="radio" name="ans-cd5_t1_q1" value="2" onchange="setMC(0, 'cd5_t1_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q1-3">
+        <input type="radio" name="ans-cd5_t1_q1" value="3" onchange="setMC(0, 'cd5_t1_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t1_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Dùng công thức góc bù nhau: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>cos</mi><mi>α</mi></math> với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>120</mn><mo>°</mo></msup><mo>=</mo><mi>cos</mi><mrow><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><msup><mn>60</mn><mo>°</mo></msup><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mi>cos</mi><msup><mn>60</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Chọn đáp án A.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t1_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Giá trị của biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>=</mo><mi>sin</mi><msup><mn>150</mn><mo>°</mo></msup><mo>+</mo><mi>tan</mi><msup><mn>135</mn><mo>°</mo></msup></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t1_q2-0">
+        <input type="radio" name="ans-cd5_t1_q2" value="0" onchange="setMC(0, 'cd5_t1_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q2-1">
+        <input type="radio" name="ans-cd5_t1_q2" value="1" onchange="setMC(0, 'cd5_t1_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q2-2">
+        <input type="radio" name="ans-cd5_t1_q2" value="2" onchange="setMC(0, 'cd5_t1_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q2-3">
+        <input type="radio" name="ans-cd5_t1_q2" value="3" onchange="setMC(0, 'cd5_t1_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t1_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính riêng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><msup><mn>150</mn><mo>°</mo></msup><mo>=</mo><mi>sin</mi><msup><mn>30</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><msup><mn>135</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>tan</mi><msup><mn>45</mn><mo>°</mo></msup></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><msup><mn>150</mn><mo>°</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><msup><mn>135</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>. Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Chọn đáp án B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t1_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Tính giá trị biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>=</mo><mn>2</mn><mi>sin</mi><msup><mn>30</mn><mo>°</mo></msup><mo>-</mo><mn>2</mn><mi>cos</mi><msup><mn>120</mn><mo>°</mo></msup><mo>+</mo><mi>cot</mi><msup><mn>135</mn><mo>°</mo></msup></math>.</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t1_q3-0">
+        <input type="radio" name="ans-cd5_t1_q3" value="0" onchange="setMC(0, 'cd5_t1_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q3-1">
+        <input type="radio" name="ans-cd5_t1_q3" value="1" onchange="setMC(0, 'cd5_t1_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q3-2">
+        <input type="radio" name="ans-cd5_t1_q3" value="2" onchange="setMC(0, 'cd5_t1_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q3-3">
+        <input type="radio" name="ans-cd5_t1_q3" value="3" onchange="setMC(0, 'cd5_t1_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t1_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Thay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><msup><mn>30</mn><mo>°</mo></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>120</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><msup><mn>135</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mn>1</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>=</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>-</mo><mn>2</mn><mo>·</mo><mrow><mo>(</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>-</mo><mn>1</mn><mo>=</mo><mn>1</mn></math>. Chọn đáp án C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t1_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Giá trị của tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>=</mo><mi>cos</mi><msup><mn>20</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>40</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>90</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>140</mn><mo>°</mo></msup><mo>+</mo><mi>cos</mi><msup><mn>160</mn><mo>°</mo></msup></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t1_q4-0">
+        <input type="radio" name="ans-cd5_t1_q4" value="0" onchange="setMC(0, 'cd5_t1_q4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q4-1">
+        <input type="radio" name="ans-cd5_t1_q4" value="1" onchange="setMC(0, 'cd5_t1_q4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q4-2">
+        <input type="radio" name="ans-cd5_t1_q4" value="2" onchange="setMC(0, 'cd5_t1_q4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t1_q4-3">
+        <input type="radio" name="ans-cd5_t1_q4" value="3" onchange="setMC(0, 'cd5_t1_q4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t1_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Ghép các cặp góc bù nhau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><msup><mn>20</mn><mo>°</mo></msup><mo>,</mo><msup><mn>160</mn><mo>°</mo></msup><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><msup><mn>40</mn><mo>°</mo></msup><mo>,</mo><msup><mn>140</mn><mo>°</mo></msup><mo>)</mo></mrow></math>, nhớ rằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>90</mn><mo>°</mo></msup><mo>=</mo><mn>0</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>160</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>cos</mi><msup><mn>20</mn><mo>°</mo></msup></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>140</mn><mo>°</mo></msup><mo>=</mo><mo>-</mo><mi>cos</mi><msup><mn>40</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>90</mn><mo>°</mo></msup><mo>=</mo><mn>0</mn></math>. Do đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>=</mo><mn>0</mn></math>. Chọn đáp án D.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-0">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-0"></div>
+          <div class="slogan-sub" id="slogan-sub-0"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(1)">Sang Dạng 2 →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-1" class="page-content ">
+        <div class="topic-banner">DẠNG 2. TÍNH CÁC GIÁ TRỊ LƯỢNG GIÁC CÒN LẠI KHI BIẾT MỘT GIÁ TRỊ</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>**Bước 1:** Sử dụng các hệ thức cơ bản: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>+</mo><msup><mi>cot</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math>.</p><p>**Bước 2:** Xét dấu kết quả theo khoảng góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math>: với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> luôn có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>. Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>90</mn><mo>°</mo></msup></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>tan</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>cot</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>; nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>tan</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>cot</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math>.</p><p>**Bước 3:** Tính các giá trị còn lại bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>α</mi></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi>cos</mi><mi>α</mi></mrow><mrow><mi>sin</mi><mi>α</mi></mrow></mfrac></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Biết sin α của góc tù, tính cos α và tan α</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>. Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>25</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>25</mn></mrow></mfrac></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn><mo>⇒</mo><mi>cos</mi><mi>α</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>.</p><p>Khi đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>α</mi></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>/</mo><mn>5</mn></mrow><mrow><mo>-</mo><mn>4</mn><mo>/</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. Biết cos α, tính sin α và cot α</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math> với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>. Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mn>169</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>144</mn></mrow><mrow><mn>169</mn></mrow></mfrac></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>⇒</mo><mi>sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math>.</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi>cos</mi><mi>α</mi></mrow><mrow><mi>sin</mi><mi>α</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>-</mo><mn>5</mn><mo>/</mo><mn>13</mn></mrow><mrow><mn>12</mn><mo>/</mo><mn>13</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>12</mn></mrow></mfrac></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-1">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-1" style="display:none;" onclick="restoreOriginal(1)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-1">
+    <div class="q-card" id="card-cd5_t2_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> thỏa mãn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>. Khẳng định nào sau đây **đúng**?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t2_q1-0">
+        <input type="radio" name="ans-cd5_t2_q1" value="0" onchange="setMC(1, 'cd5_t2_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q1-1">
+        <input type="radio" name="ans-cd5_t2_q1" value="1" onchange="setMC(1, 'cd5_t2_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q1-2">
+        <input type="radio" name="ans-cd5_t2_q1" value="2" onchange="setMC(1, 'cd5_t2_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q1-3">
+        <input type="radio" name="ans-cd5_t2_q1" value="3" onchange="setMC(1, 'cd5_t2_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t2_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Với góc tù (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>), chỉ có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>, ba giá trị còn lại đều âm.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi><mo>&lt;</mo><mn>0</mn></math>. Chọn đáp án C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t2_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>. Giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t2_q2-0">
+        <input type="radio" name="ans-cd5_t2_q2" value="0" onchange="setMC(1, 'cd5_t2_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q2-1">
+        <input type="radio" name="ans-cd5_t2_q2" value="1" onchange="setMC(1, 'cd5_t2_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q2-2">
+        <input type="radio" name="ans-cd5_t2_q2" value="2" onchange="setMC(1, 'cd5_t2_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q2-3">
+        <input type="radio" name="ans-cd5_t2_q2" value="3" onchange="setMC(1, 'cd5_t2_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t2_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi></math>, sau đó lấy giá trị âm vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math> là góc tù.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><mfrac><mrow><mn>16</mn></mrow><mrow><mn>25</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>25</mn></mrow></mfrac></math>. Do <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>. Chọn đáp án A.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t2_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>). Giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t2_q3-0">
+        <input type="radio" name="ans-cd5_t2_q3" value="0" onchange="setMC(1, 'cd5_t2_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q3-1">
+        <input type="radio" name="ans-cd5_t2_q3" value="1" onchange="setMC(1, 'cd5_t2_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q3-2">
+        <input type="radio" name="ans-cd5_t2_q3" value="2" onchange="setMC(1, 'cd5_t2_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q3-3">
+        <input type="radio" name="ans-cd5_t2_q3" value="3" onchange="setMC(1, 'cd5_t2_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>12</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t2_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Với mọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>, luôn nhớ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn><mo>-</mo><mfrac><mrow><mn>144</mn></mrow><mrow><mn>169</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>25</mn></mrow><mrow><mn>169</mn></mrow></mfrac></math>. Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn><mo>⇒</mo><mi>sin</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>13</mn></mrow></mfrac></math>. Chọn đáp án B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t2_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><msup><mn>180</mn><mo>°</mo></msup></math>). Giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t2_q4-0">
+        <input type="radio" name="ans-cd5_t2_q4" value="0" onchange="setMC(1, 'cd5_t2_q4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q4-1">
+        <input type="radio" name="ans-cd5_t2_q4" value="1" onchange="setMC(1, 'cd5_t2_q4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q4-2">
+        <input type="radio" name="ans-cd5_t2_q4" value="2" onchange="setMC(1, 'cd5_t2_q4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t2_q4-3">
+        <input type="radio" name="ans-cd5_t2_q4" value="3" onchange="setMC(1, 'cd5_t2_q4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t2_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>&gt;</mo><mn>0</mn></math> từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn></math>, rồi tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>α</mi></mrow><mrow><mi>cos</mi><mi>α</mi></mrow></mfrac></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>=</mo><msqrt><mrow><mn>1</mn><mo>-</mo><mfrac><mrow><mn>9</mn></mrow><mrow><mn>25</mn></mrow></mfrac></mrow></msqrt><mo>=</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>. Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mo>/</mo><mn>5</mn></mrow><mrow><mo>-</mo><mn>3</mn><mo>/</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math>. Chọn đáp án D.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-1">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-1"></div>
+          <div class="slogan-sub" id="slogan-sub-1"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(2)">Sang Dạng 3 →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-2" class="page-content ">
+        <div class="topic-banner">DẠNG 3. TÍNH GIÁ TRỊ BIỂU THỨC LƯỢNG GIÁC & RÚT GỌN</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>**Kỹ thuật 1 (Chia cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math> hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi></math>):** Nếu đề cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mi>k</mi></math> và yêu cầu tính phân thức bậc nhất theo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>,</mo><mi>cos</mi><mi>α</mi></math>, ta chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math>. Nếu đề cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi><mo>=</mo><mi>k</mi></math>, ta chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi></math>.</p><p>**Kỹ thuật 2 (Biểu thức bậc 2):** Chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></math> (dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>+</mo><msup><mi>tan</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math>) hoặc cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi></math> (dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>+</mo><msup><mi>cot</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math>).</p><p>**Kỹ thuật 3 (Góc phụ nhau):** Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi><mo>+</mo><mi>β</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>β</mi><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi><mo>=</mo><mn>1</mn></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Tính biểu thức bậc nhất khi biết tan α</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mn>2</mn></math>. Tính giá trị biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>sin</mi><mi>α</mi><mo>+</mo><mi>cos</mi><mi>α</mi></mrow><mrow><mi>sin</mi><mi>α</mi><mo>-</mo><mi>cos</mi><mi>α</mi></mrow></mfrac></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mn>2</mn></math> xác định nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>≠</mo><mn>0</mn></math>.</p><p>Chia cả tử và mẫu của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi></math> cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math>, ta được: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>tan</mi><mi>α</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>tan</mi><mi>α</mi><mo>-</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>1</mn></mrow><mrow><mn>2</mn><mo>-</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>7</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. Tính tổng bình phương sin của các cặp góc phụ nhau</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Tính giá trị biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>15</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>35</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>55</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>75</mn><mo>°</mo></msup></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>75</mn><mo>°</mo></msup><mo>+</mo><msup><mn>15</mn><mo>°</mo></msup><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>55</mn><mo>°</mo></msup><mo>+</mo><msup><mn>35</mn><mo>°</mo></msup><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><msup><mn>75</mn><mo>°</mo></msup><mo>=</mo><mi>cos</mi><msup><mn>15</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><msup><mn>55</mn><mo>°</mo></msup><mo>=</mo><mi>cos</mi><msup><mn>35</mn><mo>°</mo></msup></math>.</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>=</mo><mrow><mo>(</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>15</mn><mo>°</mo></msup><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><msup><mn>15</mn><mo>°</mo></msup><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>35</mn><mo>°</mo></msup><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><msup><mn>35</mn><mo>°</mo></msup><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-2">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-2" style="display:none;" onclick="restoreOriginal(2)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-2">
+    <div class="q-card" id="card-cd5_t3_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mn>3</mn></math>. Giá trị của biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>sin</mi><mi>α</mi><mo>+</mo><mi>cos</mi><mi>α</mi></mrow><mrow><mi>sin</mi><mi>α</mi><mo>-</mo><mi>cos</mi><mi>α</mi></mrow></mfrac></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t3_q1-0">
+        <input type="radio" name="ans-cd5_t3_q1" value="0" onchange="setMC(2, 'cd5_t3_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q1-1">
+        <input type="radio" name="ans-cd5_t3_q1" value="1" onchange="setMC(2, 'cd5_t3_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q1-2">
+        <input type="radio" name="ans-cd5_t3_q1" value="2" onchange="setMC(2, 'cd5_t3_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q1-3">
+        <input type="radio" name="ans-cd5_t3_q1" value="3" onchange="setMC(2, 'cd5_t3_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>7</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t3_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Chia cả tử và mẫu của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi><mo>≠</mo><mn>0</mn></math> để đưa về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>α</mi></math>, ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>tan</mi><mi>α</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>tan</mi><mi>α</mi><mo>-</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mn>3</mn><mo>+</mo><mn>1</mn></mrow><mrow><mn>3</mn><mo>-</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>. Chọn đáp án A.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t3_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cot</mi><mi>α</mi><mo>=</mo><mn>2</mn></math>. Giá trị của biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>=</mo><mfrac><mrow><mi>sin</mi><mi>α</mi><mo>+</mo><mn>3</mn><mi>cos</mi><mi>α</mi></mrow><mrow><mn>2</mn><mi>sin</mi><mi>α</mi><mo>-</mo><mi>cos</mi><mi>α</mi></mrow></mfrac></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t3_q2-0">
+        <input type="radio" name="ans-cd5_t3_q2" value="0" onchange="setMC(2, 'cd5_t3_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q2-1">
+        <input type="radio" name="ans-cd5_t3_q2" value="1" onchange="setMC(2, 'cd5_t3_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mtext>Không xác định</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q2-2">
+        <input type="radio" name="ans-cd5_t3_q2" value="2" onchange="setMC(2, 'cd5_t3_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q2-3">
+        <input type="radio" name="ans-cd5_t3_q2" value="3" onchange="setMC(2, 'cd5_t3_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>7</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t3_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi><mo>≠</mo><mn>0</mn></math> và chú ý giá trị của mẫu số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mo>-</mo><mi>cot</mi><mi>α</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>α</mi></math> ta được mẫu số là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mo>-</mo><mi>cot</mi><mi>α</mi><mo>=</mo><mn>2</mn><mo>-</mo><mn>2</mn><mo>=</mo><mn>0</mn></math>, nên biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math> không xác định. Chọn đáp án B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t3_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>α</mi><mo>=</mo><mn>2</mn></math>. Giá trị của biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>=</mo><mfrac><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><mn>2</mn><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></mrow><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>α</mi><mo>-</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></mrow></mfrac></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t3_q3-0">
+        <input type="radio" name="ans-cd5_t3_q3" value="0" onchange="setMC(2, 'cd5_t3_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q3-1">
+        <input type="radio" name="ans-cd5_t3_q3" value="1" onchange="setMC(2, 'cd5_t3_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>4</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q3-2">
+        <input type="radio" name="ans-cd5_t3_q3" value="2" onchange="setMC(2, 'cd5_t3_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q3-3">
+        <input type="radio" name="ans-cd5_t3_q3" value="3" onchange="setMC(2, 'cd5_t3_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>3</mn></mrow></mfrac></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t3_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Chia cả tử và mẫu của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi></math> cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></math> để xuất hiện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>tan</mi><mn>2</mn></msup><mi>α</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Chia cả tử và mẫu cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></math>, ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>=</mo><mfrac><mrow><msup><mi>tan</mi><mn>2</mn></msup><mi>α</mi><mo>+</mo><mn>2</mn></mrow><mrow><msup><mi>tan</mi><mn>2</mn></msup><mi>α</mi><mo>-</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>4</mn><mo>+</mo><mn>2</mn></mrow><mrow><mn>4</mn><mo>-</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>2</mn></math>. Chọn đáp án C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd5_t3_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Tính giá trị của tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>10</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>20</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>70</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>80</mn><mo>°</mo></msup><mo>+</mo><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>90</mn><mo>°</mo></msup></math>.</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd5_t3_q4-0">
+        <input type="radio" name="ans-cd5_t3_q4" value="0" onchange="setMC(2, 'cd5_t3_q4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q4-1">
+        <input type="radio" name="ans-cd5_t3_q4" value="1" onchange="setMC(2, 'cd5_t3_q4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q4-2">
+        <input type="radio" name="ans-cd5_t3_q4" value="2" onchange="setMC(2, 'cd5_t3_q4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd5_t3_q4-3">
+        <input type="radio" name="ans-cd5_t3_q4" value="3" onchange="setMC(2, 'cd5_t3_q4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd5_t3_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Ghép các cặp góc phụ nhau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><msup><mn>10</mn><mo>°</mo></msup><mo>,</mo><msup><mn>80</mn><mo>°</mo></msup><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><msup><mn>20</mn><mo>°</mo></msup><mo>,</mo><msup><mn>70</mn><mo>°</mo></msup><mo>)</mo></mrow></math>, cộng thêm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>90</mn><mo>°</mo></msup><mo>=</mo><mn>1</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>80</mn><mo>°</mo></msup><mo>=</mo><msup><mi>cos</mi><mn>2</mn></msup><msup><mn>10</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>sin</mi><mn>2</mn></msup><msup><mn>70</mn><mo>°</mo></msup><mo>=</mo><msup><mi>cos</mi><mn>2</mn></msup><msup><mn>20</mn><mo>°</mo></msup></math>. Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></math>. Chọn đáp án D.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-2">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-2"></div>
+          <div class="slogan-sub" id="slogan-sub-2"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Luyện thêm bộ bài tương tự</button>
+            
+          </div>
+        </div>
+      </main>
+    
+
+  <footer>
+    Phiếu Bài Tập Theo Từng Dạng Bài • Thiết kế bởi Skill tu_hoc (Lí thuyết & Dạng bài) (GDPT 2018 – Công văn 5512 – Kết Nối Tri Thức)
+  </footer>
+</div>
+
+<!-- MODAL MẬT KHẨU GIÁO VIÊN (008397) -->
+<div id="modal-pass" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔒 Xác thực Giáo viên</div>
+      <button class="close-btn" onclick="closeModal('modal-pass')">&times;</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:10px;">Nhập mật khẩu giáo viên để xem kết quả luyện tập của học sinh.</p>
+    <input type="password" id="teacher-pass-input" inputmode="numeric" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; min-height:44px; border:1.5px solid var(--gray-300); border-radius:7px; font-size:1rem;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+    <div id="pass-error" class="error-msg"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-pass')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="verifyTeacherPassword()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CỔNG GIÁO VIÊN -->
+<div id="modal-teacher" class="modal-backdrop">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">👩‍🏫 Bảng kết quả luyện tập theo Dạng bài</div>
+      <button class="close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-success btn-sm" onclick="exportCSV()">📊 Xuất bảng điểm Excel (.csv)</button>
+      <div class="btn btn-outline btn-sm file-btn-wrap">
+        <span>📂 Nhập / Gộp bài làm HS (.json)</span>
+        <input type="file" accept=".json" multiple onchange="importSubmissions(event)">
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑️ Xóa tất cả</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Dạng bài</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
+        <tbody id="teacher-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+
+/* === DATA START === */
+const TOPICS_DATA = {"id":"toan10_kntt_cd5_gtlg","grade":"Toán 10 • Tập 1","curriculum":"Chương trình GDPT 2018 • Kết nối tri thức với cuộc sống","title":"CHỦ ĐỀ 5. GIÁ TRỊ LƯỢNG GIÁC CỦA MỘT GÓC TỪ 0° ĐẾN 180°","subtitle":"Phiếu Tự Học Tương Tác • Lí thuyết trọng tâm & 3 Dạng bài cốt lõi","theory":{"tabTitle":"Phần 1: Lí thuyết","title":"PHẦN 1. LÍ THUYẾT TRỌNG TÂM CHỦ ĐỀ 5","goals":["Nhận biết được định nghĩa giá trị lượng giác của góc $\\alpha$ ($0^\\circ \\le \\alpha \\le 180^\\circ$) trên nửa đường tròn đơn vị.","Thuộc bảng giá trị lượng giác của các góc đặc biệt và vận dụng quan hệ hai góc bù nhau, hai góc phụ nhau.","Sử dụng thành thạo các hệ thức lượng giác cơ bản để tính giá trị lượng giác còn lại và rút gọn biểu thức."],"sections":[{"title":"1. Định nghĩa trên nửa đường tròn đơn vị","items":["Trên nửa đường tròn đơn vị tâm $O$, bán kính $R = 1$, lấy điểm $M(x_0; y_0)$ sao cho góc $xOM$ bằng $\\alpha$ ($0^\\circ \\le \\alpha \\le 180^\\circ$). Khi đó:","$$\\sin \\alpha = y_0, \\quad \\cos \\alpha = x_0, \\quad \\tan \\alpha = \\frac{y_0}{x_0} \\; (\\alpha \\neq 90^\\circ), \\quad \\cot \\alpha = \\frac{x_0}{y_0} \\; (0^\\circ < \\alpha < 180^\\circ)$$"],"note":"Với mọi góc $0^\\circ < \\alpha < 180^\\circ$ thì luôn có $\\sin \\alpha > 0$. Nếu $\\alpha$ là góc nhọn ($0^\\circ < \\alpha < 90^\\circ$) thì $\\cos \\alpha > 0, \\tan \\alpha > 0, \\cot \\alpha > 0$. Nếu $\\alpha$ là góc tù ($90^\\circ < \\alpha < 180^\\circ$) thì $\\cos \\alpha < 0, \\tan \\alpha < 0, \\cot \\alpha < 0$."},{"title":"2. Hai góc bù nhau & Các hệ thức lượng giác cơ bản","items":["**Hai góc bù nhau ($\\alpha$ và $180^\\circ - \\alpha$):** $\\sin(180^\\circ - \\alpha) = \\sin \\alpha$; $\\cos(180^\\circ - \\alpha) = -\\cos \\alpha$; $\\tan(180^\\circ - \\alpha) = -\\tan \\alpha$ ($\\alpha \\neq 90^\\circ$); $\\cot(180^\\circ - \\alpha) = -\\cot \\alpha$ ($0^\\circ < \\alpha < 180^\\circ$).","**Hai góc phụ nhau ($\\alpha$ và $90^\\circ - \\alpha$):** $\\sin(90^\\circ - \\alpha) = \\cos \\alpha$; $\\cos(90^\\circ - \\alpha) = \\sin \\alpha$; $\\tan(90^\\circ - \\alpha) = \\cot \\alpha$; $\\cot(90^\\circ - \\alpha) = \\tan \\alpha$.","**Hệ thức cơ bản:** $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$; $\\tan \\alpha \\cdot \\cot \\alpha = 1$; $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$; $1 + \\cot^2 \\alpha = \\frac{1}{\\sin^2 \\alpha}$."],"note":"Mẹo nhớ nhanh hai góc bù nhau: \"Sin bù\" — chỉ có $\\sin$ giữ nguyên dấu, còn $\\cos, \\tan, \\cot$ đều đổi dấu!"},{"title":"3. Bảng giá trị lượng giác của các góc đặc biệt","items":["Học sinh cần nắm vững bảng giá trị lượng giác từ $0^\\circ$ đến $180^\\circ$ dưới đây (ký hiệu KXĐ là không xác định):"],"table":{"headers":["$\\alpha$","$0^\\circ$","$30^\\circ$","$45^\\circ$","$60^\\circ$","$90^\\circ$","$120^\\circ$","$135^\\circ$","$150^\\circ$","$180^\\circ$"],"rows":[["$\\sin \\alpha$","$0$","$\\frac{1}{2}$","$\\frac{\\sqrt{2}}{2}$","$\\frac{\\sqrt{3}}{2}$","$1$","$\\frac{\\sqrt{3}}{2}$","$\\frac{\\sqrt{2}}{2}$","$\\frac{1}{2}$","$0$"],["$\\cos \\alpha$","$1$","$\\frac{\\sqrt{3}}{2}$","$\\frac{\\sqrt{2}}{2}$","$\\frac{1}{2}$","$0$","$-\\frac{1}{2}$","$-\\frac{\\sqrt{2}}{2}$","$-\\frac{\\sqrt{3}}{2}$","$-1$"],["$\\tan \\alpha$","$0$","$\\frac{\\sqrt{3}}{3}$","$1$","$\\sqrt{3}$","KXĐ","$-\\sqrt{3}$","$-1$","$-\\frac{\\sqrt{3}}{3}$","$0$"],["$\\cot \\alpha$","KXĐ","$\\sqrt{3}$","$1$","$\\frac{\\sqrt{3}}{3}$","$0$","$-\\frac{\\sqrt{3}}{3}$","$-1$","$-\\sqrt{3}$","KXĐ"]]}}]},"topics":[{"tabTitle":"Dạng 1","title":"DẠNG 1. TÍNH GIÁ TRỊ LƯỢNG GIÁC GÓC ĐẶC BIỆT & GÓC BÙ NHAU","method":["**Bước 1:** Với góc tù $\\alpha \\in (90^\\circ; 180^\\circ)$, đưa về góc nhọn $180^\\circ - \\alpha$ bằng công thức: $\\sin(180^\\circ - \\alpha) = \\sin \\alpha$, $\\cos(180^\\circ - \\alpha) = -\\cos \\alpha$, $\\tan(180^\\circ - \\alpha) = -\\tan \\alpha$, $\\cot(180^\\circ - \\alpha) = -\\cot \\alpha$.","**Bước 2:** Thay giá trị trong bảng góc đặc biệt ($0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$) hoặc ghép các cặp góc bù nhau / phụ nhau để triệt tiêu nhanh."],"examples":[{"title":"Ví dụ 1. Tính giá trị biểu thức chứa góc đặc biệt","prompt":"Tính giá trị biểu thức $A = 2\\sin 150^\\circ + 4\\cos 120^\\circ - 3\\tan 135^\\circ$.","solution":["Áp dụng công thức hai góc bù nhau: $\\sin 150^\\circ = \\sin 30^\\circ = \\frac{1}{2}$; $\\cos 120^\\circ = -\\cos 60^\\circ = -\\frac{1}{2}$; $\\tan 135^\\circ = -\\tan 45^\\circ = -1$.","Thay vào biểu thức $A$: $A = 2 \\cdot \\frac{1}{2} + 4 \\cdot \\left(-\\frac{1}{2}\\right) - 3 \\cdot (-1) = 1 - 2 + 3 = 2$."]},{"title":"Ví dụ 2. Rút gọn tổng các cặp góc bù nhau","prompt":"Tính giá trị của tổng $B = \\cos 10^\\circ + \\cos 40^\\circ + \\cos 140^\\circ + \\cos 170^\\circ$.","solution":["Nhận xét $170^\\circ + 10^\\circ = 180^\\circ$ và $140^\\circ + 40^\\circ = 180^\\circ$.","Suy ra $\\cos 170^\\circ = -\\cos 10^\\circ$ và $\\cos 140^\\circ = -\\cos 40^\\circ$.","Do đó $B = (\\cos 10^\\circ - \\cos 10^\\circ) + (\\cos 40^\\circ - \\cos 40^\\circ) = 0$."]}],"exercises":[{"id":"cd5_t1_q1","type":"mc","level":"Nhận biết","text":"Giá trị của $\\cos 120^\\circ$ bằng:","options":["$-\\frac{1}{2}$","$\\frac{1}{2}$","$-\\frac{\\sqrt{3}}{2}$","$\\frac{\\sqrt{3}}{2}$"],"correctIndex":0,"hint":"Dùng công thức góc bù nhau: $\\cos(180^\\circ - \\alpha) = -\\cos \\alpha$ với $\\alpha = 60^\\circ$.","solution":["Ta có $\\cos 120^\\circ = \\cos(180^\\circ - 60^\\circ) = -\\cos 60^\\circ = -\\frac{1}{2}$. Chọn đáp án A."]},{"id":"cd5_t1_q2","type":"mc","level":"Nhận biết","text":"Giá trị của biểu thức $P = \\sin 150^\\circ + \\tan 135^\\circ$ là:","options":["$\\frac{3}{2}$","$-\\frac{1}{2}$","$\\frac{1}{2}$","$-\\frac{3}{2}$"],"correctIndex":1,"hint":"Tính riêng $\\sin 150^\\circ = \\sin 30^\\circ$ và $\\tan 135^\\circ = -\\tan 45^\\circ$.","solution":["Ta có $\\sin 150^\\circ = \\frac{1}{2}$ và $\\tan 135^\\circ = -1$. Suy ra $P = \\frac{1}{2} + (-1) = -\\frac{1}{2}$. Chọn đáp án B."]},{"id":"cd5_t1_q3","type":"mc","level":"Thông hiểu","text":"Tính giá trị biểu thức $M = 2\\sin 30^\\circ - 2\\cos 120^\\circ + \\cot 135^\\circ$.","options":["$2$","$0$","$1$","$-1$"],"correctIndex":2,"hint":"Thay $\\sin 30^\\circ = \\frac{1}{2}$, $\\cos 120^\\circ = -\\frac{1}{2}$ và $\\cot 135^\\circ = -1$.","solution":["Ta có $M = 2 \\cdot \\frac{1}{2} - 2 \\cdot \\left(-\\frac{1}{2}\\right) + (-1) = 1 + 1 - 1 = 1$. Chọn đáp án C."]},{"id":"cd5_t1_q4","type":"mc","level":"Vận dụng","text":"Giá trị của tổng $S = \\cos 20^\\circ + \\cos 40^\\circ + \\cos 90^\\circ + \\cos 140^\\circ + \\cos 160^\\circ$ bằng:","options":["$1$","$-1$","$2$","$0$"],"correctIndex":3,"hint":"Ghép các cặp góc bù nhau $(20^\\circ, 160^\\circ)$ và $(40^\\circ, 140^\\circ)$, nhớ rằng $\\cos 90^\\circ = 0$.","solution":["Ta có $\\cos 160^\\circ = -\\cos 20^\\circ$, $\\cos 140^\\circ = -\\cos 40^\\circ$ và $\\cos 90^\\circ = 0$. Do đó $S = 0$. Chọn đáp án D."]}],"generatorCode":"function(rInt, rPick, rShuffle) { var out = []; var specs = [{a:'120^\\\\circ', fn:'\\\\cos', v:'-\\\\frac{1}{2}', d:['\\\\frac{1}{2}','-\\\\frac{\\\\sqrt{3}}{2}','\\\\frac{\\\\sqrt{3}}{2}'], h:'\\\\cos 120^\\\\circ = -\\\\cos 60^\\\\circ'}, {a:'150^\\\\circ', fn:'\\\\sin', v:'\\\\frac{1}{2}', d:['-\\\\frac{1}{2}','\\\\frac{\\\\sqrt{3}}{2}','-\\\\frac{\\\\sqrt{3}}{2}'], h:'\\\\sin 150^\\\\circ = \\\\sin 30^\\\\circ'}, {a:'135^\\\\circ', fn:'\\\\tan', v:'-1', d:['1','-\\\\sqrt{3}','\\\\sqrt{3}'], h:'\\\\tan 135^\\\\circ = -\\\\tan 45^\\\\circ'}, {a:'150^\\\\circ', fn:'\\\\cos', v:'-\\\\frac{\\\\sqrt{3}}{2}', d:['\\\\frac{\\\\sqrt{3}}{2}','-\\\\frac{1}{2}','\\\\frac{1}{2}'], h:'\\\\cos 150^\\\\circ = -\\\\cos 30^\\\\circ'}]; var s1 = rPick(specs); var opts1 = rShuffle([s1.v].concat(s1.d)); out.push({type:'mc', level:'Nhận biết', text:'Giá trị của $' + s1.fn + ' ' + s1.a + '$ bằng:', options:opts1.map(function(x){return '$'+x+'$';}), correctIndex:opts1.indexOf(s1.v), hint:'Áp dụng công thức góc bù nhau: $' + s1.h + '$.', solution:['Ta có $' + s1.h + ' = ' + s1.v + '$.']}); var k1 = rInt(2,5)*2, k2 = rInt(1,4)*2, ans2 = k1/2 - k2/2; var opts2 = rShuffle([ans2, ans2+1, ans2-1, ans2+2]); out.push({type:'mc', level:'Thông hiểu', text:'Tính giá trị biểu thức $P = ' + k1 + '\\\\sin 150^\\\\circ + ' + k2 + '\\\\cos 120^\\\\circ$.', options:opts2.map(function(x){return '$'+x+'$';}), correctIndex:opts2.indexOf(ans2), hint:'Thay $\\\\sin 150^\\\\circ = \\\\frac{1}{2}$ và $\\\\cos 120^\\\\circ = -\\\\frac{1}{2}$.', solution:['Ta có $P = ' + k1 + '\\\\cdot\\\\frac{1}{2} + ' + k2 + '\\\\cdot(-\\\\frac{1}{2}) = ' + ans2 + '$.']}); var m1 = rInt(2,5), m2 = rInt(1,4), ans3 = m1 + m2; var opts3 = rShuffle([ans3, m1-m2, -ans3, ans3+2]); out.push({type:'mc', level:'Thông hiểu', text:'Tính giá trị $Q = ' + m1 + '\\\\tan 45^\\\\circ - ' + m2 + '\\\\tan 135^\\\\circ$.', options:opts3.map(function(x){return '$'+x+'$';}), correctIndex:opts3.indexOf(ans3), hint:'Nhớ rằng $\\\\tan 45^\\\\circ = 1$ và $\\\\tan 135^\\\\circ = -1$.', solution:['Ta có $Q = ' + m1 + '\\\\cdot 1 - ' + m2 + '\\\\cdot(-1) = ' + ans3 + '$.']}); var g1 = rPick([15,25,35]), g2 = 180 - g1, c4 = rInt(2,6); var opts4 = rShuffle([c4, 0, -c4, 2*c4]); out.push({type:'mc', level:'Vận dụng', text:'Giá trị biểu thức $S = \\\\cos ' + g1 + '^\\\\circ + \\\\cos ' + g2 + '^\\\\circ + ' + c4 + '\\\\sin 90^\\\\circ$ bằng:', options:opts4.map(function(x){return '$'+x+'$';}), correctIndex:opts4.indexOf(c4), hint:'Vì $' + g1 + '^\\\\circ + ' + g2 + '^\\\\circ = 180^\\\\circ$ nên $\\\\cos ' + g1 + '^\\\\circ + \\\\cos ' + g2 + '^\\\\circ = 0$.', solution:['Ta có $\\\\cos ' + g2 + '^\\\\circ = -\\\\cos ' + g1 + '^\\\\circ$ và $\\\\sin 90^\\\\circ = 1$. Suy ra $S = 0 + ' + c4 + '\\\\cdot 1 = ' + c4 + '$.']}); return out; }"},{"tabTitle":"Dạng 2","title":"DẠNG 2. TÍNH CÁC GIÁ TRỊ LƯỢNG GIÁC CÒN LẠI KHI BIẾT MỘT GIÁ TRỊ","method":["**Bước 1:** Sử dụng các hệ thức cơ bản: $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$; $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$; $1 + \\cot^2 \\alpha = \\frac{1}{\\sin^2 \\alpha}$.","**Bước 2:** Xét dấu kết quả theo khoảng góc $\\alpha$: với $0^\\circ < \\alpha < 180^\\circ$ luôn có $\\sin \\alpha > 0$. Nếu $0^\\circ < \\alpha < 90^\\circ$ thì $\\cos \\alpha > 0, \\tan \\alpha > 0, \\cot \\alpha > 0$; nếu $90^\\circ < \\alpha < 180^\\circ$ thì $\\cos \\alpha < 0, \\tan \\alpha < 0, \\cot \\alpha < 0$.","**Bước 3:** Tính các giá trị còn lại bằng $\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}$ và $\\cot \\alpha = \\frac{\\cos \\alpha}{\\sin \\alpha}$."],"examples":[{"title":"Ví dụ 1. Biết sin α của góc tù, tính cos α và tan α","prompt":"Cho $\\sin \\alpha = \\frac{3}{5}$ và $90^\\circ < \\alpha < 180^\\circ$. Tính $\\cos \\alpha$ và $\\tan \\alpha$.","solution":["Ta có $\\cos^2 \\alpha = 1 - \\sin^2 \\alpha = 1 - \\frac{9}{25} = \\frac{16}{25}$.","Vì $90^\\circ < \\alpha < 180^\\circ$ nên $\\cos \\alpha < 0 \\Rightarrow \\cos \\alpha = -\\frac{4}{5}$.","Khi đó $\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha} = \\frac{3/5}{-4/5} = -\\frac{3}{4}$."]},{"title":"Ví dụ 2. Biết cos α, tính sin α và cot α","prompt":"Cho $\\cos \\alpha = -\\frac{5}{13}$ với $0^\\circ < \\alpha < 180^\\circ$. Tính $\\sin \\alpha$ và $\\cot \\alpha$.","solution":["Ta có $\\sin^2 \\alpha = 1 - \\cos^2 \\alpha = 1 - \\frac{25}{169} = \\frac{144}{169}$.","Vì $0^\\circ < \\alpha < 180^\\circ$ nên $\\sin \\alpha > 0 \\Rightarrow \\sin \\alpha = \\frac{12}{13}$.","Suy ra $\\cot \\alpha = \\frac{\\cos \\alpha}{\\sin \\alpha} = \\frac{-5/13}{12/13} = -\\frac{5}{12}$."]}],"exercises":[{"id":"cd5_t2_q1","type":"mc","level":"Nhận biết","text":"Cho góc $\\alpha$ thỏa mãn $90^\\circ < \\alpha < 180^\\circ$. Khẳng định nào sau đây **đúng**?","options":["$\\sin \\alpha < 0$","$\\cos \\alpha > 0$","$\\tan \\alpha < 0$","$\\cot \\alpha > 0$"],"correctIndex":2,"hint":"Với góc tù ($90^\\circ < \\alpha < 180^\\circ$), chỉ có $\\sin \\alpha > 0$, ba giá trị còn lại đều âm.","solution":["Vì $90^\\circ < \\alpha < 180^\\circ$ nên $\\sin \\alpha > 0$, $\\cos \\alpha < 0$, $\\tan \\alpha < 0$, $\\cot \\alpha < 0$. Chọn đáp án C."]},{"id":"cd5_t2_q2","type":"mc","level":"Thông hiểu","text":"Cho $\\sin \\alpha = \\frac{4}{5}$ và $90^\\circ < \\alpha < 180^\\circ$. Giá trị của $\\cos \\alpha$ bằng:","options":["$-\\frac{3}{5}$","$\\frac{3}{5}$","$-\\frac{4}{3}$","$\\frac{1}{5}$"],"correctIndex":0,"hint":"Tính $\\cos^2 \\alpha = 1 - \\sin^2 \\alpha$, sau đó lấy giá trị âm vì $\\alpha$ là góc tù.","solution":["Ta có $\\cos^2 \\alpha = 1 - \\frac{16}{25} = \\frac{9}{25}$. Do $90^\\circ < \\alpha < 180^\\circ$ nên $\\cos \\alpha = -\\frac{3}{5}$. Chọn đáp án A."]},{"id":"cd5_t2_q3","type":"mc","level":"Thông hiểu","text":"Cho $\\cos \\alpha = -\\frac{12}{13}$ ($0^\\circ < \\alpha < 180^\\circ$). Giá trị của $\\sin \\alpha$ là:","options":["$-\\frac{5}{13}$","$\\frac{5}{13}$","$\\frac{1}{13}$","$\\frac{5}{12}$"],"correctIndex":1,"hint":"Với mọi $0^\\circ < \\alpha < 180^\\circ$, luôn nhớ $\\sin \\alpha > 0$.","solution":["Ta có $\\sin^2 \\alpha = 1 - \\frac{144}{169} = \\frac{25}{169}$. Vì $0^\\circ < \\alpha < 180^\\circ$ nên $\\sin \\alpha > 0 \\Rightarrow \\sin \\alpha = \\frac{5}{13}$. Chọn đáp án B."]},{"id":"cd5_t2_q4","type":"mc","level":"Vận dụng","text":"Cho $\\cos \\alpha = -\\frac{3}{5}$ ($0^\\circ < \\alpha < 180^\\circ$). Giá trị của $\\tan \\alpha$ bằng:","options":["$\\frac{4}{3}$","$-\\frac{3}{4}$","$\\frac{3}{4}$","$-\\frac{4}{3}$"],"correctIndex":3,"hint":"Tính $\\sin \\alpha > 0$ từ $\\sin^2 \\alpha + \\cos^2 \\alpha = 1$, rồi tính $\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}$.","solution":["Ta có $\\sin \\alpha = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}$. Suy ra $\\tan \\alpha = \\frac{4/5}{-3/5} = -\\frac{4}{3}$. Chọn đáp án D."]}],"generatorCode":"function(rInt, rPick, rShuffle) { var trips = [[3,4,5],[5,12,13],[8,15,17],[7,24,25]]; var out = []; var t1 = rPick(trips); var o1 = rShuffle(['-\\\\frac{'+t1[1]+'}{'+t1[2]+'}','\\\\frac{'+t1[1]+'}{'+t1[2]+'}','-\\\\frac{'+t1[0]+'}{'+t1[1]+'}','\\\\frac{'+t1[0]+'}{'+t1[1]+'}']); out.push({type:'mc', level:'Thông hiểu', text:'Cho $\\\\sin \\\\alpha = \\\\frac{'+t1[0]+'}{'+t1[2]+'}$ với $90^\\\\circ < \\\\alpha < 180^\\\\circ$. Giá trị của $\\\\cos \\\\alpha$ là:', options:o1.map(function(x){return '$'+x+'$';}), correctIndex:o1.indexOf('-\\\\frac{'+t1[1]+'}{'+t1[2]+'}'), hint:'Dùng $\\\\cos^2 \\\\alpha = 1 - \\\\sin^2 \\\\alpha$ và lấy dấu âm vì $\\\\alpha$ là góc tù.', solution:['Ta có $\\\\cos^2 \\\\alpha = 1 - \\\\frac{'+(t1[0]*t1[0])+'}{'+(t1[2]*t1[2])+'} = \\\\frac{'+(t1[1]*t1[1])+'}{'+(t1[2]*t1[2])+'}$. Vì $90^\\\\circ < \\\\alpha < 180^\\\\circ$ nên $\\\\cos \\\\alpha = -\\\\frac{'+t1[1]+'}{'+t1[2]+'}$.']}); var t2 = rPick(trips); var o2 = rShuffle(['\\\\frac{'+t2[0]+'}{'+t2[2]+'}','-\\\\frac{'+t2[0]+'}{'+t2[2]+'}','\\\\frac{'+t2[0]+'}{'+t2[1]+'}','-\\\\frac{'+t2[1]+'}{'+t2[2]+'}']); out.push({type:'mc', level:'Thông hiểu', text:'Cho $\\\\cos \\\\alpha = -\\\\frac{'+t2[1]+'}{'+t2[2]+'}$ ($0^\\\\circ < \\\\alpha < 180^\\\\circ$). Giá trị của $\\\\sin \\\\alpha$ là:', options:o2.map(function(x){return '$'+x+'$';}), correctIndex:o2.indexOf('\\\\frac{'+t2[0]+'}{'+t2[2]+'}'), hint:'Với $0^\\\\circ < \\\\alpha < 180^\\\\circ$ thì $\\\\sin \\\\alpha > 0$.', solution:['Ta có $\\\\sin \\\\alpha = \\\\sqrt{1 - \\\\cos^2 \\\\alpha} = \\\\frac{'+t2[0]+'}{'+t2[2]+'}$.']}); var t3 = rPick(trips); var o3 = rShuffle(['-\\\\frac{'+t3[0]+'}{'+t3[1]+'}','\\\\frac{'+t3[0]+'}{'+t3[1]+'}','-\\\\frac{'+t3[1]+'}{'+t3[0]+'}','\\\\frac{'+t3[1]+'}{'+t3[0]+'}']); out.push({type:'mc', level:'Vận dụng', text:'Cho $\\\\cos \\\\alpha = -\\\\frac{'+t3[1]+'}{'+t3[2]+'}$ ($0^\\\\circ < \\\\alpha < 180^\\\\circ$). Giá trị của $\\\\tan \\\\alpha$ là:', options:o3.map(function(x){return '$'+x+'$';}), correctIndex:o3.indexOf('-\\\\frac{'+t3[0]+'}{'+t3[1]+'}'), hint:'Tính $\\\\sin \\\\alpha = \\\\frac{'+t3[0]+'}{'+t3[2]+'}$ rồi chia cho $\\\\cos \\\\alpha$.', solution:['Ta có $\\\\sin \\\\alpha = \\\\frac{'+t3[0]+'}{'+t3[2]+'}$, suy ra $\\\\tan \\\\alpha = \\\\frac{\\\\sin \\\\alpha}{\\\\cos \\\\alpha} = -\\\\frac{'+t3[0]+'}{'+t3[1]+'}$.']}); var k4 = rPick([2,3,4]); var ans4 = '-\\\\frac{1}{'+k4+'}'; var o4 = rShuffle([ans4,'\\\\frac{1}{'+k4+'}','-'+k4,''+k4]); out.push({type:'mc', level:'Nhận biết', text:'Cho $\\\\tan \\\\alpha = -'+k4+'$. Giá trị của $\\\\cot \\\\alpha$ bằng:', options:o4.map(function(x){return '$'+x+'$';}), correctIndex:o4.indexOf(ans4), hint:'Sử dụng hệ thức $\\\\tan \\\\alpha \\\\cdot \\\\cot \\\\alpha = 1$.', solution:['Ta có $\\\\cot \\\\alpha = \\\\frac{1}{\\\\tan \\\\alpha} = -\\\\frac{1}{'+k4+'}$.']}); return out; }"},{"tabTitle":"Dạng 3","title":"DẠNG 3. TÍNH GIÁ TRỊ BIỂU THỨC LƯỢNG GIÁC & RÚT GỌN","method":["**Kỹ thuật 1 (Chia cho $\\cos \\alpha$ hoặc $\\sin \\alpha$):** Nếu đề cho $\\tan \\alpha = k$ và yêu cầu tính phân thức bậc nhất theo $\\sin \\alpha, \\cos \\alpha$, ta chia cả tử và mẫu cho $\\cos \\alpha$. Nếu đề cho $\\cot \\alpha = k$, ta chia cả tử và mẫu cho $\\sin \\alpha$.","**Kỹ thuật 2 (Biểu thức bậc 2):** Chia cả tử và mẫu cho $\\cos^2 \\alpha$ (dùng $1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}$) hoặc cho $\\sin^2 \\alpha$ (dùng $1 + \\cot^2 \\alpha = \\frac{1}{\\sin^2 \\alpha}$).","**Kỹ thuật 3 (Góc phụ nhau):** Nếu $\\alpha + \\beta = 90^\\circ$ thì $\\sin^2 \\alpha + \\sin^2 \\beta = \\sin^2 \\alpha + \\cos^2 \\alpha = 1$."],"examples":[{"title":"Ví dụ 1. Tính biểu thức bậc nhất khi biết tan α","prompt":"Cho $\\tan \\alpha = 2$. Tính giá trị biểu thức $P = \\frac{3\\sin \\alpha + \\cos \\alpha}{\\sin \\alpha - \\cos \\alpha}$.","solution":["Vì $\\tan \\alpha = 2$ xác định nên $\\cos \\alpha \\neq 0$.","Chia cả tử và mẫu của $P$ cho $\\cos \\alpha$, ta được: $P = \\frac{3\\tan \\alpha + 1}{\\tan \\alpha - 1} = \\frac{3 \\cdot 2 + 1}{2 - 1} = 7$."]},{"title":"Ví dụ 2. Tính tổng bình phương sin của các cặp góc phụ nhau","prompt":"Tính giá trị biểu thức $S = \\sin^2 15^\\circ + \\sin^2 35^\\circ + \\sin^2 55^\\circ + \\sin^2 75^\\circ$.","solution":["Vì $75^\\circ + 15^\\circ = 90^\\circ$ và $55^\\circ + 35^\\circ = 90^\\circ$ nên $\\sin 75^\\circ = \\cos 15^\\circ$ và $\\sin 55^\\circ = \\cos 35^\\circ$.","Suy ra $S = (\\sin^2 15^\\circ + \\cos^2 15^\\circ) + (\\sin^2 35^\\circ + \\cos^2 35^\\circ) = 1 + 1 = 2$."]}],"exercises":[{"id":"cd5_t3_q1","type":"mc","level":"Thông hiểu","text":"Cho $\\tan \\alpha = 3$. Giá trị của biểu thức $A = \\frac{2\\sin \\alpha + \\cos \\alpha}{\\sin \\alpha - \\cos \\alpha}$ bằng:","options":["$\\frac{7}{2}$","$\\frac{5}{2}$","$7$","$\\frac{7}{4}$"],"correctIndex":0,"hint":"Chia cả tử và mẫu của $A$ cho $\\cos \\alpha \\neq 0$ để đưa về $\\tan \\alpha$.","solution":["Chia cả tử và mẫu cho $\\cos \\alpha$, ta có $A = \\frac{2\\tan \\alpha + 1}{\\tan \\alpha - 1} = \\frac{2 \\cdot 3 + 1}{3 - 1} = \\frac{7}{2}$. Chọn đáp án A."]},{"id":"cd5_t3_q2","type":"mc","level":"Thông hiểu","text":"Cho $\\cot \\alpha = 2$. Giá trị của biểu thức $B = \\frac{\\sin \\alpha + 3\\cos \\alpha}{2\\sin \\alpha - \\cos \\alpha}$ là:","options":["$\\frac{5}{2}$","$\\text{Không xác định}$","$7$","$\\frac{7}{4}$"],"correctIndex":1,"hint":"Chia cả tử và mẫu cho $\\sin \\alpha \\neq 0$ và chú ý giá trị của mẫu số $2 - \\cot \\alpha$.","solution":["Chia cả tử và mẫu cho $\\sin \\alpha$ ta được mẫu số là $2 - \\cot \\alpha = 2 - 2 = 0$, nên biểu thức $B$ không xác định. Chọn đáp án B."]},{"id":"cd5_t3_q3","type":"mc","level":"Vận dụng","text":"Cho $\\tan \\alpha = 2$. Giá trị của biểu thức $C = \\frac{\\sin^2 \\alpha + 2\\cos^2 \\alpha}{\\sin^2 \\alpha - \\cos^2 \\alpha}$ bằng:","options":["$3$","$\\frac{4}{3}$","$2$","$\\frac{5}{3}$"],"correctIndex":2,"hint":"Chia cả tử và mẫu của $C$ cho $\\cos^2 \\alpha$ để xuất hiện $\\tan^2 \\alpha$.","solution":["Chia cả tử và mẫu cho $\\cos^2 \\alpha$, ta có $C = \\frac{\\tan^2 \\alpha + 2}{\\tan^2 \\alpha - 1} = \\frac{4 + 2}{4 - 1} = \\frac{6}{3} = 2$. Chọn đáp án C."]},{"id":"cd5_t3_q4","type":"mc","level":"Vận dụng","text":"Tính giá trị của tổng $T = \\sin^2 10^\\circ + \\sin^2 20^\\circ + \\sin^2 70^\\circ + \\sin^2 80^\\circ + \\sin^2 90^\\circ$.","options":["$2$","$4$","$1$","$3$"],"correctIndex":3,"hint":"Ghép các cặp góc phụ nhau $(10^\\circ, 80^\\circ)$ và $(20^\\circ, 70^\\circ)$, cộng thêm $\\sin^2 90^\\circ = 1$.","solution":["Ta có $\\sin^2 80^\\circ = \\cos^2 10^\\circ$ và $\\sin^2 70^\\circ = \\cos^2 20^\\circ$. Suy ra $T = 1 + 1 + 1 = 3$. Chọn đáp án D."]}],"generatorCode":"function(rInt, rPick, rShuffle) { var out = []; var t = rPick([2,3,4]); var num1 = 2*t + 1, den1 = t - 1; var ans1 = (num1 % den1 === 0) ? (''+(num1/den1)) : ('\\\\frac{'+num1+'}{'+den1+'}'); var o1 = rShuffle([ans1, '\\\\frac{'+(num1+1)+'}{'+den1+'}', '\\\\frac{'+num1+'}{'+(den1+1)+'}', ''+(t+1)]); out.push({type:'mc', level:'Thông hiểu', text:'Cho $\\\\tan \\\\alpha = '+t+'$. Giá trị của $A = \\\\frac{2\\\\sin \\\\alpha + \\\\cos \\\\alpha}{\\\\sin \\\\alpha - \\\\cos \\\\alpha}$ bằng:', options:o1.map(function(x){return '$'+x+'$';}), correctIndex:o1.indexOf(ans1), hint:'Chia cả tử và mẫu cho $\\\\cos \\\\alpha \\\\neq 0$.', solution:['Ta có $A = \\\\frac{2\\\\tan \\\\alpha + 1}{\\\\tan \\\\alpha - 1} = \\\\frac{'+num1+'}{'+den1+'} = '+ans1+'$.']}); var c = rPick([2,3,4]); var num2 = 1 + 2*c, den2 = 1 + c; var ans2 = (num2 % den2 === 0) ? (''+(num2/den2)) : ('\\\\frac{'+num2+'}{'+den2+'}'); var o2 = rShuffle([ans2, '\\\\frac{'+(num2-1)+'}{'+den2+'}', '\\\\frac{'+num2+'}{'+(den2+1)+'}', ''+c]); out.push({type:'mc', level:'Thông hiểu', text:'Cho $\\\\cot \\\\alpha = '+c+'$. Giá trị của $B = \\\\frac{\\\\sin \\\\alpha + 2\\\\cos \\\\alpha}{\\\\sin \\\\alpha + \\\\cos \\\\alpha}$ bằng:', options:o2.map(function(x){return '$'+x+'$';}), correctIndex:o2.indexOf(ans2), hint:'Chia cả tử và mẫu cho $\\\\sin \\\\alpha \\\\neq 0$.', solution:['Ta có $B = \\\\frac{1 + 2\\\\cot \\\\alpha}{1 + \\\\cot \\\\alpha} = \\\\frac{'+num2+'}{'+den2+'} = '+ans2+'$.']}); var k3 = rPick([2,3,4]); var ans3 = k3*k3 + 1; var o3 = rShuffle([ans3, k3*k3, k3*k3-1, k3*k3+2]); out.push({type:'mc', level:'Vận dụng', text:'Cho $\\\\tan \\\\alpha = '+k3+'$. Giá trị của $\\\\frac{1}{\\\\cos^2 \\\\alpha}$ bằng:', options:o3.map(function(x){return '$'+x+'$';}), correctIndex:o3.indexOf(ans3), hint:'Sử dụng hệ thức $1 + \\\\tan^2 \\\\alpha = \\\\frac{1}{\\\\cos^2 \\\\alpha}$.', solution:['Ta có $\\\\frac{1}{\\\\cos^2 \\\\alpha} = 1 + \\\\tan^2 \\\\alpha = 1 + '+(k3*k3)+' = '+ans3+'$.']}); var pairs = rPick([2,3,4]); var o4 = rShuffle([pairs, pairs+1, pairs-1, 2*pairs]); out.push({type:'mc', level:'Vận dụng', text:'Biểu thức $T$ gồm '+pairs+' cặp tổng dạng $(\\\\sin^2 \\\\alpha + \\\\sin^2(90^\\\\circ - \\\\alpha))$ cộng lại có giá trị bằng:', options:o4.map(function(x){return '$'+x+'$';}), correctIndex:o4.indexOf(pairs), hint:'Mỗi cặp góc phụ nhau có $\\\\sin^2 \\\\alpha + \\\\sin^2(90^\\\\circ - \\\\alpha) = \\\\sin^2 \\\\alpha + \\\\cos^2 \\\\alpha = 1$.', solution:['Mỗi cặp có tổng bằng $1$, nên '+pairs+' cặp có tổng bằng $'+pairs+'$.']}); return out; }"}]};
+/* === DATA END === */
+
+const TEACHER_PASS = "008397";
+const STORAGE_KEY = "tuhoc_subs_" + (TOPICS_DATA.id || "default");
+
+// Kho lời khích lệ khi học sinh làm ĐÚNG 1 câu (hiện trên nền màu XANH)
+const PRAISE_MESSAGES = [
+  "🎉 Xuất sắc! Em nắm rất chắc dạng bài này rồi đấy!",
+  "🌟 Chuẩn không cần chỉnh! Tiếp tục giữ vững phong độ nhé!",
+  "👏 Tuyệt vời! Tư duy giải toán của em rất sắc bén!",
+  "🔥 Quá đỉnh! Một bước tiến cực kỳ vững chắc!",
+  "💪 Chính xác 100%! Thầy Hưng rất tự hào về em!",
+  "✨ Quá hay! Cứ đà này em sẽ chinh phục mọi bài khó!",
+  "🎯 Trúng phóc! Làm toán chuẩn sách giáo khoa luôn!"
+];
+
+// Kho câu động viên khi học sinh làm SAI 1 câu (hiện trên nền màu ĐỎ)
+const ENCOURAGE_MESSAGES = [
+  "💪 Đừng nản nhé! Sai một chút là chuyện bình thường — em thử xem 💡 Gợi ý rồi chọn lại đáp án chuẩn nào!",
+  "❤️ Cố lên em! Mình kiểm tra lại phép tính hoặc bấm 💡 Gợi ý để tìm ra hướng giải đúng nhé!",
+  "🌱 Không sao cả, mỗi lần sai là một lần nhớ kỹ hơn! Thử chọn lại câu trả lời khác xem sao em nhé!",
+  "🔥 Suýt nữa thì đúng rồi! Em bấm 💡 Gợi ý để xem mẹo làm nhanh rồi thử lại ngay nhé!"
+];
+
+// Kho Slogan cổ vũ tinh thần khi hoàn thành HẾT bài tập của một trang (1 dạng bài)
+const COMPLETION_SLOGANS = [
+  "🚀 ĐỈNH CAO! Em đã chinh phục trọn vẹn dạng bài này — Không có bài toán nào khó với người kiên trì!",
+  "🏆 TUYỆT ĐỈNH TOÁN HỌC! Hoàn thành xuất sắc — Hôm nay em đã giỏi hơn chính mình ngày hôm qua!",
+  "✨ CHIẾN THẮNG RỰC RỠ! Chinh phục xong dạng này, tự tin bước sang thử thách tiếp theo nhé!",
+  "🌟 XUẤT SẮC VƯỢT BẬC! Kiến thức vững vàng, tương lai rộng mở — Cố lên chiến binh Toán học!"
+];
+
+// Active exercises per topic index (starts with original exercises, replaced when student clicks "Sinh bài tập tương tự")
+let activeExercises = (TOPICS_DATA.topics || []).map(function(t) { return (t.exercises || []).slice(); });
+let userAnswers = {};      // { [qId]: val }
+let checkedStatus = {};    // { [tIdx]: { [qId]: true/false } }
+let memorySubs = [];
+
+// =========================================================
+// MATHML CORE PARSER (Cho các bài tập tự sinh hiển thị chuẩn trên điện thoại)
+// =========================================================
+function parseTexInner(tex) {
+  var s = String(tex || '').trim();
+  s = s.replace(/\\left\s*([\(\[\|])/g, '$1').replace(/\\right\s*([\)\]\|])/g, '$1');
+  function findBrace(str, openIdx) {
+    if (str[openIdx] !== '{') return -1;
+    var depth = 0;
+    for (var i = openIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+  }
+  function tokenizePlain(chunk) {
+    var out = '', i = 0;
+    while (i < chunk.length) {
+      var ch = chunk[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/\d/.test(ch)) {
+        var j = i;
+        while (j < chunk.length && /[\d,.]/.test(chunk[j])) {
+          if ((chunk[j] === ',' || chunk[j] === '.') && !/\d/.test(chunk[j + 1] || '')) break;
+          j++;
+        }
+        out += '<mn>' + chunk.slice(i, j) + '</mn>'; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { out += '<mi>' + ch + '</mi>'; i++; continue; }
+      var esc = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      out += '<mo>' + esc + '</mo>'; i++;
+    }
+    return out;
+  }
+  function parseSeq(str) {
+    var items = [], i = 0, n = str.length;
+    var symMap = {
+      'infty': '<mi>∞</mi>', 'Leftrightarrow': '<mo>⇔</mo>', 'iff': '<mo>⇔</mo>',
+      'Rightarrow': '<mo>⇒</mo>', 'implies': '<mo>⇒</mo>', 'to': '<mo>→</mo>',
+      'rightarrow': '<mo>→</mo>', 'setminus': '<mo>\\</mo>', 'neq': '<mo>≠</mo>', 'ne': '<mo>≠</mo>', 'vdots': '<mo>⋮</mo>',
+      'ge': '<mo>≥</mo>', 'geq': '<mo>≥</mo>', 'le': '<mo>≤</mo>', 'leq': '<mo>≤</mo>',
+      'pm': '<mo>±</mo>', 'cdot': '<mo>·</mo>', 'times': '<mo>×</mo>',
+      'in': '<mo>∈</mo>', 'notin': '<mo>∉</mo>', 'subset': '<mo>⊂</mo>',
+      'cup': '<mo>∪</mo>', 'cap': '<mo>∩</mo>', 'Delta': '<mi>Δ</mi>', 'pi': '<mi>π</mi>',
+      'dots': '<mo>…</mo>', 'ldots': '<mo>…</mo>', 'approx': '<mo>≈</mo>',
+      'quad': '<mspace width="0.9em"/>', 'max': '<mtext>max</mtext>', 'min': '<mtext>min</mtext>',
+      'circ': '<mo>°</mo>', 'sum': '<mo>∑</mo>',
+      'int': '<mo>∫</mo>', 'longrightarrow': '<mo>⟶</mo>',
+      'sin': '<mi>sin</mi>', 'cos': '<mi>cos</mi>', 'tan': '<mi>tan</mi>',
+      'cot': '<mi>cot</mi>', 'ln': '<mi>ln</mi>', 'log': '<mi>log</mi>'
+    };
+    var bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+    function readArg() {
+      while (i < n && /\s/.test(str[i])) i++;
+      if (i >= n) return '<mrow></mrow>';
+      if (str[i] === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { var inner = str.slice(i + 1, end); i = end + 1; return '<mrow>' + parseSeq(inner).join('') + '</mrow>'; }
+      }
+      if (str[i] === '\\') {
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (m) { var cmd = m[0]; i += 1 + cmd.length; return symMap[cmd] || ('<mo>' + cmd + '</mo>'); }
+      }
+      return tokenizePlain(str[i++]);
+    }
+    while (i < n) {
+      var ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(' || ch === '[') {
+        var closeCh = ch === '(' ? ')' : ']';
+        var depth = 0, j = i;
+        for (; j < n; j++) { if (str[j] === ch) depth++; else if (str[j] === closeCh) { depth--; if (depth === 0) break; } }
+        if (j < n && str[j] === closeCh) { items.push('<mrow><mo>' + ch + '</mo>' + parseSeq(str.slice(i + 1, j)).join('') + '<mo>' + closeCh + '</mo></mrow>'); i = j + 1; continue; }
+      }
+      if (ch === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { items.push('<mrow>' + parseSeq(str.slice(i + 1, end)).join('') + '</mrow>'); i = end + 1; continue; }
+      }
+      if (ch === '^' || ch === '_') {
+        var isSup = ch === '^'; i++;
+        var arg = readArg();
+        var base = items.length ? items.pop() : '<mrow></mrow>';
+        items.push(isSup ? ('<msup>' + base + arg + '</msup>') : ('<msub>' + base + arg + '</msub>'));
+        continue;
+      }
+      if (ch === '\\') {
+        if (str[i + 1] === '{' || str[i + 1] === '}' || str[i + 1] === '%') { items.push('<mo>' + str[i + 1] + '</mo>'); i += 2; continue; }
+        if (str[i + 1] === ',' || str[i + 1] === ';' || str[i + 1] === ':' || str[i + 1] === ' ') { items.push('<mspace width="0.2em"/>'); i += 2; continue; }
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (!m) { i++; continue; }
+        var cmd = m[0]; i += 1 + cmd.length;
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'mathrm' || cmd === 'text') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var endRm = findBrace(str, i); var rmTxt = endRm !== -1 ? str.slice(i + 1, endRm) : ''; i = endRm !== -1 ? endRm + 1 : i;
+          items.push('<mtext>' + rmTxt + '</mtext>'); continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') { items.push('<mfrac>' + readArg() + readArg() + '</mfrac>'); continue; }
+        if (cmd === 'sqrt') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '[') { var ci = str.indexOf(']', i); var ri = str.slice(i + 1, ci); i = ci + 1; items.push('<mroot>' + readArg() + '<mrow>' + parseSeq(ri).join('') + '</mrow></mroot>'); }
+          else items.push('<msqrt>' + readArg() + '</msqrt>');
+          continue;
+        }
+        if (cmd === 'lim') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '_') { i++; items.push('<munder><mo>lim</mo>' + readArg() + '</munder>'); }
+          else items.push('<mo>lim</mo>');
+          continue;
+        }
+        if (cmd === 'vec' || cmd === 'overrightarrow') { items.push('<mover>' + readArg() + '<mo>→</mo></mover>'); continue; }
+        if (cmd === 'mathbb') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var eb = findBrace(str, i); var cs = eb !== -1 ? str.slice(i + 1, eb).trim() : ''; i = eb !== -1 ? eb + 1 : i;
+          items.push('<mi>' + (bbMap[cs] || cs) + '</mi>'); continue;
+        }
+        if (symMap[cmd]) { items.push(symMap[cmd]); continue; }
+        items.push('<mo>' + cmd + '</mo>'); continue;
+      }
+      if (/\d/.test(ch)) {
+        var j2 = i; while (j2 < n && /[\d,.]/.test(str[j2])) { if ((str[j2] === ',' || str[j2] === '.') && !/\d/.test(str[j2 + 1] || '')) break; j2++; }
+        items.push('<mn>' + str.slice(i, j2) + '</mn>'); i = j2; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { items.push('<mi>' + ch + '</mi>'); i++; continue; }
+      var esc2 = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      items.push('<mo>' + esc2 + '</mo>'); i++;
+    }
+    return items;
+  }
+  return parseSeq(s).join('');
+}
+
+function renderMathInHtml(text) {
+  if (!text) return '';
+  var res = String(text);
+  res = res.replace(/\$\$([\s\S]+?)\$\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' + parseTexInner(tex) + '</math>'; });
+  res = res.replace(/\$([^\$]+?)\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">' + parseTexInner(tex) + '</math>'; });
+  return res;
+}
+
+function renderParagraphs(val) {
+  if (Array.isArray(val)) return val.map(function(p) { return '<p>' + renderMathInHtml(p) + '</p>'; }).join('');
+  return '<p>' + renderMathInHtml(val) + '</p>';
+}
+
+// Clean sign helper passed into topic.generatorCode
+function fmtTerm(coeff, varName, isFirst) {
+  if (coeff === 0) return '';
+  var sign = coeff > 0 ? (isFirst ? '' : '+ ') : (isFirst ? '-' : '- ');
+  var abs = Math.abs(coeff);
+  var numStr = (abs === 1 && varName) ? '' : String(abs);
+  return sign + numStr + (varName || '');
+}
+
+// =========================================================
+// CHUYỂN TRANG DẠNG BÀI & LUYỆN TẬP
+// =========================================================
+function switchTopic(idx) {
+  var pTh = document.getElementById('page-theory');
+  var tbTh = document.getElementById('tab-theory');
+  if (pTh) pTh.classList.toggle('active', idx === 'theory');
+  if (tbTh) tbTh.classList.toggle('active', idx === 'theory');
+  (TOPICS_DATA.topics || []).forEach(function(_, i) {
+    var p = document.getElementById('page-t-' + i);
+    var tb = document.getElementById('tab-t-' + i);
+    if (p) p.classList.toggle('active', i === idx);
+    if (tb) tb.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMC(tIdx, qId, oIdx) {
+  userAnswers[qId] = oIdx;
+  document.querySelectorAll('[id^="lbl-' + qId + '-"]').forEach(function(el) { el.classList.remove('selected'); });
+  var el = document.getElementById('lbl-' + qId + '-' + oIdx);
+  if (el) el.classList.add('selected');
+  // Phản hồi ngay lập tức khi học sinh bấm chọn phương án (không cần bấm nút kiểm tra!)
+  checkOne(tIdx, qId, true);
+}
+
+function setShort(tIdx, qId, val) {
+  userAnswers[qId] = String(val || '').trim();
+}
+
+function setMultiShort(tIdx, qId, fIdx, val) {
+  if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') userAnswers[qId] = {};
+  userAnswers[qId][fIdx] = String(val || '').trim();
+}
+
+function checkMultiField(tIdx, qId, fIdx) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q || !q.fields || !q.fields[fIdx]) return;
+  var f = q.fields[fIdx];
+  var raw = (userAnswers[qId] && userAnswers[qId][fIdx]) ? userAnswers[qId][fIdx] : '';
+  if (!raw) return;
+  var uNum = parseMathNumber(raw), tNum = parseMathNumber(f.answer);
+  var tol = f.tol !== undefined ? f.tol : 0.015;
+  var ok = (!isNaN(uNum) && !isNaN(tNum)) ? (Math.abs(uNum - tNum) <= tol) : (raw.toLowerCase() === String(f.answer).trim().toLowerCase());
+  var inp = document.getElementById('inp-' + qId + '-' + fIdx);
+  if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(ok ? 'is-correct' : 'is-wrong'); }
+
+  // Check if all fields in this question have been filled -> trigger instant green/red banner!
+  var filledCount = 0;
+  q.fields.forEach(function(_, i) {
+    if (userAnswers[qId] && userAnswers[qId][i]) filledCount++;
+  });
+  if (filledCount === q.fields.length) {
+    checkOne(tIdx, qId, true);
+  }
+}
+
+function parseMathNumber(raw) {
+  if (raw === undefined || raw === null) return NaN;
+  var s = String(raw).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.indexOf('/') !== -1) {
+    var p = s.split('/');
+    if (p.length === 2) { var a = parseFloat(p[0]), b = parseFloat(p[1]); if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b; }
+    return NaN;
+  }
+  return parseFloat(s);
+}
+
+// Kiểm tra 1 câu -> nếu ĐÚNG thì hiện ngay LỜI ĐỘNG VIÊN!
+function checkOne(tIdx, qId, silent) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q) return false;
+
+  var isRight = false;
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.remove('correct', 'incorrect');
+
+  if (q.type === 'mc') {
+    var chosen = userAnswers[qId];
+    if (chosen === undefined) return false;
+    isRight = chosen === q.correctIndex;
+    (q.options || []).forEach(function(_, oIdx) {
+      var lbl = document.getElementById('lbl-' + qId + '-' + oIdx);
+      if (!lbl) return;
+      lbl.classList.remove('is-correct', 'is-wrong');
+      if (isRight && oIdx === q.correctIndex) lbl.classList.add('is-correct');
+      else if (!isRight && chosen === oIdx) lbl.classList.add('is-wrong');
+    });
+  } else if (q.type === 'multi_short') {
+    var ansMap = userAnswers[qId] || {};
+    var rightFields = 0;
+    var filledFields = 0;
+    (q.fields || []).forEach(function(f, fIdx) {
+      var rawF = ansMap[fIdx] || '';
+      if (rawF) filledFields++;
+      var uNumF = parseMathNumber(rawF), tNumF = parseMathNumber(f.answer);
+      var tolF = f.tol !== undefined ? f.tol : 0.015;
+      var fOk = rawF && ((!isNaN(uNumF) && !isNaN(tNumF)) ? (Math.abs(uNumF - tNumF) <= tolF) : (rawF.toLowerCase() === String(f.answer).trim().toLowerCase()));
+      if (fOk) rightFields++;
+      var inpF = document.getElementById('inp-' + qId + '-' + fIdx);
+      if (inpF) { inpF.classList.remove('is-correct', 'is-wrong'); if (rawF) inpF.classList.add(fOk ? 'is-correct' : 'is-wrong'); }
+    });
+    if (filledFields === 0) return false;
+    isRight = (rightFields === (q.fields || []).length);
+  } else {
+    var raw = userAnswers[qId] || '';
+    if (!raw) return false;
+    var uNum = parseMathNumber(raw), tNum = parseMathNumber(q.answer);
+    var tol = q.tol !== undefined ? q.tol : 1e-3;
+    if (!isNaN(uNum) && !isNaN(tNum)) isRight = Math.abs(uNum - tNum) <= tol;
+    else isRight = raw.toLowerCase() === String(q.answer).trim().toLowerCase();
+    var inp = document.getElementById('inp-' + qId);
+    if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(isRight ? 'is-correct' : 'is-wrong'); }
+  }
+
+  if (card) card.classList.add(isRight ? 'correct' : 'incorrect');
+
+  // Phản hồi tức thì: ĐÚNG -> nền XANH + câu khích lệ; SAI -> nền ĐỎ + câu động viên
+  var toast = document.getElementById('praise-' + qId);
+  if (toast) {
+    toast.classList.remove('show-ok', 'show-err');
+    if (isRight) {
+      var msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      toast.innerText = msg;
+      toast.classList.add('show-ok');
+    } else {
+      var enc = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+      toast.innerText = enc;
+      toast.classList.add('show-err');
+    }
+  }
+
+  if (!checkedStatus[tIdx]) checkedStatus[tIdx] = {};
+  checkedStatus[tIdx][qId] = isRight;
+  updateTopicProgress(tIdx);
+  return isRight;
+}
+
+function checkTopicAll(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  list.forEach(function(q) { checkOne(tIdx, q.id, true); });
+  saveStudentTopicRecord(tIdx);
+}
+
+// Cập nhật tiến độ & hiện SLOGAN CỔ VŨ TINH THẦN khi hoàn thành hết bài tập ở 1 trang
+function updateTopicProgress(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var doneCount = Object.keys(st).length;
+  var okCount = Object.keys(st).filter(function(k) { return st[k]; }).length;
+
+  var pill = document.getElementById('prog-t-' + tIdx);
+  if (pill) pill.innerText = 'Tiến độ: ' + doneCount + '/' + list.length + ' câu (Đúng ' + okCount + ')';
+
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox && list.length > 0 && doneCount >= list.length) {
+    var slogan = COMPLETION_SLOGANS[tIdx % COMPLETION_SLOGANS.length];
+    document.getElementById('slogan-text-' + tIdx).innerText = slogan;
+    document.getElementById('slogan-sub-' + tIdx).innerText =
+      'Em đã hoàn thành hết ' + list.length + '/' + list.length + ' bài tập vận dụng của trang này (Đúng ' + okCount + '/' + list.length + ' câu)!';
+    sloganBox.classList.add('show');
+    saveStudentTopicRecord(tIdx);
+  }
+}
+
+// =========================================================
+// PHÍM TỰ SINH BÀI TẬP TƯƠNG TỰ CHO TỪNG DẠNG BÀI
+// =========================================================
+function renderDynamicExercises(tIdx, list) {
+  var wrap = document.getElementById('ex-list-' + tIdx);
+  if (!wrap) return;
+  var letters = ['A', 'B', 'C', 'D'];
+  wrap.innerHTML = list.map(function(q, qIdx) {
+    var bodyInput = '';
+    if (q.type === 'mc') {
+      bodyInput = '<div class="options-grid">' + (q.options || []).map(function(opt, oIdx) {
+        return '<label class="opt-label" id="lbl-' + q.id + '-' + oIdx + '">' +
+          '<input type="radio" name="ans-' + q.id + '" value="' + oIdx + '" onchange="setMC(' + tIdx + ', \'' + q.id + '\', ' + oIdx + ')">' +
+          '<span><strong>' + letters[oIdx] + '.</strong> ' + renderMathInHtml(opt) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (q.type === 'multi_short') {
+      bodyInput = '<div class="multi-grid">' + (q.fields || []).map(function(f, fIdx) {
+        return '<div class="multi-field"><label for="inp-' + q.id + '-' + fIdx + '">' + renderMathInHtml(f.label) + '</label>' +
+          '<input type="text" inputmode="decimal" class="short-input multi-input" id="inp-' + q.id + '-' + fIdx + '" placeholder="..." oninput="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value)" onchange="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value); checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')" onkeydown="if(event.key===\'Enter\') checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')"></div>';
+      }).join('') + '</div><div style="margin-bottom:8px;"><button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Kiểm tra đáp số</button></div>';
+    } else {
+      bodyInput = '<div class="short-row"><label for="inp-' + q.id + '"><strong>Đáp số:</strong></label>' +
+        '<input type="text" class="short-input" id="inp-' + q.id + '" placeholder="Nhập số..." oninput="setShort(' + tIdx + ', \'' + q.id + '\', this.value)" onchange="setShort(' + tIdx + ', \'' + q.id + '\', this.value); checkOne(' + tIdx + ', \'' + q.id + '\', true)" onkeydown="if(event.key===\'Enter\') checkOne(' + tIdx + ', \'' + q.id + '\', true)">' +
+        '<button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Trả lời</button></div>';
+    }
+    return '<div class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-header"><span class="q-num">Bài ' + (qIdx + 1) + '</span><span class="q-tag">' + (q.level || 'Tự sinh luyện tập') + '</span></div>' +
+      '<div class="q-text">' + renderMathInHtml(q.text) + '</div>' +
+      bodyInput +
+      '<div class="praise-toast" id="praise-' + q.id + '"></div>' +
+      '<div class="q-drawers">' +
+        '<details class="q-drawer q-drawer-hint"><summary>💡 Gợi ý</summary><div class="drawer-body">' + renderParagraphs(q.hint) + '</div></details>' +
+        '<details class="q-drawer q-drawer-sol"><summary>📖 Lời giải chi tiết</summary><div class="drawer-body">' + renderParagraphs(q.solution) + '</div></details>' +
+      '</div></div>';
+  }).join('');
+}
+
+function generateSimilar(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic || !topic.generatorCode) return;
+
+  var rInt = function(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
+  var rPick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rShuffle = function(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  };
+
+  try {
+    var genFn = new Function('rInt', 'rPick', 'rShuffle', 'fmtTerm', 'return (' + topic.generatorCode + ')(rInt, rPick, rShuffle, fmtTerm);');
+    var generated = genFn(rInt, rPick, rShuffle, fmtTerm);
+    if (!Array.isArray(generated) || !generated.length) throw new Error('Bộ sinh không trả về bài tập.');
+    var stamp = Date.now().toString(36);
+    generated.forEach(function(q, i) { q.id = 'gen_' + tIdx + '_' + stamp + '_' + i; });
+
+    activeExercises[tIdx] = generated;
+    checkedStatus[tIdx] = {};
+    var sloganBox = document.getElementById('slogan-t-' + tIdx);
+    if (sloganBox) sloganBox.classList.remove('show');
+    var origBtn = document.getElementById('btn-orig-' + tIdx);
+    if (origBtn) origBtn.style.display = 'inline-flex';
+
+    renderDynamicExercises(tIdx, generated);
+    updateTopicProgress(tIdx);
+  } catch (e) {
+    alert('Lỗi khi sinh bài tập tương tự: ' + e.message);
+  }
+}
+
+function restoreOriginal(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic) return;
+  activeExercises[tIdx] = (topic.exercises || []).slice();
+  checkedStatus[tIdx] = {};
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox) sloganBox.classList.remove('show');
+  var origBtn = document.getElementById('btn-orig-' + tIdx);
+  if (origBtn) origBtn.style.display = 'none';
+  renderDynamicExercises(tIdx, activeExercises[tIdx]);
+  updateTopicProgress(tIdx);
+}
+
+// =========================================================
+// LƯU KẾT QUẢ & CỔNG GIÁO VIÊN (MẬT KHẨU: 008397)
+// =========================================================
+function loadSubmissions() {
+  try { var r = window.localStorage.getItem(STORAGE_KEY); if (r) { memorySubs = JSON.parse(r); return memorySubs; } } catch (e) {}
+  return memorySubs;
+}
+function saveSubmissions(list) {
+  memorySubs = list;
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function saveStudentTopicRecord(tIdx) {
+  var name = (document.getElementById('stu-name').value || '').trim() || 'Học sinh ẩn danh';
+  var cls = (document.getElementById('stu-class').value || '').trim() || 'Chưa ghi lớp';
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var ok = Object.keys(st).filter(function(k) { return st[k]; }).length;
+  var subs = loadSubmissions();
+  subs.push({
+    name: name, className: cls,
+    topicTitle: topic ? (topic.tabTitle || topic.title) : ('Dạng ' + (tIdx + 1)),
+    correct: ok, total: list.length,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  saveSubmissions(subs);
+}
+
+function downloadMyProgress() {
+  var subs = loadSubmissions();
+  var blob = new Blob([JSON.stringify(subs, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'BaiLam_' + (TOPICS_DATA.id || 'pbt') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openPasswordModal() {
+  document.getElementById('teacher-pass-input').value = '';
+  document.getElementById('pass-error').innerText = '';
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(function() { document.getElementById('teacher-pass-input').focus(); }, 80);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function verifyTeacherPassword() {
+  if (document.getElementById('teacher-pass-input').value.trim() === TEACHER_PASS) {
+    closeModal('modal-pass');
+    renderTeacherTable();
+    document.getElementById('modal-teacher').classList.add('show');
+  } else {
+    document.getElementById('pass-error').innerText = 'Mật khẩu không chính xác!';
+  }
+}
+function renderTeacherTable() {
+  var subs = loadSubmissions();
+  var tb = document.getElementById('teacher-table-body');
+  if (!subs.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:14px;">Chưa có dữ liệu học sinh.</td></tr>'; return; }
+  tb.innerHTML = subs.map(function(s, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong></td><td>' + s.className + '</td><td>' + s.topicTitle + '</td><td><strong>' + s.correct + '/' + s.total + '</strong></td><td>' + s.time + '</td></tr>';
+  }).join('');
+}
+function exportCSV() {
+  var subs = loadSubmissions();
+  if (!subs.length) { alert('Chưa có dữ liệu!'); return; }
+  var header = 'STT,Ho_va_ten,Lop,Dang_bai,Ket_qua,Thoi_gian';
+  var rows = subs.map(function(s, i) { return [i + 1, '"' + s.name + '"', '"' + s.className + '"', '"' + s.topicTitle + '"', '"' + s.correct + '/' + s.total + '"', '"' + s.time + '"'].join(','); });
+  var blob = new Blob(['\uFEFF' + [header].concat(rows).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'BangDiem_' + (TOPICS_DATA.id || 'pbt') + '.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function importSubmissions(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  var subs = loadSubmissions(), done = 0;
+  files.forEach(function(f) {
+    var r = new FileReader();
+    r.onload = function(e) {
+      try { var d = JSON.parse(e.target.result); if (Array.isArray(d)) subs = subs.concat(d); else if (d && d.name) subs.push(d); } catch (err) {}
+      if (++done === files.length) { saveSubmissions(subs); renderTeacherTable(); event.target.value = ''; }
+    };
+    r.readAsText(f, 'UTF-8');
+  });
+}
+function clearAllSubmissions() {
+  if (confirm('Xóa toàn bộ kết quả đã lưu?')) { saveSubmissions([]); renderTeacherTable(); }
+}
+</script>
+</body>
+</html>
