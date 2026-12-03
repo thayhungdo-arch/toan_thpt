@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CHỦ ĐỀ 12. SỐ GẦN ĐÚNG VÀ SAI SỐ</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      padding: 12px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .no-js-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+    }
+    html.no-js .no-js-banner { display: block; }
+    html.no-js .page-content { display: block !important; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 800; margin-top: 8px; }
+    .hero-subtitle { font-size: 0.93rem; opacity: 0.92; margin-top: 4px; }
+
+    /* Topic Tabs Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #ffffff;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--gray-100); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .teacher-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #c4b5fd;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .teacher-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Student bar */
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.88rem;
+    }
+    .student-strip input {
+      padding: 7px 10px;
+      min-height: 38px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .student-strip input:focus { border-color: var(--primary); }
+
+    /* Pages */
+    .page-content {
+      padding: 20px 24px 28px;
+      display: none;
+    }
+    .page-content.active { display: block; }
+
+    .topic-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      background: var(--primary-light);
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0 12px;
+    }
+
+    /* Method card */
+    .method-card {
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .method-card p { margin-bottom: 6px; }
+
+    /* Example card */
+    .example-card {
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .example-header {
+      background: var(--primary-light);
+      padding: 9px 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .example-body { padding: 14px 16px; overflow-x: auto; }
+    details.example-details {
+      margin-top: 10px;
+      background: var(--success-light);
+      border-left: 3.5px solid var(--success);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #14532d;
+    }
+    details.example-details summary {
+      font-weight: 700;
+      color: var(--success);
+      cursor: pointer;
+      list-style: none;
+      min-height: 30px;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details[open] summary { margin-bottom: 6px; }
+
+    /* Practice toolbar */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Buttons */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; min-height: 38px; font-size: 0.84rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+    .btn-outline:hover { background: var(--gray-100); }
+
+    /* Exercise cards */
+    .q-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .q-card.correct { border-left: 5px solid var(--success); }
+    .q-card.incorrect { border-left: 5px solid var(--danger); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    .q-text { margin-bottom: 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+    .opt-label.selected { background: var(--primary-light); border-color: var(--primary); }
+    .opt-label.is-correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-label.is-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .short-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 7px;
+      font-size: 1rem;
+      width: 210px;
+      max-width: 100%;
+    }
+    .short-input.is-correct { border-color: var(--success); background: var(--success-light); }
+    .short-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Multi-short grid (mobile 2-col friendly for Statistics) */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .multi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .multi-field label { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); }
+    .multi-input { width: 100%; min-height: 40px; padding: 7px 10px; font-size: 0.96rem; }
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .freq-table th, .freq-table td {
+      border: 1px solid var(--gray-300);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .freq-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+
+    .q-check-row { margin-bottom: 8px; }
+
+    /* Feedback toast: Green background when right (khích lệ), Red background when wrong (động viên) */
+    .praise-toast {
+      display: none;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    .praise-toast.show-ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .praise-toast.show-err {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Native <details> drawers for 2 shortcuts: Gợi ý & Lời giải chi tiết */
+    .q-drawers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    details.q-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.q-drawer summary::-webkit-details-marker { display: none; }
+    details.q-drawer-hint summary { background: var(--warning-light); border: 1px solid #fcd34d; color: var(--warning); }
+    details.q-drawer-sol summary { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+    details.q-drawer .drawer-body {
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    details.q-drawer-hint .drawer-body { background: var(--warning-light); border-left: 3.5px solid #f59e0b; color: #78350f; }
+    details.q-drawer-sol .drawer-body { background: var(--success-light); border-left: 3.5px solid var(--success); color: #14532d; }
+
+    /* Completion Slogan Banner when all exercises on a page are completed */
+    .slogan-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: popIn 0.35s ease;
+    }
+    .slogan-banner.show { display: block; }
+    .slogan-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .slogan-text { font-size: 1.18rem; font-weight: 900; color: #92400e; }
+    .slogan-sub { font-size: 0.94rem; color: var(--gray-700); margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box.modal-wide { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--gray-600); padding: 2px 8px; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; min-height: 18px; font-weight: 600; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 12px; }
+    .data-table th, .data-table td { border: 1px solid var(--gray-200); padding: 8px; text-align: left; }
+    .data-table th { background: var(--gray-100); font-weight: 700; }
+    .file-btn-wrap { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+    .file-btn-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+    math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; font-size: 1.05em; }
+    math[display="block"] { display: block; overflow-x: auto; padding: 6px 0; text-align: center; }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: 0.82rem;
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      .hero-header, .page-content { padding: 14px; }
+      .nav-bar { padding: 8px 10px; }
+      .teacher-btn { width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phần 1: Lí thuyết trọng tâm */
+    .theory-goal-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .theory-goal-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 0.98rem; }
+    .theory-card {
+      background: #ffffff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .theory-card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .theory-note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .theory-table th, .theory-table td {
+      border: 1px solid var(--gray-300);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .theory-table th { background: #eff6ff; color: var(--primary-dark); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="no-js-banner">
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem tệp hiện đang tắt JavaScript, em vẫn xem được đầy đủ Cách giải, Ví dụ, Bài tập và Gợi ý / Lời giải chi tiết. Hãy mở bằng <strong>Chrome / Safari</strong> để dùng tính năng <em>Kiểm tra nhận lời động viên</em> và <em>Sinh bài tập tương tự</em>!
+  </div>
+
+  <header class="hero-header">
+    <div class="hero-top">
+      <span>Chương trình GDPT 2018 • Kết nối tri thức</span>
+      <span class="hero-tag">Toán 10 – Tập 1</span>
+    </div>
+    <div class="hero-title">CHỦ ĐỀ 12. SỐ GẦN ĐÚNG VÀ SAI SỐ</div>
+    <div class="hero-subtitle">Lí thuyết trọng tâm • 3 Dạng bài luyện tập • Tự sinh đề mới & Phản hồi tức thì</div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-tabs"><button class="tab-btn active" id="tab-theory" onclick="switchTopic('theory')">📖 Phần 1: Lí thuyết</button>
+<button class="tab-btn " id="tab-t-0" onclick="switchTopic(0)">📘 Dạng 1: Sai số tuyệt đối</button>
+<button class="tab-btn " id="tab-t-1" onclick="switchTopic(1)">📘 Dạng 2: Sai số tương đối</button>
+<button class="tab-btn " id="tab-t-2" onclick="switchTopic(2)">📘 Dạng 3: Quy tròn số</button></div>
+    <button class="teacher-btn" onclick="openPasswordModal()">🔒 Giáo viên: Xem kết quả</button>
+  </nav>
+
+  <div class="student-strip">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%; align-items:center;">
+      <input type="text" id="stu-name" placeholder="Họ và tên học sinh..." style="flex:1; min-width:160px;">
+      <input type="text" id="stu-class" placeholder="Lớp (VD: 11A1)" style="width:125px;">
+      <button class="btn btn-outline btn-sm" onclick="downloadMyProgress()">📥 Tải bài làm</button>
+    </div>
+  </div>
+
+  <!-- CÁC TRANG DẠNG BÀI (MỖI TRANG = 1 DẠNG BÀI) -->
+  
+      <main id="page-theory" class="page-content active">
+        <div class="topic-banner">PHẦN 1. LÍ THUYẾT TRỌNG TÂM – SỐ GẦN ĐÚNG VÀ SAI SỐ</div>
+        <div class="theory-goal-box"><div class="theory-goal-title">🎯 Mục tiêu tự học &amp; Yêu cầu cần đạt (Chuẩn CV 5512)</div><p style="margin:4px 0;">• Hiểu khái niệm số gần đúng, sai số tuyệt đối, độ chính xác và sai số tương đối.</p><p style="margin:4px 0;">• Biết đánh giá chất lượng của các phép đo khác nhau thông qua sai số tương đối.</p><p style="margin:4px 0;">• Thành thạo quy tắc quy tròn số gần đúng theo hàng cho trước và theo độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>.</p></div>
+        <div class="theory-card"><div class="theory-card-title">1. Số gần đúng, sai số tuyệt đối và độ chính xác</div><p>Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> là số gần đúng của số đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover></math> thì <strong>sai số tuyệt đối</strong> là: <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>Δ</mi><mi>a</mi></msub><mo>=</mo><mo>|</mo><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>-</mo><mi>a</mi><mo>|</mo></math></p><p>Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>a</mi></msub><mo>≤</mo><mi>d</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mi>d</mi><mo>≤</mo><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>≤</mo><mi>a</mi><mo>+</mo><mi>d</mi></math>, ta viết gọn: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>=</mo><mi>a</mi><mo>±</mo><mi>d</mi></math>. Số dương <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> gọi là <strong>độ chính xác</strong> của số gần đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Sai số tuyệt đối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>a</mi></msub></math> cho biết khoảng cách thực sự giữa số đo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và giá trị đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover></math>, nhưng trong thực tế ta thường chỉ ước lượng được cận trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>.</div></div>
+<div class="theory-card"><div class="theory-card-title">2. Sai số tương đối</div><p><strong>Sai số tương đối</strong> của số gần đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> (với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>≠</mo><mn>0</mn></math>) là tỉ số: <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mo>δ</mo><mi>a</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Δ</mi><mi>a</mi></msub></mrow><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow></mfrac><mo>≤</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow></mfrac></math></p><p>Sai số tương đối thường được viết dưới dạng phần trăm (%). Phép đo nào có sai số tương đối càng nhỏ thì chất lượng phép đo càng cao.</p></div>
+<div class="theory-card"><div class="theory-card-title">3. Quy tắc quy tròn số gần đúng theo độ chính xác d</div><p>Khi quy tròn số gần đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> với độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> cho trước, ta quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> đến <strong>hàng lớn hơn một bậc</strong> so với hàng của chữ số khác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đầu tiên bên trái của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Ví dụ: với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,05</mn></math> (hàng phần trăm), ta quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> đến hàng phần mười (chứ không phải hàng phần trăm!).</div><div style="overflow-x:auto;"><table class="theory-table"><thead><tr><th>Độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></th><th>Hàng chữ số khác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đầu tiên của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math></th><th>Hàng cần quy tròn của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math></th></tr></thead><tbody><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,004</mn></math></td><td>Hàng phần nghìn</td><td>Hàng phần trăm</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,03</mn></math></td><td>Hàng phần trăm</td><td>Hàng phần mười</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,2</mn></math></td><td>Hàng phần mười</td><td>Hàng đơn vị</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>30</mn></math></td><td>Hàng chục</td><td>Hàng trăm</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>200</mn></math></td><td>Hàng trăm</td><td>Hàng nghìn</td></tr></tbody></table></div></div>
+        <div style="text-align:right; margin-top:18px;">
+          <button class="btn btn-primary" onclick="switchTopic(0)">Đã nắm vững lí thuyết → Sang Dạng 1: Sai số tuyệt đối →</button>
+        </div>
+      </main>
+    
+
+      <main id="page-t-0" class="page-content ">
+        <div class="topic-banner">DẠNG 1. SAI SỐ TUYỆT ĐỐI VÀ KHOẢNG GIÁ TRỊ CỦA SỐ ĐÚNG</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p><strong>1. Tìm khoảng chứa số đúng:</strong> Từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>=</mo><mi>a</mi><mo>±</mo><mi>d</mi><mo>⇒</mo><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>∈</mo><mrow><mo>[</mo><mi>a</mi><mo>-</mo><mi>d</mi><mo>;</mo><mi>a</mi><mo>+</mo><mi>d</mi><mo>]</mo></mrow></math>.</p><p><strong>2. Viết lại dạng chuẩn từ đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mi>m</mi><mo>;</mo><mi>M</mi><mo>]</mo></mrow></math>:</strong> Số gần đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mo>+</mo><mi>M</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> và độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mfrac><mrow><mi>M</mi><mo>-</mo><mi>m</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Tìm khoảng giá trị của số đúng</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Chiều dài một thanh kim loại được ghi là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>l</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>12,5</mn><mo>±</mo><mn>0,2</mn><mtext> cm</mtext></math>. Tìm khoảng giá trị của chiều dài đúng.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>12,5</mn><mo>-</mo><mn>0,2</mn><mo>≤</mo><mover><mrow><mi>l</mi></mrow><mo>¯</mo></mover><mo>≤</mo><mn>12,5</mn><mo>+</mo><mn>0,2</mn><mo>⇔</mo><mn>12,3</mn><mo>≤</mo><mover><mrow><mi>l</mi></mrow><mo>¯</mo></mover><mo>≤</mo><mn>12,7</mn></math>.</p><p>Vậy chiều dài đúng của thanh kim loại nằm trong đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>12,3</mn><mo>;</mo><mn>12,7</mn><mo>]</mo></mrow><mtext> cm</mtext></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. Biểu diễn kết quả đo dưới dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>±</mo><mi>d</mi></math></div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Khối lượng đúng của một gói đường nằm trong đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>498</mn><mo>;</mo><mn>502</mn><mo>]</mo></mrow><mtext> g</mtext></math>. Viết kết quả dưới dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>=</mo><mi>a</mi><mo>±</mo><mi>d</mi></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mfrac><mrow><mn>498</mn><mo>+</mo><mn>502</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>500</mn><mtext> g</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mfrac><mrow><mn>502</mn><mo>-</mo><mn>498</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mtext> g</mtext></math>.</p><p>Vậy khối lượng gói đường được viết là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>500</mn><mo>±</mo><mn>2</mn><mtext> g</mtext></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-0">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-0" style="display:none;" onclick="restoreOriginal(0)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-0">
+    <div class="q-card" id="card-cd12_d1_1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>45,2</mn><mo>±</mo><mn>0,3</mn></math>. Giá trị đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover></math> nằm trong đoạn nào sau đây?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d1_1-0">
+        <input type="radio" name="ans-cd12_d1_1" value="0" onchange="setMC(0, 'cd12_d1_1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>44,9</mn><mo>;</mo><mn>45,5</mn><mo>]</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_1-1">
+        <input type="radio" name="ans-cd12_d1_1" value="1" onchange="setMC(0, 'cd12_d1_1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>44,6</mn><mo>;</mo><mn>45,5</mn><mo>]</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_1-2">
+        <input type="radio" name="ans-cd12_d1_1" value="2" onchange="setMC(0, 'cd12_d1_1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>45,2</mn><mo>;</mo><mn>45,5</mn><mo>]</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_1-3">
+        <input type="radio" name="ans-cd12_d1_1" value="3" onchange="setMC(0, 'cd12_d1_1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>44,9</mn><mo>;</mo><mn>45,8</mn><mo>]</mo></mrow></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d1_1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mi>d</mi><mo>=</mo><mn>45,2</mn><mo>-</mo><mn>0,3</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>+</mo><mi>d</mi><mo>=</mo><mn>45,2</mn><mo>+</mo><mn>0,3</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mi>d</mi><mo>=</mo><mn>44,9</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>+</mo><mi>d</mi><mo>=</mo><mn>45,5</mn></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>¯</mo></mover><mo>∈</mo><mrow><mo>[</mo><mn>44,9</mn><mo>;</mo><mn>45,5</mn><mo>]</mo></mrow></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d1_2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>3,14</mn></math> làm số gần đúng cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>π</mi><mo>≈</mo><mn>3,14159</mn></math>. Sai số tuyệt đối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>a</mi></msub></math> chắc chắn không vượt quá:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d1_2-0">
+        <input type="radio" name="ans-cd12_d1_2" value="0" onchange="setMC(0, 'cd12_d1_2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,001</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_2-1">
+        <input type="radio" name="ans-cd12_d1_2" value="1" onchange="setMC(0, 'cd12_d1_2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,002</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_2-2">
+        <input type="radio" name="ans-cd12_d1_2" value="2" onchange="setMC(0, 'cd12_d1_2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,0015</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_2-3">
+        <input type="radio" name="ans-cd12_d1_2" value="3" onchange="setMC(0, 'cd12_d1_2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,0005</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d1_2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mn>3,14159</mn><mo>-</mo><mn>3,14</mn><mo>|</mo><mo>≈</mo><mn>0,00159</mn></math> rồi so sánh với các đáp án.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>a</mi></msub><mo>=</mo><mo>|</mo><mi>π</mi><mo>-</mo><mn>3,14</mn><mo>|</mo><mo>≈</mo><mn>0,00159</mn><mo>&lt;</mo><mn>0,002</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d1_3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Biết chiều cao đúng của một cây xanh thuộc đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>3,4</mn><mo>;</mo><mn>3,8</mn><mo>]</mo></mrow><mtext> m</mtext></math>. Cách viết chuẩn dưới dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>±</mo><mi>d</mi></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d1_3-0">
+        <input type="radio" name="ans-cd12_d1_3" value="0" onchange="setMC(0, 'cd12_d1_3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,6</mn><mo>±</mo><mn>0,4</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_3-1">
+        <input type="radio" name="ans-cd12_d1_3" value="1" onchange="setMC(0, 'cd12_d1_3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,6</mn><mo>±</mo><mn>0,2</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_3-2">
+        <input type="radio" name="ans-cd12_d1_3" value="2" onchange="setMC(0, 'cd12_d1_3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,4</mn><mo>±</mo><mn>0,4</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_3-3">
+        <input type="radio" name="ans-cd12_d1_3" value="3" onchange="setMC(0, 'cd12_d1_3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,8</mn><mo>±</mo><mn>0,2</mn><mtext> m</mtext></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d1_3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mfrac><mrow><mn>3,4</mn><mo>+</mo><mn>3,8</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mfrac><mrow><mn>3,8</mn><mo>-</mo><mn>3,4</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>3,6</mn><mtext> m</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,2</mn><mtext> m</mtext></math>, nên viết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,6</mn><mo>±</mo><mn>0,2</mn><mtext> m</mtext></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d1_4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Đường kính một ống nước ghi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>d</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>25</mn><mo>±</mo><mn>0,5</mn><mtext> mm</mtext></math>. Giá trị nào sau đây KHÔNG thể là đường kính đúng?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d1_4-0">
+        <input type="radio" name="ans-cd12_d1_4" value="0" onchange="setMC(0, 'cd12_d1_4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>24,5</mn><mtext> mm</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_4-1">
+        <input type="radio" name="ans-cd12_d1_4" value="1" onchange="setMC(0, 'cd12_d1_4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25,4</mn><mtext> mm</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_4-2">
+        <input type="radio" name="ans-cd12_d1_4" value="2" onchange="setMC(0, 'cd12_d1_4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25,6</mn><mtext> mm</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d1_4-3">
+        <input type="radio" name="ans-cd12_d1_4" value="3" onchange="setMC(0, 'cd12_d1_4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>24,8</mn><mtext> mm</mtext></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d1_4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Đường kính đúng phải thuộc đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>24,5</mn><mo>;</mo><mn>25,5</mn><mo>]</mo></mrow><mtext> mm</mtext></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>d</mi></mrow><mo>¯</mo></mover><mo>∈</mo><mrow><mo>[</mo><mn>24,5</mn><mo>;</mo><mn>25,5</mn><mo>]</mo></mrow></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25,6</mn><mtext> mm</mtext></math> không thể là đường kính đúng.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-0">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-0"></div>
+          <div class="slogan-sub" id="slogan-sub-0"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(1)">Sang Dạng 2: Sai số tương đối →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-1" class="page-content ">
+        <div class="topic-banner">DẠNG 2. SAI SỐ TƯƠNG ĐỐI VÀ SO SÁNH CHẤT LƯỢNG PHÉP ĐO</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p><strong>Bước 1:</strong> Tính cận trên sai số tương đối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>a</mi></msub><mo>≤</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow></mfrac><mo>·</mo><mn>100</mn><mo>%</mo></math>.</p><p><strong>Bước 2:</strong> Khi so sánh hai phép đo, phép đo nào có sai số tương đối nhỏ hơn thì chính xác hơn (dù sai số tuyệt đối có thể lớn hơn).</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Ước lượng sai số tương đối</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cân một bao gạo có kết quả <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>m</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>50</mn><mo>±</mo><mn>0,2</mn><mtext> kg</mtext></math>. Ước lượng sai số tương đối của phép đo.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Sai số tương đối là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>m</mi></msub><mo>≤</mo><mfrac><mrow><mn>0,2</mn></mrow><mrow><mn>50</mn></mrow></mfrac><mo>=</mo><mn>0,004</mn><mo>=</mo><mn>0,4</mn><mo>%</mo></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. So sánh chất lượng hai phép đo</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Phép đo A cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mo>±</mo><mn>1</mn><mtext> cm</mtext></math>; phép đo B cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>500</mn><mo>±</mo><mn>2</mn><mtext> cm</mtext></math>. Phép đo nào chính xác hơn?</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>A</mi></msub><mo>≤</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>=</mo><mn>1</mn><mo>%</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>B</mi></msub><mo>≤</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>500</mn></mrow></mfrac><mo>=</mo><mn>0,4</mn><mo>%</mo></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,4</mn><mo>%</mo><mo>&lt;</mo><mn>1</mn><mo>%</mo></math> nên phép đo B chính xác hơn (mặc dù sai số tuyệt đối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mtext> cm</mtext><mo>&gt;</mo><mn>1</mn><mtext> cm</mtext></math>).</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-1">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-1" style="display:none;" onclick="restoreOriginal(1)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-1">
+    <div class="q-card" id="card-cd12_d2_1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Phép đo chiều dài cho kết quả <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>200</mn><mo>±</mo><mn>1</mn><mtext> cm</mtext></math>. Sai số tương đối không vượt quá:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d2_1-0">
+        <input type="radio" name="ans-cd12_d2_1" value="0" onchange="setMC(1, 'cd12_d2_1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn><mo>%</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_1-1">
+        <input type="radio" name="ans-cd12_d2_1" value="1" onchange="setMC(1, 'cd12_d2_1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mo>%</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_1-2">
+        <input type="radio" name="ans-cd12_d2_1" value="2" onchange="setMC(1, 'cd12_d2_1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mo>%</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_1-3">
+        <input type="radio" name="ans-cd12_d2_1" value="3" onchange="setMC(1, 'cd12_d2_1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,05</mn><mo>%</mo></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d2_1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>200</mn></mrow></mfrac><mo>·</mo><mn>100</mn><mo>%</mo></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>δ</mo><mo>≤</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>200</mn></mrow></mfrac><mo>=</mo><mn>0,005</mn><mo>=</mo><mn>0,5</mn><mo>%</mo></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d2_2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Một gói kẹo ghi khối lượng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>250</mn><mo>±</mo><mn>5</mn><mtext> g</mtext></math>. Sai số tương đối tối đa của khối lượng gói kẹo là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d2_2-0">
+        <input type="radio" name="ans-cd12_d2_2" value="0" onchange="setMC(1, 'cd12_d2_2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,2</mn><mo>%</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_2-1">
+        <input type="radio" name="ans-cd12_d2_2" value="1" onchange="setMC(1, 'cd12_d2_2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mo>%</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_2-2">
+        <input type="radio" name="ans-cd12_d2_2" value="2" onchange="setMC(1, 'cd12_d2_2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn><mo>%</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_2-3">
+        <input type="radio" name="ans-cd12_d2_2" value="3" onchange="setMC(1, 'cd12_d2_2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn><mo>%</mo></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d2_2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>250</mn></mrow></mfrac><mo>·</mo><mn>100</mn><mo>%</mo></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>δ</mo><mo>≤</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>250</mn></mrow></mfrac><mo>=</mo><mn>0,02</mn><mo>=</mo><mn>2</mn><mo>%</mo></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d2_3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">So sánh phép đo X (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn><mo>±</mo><mn>0,4</mn><mtext> m</mtext></math>) và phép đo Y (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>250</mn><mo>±</mo><mn>2</mn><mtext> m</mtext></math>). Kết luận nào đúng?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d2_3-0">
+        <input type="radio" name="ans-cd12_d2_3" value="0" onchange="setMC(1, 'cd12_d2_3', 0)">
+        <span><strong>A.</strong> Phép đo X chính xác hơn</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_3-1">
+        <input type="radio" name="ans-cd12_d2_3" value="1" onchange="setMC(1, 'cd12_d2_3', 1)">
+        <span><strong>B.</strong> Phép đo Y chính xác hơn</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_3-2">
+        <input type="radio" name="ans-cd12_d2_3" value="2" onchange="setMC(1, 'cd12_d2_3', 2)">
+        <span><strong>C.</strong> Hai phép đo chính xác như nhau</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_3-3">
+        <input type="radio" name="ans-cd12_d2_3" value="3" onchange="setMC(1, 'cd12_d2_3', 3)">
+        <span><strong>D.</strong> Không so sánh được</span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d2_3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>X</mi></msub><mo>≤</mo><mfrac><mrow><mn>0,4</mn></mrow><mrow><mn>40</mn></mrow></mfrac></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>Y</mi></msub><mo>≤</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>250</mn></mrow></mfrac></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>X</mi></msub><mo>≤</mo><mn>1</mn><mo>%</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>δ</mo><mi>Y</mi></msub><mo>≤</mo><mn>0,8</mn><mo>%</mo></math>. Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,8</mn><mo>%</mo><mo>&lt;</mo><mn>1</mn><mo>%</mo></math> nên phép đo Y chính xác hơn.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d2_4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Để sai số tương đối khi đo quãng đường <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>500</mn><mtext> m</mtext></math> không vượt quá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,2</mn><mo>%</mo></math>, độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> lớn nhất cho phép là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d2_4-0">
+        <input type="radio" name="ans-cd12_d2_4" value="0" onchange="setMC(1, 'cd12_d2_4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,1</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_4-1">
+        <input type="radio" name="ans-cd12_d2_4" value="1" onchange="setMC(1, 'cd12_d2_4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_4-2">
+        <input type="radio" name="ans-cd12_d2_4" value="2" onchange="setMC(1, 'cd12_d2_4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d2_4-3">
+        <input type="radio" name="ans-cd12_d2_4" value="3" onchange="setMC(1, 'cd12_d2_4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn><mtext> m</mtext></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d2_4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>d</mi></mrow><mrow><mn>500</mn></mrow></mfrac><mo>≤</mo><mn>0,2</mn><mo>%</mo><mo>=</mo><mn>0,002</mn></math>, tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>≤</mo><mn>500</mn><mo>·</mo><mn>0,002</mn><mo>=</mo><mn>1</mn><mtext> m</mtext></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-1">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-1"></div>
+          <div class="slogan-sub" id="slogan-sub-1"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(2)">Sang Dạng 3: Quy tròn số →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-2" class="page-content ">
+        <div class="topic-banner">DẠNG 3. QUY TRÒN SỐ GẦN ĐÚNG</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p><strong>Bước 1:</strong> Tìm hàng của chữ số khác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đầu tiên tính từ trái sang phải của độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>.</p><p><strong>Bước 2:</strong> Quy tròn số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> đến <strong>hàng lớn hơn một bậc</strong> so với hàng vừa tìm được ở Bước 1.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Quy tròn số thập phân theo độ chính xác d</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Viết số quy tròn của số gần đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>15,318</mn></math> với độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,05</mn></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Chữ số khác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đầu tiên của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,05</mn></math> nằm ở hàng phần trăm.</p><p>Do đó ta quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>15,318</mn></math> đến hàng phần mười, được kết quả là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15,3</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. Quy tròn số nguyên theo độ chính xác d</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Viết số quy tròn của số gần đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>284715</mn></math> với độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>300</mn></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Chữ số khác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đầu tiên của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>300</mn></math> nằm ở hàng trăm.</p><p>Do đó ta quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>284715</mn></math> đến hàng nghìn. Vì chữ số hàng trăm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn><mo>≥</mo><mn>5</mn></math> nên kết quả là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>285000</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-2">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-2" style="display:none;" onclick="restoreOriginal(2)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-2">
+    <div class="q-card" id="card-cd12_d3_1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Quy tròn số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>8,4672</mn></math> đến hàng phần trăm ta được:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d3_1-0">
+        <input type="radio" name="ans-cd12_d3_1" value="0" onchange="setMC(2, 'cd12_d3_1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,46</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_1-1">
+        <input type="radio" name="ans-cd12_d3_1" value="1" onchange="setMC(2, 'cd12_d3_1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,47</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_1-2">
+        <input type="radio" name="ans-cd12_d3_1" value="2" onchange="setMC(2, 'cd12_d3_1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,5</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_1-3">
+        <input type="radio" name="ans-cd12_d3_1" value="3" onchange="setMC(2, 'cd12_d3_1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,467</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d3_1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Chữ số sau hàng phần trăm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn><mo>≥</mo><mn>5</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,4672</mn></math> đến hàng phần trăm được <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,47</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d3_2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Viết số quy tròn của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>3,14159</mn></math> với độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,002</mn></math>:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d3_2-0">
+        <input type="radio" name="ans-cd12_d3_2" value="0" onchange="setMC(2, 'cd12_d3_2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,142</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_2-1">
+        <input type="radio" name="ans-cd12_d3_2" value="1" onchange="setMC(2, 'cd12_d3_2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,14</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_2-2">
+        <input type="radio" name="ans-cd12_d3_2" value="2" onchange="setMC(2, 'cd12_d3_2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_2-3">
+        <input type="radio" name="ans-cd12_d3_2" value="3" onchange="setMC(2, 'cd12_d3_2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,1416</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d3_2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,002</mn></math> ở hàng phần nghìn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo></math> quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> đến hàng phần trăm.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,14159</mn></math> đến hàng phần trăm ta được <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,14</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d3_3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Viết số quy tròn của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>47281</mn></math> với độ chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>40</mn></math>:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d3_3-0">
+        <input type="radio" name="ans-cd12_d3_3" value="0" onchange="setMC(2, 'cd12_d3_3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>47280</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_3-1">
+        <input type="radio" name="ans-cd12_d3_3" value="1" onchange="setMC(2, 'cd12_d3_3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>47200</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_3-2">
+        <input type="radio" name="ans-cd12_d3_3" value="2" onchange="setMC(2, 'cd12_d3_3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>47300</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_3-3">
+        <input type="radio" name="ans-cd12_d3_3" value="3" onchange="setMC(2, 'cd12_d3_3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>47000</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d3_3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>40</mn></math> ở hàng chục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo></math> quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> đến hàng trăm.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Hàng chục là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn><mo>≥</mo><mn>5</mn></math> nên quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>47281</mn></math> đến hàng trăm được <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>47300</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd12_d3_4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Chiều cao đỉnh Everest được công bố là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>h</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>8848,86</mn><mo>±</mo><mn>0,2</mn><mtext> m</mtext></math>. Số quy tròn của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8848,86</mn></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd12_d3_4-0">
+        <input type="radio" name="ans-cd12_d3_4" value="0" onchange="setMC(2, 'cd12_d3_4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8848,9</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_4-1">
+        <input type="radio" name="ans-cd12_d3_4" value="1" onchange="setMC(2, 'cd12_d3_4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8849</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_4-2">
+        <input type="radio" name="ans-cd12_d3_4" value="2" onchange="setMC(2, 'cd12_d3_4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8850</mn><mtext> m</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd12_d3_4-3">
+        <input type="radio" name="ans-cd12_d3_4" value="3" onchange="setMC(2, 'cd12_d3_4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8848</mn><mtext> m</mtext></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd12_d3_4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>0,2</mn></math> ở hàng phần mười <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo></math> quy tròn đến hàng đơn vị.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Quy tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8848,86</mn></math> đến hàng đơn vị (chữ số phần mười là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn><mo>≥</mo><mn>5</mn></math>) ta được <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8849</mn><mtext> m</mtext></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-2">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-2"></div>
+          <div class="slogan-sub" id="slogan-sub-2"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Luyện thêm bộ bài tương tự</button>
+            
+          </div>
+        </div>
+      </main>
+    
+
+  <footer>
+    Phiếu Bài Tập Theo Từng Dạng Bài • Thiết kế bởi Skill tu_hoc (Lí thuyết & Dạng bài) (GDPT 2018 – Công văn 5512 – Kết Nối Tri Thức)
+  </footer>
+</div>
+
+<!-- MODAL MẬT KHẨU GIÁO VIÊN (008397) -->
+<div id="modal-pass" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔒 Xác thực Giáo viên</div>
+      <button class="close-btn" onclick="closeModal('modal-pass')">&times;</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:10px;">Nhập mật khẩu giáo viên để xem kết quả luyện tập của học sinh.</p>
+    <input type="password" id="teacher-pass-input" inputmode="numeric" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; min-height:44px; border:1.5px solid var(--gray-300); border-radius:7px; font-size:1rem;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+    <div id="pass-error" class="error-msg"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-pass')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="verifyTeacherPassword()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CỔNG GIÁO VIÊN -->
+<div id="modal-teacher" class="modal-backdrop">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">👩‍🏫 Bảng kết quả luyện tập theo Dạng bài</div>
+      <button class="close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-success btn-sm" onclick="exportCSV()">📊 Xuất bảng điểm Excel (.csv)</button>
+      <div class="btn btn-outline btn-sm file-btn-wrap">
+        <span>📂 Nhập / Gộp bài làm HS (.json)</span>
+        <input type="file" accept=".json" multiple onchange="importSubmissions(event)">
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑️ Xóa tất cả</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Dạng bài</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
+        <tbody id="teacher-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+
+/* === DATA START === */
+const TOPICS_DATA = {"id":"toan10_cd12_so_gan_dung_sai_so_kntt","grade":"Toán 10 – Tập 1","curriculum":"Chương trình GDPT 2018 • Kết nối tri thức","title":"CHỦ ĐỀ 12. SỐ GẦN ĐÚNG VÀ SAI SỐ","subtitle":"Lí thuyết trọng tâm • 3 Dạng bài luyện tập • Tự sinh đề mới & Phản hồi tức thì","theory":{"tabTitle":"Phần 1: Lí thuyết","title":"PHẦN 1. LÍ THUYẾT TRỌNG TÂM – SỐ GẦN ĐÚNG VÀ SAI SỐ","goals":["Hiểu khái niệm số gần đúng, sai số tuyệt đối, độ chính xác và sai số tương đối.","Biết đánh giá chất lượng của các phép đo khác nhau thông qua sai số tương đối.","Thành thạo quy tắc quy tròn số gần đúng theo hàng cho trước và theo độ chính xác $d$."],"sections":[{"title":"1. Số gần đúng, sai số tuyệt đối và độ chính xác","items":["Nếu $a$ là số gần đúng của số đúng $\\overline{a}$ thì <strong>sai số tuyệt đối</strong> là: $$\\Delta_a = |\\overline{a} - a|$$","Nếu $\\Delta_a \\le d$ thì $a - d \\le \\overline{a} \\le a + d$, ta viết gọn: $\\overline{a} = a \\pm d$. Số dương $d$ gọi là <strong>độ chính xác</strong> của số gần đúng $a$."],"note":"Sai số tuyệt đối $\\Delta_a$ cho biết khoảng cách thực sự giữa số đo $a$ và giá trị đúng $\\overline{a}$, nhưng trong thực tế ta thường chỉ ước lượng được cận trên $d$."},{"title":"2. Sai số tương đối","items":["<strong>Sai số tương đối</strong> của số gần đúng $a$ (với $a \\neq 0$) là tỉ số: $$δ_a = \\frac{\\Delta_a}{|a|} \\le \\frac{d}{|a|}$$","Sai số tương đối thường được viết dưới dạng phần trăm (%). Phép đo nào có sai số tương đối càng nhỏ thì chất lượng phép đo càng cao."]},{"title":"3. Quy tắc quy tròn số gần đúng theo độ chính xác d","items":["Khi quy tròn số gần đúng $a$ với độ chính xác $d$ cho trước, ta quy tròn $a$ đến <strong>hàng lớn hơn một bậc</strong> so với hàng của chữ số khác $0$ đầu tiên bên trái của $d$."],"table":{"headers":["Độ chính xác $d$","Hàng chữ số khác $0$ đầu tiên của $d$","Hàng cần quy tròn của $a$"],"rows":[["$d = 0,004$","Hàng phần nghìn","Hàng phần trăm"],["$d = 0,03$","Hàng phần trăm","Hàng phần mười"],["$d = 0,2$","Hàng phần mười","Hàng đơn vị"],["$d = 30$","Hàng chục","Hàng trăm"],["$d = 200$","Hàng trăm","Hàng nghìn"]]},"note":"Ví dụ: với $d = 0,05$ (hàng phần trăm), ta quy tròn $a$ đến hàng phần mười (chứ không phải hàng phần trăm!)."}]},"topics":[{"tabTitle":"Dạng 1: Sai số tuyệt đối","title":"DẠNG 1. SAI SỐ TUYỆT ĐỐI VÀ KHOẢNG GIÁ TRỊ CỦA SỐ ĐÚNG","method":["<strong>1. Tìm khoảng chứa số đúng:</strong> Từ $\\overline{a} = a \\pm d \\Rightarrow \\overline{a} \\in [a - d; a + d]$.","<strong>2. Viết lại dạng chuẩn từ đoạn $[m; M]$:</strong> Số gần đúng $a = \\frac{m + M}{2}$ và độ chính xác $d = \\frac{M - m}{2}$."],"examples":[{"title":"Ví dụ 1. Tìm khoảng giá trị của số đúng","prompt":"Chiều dài một thanh kim loại được ghi là $\\overline{l} = 12,5 \\pm 0,2\\text{ cm}$. Tìm khoảng giá trị của chiều dài đúng.","solution":["Ta có $12,5 - 0,2 \\le \\overline{l} \\le 12,5 + 0,2 \\Leftrightarrow 12,3 \\le \\overline{l} \\le 12,7$.","Vậy chiều dài đúng của thanh kim loại nằm trong đoạn $[12,3; 12,7]\\text{ cm}$."]},{"title":"Ví dụ 2. Biểu diễn kết quả đo dưới dạng $a \\pm d$","prompt":"Khối lượng đúng của một gói đường nằm trong đoạn $[498; 502]\\text{ g}$. Viết kết quả dưới dạng $\\overline{a} = a \\pm d$.","solution":["Ta có $a = \\frac{498 + 502}{2} = 500\\text{ g}$ và $d = \\frac{502 - 498}{2} = 2\\text{ g}$.","Vậy khối lượng gói đường được viết là $\\overline{a} = 500 \\pm 2\\text{ g}$."]}],"exercises":[{"id":"cd12_d1_1","type":"mc","level":"Nhận biết","text":"Cho $\\overline{a} = 45,2 \\pm 0,3$. Giá trị đúng $\\overline{a}$ nằm trong đoạn nào sau đây?","options":["$[44,9; 45,5]$","$[44,6; 45,5]$","$[45,2; 45,5]$","$[44,9; 45,8]$"],"correctIndex":0,"hint":"Tính $a - d = 45,2 - 0,3$ và $a + d = 45,2 + 0,3$.","solution":"Ta có $a - d = 44,9$ và $a + d = 45,5$ nên $\\overline{a} \\in [44,9; 45,5]$."},{"id":"cd12_d1_2","type":"mc","level":"Thông hiểu","text":"Dùng $a = 3,14$ làm số gần đúng cho $\\pi \\approx 3,14159$. Sai số tuyệt đối $\\Delta_a$ chắc chắn không vượt quá:","options":["$0,001$","$0,002$","$0,0015$","$0,0005$"],"correctIndex":1,"hint":"Tính $|3,14159 - 3,14| \\approx 0,00159$ rồi so sánh với các đáp án.","solution":"Ta có $\\Delta_a = |\\pi - 3,14| \\approx 0,00159 < 0,002$."},{"id":"cd12_d1_3","type":"mc","level":"Thông hiểu","text":"Biết chiều cao đúng của một cây xanh thuộc đoạn $[3,4; 3,8]\\text{ m}$. Cách viết chuẩn dưới dạng $a \\pm d$ là:","options":["$3,6 \\pm 0,4\\text{ m}$","$3,6 \\pm 0,2\\text{ m}$","$3,4 \\pm 0,4\\text{ m}$","$3,8 \\pm 0,2\\text{ m}$"],"correctIndex":1,"hint":"Tính $a = \\frac{3,4 + 3,8}{2}$ và $d = \\frac{3,8 - 3,4}{2}$.","solution":"Ta có $a = 3,6\\text{ m}$ và $d = 0,2\\text{ m}$, nên viết $3,6 \\pm 0,2\\text{ m}$."},{"id":"cd12_d1_4","type":"mc","level":"Vận dụng","text":"Đường kính một ống nước ghi $\\overline{d} = 25 \\pm 0,5\\text{ mm}$. Giá trị nào sau đây KHÔNG thể là đường kính đúng?","options":["$24,5\\text{ mm}$","$25,4\\text{ mm}$","$25,6\\text{ mm}$","$24,8\\text{ mm}$"],"correctIndex":2,"hint":"Đường kính đúng phải thuộc đoạn $[24,5; 25,5]\\text{ mm}$.","solution":"Vì $\\overline{d} \\in [24,5; 25,5]$ nên $25,6\\text{ mm}$ không thể là đường kính đúng."}],"generatorCode":"function genD1(rInt, rPick, rShuffle) {\n  function mkMC(text, ansDisp, dists, hint, sol, level) {\n    var pool = [{ d: ansDisp, ok: true }];\n    for (var i = 0; i < dists.length; i++) {\n      if (pool.every(function(p) { return p.d !== dists[i]; })) pool.push({ d: dists[i], ok: false });\n      if (pool.length === 4) break;\n    }\n    var sh = rShuffle(pool);\n    return { type: 'mc', level: level, text: text, options: sh.map(function(p) { return p.d; }), correctIndex: sh.findIndex(function(p) { return p.ok; }), hint: hint, solution: sol };\n  }\n  function f1(x) { return x.toFixed(1).replace('.', ','); }\n\n  // Q1: a ± d -> [a-d; a+d]\n  var a1 = rInt(15, 60) + rPick([0.2, 0.4, 0.5, 0.6]);\n  var d1 = rPick([0.1, 0.2, 0.3, 0.4]);\n  var lo1 = f1(a1 - d1), hi1 = f1(a1 + d1);\n  var q1 = mkMC(\n    'Cho số đúng $\\\\overline{a} = ' + f1(a1) + ' \\\\pm ' + f1(d1) + '$. Giá trị đúng $\\\\overline{a}$ nằm trong đoạn nào sau đây?',\n    '$[' + lo1 + '; ' + hi1 + ']$',\n    ['$[' + f1(a1 - 2 * d1) + '; ' + hi1 + ']$', '$[' + lo1 + '; ' + f1(a1 + 2 * d1) + ']$', '$[' + f1(a1) + '; ' + hi1 + ']$', '$[' + f1(a1 - d1 - 0.5) + '; ' + f1(a1 + d1 + 0.5) + ']$'],\n    'Từ $\\\\overline{a} = a \\\\pm d$, ta có $a - d \\\\le \\\\overline{a} \\\\le a + d$.',\n    'Ta có $a - d = ' + f1(a1) + ' - ' + f1(d1) + ' = ' + lo1 + '$ và $a + d = ' + f1(a1) + ' + ' + f1(d1) + ' = ' + hi1 + '$. Vậy $\\\\overline{a} \\\\in [' + lo1 + '; ' + hi1 + ']$.',\n    'Nhận biết'\n  );\n\n  // Q2: Cho đoạn [m; M] -> viết a ± d\n  var mid2 = rInt(20, 80);\n  var half2 = rPick([0.2, 0.3, 0.5, 0.4]);\n  var q2 = mkMC(\n    'Biết giá trị đúng của một đại lượng nằm trong đoạn $[' + f1(mid2 - half2) + '; ' + f1(mid2 + half2) + ']$. Cách viết chuẩn dưới dạng $a \\\\pm d$ là:',\n    '$' + mid2 + ' \\\\pm ' + f1(half2) + '$',\n    ['$' + mid2 + ' \\\\pm ' + f1(half2 * 2) + '$', '$' + f1(mid2 - half2) + ' \\\\pm ' + f1(half2) + '$', '$' + f1(mid2 + half2) + ' \\\\pm ' + f1(half2) + '$', '$' + (mid2 + 1) + ' \\\\pm ' + f1(half2) + '$'],\n    'Tính $a = \\\\frac{m + M}{2}$ và $d = \\\\frac{M - m}{2}$.',\n    'Ta có $a = \\\\frac{' + f1(mid2 - half2) + ' + ' + f1(mid2 + half2) + '}{2} = ' + mid2 + '$ và $d = \\\\frac{' + f1(mid2 + half2) + ' - ' + f1(mid2 - half2) + '}{2} = ' + f1(half2) + '$.',\n    'Thông hiểu'\n  );\n\n  // Q3: Giá trị nào KHÔNG thuộc [a-d; a+d]\n  var a3 = rInt(30, 90), d3 = rPick([0.5, 1.0, 1.5]);\n  var bad3 = f1(a3 + d3 + 0.4);\n  var q3 = mkMC(\n    'Một thanh sắt có chiều dài ghi là $\\\\overline{l} = ' + a3 + ' \\\\pm ' + f1(d3) + '\\\\text{ cm}$. Giá trị nào sau đây KHÔNG thể là chiều dài đúng của thanh sắt?',\n    '$' + bad3 + '\\\\text{ cm}$',\n    ['$' + f1(a3 - d3) + '\\\\text{ cm}$', '$' + f1(a3 + d3) + '\\\\text{ cm}$', '$' + f1(a3 + d3 * 0.5) + '\\\\text{ cm}$', '$' + f1(a3 - d3 * 0.5) + '\\\\text{ cm}$'],\n    'Chiều dài đúng phải nằm trong đoạn $[' + f1(a3 - d3) + '; ' + f1(a3 + d3) + ']$.',\n    'Vì $\\\\overline{l} \\\\in [' + f1(a3 - d3) + '; ' + f1(a3 + d3) + ']$ nên $' + bad3 + '\\\\text{ cm}$ nằm ngoài đoạn này.',\n    'Thông hiểu'\n  );\n\n  // Q4: Ước lượng sai số tuyệt đối của phân số hoặc căn\n  var item4 = rPick([\n    { exact: '\\\\frac{1}{3}', approx: '0,33', bound: '0,004', d: ['0,001', '0,002', '0,003', '0,0005'], exp: '$\\\\frac{1}{3} = 0,3333\\\\dots$ nên $|\\\\frac{1}{3} - 0,33| = 0,0033\\\\dots < 0,004$.' },\n    { exact: '\\\\frac{2}{3}', approx: '0,67', bound: '0,004', d: ['0,001', '0,002', '0,003', '0,0005'], exp: '$\\\\frac{2}{3} = 0,6666\\\\dots$ nên $|\\\\frac{2}{3} - 0,67| = 0,0033\\\\dots < 0,004$.' },\n    { exact: '\\\\sqrt{2}', approx: '1,41', bound: '0,005', d: ['0,001', '0,002', '0,003', '0,004'], exp: '$\\\\sqrt{2} \\\\approx 1,4142$ nên $|\\\\sqrt{2} - 1,41| \\\\approx 0,0042 < 0,005$.' }\n  ]);\n  var q4 = mkMC(\n    'Dùng số gần đúng $a = ' + item4.approx + '$ cho số đúng $' + item4.exact + '$. Sai số tuyệt đối $\\\\Delta_a$ chắc chắn không vượt quá giá trị nào sau đây?',\n    '$' + item4.bound + '$',\n    item4.d.map(function(x) { return '$' + x + '$'; }),\n    'Tính giá trị thập phân của $' + item4.exact + '$ rồi so sánh với $' + item4.approx + '$.',\n    item4.exp,\n    'Vận dụng'\n  );\n  return [q1, q2, q3, q4];\n}"},{"tabTitle":"Dạng 2: Sai số tương đối","title":"DẠNG 2. SAI SỐ TƯƠNG ĐỐI VÀ SO SÁNH CHẤT LƯỢNG PHÉP ĐO","method":["<strong>Bước 1:</strong> Tính cận trên sai số tương đối $δ_a \\le \\frac{d}{|a|} \\cdot 100\\%$.","<strong>Bước 2:</strong> Khi so sánh hai phép đo, phép đo nào có sai số tương đối nhỏ hơn thì chính xác hơn (dù sai số tuyệt đối có thể lớn hơn)."],"examples":[{"title":"Ví dụ 1. Ước lượng sai số tương đối","prompt":"Cân một bao gạo có kết quả $\\overline{m} = 50 \\pm 0,2\\text{ kg}$. Ước lượng sai số tương đối của phép đo.","solution":["Sai số tương đối là $δ_m \\le \\frac{0,2}{50} = 0,004 = 0,4\\%$."]},{"title":"Ví dụ 2. So sánh chất lượng hai phép đo","prompt":"Phép đo A cho $100 \\pm 1\\text{ cm}$; phép đo B cho $500 \\pm 2\\text{ cm}$. Phép đo nào chính xác hơn?","solution":["Ta có $δ_A \\le \\frac{1}{100} = 1\\%$ và $δ_B \\le \\frac{2}{500} = 0,4\\%$.","Vì $0,4\\% < 1\\%$ nên phép đo B chính xác hơn (mặc dù sai số tuyệt đối $2\\text{ cm} > 1\\text{ cm}$)."]}],"exercises":[{"id":"cd12_d2_1","type":"mc","level":"Nhận biết","text":"Phép đo chiều dài cho kết quả $200 \\pm 1\\text{ cm}$. Sai số tương đối không vượt quá:","options":["$0,5\\%$","$1\\%$","$2\\%$","$0,05\\%$"],"correctIndex":0,"hint":"Tính $\\frac{1}{200} \\cdot 100\\%$.","solution":"Ta có $δ \\le \\frac{1}{200} = 0,005 = 0,5\\%$."},{"id":"cd12_d2_2","type":"mc","level":"Nhận biết","text":"Một gói kẹo ghi khối lượng $250 \\pm 5\\text{ g}$. Sai số tương đối tối đa của khối lượng gói kẹo là:","options":["$0,2\\%$","$2\\%$","$5\\%$","$0,5\\%$"],"correctIndex":1,"hint":"Tính $\\frac{5}{250} \\cdot 100\\%$.","solution":"Ta có $δ \\le \\frac{5}{250} = 0,02 = 2\\%$."},{"id":"cd12_d2_3","type":"mc","level":"Thông hiểu","text":"So sánh phép đo X ($40 \\pm 0,4\\text{ m}$) và phép đo Y ($250 \\pm 2\\text{ m}$). Kết luận nào đúng?","options":["Phép đo X chính xác hơn","Phép đo Y chính xác hơn","Hai phép đo chính xác như nhau","Không so sánh được"],"correctIndex":1,"hint":"Tính $δ_X \\le \\frac{0,4}{40}$ và $δ_Y \\le \\frac{2}{250}$.","solution":"Ta có $δ_X \\le 1\\%$ và $δ_Y \\le 0,8\\%$. Vì $0,8\\% < 1\\%$ nên phép đo Y chính xác hơn."},{"id":"cd12_d2_4","type":"mc","level":"Vận dụng","text":"Để sai số tương đối khi đo quãng đường $500\\text{ m}$ không vượt quá $0,2\\%$, độ chính xác $d$ lớn nhất cho phép là:","options":["$0,1\\text{ m}$","$1\\text{ m}$","$2\\text{ m}$","$10\\text{ m}$"],"correctIndex":1,"hint":"Từ $\\frac{d}{500} \\le 0,2\\% = 0,002$, tìm $d$.","solution":"Ta có $d \\le 500 \\cdot 0,002 = 1\\text{ m}$."}],"generatorCode":"function genD2(rInt, rPick, rShuffle) {\n  function mkMC(text, ansDisp, dists, hint, sol, level) {\n    var pool = [{ d: ansDisp, ok: true }];\n    for (var i = 0; i < dists.length; i++) {\n      if (pool.every(function(p) { return p.d !== dists[i]; })) pool.push({ d: dists[i], ok: false });\n      if (pool.length === 4) break;\n    }\n    var sh = rShuffle(pool);\n    return { type: 'mc', level: level, text: text, options: sh.map(function(p) { return p.d; }), correctIndex: sh.findIndex(function(p) { return p.ok; }), hint: hint, solution: sol };\n  }\n  function fp(x) { return (Math.round(x * 100) / 100).toString().replace('.', ','); }\n\n  // Q1: δ <= d/a (%)\n  var p1 = rPick([[200, 1, 0.5], [400, 2, 0.5], [250, 5, 2], [500, 2, 0.4], [100, 1.5, 1.5]]);\n  var q1 = mkMC(\n    'Kết quả đo một đại lượng là $\\\\overline{a} = ' + p1[0] + ' \\\\pm ' + fp(p1[1]) + '$. Sai số tương đối của phép đo không vượt quá:',\n    '$' + fp(p1[2]) + '\\\\%$',\n    ['$' + fp(p1[2] * 2) + '\\\\%$', '$' + fp(p1[2] * 0.5) + '\\\\%$', '$' + fp(p1[2] * 10) + '\\\\%$', '$' + fp(p1[2] + 1) + '\\\\%$'],\n    'Áp dụng công thức $δ_a \\\\le \\\\frac{d}{|a|} \\\\cdot 100\\\\%$.',\n    'Ta có $δ_a \\\\le \\\\frac{' + fp(p1[1]) + '}{' + p1[0] + '} = ' + fp(p1[2]) + '\\\\%$.',\n    'Nhận biết'\n  );\n\n  // Q2: Gói hàng a ± d -> %\n  var a2 = rPick([200, 500, 1000]), pct2 = rPick([0.5, 1, 2, 2.5]);\n  var d2 = a2 * pct2 / 100;\n  var q2 = mkMC(\n    'Một túi thực phẩm ghi khối lượng $' + a2 + ' \\\\pm ' + fp(d2) + '\\\\text{ g}$. Ước lượng sai số tương đối của khối lượng túi là:',\n    '$' + fp(pct2) + '\\\\%$',\n    ['$' + fp(pct2 * 2) + '\\\\%$', '$' + fp(pct2 / 2) + '\\\\%$', '$' + fp(pct2 + 1.5) + '\\\\%$', '$' + fp(pct2 + 3) + '\\\\%$'],\n    'Chia độ chính xác $d$ cho số gần đúng $a$ rồi nhân $100\\\\%$.',\n    'Ta có $δ \\\\le \\\\frac{' + fp(d2) + '}{' + a2 + '} \\\\cdot 100\\\\% = ' + fp(pct2) + '\\\\%$.',\n    'Thông hiểu'\n  );\n\n  // Q3: So sánh 2 phép đo A và B\n  var pair3 = rPick([\n    { aA: 50, dA: 1, pA: '2', aB: 200, dB: 2, pB: '1', win: 'Phép đo B chính xác hơn' },\n    { aA: 100, dA: 0.5, pA: '0,5', aB: 40, dB: 0.4, pB: '1', win: 'Phép đo A chính xác hơn' },\n    { aA: 250, dA: 2.5, pA: '1', aB: 500, dB: 5, pB: '1', win: 'Hai phép đo có độ chính xác như nhau' }\n  ]);\n  var q3 = mkMC(\n    'Phép đo A cho kết quả $' + pair3.aA + ' \\\\pm ' + fp(pair3.dA) + '\\\\text{ m}$, phép đo B cho kết quả $' + pair3.aB + ' \\\\pm ' + fp(pair3.dB) + '\\\\text{ m}$. Kết luận nào đúng về chất lượng hai phép đo?',\n    pair3.win,\n    ['Phép đo A chính xác hơn', 'Phép đo B chính xác hơn', 'Hai phép đo có độ chính xác như nhau', 'Không thể so sánh vì số đo khác nhau'].filter(function(x) { return x !== pair3.win; }),\n    'So sánh ước lượng sai số tương đối $\\\\frac{d_A}{a_A}$ và $\\\\frac{d_B}{a_B}$.',\n    'Ta có $δ_A \\\\le ' + pair3.pA + '\\\\%$ và $δ_B \\\\le ' + pair3.pB + '\\\\%$. Suy ra: ' + pair3.win + '.',\n    'Thông hiểu'\n  );\n\n  // Q4: Tìm d tối đa biết a và δ_max\n  var a4 = rPick([200, 400, 500, 800, 1000]), p4 = rPick([0.5, 1, 2]);\n  var d4 = a4 * p4 / 100;\n  var q4 = mkMC(\n    'Khi đo một quãng đường dài $' + a4 + '\\\\text{ m}$, để sai số tương đối không vượt quá $' + fp(p4) + '\\\\%$ thì độ chính xác $d$ lớn nhất cho phép là:',\n    '$' + fp(d4) + '\\\\text{ m}$',\n    ['$' + fp(d4 * 2) + '\\\\text{ m}$', '$' + fp(d4 / 2) + '\\\\text{ m}$', '$' + fp(d4 * 10) + '\\\\text{ m}$', '$' + fp(d4 + 3) + '\\\\text{ m}$'],\n    'Từ $\\\\frac{d}{a} \\\\le δ_{\\\\max}$ suy ra $d \\\\le a \\\\cdot δ_{\\\\max}$.',\n    'Ta có $d \\\\le ' + a4 + ' \\\\cdot ' + fp(p4) + '\\\\% = ' + fp(d4) + '\\\\text{ m}$.',\n    'Vận dụng'\n  );\n  return [q1, q2, q3, q4];\n}"},{"tabTitle":"Dạng 3: Quy tròn số","title":"DẠNG 3. QUY TRÒN SỐ GẦN ĐÚNG","method":["<strong>Bước 1:</strong> Tìm hàng của chữ số khác $0$ đầu tiên tính từ trái sang phải của độ chính xác $d$.","<strong>Bước 2:</strong> Quy tròn số $a$ đến <strong>hàng lớn hơn một bậc</strong> so với hàng vừa tìm được ở Bước 1."],"examples":[{"title":"Ví dụ 1. Quy tròn số thập phân theo độ chính xác d","prompt":"Viết số quy tròn của số gần đúng $a = 15,318$ với độ chính xác $d = 0,05$.","solution":["Chữ số khác $0$ đầu tiên của $d = 0,05$ nằm ở hàng phần trăm.","Do đó ta quy tròn $a = 15,318$ đến hàng phần mười, được kết quả là $15,3$."]},{"title":"Ví dụ 2. Quy tròn số nguyên theo độ chính xác d","prompt":"Viết số quy tròn của số gần đúng $a = 284715$ với độ chính xác $d = 300$.","solution":["Chữ số khác $0$ đầu tiên của $d = 300$ nằm ở hàng trăm.","Do đó ta quy tròn $a = 284715$ đến hàng nghìn. Vì chữ số hàng trăm là $7 \\ge 5$ nên kết quả là $285000$."]}],"exercises":[{"id":"cd12_d3_1","type":"mc","level":"Nhận biết","text":"Quy tròn số $a = 8,4672$ đến hàng phần trăm ta được:","options":["$8,46$","$8,47$","$8,5$","$8,467$"],"correctIndex":1,"hint":"Chữ số sau hàng phần trăm là $7 \\ge 5$.","solution":"Quy tròn $8,4672$ đến hàng phần trăm được $8,47$."},{"id":"cd12_d3_2","type":"mc","level":"Thông hiểu","text":"Viết số quy tròn của $a = 3,14159$ với độ chính xác $d = 0,002$:","options":["$3,142$","$3,14$","$3,1$","$3,1416$"],"correctIndex":1,"hint":"$d = 0,002$ ở hàng phần nghìn $\\Rightarrow$ quy tròn $a$ đến hàng phần trăm.","solution":"Quy tròn $3,14159$ đến hàng phần trăm ta được $3,14$."},{"id":"cd12_d3_3","type":"mc","level":"Thông hiểu","text":"Viết số quy tròn của $a = 47281$ với độ chính xác $d = 40$:","options":["$47280$","$47200$","$47300$","$47000$"],"correctIndex":2,"hint":"$d = 40$ ở hàng chục $\\Rightarrow$ quy tròn $a$ đến hàng trăm.","solution":"Hàng chục là $8 \\ge 5$ nên quy tròn $47281$ đến hàng trăm được $47300$."},{"id":"cd12_d3_4","type":"mc","level":"Vận dụng","text":"Chiều cao đỉnh Everest được công bố là $\\overline{h} = 8848,86 \\pm 0,2\\text{ m}$. Số quy tròn của $8848,86$ là:","options":["$8848,9\\text{ m}$","$8849\\text{ m}$","$8850\\text{ m}$","$8848\\text{ m}$"],"correctIndex":1,"hint":"$d = 0,2$ ở hàng phần mười $\\Rightarrow$ quy tròn đến hàng đơn vị.","solution":"Quy tròn $8848,86$ đến hàng đơn vị (chữ số phần mười là $8 \\ge 5$) ta được $8849\\text{ m}$."}],"generatorCode":"function genD3(rInt, rPick, rShuffle) {\n  function mkMC(text, ansDisp, dists, hint, sol, level) {\n    var pool = [{ d: ansDisp, ok: true }];\n    for (var i = 0; i < dists.length; i++) {\n      if (pool.every(function(p) { return p.d !== dists[i]; })) pool.push({ d: dists[i], ok: false });\n      if (pool.length === 4) break;\n    }\n    var sh = rShuffle(pool);\n    return { type: 'mc', level: level, text: text, options: sh.map(function(p) { return p.d; }), correctIndex: sh.findIndex(function(p) { return p.ok; }), hint: hint, solution: sol };\n  }\n  // Q1: Quy tròn số thập phân đến hàng phần trăm\n  var n1 = rInt(3, 9), t1 = rInt(1, 8), h1 = rInt(1, 7), th1 = rPick([6, 7, 8, 9]);\n  var str1 = n1 + ',' + t1 + '' + h1 + '' + th1 + '2';\n  var ans1 = n1 + ',' + t1 + '' + (h1 + 1);\n  var q1 = mkMC(\n    'Quy tròn số $a = ' + str1 + '$ đến hàng phần trăm ta được kết quả là:',\n    '$' + ans1 + '$',\n    ['$' + n1 + ',' + t1 + '' + h1 + '$', '$' + n1 + ',' + (t1 + 1) + '$', '$' + ans1 + '0$', '$' + n1 + ',' + t1 + '' + h1 + '' + th1 + '$'],\n    'Chữ số ngay sau hàng phần trăm là $' + th1 + ' \\\\ge 5$ nên ta cộng thêm $1$ vào chữ số hàng phần trăm.',\n    'Hàng phần trăm là $' + h1 + '$, chữ số tiếp theo là $' + th1 + ' \\\\ge 5$ nên quy tròn thành $' + ans1 + '$.',\n    'Nhận biết'\n  );\n\n  // Q2: Quy tròn theo d = 0,03 (hàng phần trăm -> quy tròn hàng phần mười)\n  var p2 = rPick([\n    { a: '14,274', d: '0,03', ans: '14,3', wrong: ['14,27', '14,2', '14', '14,28'] },\n    { a: '25,638', d: '0,04', ans: '25,6', wrong: ['25,64', '25,7', '26', '25,63'] },\n    { a: '7,862', d: '0,05', ans: '7,9', wrong: ['7,86', '7,8', '8', '7,87'] }\n  ]);\n  var q2 = mkMC(\n    'Viết số quy tròn của số gần đúng $a = ' + p2.a + '$ biết độ chính xác $d = ' + p2.d + '$:',\n    '$' + p2.ans + '$',\n    p2.wrong.map(function(x) { return '$' + x + '$'; }),\n    'Chữ số khác $0$ đầu tiên của $d = ' + p2.d + '$ ở hàng phần trăm, nên quy tròn $a$ đến hàng phần mười.',\n    'Do $d = ' + p2.d + '$ ở hàng phần trăm nên quy tròn $a = ' + p2.a + '$ đến hàng phần mười được $' + p2.ans + '$.',\n    'Thông hiểu'\n  );\n\n  // Q3: Quy tròn số nguyên với d hàng chục -> quy tròn hàng trăm\n  var k3 = rInt(12, 68), h3 = rInt(1, 7), tens3 = rPick([6, 7, 8, 9]), u3 = rInt(1, 9);\n  var raw3 = k3 * 1000 + h3 * 100 + tens3 * 10 + u3;\n  var ans3 = k3 * 1000 + (h3 + 1) * 100;\n  var d3 = rPick([20, 30, 40, 50]);\n  var q3 = mkMC(\n    'Viết số quy tròn của $a = ' + raw3 + '$ với độ chính xác $d = ' + d3 + '$:',\n    '$' + ans3 + '$',\n    ['$' + (k3 * 1000 + h3 * 100) + '$', '$' + (k3 * 1000 + h3 * 100 + tens3 * 10) + '$', '$' + ((k3 + 1) * 1000) + '$', '$' + (k3 * 1000) + '$'],\n    'Độ chính xác $d = ' + d3 + '$ có chữ số khác $0$ đầu tiên ở hàng chục $\\\\Rightarrow$ quy tròn đến hàng trăm.',\n    'Quy tròn $' + raw3 + '$ đến hàng trăm (vì chữ số hàng chục là $' + tens3 + ' \\\\ge 5$) ta được $' + ans3 + '$.',\n    'Thông hiểu'\n  );\n\n  // Q4: Quy tròn với d hàng trăm -> quy tròn hàng nghìn\n  var m4 = rInt(15, 85), h4 = rPick([1, 2, 3, 4]), rest4 = rInt(12, 89);\n  var raw4 = m4 * 1000 + h4 * 100 + rest4;\n  var ans4 = m4 * 1000;\n  var d4 = rPick([200, 300, 400]);\n  var q4 = mkMC(\n    'Dân số một huyện được ghi là $\\\\overline{N} = ' + raw4 + ' \\\\pm ' + d4 + '$ người. Số quy tròn của $' + raw4 + '$ là:',\n    '$' + ans4 + '$',\n    ['$' + ((m4 + 1) * 1000) + '$', '$' + (m4 * 1000 + h4 * 100) + '$', '$' + (m4 * 1000 + (h4 + 1) * 100) + '$', '$' + (raw4 - (raw4 % 10)) + '$'],\n    'Chữ số khác $0$ đầu tiên của $d = ' + d4 + '$ ở hàng trăm $\\\\Rightarrow$ quy tròn đến hàng nghìn.',\n    'Vì hàng trăm là $' + h4 + ' < 5$ nên quy tròn $' + raw4 + '$ đến hàng nghìn ta được $' + ans4 + '$.',\n    'Vận dụng'\n  );\n  return [q1, q2, q3, q4];\n}"}]};
+/* === DATA END === */
+
+const TEACHER_PASS = "008397";
+const STORAGE_KEY = "tuhoc_subs_" + (TOPICS_DATA.id || "default");
+
+// Kho lời khích lệ khi học sinh làm ĐÚNG 1 câu (hiện trên nền màu XANH)
+const PRAISE_MESSAGES = [
+  "🎉 Xuất sắc! Em nắm rất chắc dạng bài này rồi đấy!",
+  "🌟 Chuẩn không cần chỉnh! Tiếp tục giữ vững phong độ nhé!",
+  "👏 Tuyệt vời! Tư duy giải toán của em rất sắc bén!",
+  "🔥 Quá đỉnh! Một bước tiến cực kỳ vững chắc!",
+  "💪 Chính xác 100%! Thầy Hưng rất tự hào về em!",
+  "✨ Quá hay! Cứ đà này em sẽ chinh phục mọi bài khó!",
+  "🎯 Trúng phóc! Làm toán chuẩn sách giáo khoa luôn!"
+];
+
+// Kho câu động viên khi học sinh làm SAI 1 câu (hiện trên nền màu ĐỎ)
+const ENCOURAGE_MESSAGES = [
+  "💪 Đừng nản nhé! Sai một chút là chuyện bình thường — em thử xem 💡 Gợi ý rồi chọn lại đáp án chuẩn nào!",
+  "❤️ Cố lên em! Mình kiểm tra lại phép tính hoặc bấm 💡 Gợi ý để tìm ra hướng giải đúng nhé!",
+  "🌱 Không sao cả, mỗi lần sai là một lần nhớ kỹ hơn! Thử chọn lại câu trả lời khác xem sao em nhé!",
+  "🔥 Suýt nữa thì đúng rồi! Em bấm 💡 Gợi ý để xem mẹo làm nhanh rồi thử lại ngay nhé!"
+];
+
+// Kho Slogan cổ vũ tinh thần khi hoàn thành HẾT bài tập của một trang (1 dạng bài)
+const COMPLETION_SLOGANS = [
+  "🚀 ĐỈNH CAO! Em đã chinh phục trọn vẹn dạng bài này — Không có bài toán nào khó với người kiên trì!",
+  "🏆 TUYỆT ĐỈNH TOÁN HỌC! Hoàn thành xuất sắc — Hôm nay em đã giỏi hơn chính mình ngày hôm qua!",
+  "✨ CHIẾN THẮNG RỰC RỠ! Chinh phục xong dạng này, tự tin bước sang thử thách tiếp theo nhé!",
+  "🌟 XUẤT SẮC VƯỢT BẬC! Kiến thức vững vàng, tương lai rộng mở — Cố lên chiến binh Toán học!"
+];
+
+// Active exercises per topic index (starts with original exercises, replaced when student clicks "Sinh bài tập tương tự")
+let activeExercises = (TOPICS_DATA.topics || []).map(function(t) { return (t.exercises || []).slice(); });
+let userAnswers = {};      // { [qId]: val }
+let checkedStatus = {};    // { [tIdx]: { [qId]: true/false } }
+let memorySubs = [];
+
+// =========================================================
+// MATHML CORE PARSER (Cho các bài tập tự sinh hiển thị chuẩn trên điện thoại)
+// =========================================================
+function parseTexInner(tex) {
+  var s = String(tex || '').trim();
+  s = s.replace(/\\left\s*([\(\[\|])/g, '$1').replace(/\\right\s*([\)\]\|])/g, '$1');
+  function findBrace(str, openIdx) {
+    if (str[openIdx] !== '{') return -1;
+    var depth = 0;
+    for (var i = openIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+  }
+  function tokenizePlain(chunk) {
+    var out = '', i = 0;
+    while (i < chunk.length) {
+      var ch = chunk[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/\d/.test(ch)) {
+        var j = i;
+        while (j < chunk.length && /[\d,.]/.test(chunk[j])) {
+          if ((chunk[j] === ',' || chunk[j] === '.') && !/\d/.test(chunk[j + 1] || '')) break;
+          j++;
+        }
+        out += '<mn>' + chunk.slice(i, j) + '</mn>'; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { out += '<mi>' + ch + '</mi>'; i++; continue; }
+      var esc = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      out += '<mo>' + esc + '</mo>'; i++;
+    }
+    return out;
+  }
+  function parseSeq(str) {
+    var items = [], i = 0, n = str.length;
+    var symMap = {
+      'infty': '<mi>∞</mi>', 'Leftrightarrow': '<mo>⇔</mo>', 'iff': '<mo>⇔</mo>',
+      'Rightarrow': '<mo>⇒</mo>', 'implies': '<mo>⇒</mo>', 'to': '<mo>→</mo>',
+      'rightarrow': '<mo>→</mo>', 'setminus': '<mo>\\</mo>', 'neq': '<mo>≠</mo>', 'ne': '<mo>≠</mo>', 'vdots': '<mo>⋮</mo>',
+      'ge': '<mo>≥</mo>', 'geq': '<mo>≥</mo>', 'le': '<mo>≤</mo>', 'leq': '<mo>≤</mo>',
+      'pm': '<mo>±</mo>', 'cdot': '<mo>·</mo>', 'times': '<mo>×</mo>',
+      'in': '<mo>∈</mo>', 'notin': '<mo>∉</mo>', 'subset': '<mo>⊂</mo>',
+      'cup': '<mo>∪</mo>', 'cap': '<mo>∩</mo>', 'Delta': '<mi>Δ</mi>', 'pi': '<mi>π</mi>',
+      'dots': '<mo>…</mo>', 'ldots': '<mo>…</mo>', 'approx': '<mo>≈</mo>',
+      'quad': '<mspace width="0.9em"/>', 'max': '<mtext>max</mtext>', 'min': '<mtext>min</mtext>',
+      'circ': '<mo>°</mo>', 'sum': '<mo>∑</mo>',
+      'int': '<mo>∫</mo>', 'longrightarrow': '<mo>⟶</mo>',
+      'sin': '<mi>sin</mi>', 'cos': '<mi>cos</mi>', 'tan': '<mi>tan</mi>',
+      'cot': '<mi>cot</mi>', 'ln': '<mi>ln</mi>', 'log': '<mi>log</mi>'
+    };
+    var bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+    function readArg() {
+      while (i < n && /\s/.test(str[i])) i++;
+      if (i >= n) return '<mrow></mrow>';
+      if (str[i] === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { var inner = str.slice(i + 1, end); i = end + 1; return '<mrow>' + parseSeq(inner).join('') + '</mrow>'; }
+      }
+      if (str[i] === '\\') {
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (m) { var cmd = m[0]; i += 1 + cmd.length; return symMap[cmd] || ('<mo>' + cmd + '</mo>'); }
+      }
+      return tokenizePlain(str[i++]);
+    }
+    while (i < n) {
+      var ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(' || ch === '[') {
+        var closeCh = ch === '(' ? ')' : ']';
+        var depth = 0, j = i;
+        for (; j < n; j++) { if (str[j] === ch) depth++; else if (str[j] === closeCh) { depth--; if (depth === 0) break; } }
+        if (j < n && str[j] === closeCh) { items.push('<mrow><mo>' + ch + '</mo>' + parseSeq(str.slice(i + 1, j)).join('') + '<mo>' + closeCh + '</mo></mrow>'); i = j + 1; continue; }
+      }
+      if (ch === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { items.push('<mrow>' + parseSeq(str.slice(i + 1, end)).join('') + '</mrow>'); i = end + 1; continue; }
+      }
+      if (ch === '^' || ch === '_') {
+        var isSup = ch === '^'; i++;
+        var arg = readArg();
+        var base = items.length ? items.pop() : '<mrow></mrow>';
+        items.push(isSup ? ('<msup>' + base + arg + '</msup>') : ('<msub>' + base + arg + '</msub>'));
+        continue;
+      }
+      if (ch === '\\') {
+        if (str[i + 1] === '{' || str[i + 1] === '}' || str[i + 1] === '%') { items.push('<mo>' + str[i + 1] + '</mo>'); i += 2; continue; }
+        if (str[i + 1] === ',' || str[i + 1] === ';' || str[i + 1] === ':' || str[i + 1] === ' ') { items.push('<mspace width="0.2em"/>'); i += 2; continue; }
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (!m) { i++; continue; }
+        var cmd = m[0]; i += 1 + cmd.length;
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'mathrm' || cmd === 'text') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var endRm = findBrace(str, i); var rmTxt = endRm !== -1 ? str.slice(i + 1, endRm) : ''; i = endRm !== -1 ? endRm + 1 : i;
+          items.push('<mtext>' + rmTxt + '</mtext>'); continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') { items.push('<mfrac>' + readArg() + readArg() + '</mfrac>'); continue; }
+        if (cmd === 'sqrt') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '[') { var ci = str.indexOf(']', i); var ri = str.slice(i + 1, ci); i = ci + 1; items.push('<mroot>' + readArg() + '<mrow>' + parseSeq(ri).join('') + '</mrow></mroot>'); }
+          else items.push('<msqrt>' + readArg() + '</msqrt>');
+          continue;
+        }
+        if (cmd === 'lim') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '_') { i++; items.push('<munder><mo>lim</mo>' + readArg() + '</munder>'); }
+          else items.push('<mo>lim</mo>');
+          continue;
+        }
+        if (cmd === 'vec' || cmd === 'overrightarrow') { items.push('<mover>' + readArg() + '<mo>→</mo></mover>'); continue; }
+        if (cmd === 'mathbb') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var eb = findBrace(str, i); var cs = eb !== -1 ? str.slice(i + 1, eb).trim() : ''; i = eb !== -1 ? eb + 1 : i;
+          items.push('<mi>' + (bbMap[cs] || cs) + '</mi>'); continue;
+        }
+        if (symMap[cmd]) { items.push(symMap[cmd]); continue; }
+        items.push('<mo>' + cmd + '</mo>'); continue;
+      }
+      if (/\d/.test(ch)) {
+        var j2 = i; while (j2 < n && /[\d,.]/.test(str[j2])) { if ((str[j2] === ',' || str[j2] === '.') && !/\d/.test(str[j2 + 1] || '')) break; j2++; }
+        items.push('<mn>' + str.slice(i, j2) + '</mn>'); i = j2; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { items.push('<mi>' + ch + '</mi>'); i++; continue; }
+      var esc2 = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      items.push('<mo>' + esc2 + '</mo>'); i++;
+    }
+    return items;
+  }
+  return parseSeq(s).join('');
+}
+
+function renderMathInHtml(text) {
+  if (!text) return '';
+  var res = String(text);
+  res = res.replace(/\$\$([\s\S]+?)\$\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' + parseTexInner(tex) + '</math>'; });
+  res = res.replace(/\$([^\$]+?)\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">' + parseTexInner(tex) + '</math>'; });
+  return res;
+}
+
+function renderParagraphs(val) {
+  if (Array.isArray(val)) return val.map(function(p) { return '<p>' + renderMathInHtml(p) + '</p>'; }).join('');
+  return '<p>' + renderMathInHtml(val) + '</p>';
+}
+
+// Clean sign helper passed into topic.generatorCode
+function fmtTerm(coeff, varName, isFirst) {
+  if (coeff === 0) return '';
+  var sign = coeff > 0 ? (isFirst ? '' : '+ ') : (isFirst ? '-' : '- ');
+  var abs = Math.abs(coeff);
+  var numStr = (abs === 1 && varName) ? '' : String(abs);
+  return sign + numStr + (varName || '');
+}
+
+// =========================================================
+// CHUYỂN TRANG DẠNG BÀI & LUYỆN TẬP
+// =========================================================
+function switchTopic(idx) {
+  var pTh = document.getElementById('page-theory');
+  var tbTh = document.getElementById('tab-theory');
+  if (pTh) pTh.classList.toggle('active', idx === 'theory');
+  if (tbTh) tbTh.classList.toggle('active', idx === 'theory');
+  (TOPICS_DATA.topics || []).forEach(function(_, i) {
+    var p = document.getElementById('page-t-' + i);
+    var tb = document.getElementById('tab-t-' + i);
+    if (p) p.classList.toggle('active', i === idx);
+    if (tb) tb.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMC(tIdx, qId, oIdx) {
+  userAnswers[qId] = oIdx;
+  document.querySelectorAll('[id^="lbl-' + qId + '-"]').forEach(function(el) { el.classList.remove('selected'); });
+  var el = document.getElementById('lbl-' + qId + '-' + oIdx);
+  if (el) el.classList.add('selected');
+  // Phản hồi ngay lập tức khi học sinh bấm chọn phương án (không cần bấm nút kiểm tra!)
+  checkOne(tIdx, qId, true);
+}
+
+function setShort(tIdx, qId, val) {
+  userAnswers[qId] = String(val || '').trim();
+}
+
+function setMultiShort(tIdx, qId, fIdx, val) {
+  if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') userAnswers[qId] = {};
+  userAnswers[qId][fIdx] = String(val || '').trim();
+}
+
+function checkMultiField(tIdx, qId, fIdx) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q || !q.fields || !q.fields[fIdx]) return;
+  var f = q.fields[fIdx];
+  var raw = (userAnswers[qId] && userAnswers[qId][fIdx]) ? userAnswers[qId][fIdx] : '';
+  if (!raw) return;
+  var uNum = parseMathNumber(raw), tNum = parseMathNumber(f.answer);
+  var tol = f.tol !== undefined ? f.tol : 0.015;
+  var ok = (!isNaN(uNum) && !isNaN(tNum)) ? (Math.abs(uNum - tNum) <= tol) : (raw.toLowerCase() === String(f.answer).trim().toLowerCase());
+  var inp = document.getElementById('inp-' + qId + '-' + fIdx);
+  if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(ok ? 'is-correct' : 'is-wrong'); }
+
+  // Check if all fields in this question have been filled -> trigger instant green/red banner!
+  var filledCount = 0;
+  q.fields.forEach(function(_, i) {
+    if (userAnswers[qId] && userAnswers[qId][i]) filledCount++;
+  });
+  if (filledCount === q.fields.length) {
+    checkOne(tIdx, qId, true);
+  }
+}
+
+function parseMathNumber(raw) {
+  if (raw === undefined || raw === null) return NaN;
+  var s = String(raw).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.indexOf('/') !== -1) {
+    var p = s.split('/');
+    if (p.length === 2) { var a = parseFloat(p[0]), b = parseFloat(p[1]); if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b; }
+    return NaN;
+  }
+  return parseFloat(s);
+}
+
+// Kiểm tra 1 câu -> nếu ĐÚNG thì hiện ngay LỜI ĐỘNG VIÊN!
+function checkOne(tIdx, qId, silent) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q) return false;
+
+  var isRight = false;
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.remove('correct', 'incorrect');
+
+  if (q.type === 'mc') {
+    var chosen = userAnswers[qId];
+    if (chosen === undefined) return false;
+    isRight = chosen === q.correctIndex;
+    (q.options || []).forEach(function(_, oIdx) {
+      var lbl = document.getElementById('lbl-' + qId + '-' + oIdx);
+      if (!lbl) return;
+      lbl.classList.remove('is-correct', 'is-wrong');
+      if (isRight && oIdx === q.correctIndex) lbl.classList.add('is-correct');
+      else if (!isRight && chosen === oIdx) lbl.classList.add('is-wrong');
+    });
+  } else if (q.type === 'multi_short') {
+    var ansMap = userAnswers[qId] || {};
+    var rightFields = 0;
+    var filledFields = 0;
+    (q.fields || []).forEach(function(f, fIdx) {
+      var rawF = ansMap[fIdx] || '';
+      if (rawF) filledFields++;
+      var uNumF = parseMathNumber(rawF), tNumF = parseMathNumber(f.answer);
+      var tolF = f.tol !== undefined ? f.tol : 0.015;
+      var fOk = rawF && ((!isNaN(uNumF) && !isNaN(tNumF)) ? (Math.abs(uNumF - tNumF) <= tolF) : (rawF.toLowerCase() === String(f.answer).trim().toLowerCase()));
+      if (fOk) rightFields++;
+      var inpF = document.getElementById('inp-' + qId + '-' + fIdx);
+      if (inpF) { inpF.classList.remove('is-correct', 'is-wrong'); if (rawF) inpF.classList.add(fOk ? 'is-correct' : 'is-wrong'); }
+    });
+    if (filledFields === 0) return false;
+    isRight = (rightFields === (q.fields || []).length);
+  } else {
+    var raw = userAnswers[qId] || '';
+    if (!raw) return false;
+    var uNum = parseMathNumber(raw), tNum = parseMathNumber(q.answer);
+    var tol = q.tol !== undefined ? q.tol : 1e-3;
+    if (!isNaN(uNum) && !isNaN(tNum)) isRight = Math.abs(uNum - tNum) <= tol;
+    else isRight = raw.toLowerCase() === String(q.answer).trim().toLowerCase();
+    var inp = document.getElementById('inp-' + qId);
+    if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(isRight ? 'is-correct' : 'is-wrong'); }
+  }
+
+  if (card) card.classList.add(isRight ? 'correct' : 'incorrect');
+
+  // Phản hồi tức thì: ĐÚNG -> nền XANH + câu khích lệ; SAI -> nền ĐỎ + câu động viên
+  var toast = document.getElementById('praise-' + qId);
+  if (toast) {
+    toast.classList.remove('show-ok', 'show-err');
+    if (isRight) {
+      var msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      toast.innerText = msg;
+      toast.classList.add('show-ok');
+    } else {
+      var enc = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+      toast.innerText = enc;
+      toast.classList.add('show-err');
+    }
+  }
+
+  if (!checkedStatus[tIdx]) checkedStatus[tIdx] = {};
+  checkedStatus[tIdx][qId] = isRight;
+  updateTopicProgress(tIdx);
+  return isRight;
+}
+
+function checkTopicAll(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  list.forEach(function(q) { checkOne(tIdx, q.id, true); });
+  saveStudentTopicRecord(tIdx);
+}
+
+// Cập nhật tiến độ & hiện SLOGAN CỔ VŨ TINH THẦN khi hoàn thành hết bài tập ở 1 trang
+function updateTopicProgress(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var doneCount = Object.keys(st).length;
+  var okCount = Object.keys(st).filter(function(k) { return st[k]; }).length;
+
+  var pill = document.getElementById('prog-t-' + tIdx);
+  if (pill) pill.innerText = 'Tiến độ: ' + doneCount + '/' + list.length + ' câu (Đúng ' + okCount + ')';
+
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox && list.length > 0 && doneCount >= list.length) {
+    var slogan = COMPLETION_SLOGANS[tIdx % COMPLETION_SLOGANS.length];
+    document.getElementById('slogan-text-' + tIdx).innerText = slogan;
+    document.getElementById('slogan-sub-' + tIdx).innerText =
+      'Em đã hoàn thành hết ' + list.length + '/' + list.length + ' bài tập vận dụng của trang này (Đúng ' + okCount + '/' + list.length + ' câu)!';
+    sloganBox.classList.add('show');
+    saveStudentTopicRecord(tIdx);
+  }
+}
+
+// =========================================================
+// PHÍM TỰ SINH BÀI TẬP TƯƠNG TỰ CHO TỪNG DẠNG BÀI
+// =========================================================
+function renderDynamicExercises(tIdx, list) {
+  var wrap = document.getElementById('ex-list-' + tIdx);
+  if (!wrap) return;
+  var letters = ['A', 'B', 'C', 'D'];
+  wrap.innerHTML = list.map(function(q, qIdx) {
+    var bodyInput = '';
+    if (q.type === 'mc') {
+      bodyInput = '<div class="options-grid">' + (q.options || []).map(function(opt, oIdx) {
+        return '<label class="opt-label" id="lbl-' + q.id + '-' + oIdx + '">' +
+          '<input type="radio" name="ans-' + q.id + '" value="' + oIdx + '" onchange="setMC(' + tIdx + ', \'' + q.id + '\', ' + oIdx + ')">' +
+          '<span><strong>' + letters[oIdx] + '.</strong> ' + renderMathInHtml(opt) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (q.type === 'multi_short') {
+      bodyInput = '<div class="multi-grid">' + (q.fields || []).map(function(f, fIdx) {
+        return '<div class="multi-field"><label for="inp-' + q.id + '-' + fIdx + '">' + renderMathInHtml(f.label) + '</label>' +
+          '<input type="text" inputmode="decimal" class="short-input multi-input" id="inp-' + q.id + '-' + fIdx + '" placeholder="..." oninput="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value)" onchange="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value); checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')" onkeydown="if(event.key===\'Enter\') checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')"></div>';
+      }).join('') + '</div><div style="margin-bottom:8px;"><button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Kiểm tra đáp số</button></div>';
+    } else {
+      bodyInput = '<div class="short-row"><label for="inp-' + q.id + '"><strong>Đáp số:</strong></label>' +
+        '<input type="text" class="short-input" id="inp-' + q.id + '" placeholder="Nhập số..." oninput="setShort(' + tIdx + ', \'' + q.id + '\', this.value)" onchange="setShort(' + tIdx + ', \'' + q.id + '\', this.value); checkOne(' + tIdx + ', \'' + q.id + '\', true)" onkeydown="if(event.key===\'Enter\') checkOne(' + tIdx + ', \'' + q.id + '\', true)">' +
+        '<button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Trả lời</button></div>';
+    }
+    return '<div class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-header"><span class="q-num">Bài ' + (qIdx + 1) + '</span><span class="q-tag">' + (q.level || 'Tự sinh luyện tập') + '</span></div>' +
+      '<div class="q-text">' + renderMathInHtml(q.text) + '</div>' +
+      bodyInput +
+      '<div class="praise-toast" id="praise-' + q.id + '"></div>' +
+      '<div class="q-drawers">' +
+        '<details class="q-drawer q-drawer-hint"><summary>💡 Gợi ý</summary><div class="drawer-body">' + renderParagraphs(q.hint) + '</div></details>' +
+        '<details class="q-drawer q-drawer-sol"><summary>📖 Lời giải chi tiết</summary><div class="drawer-body">' + renderParagraphs(q.solution) + '</div></details>' +
+      '</div></div>';
+  }).join('');
+}
+
+function generateSimilar(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic || !topic.generatorCode) return;
+
+  var rInt = function(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
+  var rPick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rShuffle = function(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  };
+
+  try {
+    var genFn = new Function('rInt', 'rPick', 'rShuffle', 'fmtTerm', 'return (' + topic.generatorCode + ')(rInt, rPick, rShuffle, fmtTerm);');
+    var generated = genFn(rInt, rPick, rShuffle, fmtTerm);
+    if (!Array.isArray(generated) || !generated.length) throw new Error('Bộ sinh không trả về bài tập.');
+    var stamp = Date.now().toString(36);
+    generated.forEach(function(q, i) { q.id = 'gen_' + tIdx + '_' + stamp + '_' + i; });
+
+    activeExercises[tIdx] = generated;
+    checkedStatus[tIdx] = {};
+    var sloganBox = document.getElementById('slogan-t-' + tIdx);
+    if (sloganBox) sloganBox.classList.remove('show');
+    var origBtn = document.getElementById('btn-orig-' + tIdx);
+    if (origBtn) origBtn.style.display = 'inline-flex';
+
+    renderDynamicExercises(tIdx, generated);
+    updateTopicProgress(tIdx);
+  } catch (e) {
+    alert('Lỗi khi sinh bài tập tương tự: ' + e.message);
+  }
+}
+
+function restoreOriginal(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic) return;
+  activeExercises[tIdx] = (topic.exercises || []).slice();
+  checkedStatus[tIdx] = {};
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox) sloganBox.classList.remove('show');
+  var origBtn = document.getElementById('btn-orig-' + tIdx);
+  if (origBtn) origBtn.style.display = 'none';
+  renderDynamicExercises(tIdx, activeExercises[tIdx]);
+  updateTopicProgress(tIdx);
+}
+
+// =========================================================
+// LƯU KẾT QUẢ & CỔNG GIÁO VIÊN (MẬT KHẨU: 008397)
+// =========================================================
+function loadSubmissions() {
+  try { var r = window.localStorage.getItem(STORAGE_KEY); if (r) { memorySubs = JSON.parse(r); return memorySubs; } } catch (e) {}
+  return memorySubs;
+}
+function saveSubmissions(list) {
+  memorySubs = list;
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function saveStudentTopicRecord(tIdx) {
+  var name = (document.getElementById('stu-name').value || '').trim() || 'Học sinh ẩn danh';
+  var cls = (document.getElementById('stu-class').value || '').trim() || 'Chưa ghi lớp';
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var ok = Object.keys(st).filter(function(k) { return st[k]; }).length;
+  var subs = loadSubmissions();
+  subs.push({
+    name: name, className: cls,
+    topicTitle: topic ? (topic.tabTitle || topic.title) : ('Dạng ' + (tIdx + 1)),
+    correct: ok, total: list.length,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  saveSubmissions(subs);
+}
+
+function downloadMyProgress() {
+  var subs = loadSubmissions();
+  var blob = new Blob([JSON.stringify(subs, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'BaiLam_' + (TOPICS_DATA.id || 'pbt') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openPasswordModal() {
+  document.getElementById('teacher-pass-input').value = '';
+  document.getElementById('pass-error').innerText = '';
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(function() { document.getElementById('teacher-pass-input').focus(); }, 80);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function verifyTeacherPassword() {
+  if (document.getElementById('teacher-pass-input').value.trim() === TEACHER_PASS) {
+    closeModal('modal-pass');
+    renderTeacherTable();
+    document.getElementById('modal-teacher').classList.add('show');
+  } else {
+    document.getElementById('pass-error').innerText = 'Mật khẩu không chính xác!';
+  }
+}
+function renderTeacherTable() {
+  var subs = loadSubmissions();
+  var tb = document.getElementById('teacher-table-body');
+  if (!subs.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:14px;">Chưa có dữ liệu học sinh.</td></tr>'; return; }
+  tb.innerHTML = subs.map(function(s, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong></td><td>' + s.className + '</td><td>' + s.topicTitle + '</td><td><strong>' + s.correct + '/' + s.total + '</strong></td><td>' + s.time + '</td></tr>';
+  }).join('');
+}
+function exportCSV() {
+  var subs = loadSubmissions();
+  if (!subs.length) { alert('Chưa có dữ liệu!'); return; }
+  var header = 'STT,Ho_va_ten,Lop,Dang_bai,Ket_qua,Thoi_gian';
+  var rows = subs.map(function(s, i) { return [i + 1, '"' + s.name + '"', '"' + s.className + '"', '"' + s.topicTitle + '"', '"' + s.correct + '/' + s.total + '"', '"' + s.time + '"'].join(','); });
+  var blob = new Blob(['\uFEFF' + [header].concat(rows).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'BangDiem_' + (TOPICS_DATA.id || 'pbt') + '.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function importSubmissions(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  var subs = loadSubmissions(), done = 0;
+  files.forEach(function(f) {
+    var r = new FileReader();
+    r.onload = function(e) {
+      try { var d = JSON.parse(e.target.result); if (Array.isArray(d)) subs = subs.concat(d); else if (d && d.name) subs.push(d); } catch (err) {}
+      if (++done === files.length) { saveSubmissions(subs); renderTeacherTable(); event.target.value = ''; }
+    };
+    r.readAsText(f, 'UTF-8');
+  });
+}
+function clearAllSubmissions() {
+  if (confirm('Xóa toàn bộ kết quả đã lưu?')) { saveSubmissions([]); renderTeacherTable(); }
+}
+</script>
+</body>
+</html>
