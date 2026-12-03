@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>LÁI TÀU QUA SÔNG & TỔNG HỢP LỰC VECTƠ</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 8: Tổng và hiệu của hai vectơ</div>
+    <div class="hero-title">LÁI TÀU QUA SÔNG & TỔNG HỢP LỰC VECTƠ</div>
+    <div class="hero-sub">Khám phá cách thuyền trưởng chếch mũi tàu ngược dòng nước và cách kỹ sư tính hợp lực bằng Quy tắc hình bình hành!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi lái một con tàu vượt qua con sông đang chảy xiết, nếu thuyền trưởng hướng mũi tàu vuông góc thẳng sang bờ bên kia, dòng nước sẽ đẩy tàu trôi dạt xuôi dòng! Vận tốc thực tế của con tàu chính là **vectơ tổng** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mrow><mtext>tàu</mtext></mrow></msub><mo>+</mo><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mrow><mtext>nước</mtext></mrow></msub></math>.</p><p style="margin-bottom:8px;">Tương tự, khi hai tàu lai dắt cùng kéo một tàu chở hàng lớn bằng hai sợi dây cáp tạo thành góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo></math>, lực kéo tổng hợp tuân theo đúng **Quy tắc hình bình hành**: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math>. Hãy tự tay điều chỉnh góc lái và độ lớn lực trong phòng thí nghiệm bên dưới!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box"><div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;'><button class='btn btn-primary' id='modeBoatBtn' onclick='setLabMode(1)'>🚤 Chế độ 1: Lái tàu qua sông</button><button class='btn btn-outline' id='modeForceBtn' onclick='setLabMode(2)'>⚓ Chế độ 2: Tổng hợp 2 lực kéo</button></div><div id='panelBoat'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px;'><div><label style='font-weight:700;font-size:0.88rem;'>Tốc độ tàu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mi>t</mi></msub></math>: <span id='lblVt'>5</span> m/s</label><input type='range' id='slVt' min='3' max='10' step='0.5' value='5' style='width:100%' oninput='drawBoat()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Tốc độ nước <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mi>n</mi></msub></math>: <span id='lblVn'>3</span> m/s</label><input type='range' id='slVn' min='0' max='6' step='0.5' value='3' style='width:100%' oninput='drawBoat()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Góc chếch mũi tàu (ngược dòng): <span id='lblAng'>0</span>°</label><input type='range' id='slAng' min='-30' max='60' step='1' value='0' style='width:100%' oninput='drawBoat()'></div></div><div class='btn-row'><button class='btn btn-warm' onclick='autoStraight()'>🎯 Tự động chỉnh góc đi thẳng sang bờ!</button></div><svg id='svgBoat' viewBox='0 0 600 280' style='width:100%;max-height:280px;background:#e0f2fe;border-radius:12px;border:1.5px solid #7dd3fc;'></svg><div id='boatReadout' style='margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;font-size:0.9rem;'></div></div><div id='panelForce' style='display:none;'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px;'><div><label style='font-weight:700;font-size:0.88rem;'>Lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub></math>: <span id='lblF1'>60</span> N</label><input type='range' id='slF1' min='20' max='100' step='5' value='60' style='width:100%' oninput='drawForce()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>2</mn></msub></math>: <span id='lblF2'>80</span> N</label><input type='range' id='slF2' min='20' max='100' step='5' value='80' style='width:100%' oninput='drawForce()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Góc giữa hai lực: <span id='lblFAng'>90</span>°</label><input type='range' id='slFAng' min='0' max='180' step='5' value='90' style='width:100%' oninput='drawForce()'></div></div><svg id='svgForce' viewBox='0 0 600 280' style='width:100%;max-height:280px;background:#f8fafc;border-radius:12px;border:1.5px solid #cbd5e1;'></svg><div id='forceReadout' style='margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;font-size:0.9rem;'></div></div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một tàu chạy trên sông với vận tốc riêng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mrow><mtext>tàu</mtext></mrow></msub><mo>=</mo><mn>5</mn><mtext> m/s</mtext></math>, nước chảy với vận tốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mrow><mtext>nước</mtext></mrow></msub><mo>=</mo><mn>3</mn><mtext> m/s</mtext></math>. Để tàu đi vuông góc thẳng sang bờ đối diện (như trong thí nghiệm), vận tốc thực tế của tàu có độ lớn là bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn><mtext> m/s</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mtext> m/s</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mtext> m/s</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mn>34</mn></mrow></msqrt><mtext> m/s</mtext></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Hai lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>,</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> có độ lớn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn><mtext> N</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>80</mn><mtext> N</mtext></math> tác động vuông góc với nhau vào cùng một vật. Độ lớn hợp lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>140</mn><mtext> N</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn><mtext> N</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mtext> N</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>70</mn><mtext> N</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khi góc giữa hai lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>,</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> (khác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>) tăng dần từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup></math>, độ lớn hợp lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mo>|</mo><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover><mo>|</mo></math> thay đổi như thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Tăng dần từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><msub><mi>F</mi><mn>1</mn></msub><mo>-</mo><msub><mi>F</mi><mn>2</mn></msub><mo>|</mo></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Giảm dần từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub></math> xuống <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><msub><mi>F</mi><mn>1</mn></msub><mo>-</mo><msub><mi>F</mi><mn>2</mn></msub><mo>|</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Luôn không đổi</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Đạt lớn nhất khi góc bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Tổng hợp vận tốc trong hàng hải và hàng không: phi công luôn tính tổng vectơ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mrow><mtext>máy bay</mtext></mrow></msub><mo>+</mo><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mrow><mtext>gió</mtext></mrow></msub></math> để chỉnh góc bay không bị lệch hướng.</p><p style="margin-bottom:6px;">• Trong cơ học và xây dựng: quy tắc hình bình hành giúp kỹ sư tính hợp lực tác dụng lên dây cáp cầu treo, cần cẩu và tàu lai dắt.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Khi tàu đi vuông góc sang bờ, tam giác vận tốc là tam giác vuông có cạnh huyền <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mrow><mtext>tàu</mtext></mrow></msub><mo>=</mo><mn>5</mn></math> và cạnh góc vuông <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mrow><mtext>nước</mtext></mrow></msub><mo>=</mo><mn>3</mn></math>. Theo Py-ta-go: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>v</mi><mrow><mtext>thực</mtext></mrow></msub><mo>=</mo><msqrt><mrow><msup><mn>5</mn><mn>2</mn></msup><mo>-</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>4</mn><mtext> m/s</mtext></math>."},{"correctIndex":2,"explainHtml":"Khi hai lực vuông góc, hình bình hành là hình chữ nhật nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>F</mi><mo>=</mo><msqrt><mrow><msup><mn>60</mn><mn>2</mn></msup><mo>+</mo><msup><mn>80</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>100</mn><mtext> N</mtext></math>."},{"correctIndex":1,"explainHtml":"Khi góc là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>0</mn><mo>°</mo></msup></math> (cùng hướng) hợp lực lớn nhất <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>F</mi><mn>1</mn></msub><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub></math>; khi góc là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>180</mn><mo>°</mo></msup></math> (ngược hướng) hợp lực nhỏ nhất <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>|</mo><msub><mi>F</mi><mn>1</mn></msub><mo>-</mo><msub><mi>F</mi><mn>2</mn></msub><mo>|</mo></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+function setLabMode(m){document.getElementById('panelBoat').style.display=m===1?'block':'none';document.getElementById('panelForce').style.display=m===2?'block':'none';document.getElementById('modeBoatBtn').className=m===1?'btn btn-primary':'btn btn-outline';document.getElementById('modeForceBtn').className=m===2?'btn btn-primary':'btn btn-outline';if(m===1)drawBoat();else drawForce();} function arrow(x1,y1,x2,y2,col,w,dash){var ang=Math.atan2(y2-y1,x2-x1);var h=10;var p1x=x2-h*Math.cos(ang-0.4),p1y=y2-h*Math.sin(ang-0.4);var p2x=x2-h*Math.cos(ang+0.4),p2y=y2-h*Math.sin(ang+0.4);return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/><polygon points="'+x2+','+y2+' '+p1x+','+p1y+' '+p2x+','+p2y+'" fill="'+col+'"/>';} function drawBoat(){var vt=parseFloat(document.getElementById('slVt').value);var vn=parseFloat(document.getElementById('slVn').value);var deg=parseFloat(document.getElementById('slAng').value);document.getElementById('lblVt').innerText=vt;document.getElementById('lblVn').innerText=vn;document.getElementById('lblAng').innerText=deg;var rad=deg*Math.PI/180;var vtx=-vt*Math.sin(rad),vty=-vt*Math.cos(rad);var vnx=vn,vny=0;var vx=vtx+vnx,vy=vty+vny;var speed=Math.hypot(vx,vy);var sc=22;var ox=280,oy=235;var tx=ox+vtx*sc,ty=oy+vty*sc;var nx=ox+vnx*sc,ny=oy+vny*sc;var rx=ox+vx*sc,ry=oy+vy*sc;var svg='<rect x="0" y="0" width="600" height="32" fill="#86efac"/><rect x="0" y="245" width="600" height="35" fill="#86efac"/><text x="14" y="21" font-size="13" font-weight="700" fill="#14532d">BỜ BẮC (ĐÍCH ĐẾN)</text><text x="14" y="267" font-size="13" font-weight="700" fill="#14532d">BỜ NAM (XUẤT PHÁT)</text><line x1="280" y1="32" x2="280" y2="245" stroke="#94a3b8" stroke-dasharray="5,5" stroke-width="1.5"/>';svg+='<line x1="'+tx+'" y1="'+ty+'" x2="'+rx+'" y2="'+ry+'" stroke="#64748b" stroke-dasharray="4,4"/><line x1="'+nx+'" y1="'+ny+'" x2="'+rx+'" y2="'+ry+'" stroke="#64748b" stroke-dasharray="4,4"/>';svg+=arrow(ox,oy,tx,ty,'#2563eb',3.5);svg+=arrow(ox,oy,nx,ny,'#0891b2',3.5);svg+=arrow(ox,oy,rx,ry,'#dc2626',4);svg+='<circle cx="'+ox+'" cy="'+oy+'" r="6" fill="#1e293b"/><text x="'+(tx-35)+'" y="'+(ty-6)+'" font-size="12" font-weight="700" fill="#1d4ed8">v_tàu</text><text x="'+(nx+6)+'" y="'+(ny-6)+'" font-size="12" font-weight="700" fill="#0e7490">v_nước</text><text x="'+(rx+8)+'" y="'+(ry-6)+'" font-size="13" font-weight="800" fill="#dc2626">v_thực</text>';document.getElementById('svgBoat').innerHTML=svg;var drift=Math.abs(vx)<0.15?'<strong style="color:#16a34a">🎯 TUYỆT VỜI! Tàu đang đi vuông góc thẳng sang bờ đối diện!</strong>':(vx>0?'⚠️ Tàu bị trôi sang phải (xuôi dòng) với thành phần ngang '+vx.toFixed(2)+' m/s. Hãy tăng góc chếch ngược dòng!':'⚠️ Tàu chếch quá mạnh sang trái (ngược dòng) với thành phần ngang '+vx.toFixed(2)+' m/s.');document.getElementById('boatReadout').innerHTML='<strong>Tốc độ thực tế:</strong> |v_thực| = <strong>'+speed.toFixed(2)+' m/s</strong> | Thành phần ngang: '+vx.toFixed(2)+' m/s<br>'+drift;} function autoStraight(){var vt=parseFloat(document.getElementById('slVt').value);var vn=parseFloat(document.getElementById('slVn').value);if(vn>=vt){alert('Tốc độ nước lớn hơn hoặc bằng tốc độ tàu nên không thể đi thẳng vuông góc sang bờ!');return;}var deg=Math.round(Math.asin(vn/vt)*180/Math.PI);document.getElementById('slAng').value=deg;drawBoat();} function drawForce(){var f1=parseFloat(document.getElementById('slF1').value);var f2=parseFloat(document.getElementById('slF2').value);var ang=parseFloat(document.getElementById('slFAng').value);document.getElementById('lblF1').innerText=f1;document.getElementById('lblF2').innerText=f2;document.getElementById('lblFAng').innerText=ang;var rad=ang*Math.PI/180;var ox=220,oy=210,sc=1.6;var x1=ox+f1*sc,y1=oy;var x2=ox+f2*Math.cos(rad)*sc,y2=oy-f2*Math.sin(rad)*sc;var rx=x1+(x2-ox),ry=y1+(y2-oy);var fres=Math.sqrt(f1*f1+f2*f2+2*f1*f2*Math.cos(rad));var svg='<line x1="'+x1+'" y1="'+y1+'" x2="'+rx+'" y2="'+ry+'" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/><line x1="'+x2+'" y1="'+y2+'" x2="'+rx+'" y2="'+ry+'" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>';svg+=arrow(ox,oy,x1,y1,'#2563eb',3.5);svg+=arrow(ox,oy,x2,y2,'#7c3aed',3.5);svg+=arrow(ox,oy,rx,ry,'#dc2626',4.2);svg+='<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="#0f172a"/><text x="'+(x1+6)+'" y="'+(y1+4)+'" font-size="13" font-weight="700" fill="#1d4ed8">F₁ = '+f1+'N</text><text x="'+(x2-10)+'" y="'+(y2-10)+'" font-size="13" font-weight="700" fill="#6d28d9">F₂ = '+f2+'N</text><text x="'+(rx+8)+'" y="'+(ry-4)+'" font-size="13" font-weight="800" fill="#dc2626">F = '+fres.toFixed(1)+'N</text>';document.getElementById('svgForce').innerHTML=svg;document.getElementById('forceReadout').innerHTML='<strong>Quy tắc hình bình hành:</strong> Độ lớn hợp lực <strong>F = '+fres.toFixed(2)+' N</strong> (Góc giữa hai lực là '+ang+'°). Thử kéo góc về 0°, 90°, 120° và 180° để quan sát sự thay đổi!';} drawBoat();
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>
