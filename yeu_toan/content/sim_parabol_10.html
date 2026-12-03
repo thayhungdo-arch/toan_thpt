@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mô phỏng Quỹ đạo Parabol – Phun nước nghệ thuật</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+      --text: #0f172a; --muted: #64748b; --primary: #2563eb; --success: #16a34a; --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 14px; line-height: 1.5; }
+    .wrap { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    h1 { font-size: 1.1rem; margin: 0 0 6px; color: var(--primary); }
+    p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .formula-box { margin-top: 10px; padding: 10px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; text-align: center; font-size: 1rem; overflow-x: auto; }
+    canvas { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); background: #0f172a; }
+    .controls { display: grid; gap: 10px; margin-top: 12px; }
+    .ctrl-row { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; }
+    .ctrl-head { display: flex; justify-content: space-between; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); height: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; text-align: center; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); }
+    .stat-val { font-size: 0.98rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .challenge { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; font-size: 0.88rem; }
+    .badge-hit { display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🔬 Mô phỏng Quỹ đạo Parabol – Phun nước nghệ thuật</h1>
+      <p>Toán 10 – Chương VI: Hàm số bậc hai &amp; Ứng dụng thực tiễn. Kéo các thanh trượt để quan sát quỹ đạo tia nước tuân theo phương trình parabol:</p>
+      <div class="formula-box">
+        <math display="block">
+          <mi>y</mi><mo>=</mo>
+          <mi>x</mi><mi>tan</mi><mi>α</mi><mo>−</mo>
+          <mfrac>
+            <mrow><mi>g</mi><msup><mi>x</mi><mn>2</mn></msup></mrow>
+            <mrow><mn>2</mn><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>cos</mi><mn>2</mn></msup><mi>α</mi></mrow>
+          </mfrac>
+        </math>
+      </div>
+    </div>
+
+    <div class="card">
+      <canvas id="c" width="600" height="320"></canvas>
+      <div class="controls">
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span>Vận tốc phun ban đầu <math><msub><mi>v</mi><mn>0</mn></msub></math></span>
+            <span id="v0-out">14.0 m/s</span>
+          </div>
+          <input id="v0" type="range" min="8" max="20" step="0.5" value="14" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <span>Góc phun <math><mi>α</mi></math></span>
+            <span id="ang-out">45°</span>
+          </div>
+          <input id="ang" type="range" min="15" max="75" step="1" value="45" />
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Đỉnh parabol <math><msub><mi>H</mi><mtext>max</mtext></msub></math></div>
+          <div class="stat-val" id="hmax">5.0 m</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Tầm bay xa <math><mi>L</mi></math></div>
+          <div class="stat-val" id="range" style="color:var(--success)">20.0 m</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Hệ số <math><mi>a</mi></math></div>
+          <div class="stat-val" id="coef-a" style="color:var(--accent)">-0.050</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card challenge">
+      <strong>🎯 Nhiệm vụ khám phá:</strong> Điều chỉnh <math><msub><mi>v</mi><mn>0</mn></msub></math> và <math><mi>α</mi></math> sao cho tia nước rơi đúng vào bồn hoa đặt cách vòi phun <strong><math><mn>25</mn><mspace width="0.2em"/><mtext>m</mtext></math></strong> (sai số dưới <math><mn>0.6</mn><mspace width="0.2em"/><mtext>m</mtext></math>)!
+      <div id="hit-status"></div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const v0El = document.getElementById('v0');
+    const angEl = document.getElementById('ang');
+    const g = 9.8;
+    const TARGET = 25;
+    let phase = 0;
+
+    function draw() {
+      const v0 = parseFloat(v0El.value);
+      const deg = parseFloat(angEl.value);
+      const rad = deg * Math.PI / 180;
+      const hMax = (v0 * v0 * Math.sin(rad) ** 2) / (2 * g);
+      const range = (v0 * v0 * Math.sin(2 * rad)) / g;
+      const coefA = -g / (2 * v0 * v0 * Math.cos(rad) ** 2);
+
+      document.getElementById('v0-out').textContent = v0.toFixed(1) + ' m/s';
+      document.getElementById('ang-out').textContent = deg + '°';
+      document.getElementById('hmax').textContent = hMax.toFixed(1) + ' m';
+      document.getElementById('range').textContent = range.toFixed(1) + ' m';
+      document.getElementById('coef-a').textContent = coefA.toFixed(3);
+
+      const hit = Math.abs(range - TARGET) <= 0.6;
+      const st = document.getElementById('hit-status');
+      if (hit) {
+        st.innerHTML = '<span class="badge-hit" style="background:#dcfce7;color:#15803d;">🎉 Chính xác! Tia nước đã rơi trúng bồn hoa 25m!</span>';
+      } else {
+        st.innerHTML = '<span class="badge-hit" style="background:#fef3c7;color:#b45309;">Đang cách mục tiêu ' + Math.abs(range - TARGET).toFixed(1) + ' m – thử chỉnh tiếp nhé!</span>';
+      }
+
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+
+      const padL = 38, padB = 34, padT = 20, padR = 20;
+      const sx = (W - padL - padR) / 45;
+      const sy = (H - padB - padT) / 22;
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= 45; x += 5) {
+        const px = padL + x * sx;
+        ctx.beginPath(); ctx.moveTo(px, padT); ctx.lineTo(px, H - padB); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif';
+        ctx.fillText(x + 'm', px - 8, H - 12);
+      }
+      for (let y = 0; y <= 20; y += 5) {
+        const py = H - padB - y * sy;
+        ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(W - padR, py); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.fillText(y + 'm', 6, py + 4);
+      }
+
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+      // Target flowerbed
+      const tx = padL + TARGET * sx;
+      ctx.fillStyle = hit ? '#22c55e' : '#f59e0b';
+      ctx.fillRect(tx - 12, H - padB - 6, 24, 6);
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('🎯 25m', tx - 18, H - padB - 12);
+
+      // Parabolic curve
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const x = (range * i) / 100;
+        const y = x * Math.tan(rad) + coefA * x * x;
+        const px = padL + x * sx;
+        const py = H - padB - Math.max(0, y) * sy;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Animated water droplets along curve
+      ctx.fillStyle = '#e0f2fe';
+      for (let k = 0; k < 8; k++) {
+        const frac = ((phase + k / 8) % 1);
+        const x = range * frac;
+        const y = x * Math.tan(rad) + coefA * x * x;
+        ctx.beginPath();
+        ctx.arc(padL + x * sx, H - padB - Math.max(0, y) * sy, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Vertex marker
+      const vx = padL + (range / 2) * sx;
+      const vy = H - padB - hMax * sy;
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(vx, vy, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function loop() {
+      phase = (phase + 0.008) % 1;
+      draw();
+      requestAnimationFrame(loop);
+    }
+    v0El.addEventListener('input', draw);
+    angEl.addEventListener('input', draw);
+    loop();
+  </script>
+</body>
+</html>
