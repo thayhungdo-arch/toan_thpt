@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CHỦ ĐỀ 8: TỔNG VÀ HIỆU CỦA HAI VECTƠ</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      padding: 12px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .no-js-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+    }
+    html.no-js .no-js-banner { display: block; }
+    html.no-js .page-content { display: block !important; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 800; margin-top: 8px; }
+    .hero-subtitle { font-size: 0.93rem; opacity: 0.92; margin-top: 4px; }
+
+    /* Topic Tabs Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #ffffff;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--gray-100); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .teacher-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #c4b5fd;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .teacher-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Student bar */
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.88rem;
+    }
+    .student-strip input {
+      padding: 7px 10px;
+      min-height: 38px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .student-strip input:focus { border-color: var(--primary); }
+
+    /* Pages */
+    .page-content {
+      padding: 20px 24px 28px;
+      display: none;
+    }
+    .page-content.active { display: block; }
+
+    .topic-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      background: var(--primary-light);
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0 12px;
+    }
+
+    /* Method card */
+    .method-card {
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .method-card p { margin-bottom: 6px; }
+
+    /* Example card */
+    .example-card {
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .example-header {
+      background: var(--primary-light);
+      padding: 9px 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .example-body { padding: 14px 16px; overflow-x: auto; }
+    details.example-details {
+      margin-top: 10px;
+      background: var(--success-light);
+      border-left: 3.5px solid var(--success);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #14532d;
+    }
+    details.example-details summary {
+      font-weight: 700;
+      color: var(--success);
+      cursor: pointer;
+      list-style: none;
+      min-height: 30px;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details[open] summary { margin-bottom: 6px; }
+
+    /* Practice toolbar */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Buttons */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; min-height: 38px; font-size: 0.84rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+    .btn-outline:hover { background: var(--gray-100); }
+
+    /* Exercise cards */
+    .q-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .q-card.correct { border-left: 5px solid var(--success); }
+    .q-card.incorrect { border-left: 5px solid var(--danger); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    .q-text { margin-bottom: 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+    .opt-label.selected { background: var(--primary-light); border-color: var(--primary); }
+    .opt-label.is-correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-label.is-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .short-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 7px;
+      font-size: 1rem;
+      width: 210px;
+      max-width: 100%;
+    }
+    .short-input.is-correct { border-color: var(--success); background: var(--success-light); }
+    .short-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Multi-short grid (mobile 2-col friendly for Statistics) */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .multi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .multi-field label { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); }
+    .multi-input { width: 100%; min-height: 40px; padding: 7px 10px; font-size: 0.96rem; }
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .freq-table th, .freq-table td {
+      border: 1px solid var(--gray-300);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .freq-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+
+    .q-check-row { margin-bottom: 8px; }
+
+    /* Feedback toast: Green background when right (khích lệ), Red background when wrong (động viên) */
+    .praise-toast {
+      display: none;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    .praise-toast.show-ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .praise-toast.show-err {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Native <details> drawers for 2 shortcuts: Gợi ý & Lời giải chi tiết */
+    .q-drawers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    details.q-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.q-drawer summary::-webkit-details-marker { display: none; }
+    details.q-drawer-hint summary { background: var(--warning-light); border: 1px solid #fcd34d; color: var(--warning); }
+    details.q-drawer-sol summary { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+    details.q-drawer .drawer-body {
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    details.q-drawer-hint .drawer-body { background: var(--warning-light); border-left: 3.5px solid #f59e0b; color: #78350f; }
+    details.q-drawer-sol .drawer-body { background: var(--success-light); border-left: 3.5px solid var(--success); color: #14532d; }
+
+    /* Completion Slogan Banner when all exercises on a page are completed */
+    .slogan-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: popIn 0.35s ease;
+    }
+    .slogan-banner.show { display: block; }
+    .slogan-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .slogan-text { font-size: 1.18rem; font-weight: 900; color: #92400e; }
+    .slogan-sub { font-size: 0.94rem; color: var(--gray-700); margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box.modal-wide { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--gray-600); padding: 2px 8px; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; min-height: 18px; font-weight: 600; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 12px; }
+    .data-table th, .data-table td { border: 1px solid var(--gray-200); padding: 8px; text-align: left; }
+    .data-table th { background: var(--gray-100); font-weight: 700; }
+    .file-btn-wrap { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+    .file-btn-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+    math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; font-size: 1.05em; }
+    math[display="block"] { display: block; overflow-x: auto; padding: 6px 0; text-align: center; }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: 0.82rem;
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      .hero-header, .page-content { padding: 14px; }
+      .nav-bar { padding: 8px 10px; }
+      .teacher-btn { width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phần 1: Lí thuyết trọng tâm */
+    .theory-goal-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .theory-goal-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 0.98rem; }
+    .theory-card {
+      background: #ffffff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .theory-card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .theory-note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .theory-table th, .theory-table td {
+      border: 1px solid var(--gray-300);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .theory-table th { background: #eff6ff; color: var(--primary-dark); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="no-js-banner">
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem tệp hiện đang tắt JavaScript, em vẫn xem được đầy đủ Cách giải, Ví dụ, Bài tập và Gợi ý / Lời giải chi tiết. Hãy mở bằng <strong>Chrome / Safari</strong> để dùng tính năng <em>Kiểm tra nhận lời động viên</em> và <em>Sinh bài tập tương tự</em>!
+  </div>
+
+  <header class="hero-header">
+    <div class="hero-top">
+      <span>Chương trình GDPT 2018 • Kết nối tri thức với cuộc sống</span>
+      <span class="hero-tag">Toán 10 • Tập 1</span>
+    </div>
+    <div class="hero-title">CHỦ ĐỀ 8: TỔNG VÀ HIỆU CỦA HAI VECTƠ</div>
+    <div class="hero-subtitle">Phiếu tự học tương tác chuẩn CV 5512 — Lí thuyết trọng tâm & 3 dạng bài cốt lõi</div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-tabs"><button class="tab-btn active" id="tab-theory" onclick="switchTopic('theory')">📖 Phần 1: Lí thuyết</button>
+<button class="tab-btn " id="tab-t-0" onclick="switchTopic(0)">📘 Dạng 1: Thu gọn vectơ</button>
+<button class="tab-btn " id="tab-t-1" onclick="switchTopic(1)">📘 Dạng 2: Trung điểm & Trọng tâm</button>
+<button class="tab-btn " id="tab-t-2" onclick="switchTopic(2)">📘 Dạng 3: Độ dài & Hợp lực</button></div>
+    <button class="teacher-btn" onclick="openPasswordModal()">🔒 Giáo viên: Xem kết quả</button>
+  </nav>
+
+  <div class="student-strip">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%; align-items:center;">
+      <input type="text" id="stu-name" placeholder="Họ và tên học sinh..." style="flex:1; min-width:160px;">
+      <input type="text" id="stu-class" placeholder="Lớp (VD: 11A1)" style="width:125px;">
+      <button class="btn btn-outline btn-sm" onclick="downloadMyProgress()">📥 Tải bài làm</button>
+    </div>
+  </div>
+
+  <!-- CÁC TRANG DẠNG BÀI (MỖI TRANG = 1 DẠNG BÀI) -->
+  
+      <main id="page-theory" class="page-content active">
+        <div class="topic-banner">PHẦN 1. LÍ THUYẾT TRỌNG TÂM: TỔNG VÀ HIỆU CỦA HAI VECTƠ</div>
+        <div class="theory-goal-box"><div class="theory-goal-title">🎯 Mục tiêu tự học &amp; Yêu cầu cần đạt (Chuẩn CV 5512)</div><p style="margin:4px 0;">• Nắm vững định nghĩa tổng, hiệu hai vectơ và vectơ đối của một vectơ.</p><p style="margin:4px 0;">• Vận dụng thành thạo quy tắc ba điểm, quy tắc hình bình hành và quy tắc hiệu để thu gọn biểu thức vectơ.</p><p style="margin:4px 0;">• Sử dụng chính xác hệ thức vectơ của trung điểm đoạn thẳng và trọng tâm tam giác.</p><p style="margin:4px 0;">• Tính được độ dài vectơ tổng, hiệu và giải bài toán tổng hợp lực, tổng hợp vận tốc trong thực tế.</p></div>
+        <div class="theory-card"><div class="theory-card-title">1. Tổng của hai vectơ & Quy tắc cộng</div><p>**Định nghĩa:** Với hai vectơ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>,</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover></math>, lấy điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> tùy ý, vẽ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover></math>. Khi đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover></math>.</p><p>**Quy tắc ba điểm:** Với ba điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math> bất kì: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>.</p><p>**Quy tắc hình bình hành:** Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>.</p><p>**Tính chất:** Giao hoán (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover></math>), kết hợp (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow><mo>+</mo><mover><mrow><mi>c</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mrow><mo>(</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>c</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow></math>), cộng với vectơ-không (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover></math>).</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Mẹo nhớ Quy tắc ba điểm: Điểm cuối vectơ trước trùng điểm đầu vectơ sau thì "nối liền" thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>.</div></div>
+<div class="theory-card"><div class="theory-card-title">2. Vectơ đối & Hiệu của hai vectơ</div><p>**Vectơ đối:** Vectơ có cùng độ dài và ngược hướng với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover></math> gọi là vectơ đối của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover></math>, kí hiệu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover></math>. Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mrow><mo>(</mo><mo>-</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>**Hiệu hai vectơ:** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mrow><mo>(</mo><mo>-</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow></math>.</p><p>**Quy tắc hiệu:** Với ba điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>B</mi></math> bất kì: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Mẹo nhớ Quy tắc hiệu: Hai vectơ chung điểm đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math> trừ nhau thì kết quả đi từ ngọn vectơ sau đến ngọn vectơ trước: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math>.</div></div>
+<div class="theory-card"><div class="theory-card-title">3. Bảng tổng hợp các hệ thức vàng cần nhớ</div><p>Dưới đây là 4 quy tắc và tính chất xuất hiện thường xuyên nhất trong các bài kiểm tra Toán 10:</p><div style="overflow-x:auto;"><table class="theory-table"><thead><tr><th>Tên quy tắc / Tính chất</th><th>Công thức vectơ</th><th>Điều kiện áp dụng</th></tr></thead><tbody><tr><td>Quy tắc ba điểm</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math></td><td>Mọi điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math></td></tr><tr><td>Quy tắc hình bình hành</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành</td></tr><tr><td>Quy tắc hiệu</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math></td><td>Mọi điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>B</mi></math></td></tr><tr><td>Tính chất trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math> của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math></td></tr><tr><td>Tính chất trọng tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>triangle</mo><mi>A</mi><mi>B</mi><mi>C</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> là trọng tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>triangle</mo><mi>A</mi><mi>B</mi><mi>C</mi></math></td></tr></tbody></table></div></div>
+        <div style="text-align:right; margin-top:18px;">
+          <button class="btn btn-primary" onclick="switchTopic(0)">Đã nắm vững lí thuyết → Sang Dạng 1: Thu gọn vectơ →</button>
+        </div>
+      </main>
+    
+
+      <main id="page-t-0" class="page-content ">
+        <div class="topic-banner">DẠNG 1. THU GỌN TỔNG, HIỆU CÁC VECTƠ</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>**Bước 1:** Chuyển các phép trừ thành phép cộng bằng cách đổi chiều vectơ (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mover><mrow><mi>X</mi><mi>Y</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>+</mo><mover><mrow><mi>Y</mi><mi>X</mi></mrow><mo>→</mo></mover></math>) hoặc ghép cặp hai vectơ chung gốc để dùng quy tắc hiệu (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math>).</p><p>**Bước 2:** Sử dụng tính chất giao hoán, kết hợp để xếp các vectơ nối đuôi nhau và áp dụng quy tắc ba điểm (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>).</p><p>**Bước 3:** Nếu bài toán cho hình bình hành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>, dùng thêm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math> và các cặp vectơ bằng nhau như <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>D</mi><mi>C</mi></mrow><mo>→</mo></mover></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1: Thu gọn tổng nhiều vectơ nối đuôi</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho 4 điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi></math> bất kì. Thu gọn biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>u</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>D</mi><mi>A</mi></mrow><mo>→</mo></mover></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Áp dụng tính chất giao hoán và kết hợp của phép cộng vectơ:</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>u</mi></mrow><mo>→</mo></mover><mo>=</mo><mrow><mo>(</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>D</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow></math></p><p>Áp dụng quy tắc ba điểm cho từng ngoặc: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>u</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>Vậy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>u</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2: Thu gọn biểu thức chứa cả tổng và hiệu</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho 4 điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi></math> bất kì. Rút gọn biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Đổi phép trừ thành phép cộng vectơ đối: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover></math>.</p><p>Khi đó: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p><p>Vậy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-0">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-0" style="display:none;" onclick="restoreOriginal(0)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-0">
+    <div class="q-card" id="card-cd8_t1_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Với ba điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>P</mi></math> bất kì, vectơ tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>M</mi><mi>N</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>N</mi><mi>P</mi></mrow><mo>→</mo></mover></math> bằng vectơ nào sau đây?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t1_q1-0">
+        <input type="radio" name="ans-cd8_t1_q1" value="0" onchange="setMC(0, 'cd8_t1_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>M</mi><mi>P</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q1-1">
+        <input type="radio" name="ans-cd8_t1_q1" value="1" onchange="setMC(0, 'cd8_t1_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>P</mi><mi>M</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q1-2">
+        <input type="radio" name="ans-cd8_t1_q1" value="2" onchange="setMC(0, 'cd8_t1_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>N</mi><mi>M</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q1-3">
+        <input type="radio" name="ans-cd8_t1_q1" value="3" onchange="setMC(0, 'cd8_t1_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t1_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Áp dụng trực tiếp quy tắc ba điểm: điểm cuối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi></math> trùng điểm đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Theo quy tắc ba điểm: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>M</mi><mi>N</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>N</mi><mi>P</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>M</mi><mi>P</mi></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **A**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t1_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Với ba điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>B</mi></math> bất kì, hiệu hai vectơ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover></math> bằng vectơ nào?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t1_q2-0">
+        <input type="radio" name="ans-cd8_t1_q2" value="0" onchange="setMC(0, 'cd8_t1_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q2-1">
+        <input type="radio" name="ans-cd8_t1_q2" value="1" onchange="setMC(0, 'cd8_t1_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q2-2">
+        <input type="radio" name="ans-cd8_t1_q2" value="2" onchange="setMC(0, 'cd8_t1_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q2-3">
+        <input type="radio" name="ans-cd8_t1_q2" value="3" onchange="setMC(0, 'cd8_t1_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>O</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t1_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Chú ý thứ tự của quy tắc hiệu: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>X</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>Y</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>Y</mi><mi>X</mi></mrow><mo>→</mo></mover></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>O</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>O</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **B**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t1_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hình bình hành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>. Tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover></math> bằng vectơ nào sau đây?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t1_q3-0">
+        <input type="radio" name="ans-cd8_t1_q3" value="0" onchange="setMC(0, 'cd8_t1_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q3-1">
+        <input type="radio" name="ans-cd8_t1_q3" value="1" onchange="setMC(0, 'cd8_t1_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>C</mi><mi>A</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q3-2">
+        <input type="radio" name="ans-cd8_t1_q3" value="2" onchange="setMC(0, 'cd8_t1_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q3-3">
+        <input type="radio" name="ans-cd8_t1_q3" value="3" onchange="setMC(0, 'cd8_t1_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>D</mi><mi>B</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t1_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Hai vectơ chung điểm gốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math> và nằm trên hai cạnh kề của hình bình hành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Áp dụng quy tắc hình bình hành tại đỉnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math> của hình bình hành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>, ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t1_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho 5 điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi><mo>,</mo><mi>E</mi></math> bất kì. Rút gọn biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>S</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>E</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t1_q4-0">
+        <input type="radio" name="ans-cd8_t1_q4" value="0" onchange="setMC(0, 'cd8_t1_q4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>E</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q4-1">
+        <input type="radio" name="ans-cd8_t1_q4" value="1" onchange="setMC(0, 'cd8_t1_q4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>E</mi><mi>A</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q4-2">
+        <input type="radio" name="ans-cd8_t1_q4" value="2" onchange="setMC(0, 'cd8_t1_q4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>E</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t1_q4-3">
+        <input type="radio" name="ans-cd8_t1_q4" value="3" onchange="setMC(0, 'cd8_t1_q4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t1_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>, rồi rút gọn với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Nhóm các vectơ nối đuôi: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p><p>Do đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>S</mi></mrow><mo>→</mo></mover><mo>=</mo><mrow><mo>(</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow><mo>-</mo><mover><mrow><mi>E</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>E</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>E</mi></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-0">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-0"></div>
+          <div class="slogan-sub" id="slogan-sub-0"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(1)">Sang Dạng 2: Trung điểm & Trọng tâm →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-1" class="page-content ">
+        <div class="topic-banner">DẠNG 2. ĐẲNG THỨC VECTƠ — TRUNG ĐIỂM VÀ TRỌNG TÂM</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>**Tính chất trung điểm:** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math> là trung điểm đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⇔</mo><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>**Tính chất trọng tâm:** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> là trọng tâm tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mo>⇔</mo><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>**Kĩ thuật chèn điểm:** Muốn xuất hiện điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> trong biểu thức, ta tách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>M</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>M</mi><mi>B</mi></mrow><mo>→</mo></mover></math> (chèn cộng) hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>M</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>M</mi><mi>A</mi></mrow><mo>→</mo></mover></math> (chèn trừ).</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1: Chứng minh đẳng thức với 4 điểm bất kì</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho 4 điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi></math> bất kì. Chứng minh rằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Biến đổi vế trái bằng cách chèn điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi></math> vào <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math> và điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math> vào <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover></math>:</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>V</mi><mi>T</mi><mo>=</mo><mrow><mo>(</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>D</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow><mo>+</mo><mrow><mo>(</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow></math></p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mrow><mo>(</mo><mover><mrow><mi>D</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>)</mo></mrow><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover><mo>=</mo><mi>V</mi><mi>P</mi></math> (đpcm).</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2: Ứng dụng tính chất hình bình hành tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math></div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho hình bình hành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math>. Chứng minh rằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình bình hành tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math> là trung điểm của cả hai đường chéo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>D</mi></math>.</p><p>Theo tính chất trung điểm: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>Cộng vế theo vế hai đẳng thức trên, ta được: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>O</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-1">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-1" style="display:none;" onclick="restoreOriginal(1)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-1">
+    <div class="q-card" id="card-cd8_t2_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho đoạn thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> có trung điểm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math>. Khẳng định nào sau đây là **đúng**?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t2_q1-0">
+        <input type="radio" name="ans-cd8_t2_q1" value="0" onchange="setMC(1, 'cd8_t2_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q1-1">
+        <input type="radio" name="ans-cd8_t2_q1" value="1" onchange="setMC(1, 'cd8_t2_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q1-2">
+        <input type="radio" name="ans-cd8_t2_q1" value="2" onchange="setMC(1, 'cd8_t2_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>I</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>I</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q1-3">
+        <input type="radio" name="ans-cd8_t2_q1" value="3" onchange="setMC(1, 'cd8_t2_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t2_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Hai vectơ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover></math> cùng độ dài và ngược hướng nhau.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover></math> là hai vectơ đối nhau, suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>I</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>I</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **A**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t2_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> có trọng tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math>. Đẳng thức nào sau đây là **đúng**?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t2_q2-0">
+        <input type="radio" name="ans-cd8_t2_q2" value="0" onchange="setMC(1, 'cd8_t2_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q2-1">
+        <input type="radio" name="ans-cd8_t2_q2" value="1" onchange="setMC(1, 'cd8_t2_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q2-2">
+        <input type="radio" name="ans-cd8_t2_q2" value="2" onchange="setMC(1, 'cd8_t2_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>G</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>G</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>C</mi><mi>G</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q2-3">
+        <input type="radio" name="ans-cd8_t2_q2" value="3" onchange="setMC(1, 'cd8_t2_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t2_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Nhớ lại tính chất trọng tâm của tam giác.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Theo tính chất trọng tâm tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math>, ta luôn có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **B**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t2_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho 4 điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>,</mo><mi>D</mi></math> bất kì. Biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t2_q3-0">
+        <input type="radio" name="ans-cd8_t2_q3" value="0" onchange="setMC(1, 'cd8_t2_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q3-1">
+        <input type="radio" name="ans-cd8_t2_q3" value="1" onchange="setMC(1, 'cd8_t2_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q3-2">
+        <input type="radio" name="ans-cd8_t2_q3" value="2" onchange="setMC(1, 'cd8_t2_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q3-3">
+        <input type="radio" name="ans-cd8_t2_q3" value="3" onchange="setMC(1, 'cd8_t2_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t2_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Áp dụng quy tắc hiệu cho từng cặp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>D</mi><mi>B</mi></mrow><mo>→</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>C</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p><p>Suy ra tổng bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>D</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>B</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>.</p><p>Chọn đáp án **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t2_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> có trọng tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math>. Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>C</mi><mi>G</mi></mrow><mo>→</mo></mover></math> thì tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> như thế nào?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t2_q4-0">
+        <input type="radio" name="ans-cd8_t2_q4" value="0" onchange="setMC(1, 'cd8_t2_q4', 0)">
+        <span><strong>A.</strong> Tam giác bất kì (luôn đúng)</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q4-1">
+        <input type="radio" name="ans-cd8_t2_q4" value="1" onchange="setMC(1, 'cd8_t2_q4', 1)">
+        <span><strong>B.</strong> Tam giác vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q4-2">
+        <input type="radio" name="ans-cd8_t2_q4" value="2" onchange="setMC(1, 'cd8_t2_q4', 2)">
+        <span><strong>C.</strong> Tam giác đều</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t2_q4-3">
+        <input type="radio" name="ans-cd8_t2_q4" value="3" onchange="setMC(1, 'cd8_t2_q4', 3)">
+        <span><strong>D.</strong> Không tồn tại tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t2_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>, hãy chuyển vế <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover></math> sang vế phải.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Với mọi tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> có trọng tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math>, ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover><mo>⇔</mo><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>-</mo><mover><mrow><mi>G</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>C</mi><mi>G</mi></mrow><mo>→</mo></mover></math>.</p><p>Vậy đẳng thức đúng với mọi tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math>. Chọn đáp án **A**.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-1">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-1"></div>
+          <div class="slogan-sub" id="slogan-sub-1"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(2)">Sang Dạng 3: Độ dài & Hợp lực →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-2" class="page-content ">
+        <div class="topic-banner">DẠNG 3. TÍNH ĐỘ DÀI VECTƠ TỔNG, HIỆU & BÀI TOÁN HỢP LỰC</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>**Lưu ý quan trọng:** Tuyệt đối KHÔNG viết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><mo>|</mo><mover><mrow><mi>a</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>+</mo><mo>|</mo><mover><mrow><mi>b</mi></mrow><mo>→</mo></mover><mo>|</mo></math> (chỉ đúng khi hai vectơ cùng hướng).</p><p>**Bước 1:** Thu gọn biểu thức bên trong dấu giá trị tuyệt đối về **một vectơ duy nhất** (dùng quy tắc ba điểm, hình bình hành hoặc quy tắc hiệu).</p><p>**Bước 2:** Tính độ dài đoạn thẳng tương ứng bằng định lí Py-ta-go (góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math>) hoặc công thức hợp lực theo góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>F</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>F</mi><mn>2</mn></msub><mn>2</mn></msup><mo>+</mo><mn>2</mn><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mi>cos</mi><mi>α</mi></mrow></msqrt></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1: Tính độ dài trong tam giác vuông</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>3</mn><mo>,</mo><mi>A</mi><mi>C</mi><mo>=</mo><mn>4</mn></math>. Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>|</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>|</mo></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Theo quy tắc hiệu: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>⇒</mo><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><mi>C</mi><mi>B</mi><mo>=</mo><msqrt><mrow><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>C</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5</mn></math>.</p><p>Dựng hình chữ nhật <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>D</mi><mi>C</mi></math>. Theo quy tắc hình bình hành: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p><p>Vì hai đường chéo hình chữ nhật bằng nhau nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><mi>A</mi><mi>D</mi><mo>=</mo><mi>B</mi><mi>C</mi><mo>=</mo><mn>5</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2: Tính độ lớn hợp lực hai lực vuông góc</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Hai lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>,</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> tác động vào cùng một vật theo hai phương vuông góc, có độ lớn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mn>6</mn><mtext> N</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mn>8</mn><mtext> N</mtext></math>. Tính độ lớn hợp lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Do <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover></math> vuông góc với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> nên hình bình hành lực là hình chữ nhật.</p><p>Độ lớn hợp lực là đường chéo hình chữ nhật: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>F</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>F</mi><mn>2</mn></msub><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>100</mn></mrow></msqrt><mo>=</mo><mn>10</mn><mtext> N</mtext></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-2">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-2" style="display:none;" onclick="restoreOriginal(2)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-2">
+    <div class="q-card" id="card-cd8_t3_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho hình vuông <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>5</mn></math>. Tính độ dài vectơ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t3_q1-0">
+        <input type="radio" name="ans-cd8_t3_q1" value="0" onchange="setMC(2, 'cd8_t3_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn><msqrt><mrow><mn>2</mn></mrow></msqrt></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q1-1">
+        <input type="radio" name="ans-cd8_t3_q1" value="1" onchange="setMC(2, 'cd8_t3_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q1-2">
+        <input type="radio" name="ans-cd8_t3_q1" value="2" onchange="setMC(2, 'cd8_t3_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q1-3">
+        <input type="radio" name="ans-cd8_t3_q1" value="3" onchange="setMC(2, 'cd8_t3_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t3_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Dùng quy tắc hình bình hành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>, rồi tính đường chéo hình vuông.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>, nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><mi>A</mi><mi>C</mi><mo>=</mo><mn>5</mn><msqrt><mrow><mn>2</mn></mrow></msqrt></math>.</p><p>Chọn đáp án **A**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t3_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>6</mn><mo>,</mo><mi>A</mi><mi>C</mi><mo>=</mo><mn>8</mn></math>. Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>|</mo></math>.</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t3_q2-0">
+        <input type="radio" name="ans-cd8_t3_q2" value="0" onchange="setMC(2, 'cd8_t3_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q2-1">
+        <input type="radio" name="ans-cd8_t3_q2" value="1" onchange="setMC(2, 'cd8_t3_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q2-2">
+        <input type="radio" name="ans-cd8_t3_q2" value="2" onchange="setMC(2, 'cd8_t3_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>14</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q2-3">
+        <input type="radio" name="ans-cd8_t3_q2" value="3" onchange="setMC(2, 'cd8_t3_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t3_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Dùng quy tắc hiệu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover></math> rồi áp dụng Py-ta-go.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>C</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>⇒</mo><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>-</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><mi>B</mi><mi>C</mi><mo>=</mo><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>10</mn></math>.</p><p>Chọn đáp án **B**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t3_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho tam giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math> cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>4</mn></math>. Tính độ dài vectơ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover></math>.</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t3_q3-0">
+        <input type="radio" name="ans-cd8_t3_q3" value="0" onchange="setMC(2, 'cd8_t3_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q3-1">
+        <input type="radio" name="ans-cd8_t3_q3" value="1" onchange="setMC(2, 'cd8_t3_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q3-2">
+        <input type="radio" name="ans-cd8_t3_q3" value="2" onchange="setMC(2, 'cd8_t3_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q3-3">
+        <input type="radio" name="ans-cd8_t3_q3" value="3" onchange="setMC(2, 'cd8_t3_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t3_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Dựng hình thoi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>D</mi><mi>C</mi></math> có góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>. Đường chéo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi></math> gấp đôi đường cao của tam giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Dựng hình thoi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>D</mi><mi>C</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>A</mi><mi>C</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>A</mi><mi>D</mi></mrow><mo>→</mo></mover></math>.</p><p>Đường cao tam giác đều cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mfrac><mrow><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math>. Do đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>=</mo><mn>2</mn><mi>h</mi><mo>=</mo><mn>4</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math>.</p><p>Chọn đáp án **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_t3_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Hai lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>,</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> cùng tác động vào một chất điểm, có độ lớn bằng nhau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mn>50</mn><mtext> N</mtext></math> và tạo với nhau góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math>. Độ lớn hợp lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mo>→</mo></mover></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_t3_q4-0">
+        <input type="radio" name="ans-cd8_t3_q4" value="0" onchange="setMC(2, 'cd8_t3_q4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mtext> N</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q4-1">
+        <input type="radio" name="ans-cd8_t3_q4" value="1" onchange="setMC(2, 'cd8_t3_q4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mtext> N</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q4-2">
+        <input type="radio" name="ans-cd8_t3_q4" value="2" onchange="setMC(2, 'cd8_t3_q4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mtext> N</mtext></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_t3_q4-3">
+        <input type="radio" name="ans-cd8_t3_q4" value="3" onchange="setMC(2, 'cd8_t3_q4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn><mtext> N</mtext></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_t3_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Hình thoi cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn></math> có một góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math> được ghép từ hai tam giác đều cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Dựng hình thoi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>A</mi><mi>C</mi><mi>B</mi></math> với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>A</mi><mo>=</mo><mi>O</mi><mi>B</mi><mo>=</mo><mn>50</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>widehat</mo><mrow><mi>A</mi><mi>O</mi><mi>B</mi></mrow><mo>=</mo><msup><mn>120</mn><mo>°</mo></msup></math>. Khi đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>triangle</mo><mi>O</mi><mi>A</mi><mi>C</mi></math> là tam giác đều cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn></math>.</p><p>Suy ra độ lớn hợp lực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mi>O</mi><mi>C</mi><mo>=</mo><mn>50</mn><mtext> N</mtext></math>. Chọn đáp án **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-2">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-2"></div>
+          <div class="slogan-sub" id="slogan-sub-2"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Luyện thêm bộ bài tương tự</button>
+            
+          </div>
+        </div>
+      </main>
+    
+
+  <footer>
+    Phiếu Bài Tập Theo Từng Dạng Bài • Thiết kế bởi Skill tu_hoc (Lí thuyết & Dạng bài) (GDPT 2018 – Công văn 5512 – Kết Nối Tri Thức)
+  </footer>
+</div>
+
+<!-- MODAL MẬT KHẨU GIÁO VIÊN (008397) -->
+<div id="modal-pass" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔒 Xác thực Giáo viên</div>
+      <button class="close-btn" onclick="closeModal('modal-pass')">&times;</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:10px;">Nhập mật khẩu giáo viên để xem kết quả luyện tập của học sinh.</p>
+    <input type="password" id="teacher-pass-input" inputmode="numeric" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; min-height:44px; border:1.5px solid var(--gray-300); border-radius:7px; font-size:1rem;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+    <div id="pass-error" class="error-msg"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-pass')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="verifyTeacherPassword()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CỔNG GIÁO VIÊN -->
+<div id="modal-teacher" class="modal-backdrop">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">👩‍🏫 Bảng kết quả luyện tập theo Dạng bài</div>
+      <button class="close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-success btn-sm" onclick="exportCSV()">📊 Xuất bảng điểm Excel (.csv)</button>
+      <div class="btn btn-outline btn-sm file-btn-wrap">
+        <span>📂 Nhập / Gộp bài làm HS (.json)</span>
+        <input type="file" accept=".json" multiple onchange="importSubmissions(event)">
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑️ Xóa tất cả</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Dạng bài</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
+        <tbody id="teacher-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+
+/* === DATA START === */
+const TOPICS_DATA = {"id":"toan10_cd8_tong_hieu_vecto","grade":"Toán 10 • Tập 1","curriculum":"Chương trình GDPT 2018 • Kết nối tri thức với cuộc sống","title":"CHỦ ĐỀ 8: TỔNG VÀ HIỆU CỦA HAI VECTƠ","subtitle":"Phiếu tự học tương tác chuẩn CV 5512 — Lí thuyết trọng tâm & 3 dạng bài cốt lõi","theory":{"tabTitle":"Phần 1: Lí thuyết","title":"PHẦN 1. LÍ THUYẾT TRỌNG TÂM: TỔNG VÀ HIỆU CỦA HAI VECTƠ","goals":["Nắm vững định nghĩa tổng, hiệu hai vectơ và vectơ đối của một vectơ.","Vận dụng thành thạo quy tắc ba điểm, quy tắc hình bình hành và quy tắc hiệu để thu gọn biểu thức vectơ.","Sử dụng chính xác hệ thức vectơ của trung điểm đoạn thẳng và trọng tâm tam giác.","Tính được độ dài vectơ tổng, hiệu và giải bài toán tổng hợp lực, tổng hợp vận tốc trong thực tế."],"sections":[{"title":"1. Tổng của hai vectơ & Quy tắc cộng","items":["**Định nghĩa:** Với hai vectơ $\\vec{a}, \\vec{b}$, lấy điểm $A$ tùy ý, vẽ $\\overrightarrow{AB} = \\vec{a}$ và $\\overrightarrow{BC} = \\vec{b}$. Khi đó $\\overrightarrow{AC} = \\vec{a} + \\vec{b}$.","**Quy tắc ba điểm:** Với ba điểm $A, B, C$ bất kì: $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$.","**Quy tắc hình bình hành:** Nếu $ABCD$ là hình bình hành thì $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$.","**Tính chất:** Giao hoán ($\\vec{a}+\\vec{b}=\\vec{b}+\\vec{a}$), kết hợp ($(\\vec{a}+\\vec{b})+\\vec{c}=\\vec{a}+(\\vec{b}+\\vec{c})$), cộng với vectơ-không ($\\vec{a}+\\vec{0}=\\vec{a}$)."],"note":"Mẹo nhớ Quy tắc ba điểm: Điểm cuối vectơ trước trùng điểm đầu vectơ sau thì \"nối liền\" thành $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$."},{"title":"2. Vectơ đối & Hiệu của hai vectơ","items":["**Vectơ đối:** Vectơ có cùng độ dài và ngược hướng với $\\vec{a}$ gọi là vectơ đối của $\\vec{a}$, kí hiệu $-\\vec{a}$. Ta có $-\\overrightarrow{AB} = \\overrightarrow{BA}$ và $\\vec{a} + (-\\vec{a}) = \\vec{0}$.","**Hiệu hai vectơ:** $\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})$.","**Quy tắc hiệu:** Với ba điểm $O, A, B$ bất kì: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$."],"note":"Mẹo nhớ Quy tắc hiệu: Hai vectơ chung điểm đầu $O$ trừ nhau thì kết quả đi từ ngọn vectơ sau đến ngọn vectơ trước: $\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$."},{"title":"3. Bảng tổng hợp các hệ thức vàng cần nhớ","items":["Dưới đây là 4 quy tắc và tính chất xuất hiện thường xuyên nhất trong các bài kiểm tra Toán 10:"],"table":{"headers":["Tên quy tắc / Tính chất","Công thức vectơ","Điều kiện áp dụng"],"rows":[["Quy tắc ba điểm","$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$","Mọi điểm $A, B, C$"],["Quy tắc hình bình hành","$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$","$ABCD$ là hình bình hành"],["Quy tắc hiệu","$\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$","Mọi điểm $O, A, B$"],["Tính chất trung điểm $I$ của $AB$","$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$","$I$ là trung điểm $AB$"],["Tính chất trọng tâm $G$ của $\\triangle ABC$","$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$","$G$ là trọng tâm $\\triangle ABC$"]]}}]},"topics":[{"tabTitle":"Dạng 1: Thu gọn vectơ","title":"DẠNG 1. THU GỌN TỔNG, HIỆU CÁC VECTƠ","method":["**Bước 1:** Chuyển các phép trừ thành phép cộng bằng cách đổi chiều vectơ ($-\\overrightarrow{XY} = +\\overrightarrow{YX}$) hoặc ghép cặp hai vectơ chung gốc để dùng quy tắc hiệu ($\\overrightarrow{OB} - \\overrightarrow{OA} = \\overrightarrow{AB}$).","**Bước 2:** Sử dụng tính chất giao hoán, kết hợp để xếp các vectơ nối đuôi nhau và áp dụng quy tắc ba điểm ($\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$).","**Bước 3:** Nếu bài toán cho hình bình hành $ABCD$, dùng thêm $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$ và các cặp vectơ bằng nhau như $\\overrightarrow{AB} = \\overrightarrow{DC}$."],"examples":[{"title":"Ví dụ 1: Thu gọn tổng nhiều vectơ nối đuôi","prompt":"Cho 4 điểm $A, B, C, D$ bất kì. Thu gọn biểu thức $\\vec{u} = \\overrightarrow{AB} + \\overrightarrow{CD} + \\overrightarrow{BC} + \\overrightarrow{DA}$.","solution":["Áp dụng tính chất giao hoán và kết hợp của phép cộng vectơ:","$\\vec{u} = (\\overrightarrow{AB} + \\overrightarrow{BC}) + (\\overrightarrow{CD} + \\overrightarrow{DA})$","Áp dụng quy tắc ba điểm cho từng ngoặc: $\\vec{u} = \\overrightarrow{AC} + \\overrightarrow{CA} = \\overrightarrow{AA} = \\vec{0}$.","Vậy $\\vec{u} = \\vec{0}$."]},{"title":"Ví dụ 2: Thu gọn biểu thức chứa cả tổng và hiệu","prompt":"Cho 4 điểm $A, B, C, D$ bất kì. Rút gọn biểu thức $\\vec{v} = \\overrightarrow{AB} - \\overrightarrow{CB} + \\overrightarrow{CD}$.","solution":["Đổi phép trừ thành phép cộng vectơ đối: $-\\overrightarrow{CB} = \\overrightarrow{BC}$.","Khi đó: $\\vec{v} = \\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AC} + \\overrightarrow{CD} = \\overrightarrow{AD}$.","Vậy $\\vec{v} = \\overrightarrow{AD}$."]}],"exercises":[{"id":"cd8_t1_q1","type":"mc","level":"Nhận biết","text":"Với ba điểm $M, N, P$ bất kì, vectơ tổng $\\overrightarrow{MN} + \\overrightarrow{NP}$ bằng vectơ nào sau đây?","options":["$\\overrightarrow{MP}$","$\\overrightarrow{PM}$","$\\overrightarrow{NM}$","$\\vec{0}$"],"correctIndex":0,"hint":"Áp dụng trực tiếp quy tắc ba điểm: điểm cuối $N$ trùng điểm đầu $N$.","solution":["Theo quy tắc ba điểm: $\\overrightarrow{MN} + \\overrightarrow{NP} = \\overrightarrow{MP}$.","Chọn đáp án **A**."]},{"id":"cd8_t1_q2","type":"mc","level":"Nhận biết","text":"Với ba điểm $O, A, B$ bất kì, hiệu hai vectơ $\\overrightarrow{OA} - \\overrightarrow{OB}$ bằng vectơ nào?","options":["$\\overrightarrow{AB}$","$\\overrightarrow{BA}$","$\\overrightarrow{OA}$","$\\overrightarrow{BO}$"],"correctIndex":1,"hint":"Chú ý thứ tự của quy tắc hiệu: $\\overrightarrow{OX} - \\overrightarrow{OY} = \\overrightarrow{YX}$.","solution":["Ta có $\\overrightarrow{OA} - \\overrightarrow{OB} = \\overrightarrow{OA} + \\overrightarrow{BO} = \\overrightarrow{BO} + \\overrightarrow{OA} = \\overrightarrow{BA}$.","Chọn đáp án **B**."]},{"id":"cd8_t1_q3","type":"mc","level":"Thông hiểu","text":"Cho hình bình hành $ABCD$. Tổng $\\overrightarrow{BA} + \\overrightarrow{BC}$ bằng vectơ nào sau đây?","options":["$\\overrightarrow{AC}$","$\\overrightarrow{CA}$","$\\overrightarrow{BD}$","$\\overrightarrow{DB}$"],"correctIndex":2,"hint":"Hai vectơ chung điểm gốc $B$ và nằm trên hai cạnh kề của hình bình hành $ABCD$.","solution":["Áp dụng quy tắc hình bình hành tại đỉnh $B$ của hình bình hành $ABCD$, ta có $\\overrightarrow{BA} + \\overrightarrow{BC} = \\overrightarrow{BD}$.","Chọn đáp án **C**."]},{"id":"cd8_t1_q4","type":"mc","level":"Thông hiểu","text":"Cho 5 điểm $A, B, C, D, E$ bất kì. Rút gọn biểu thức $\\vec{S} = \\overrightarrow{AB} + \\overrightarrow{CD} - \\overrightarrow{EB} + \\overrightarrow{BC} - \\overrightarrow{AD}$.","options":["$\\overrightarrow{AE}$","$\\overrightarrow{EA}$","$\\overrightarrow{BE}$","$\\vec{0}$"],"correctIndex":2,"hint":"Nhóm $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AD}$, rồi rút gọn với $-\\overrightarrow{AD}$.","solution":["Nhóm các vectơ nối đuôi: $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CD} = \\overrightarrow{AC} + \\overrightarrow{CD} = \\overrightarrow{AD}$.","Do đó $\\vec{S} = (\\overrightarrow{AD} - \\overrightarrow{AD}) - \\overrightarrow{EB} = \\vec{0} + \\overrightarrow{BE} = \\overrightarrow{BE}$.","Chọn đáp án **C**."]}],"generatorCode":"function(rInt, rPick, rShuffle) { var pts = [['A','B','C','D'], ['M','N','P','Q'], ['E','F','G','H'], ['X','Y','Z','T']]; var p = rPick(pts); var a=p[0], b=p[1], c=p[2], d=p[3]; var q1opts = rShuffle(['$\\\\overrightarrow{'+a+c+'}$', '$\\\\overrightarrow{'+c+a+'}$', '$\\\\overrightarrow{'+b+a+'}$', '$\\\\vec{0}$']); var q2opts = rShuffle(['$\\\\overrightarrow{'+c+b+'}$', '$\\\\overrightarrow{'+b+c+'}$', '$\\\\overrightarrow{'+a+c+'}$', '$\\\\overrightarrow{'+c+a+'}$']); var q3opts = rShuffle(['$\\\\overrightarrow{'+a+d+'}$', '$\\\\overrightarrow{'+d+a+'}$', '$\\\\overrightarrow{'+b+c+'}$', '$\\\\vec{0}$']); var q4opts = rShuffle(['$\\\\overrightarrow{'+b+d+'}$', '$\\\\overrightarrow{'+d+b+'}$', '$\\\\overrightarrow{'+a+c+'}$', '$\\\\overrightarrow{'+c+a+'}$']); return [ { id:'g8_1_1', type:'mc', level:'Tự sinh', text:'Với 3 điểm $'+a+', '+b+', '+c+'$ bất kì, tổng $\\\\overrightarrow{'+a+b+'} + \\\\overrightarrow{'+b+c+'}$ bằng:', options:q1opts, correctIndex:q1opts.indexOf('$\\\\overrightarrow{'+a+c+'}$'), hint:'Dùng quy tắc ba điểm nối đuôi tại điểm $'+b+'$.', solution:['Theo quy tắc ba điểm: $\\\\overrightarrow{'+a+b+'} + \\\\overrightarrow{'+b+c+'} = \\\\overrightarrow{'+a+c+'}$.'] }, { id:'g8_1_2', type:'mc', level:'Tự sinh', text:'Với 3 điểm $'+a+', '+b+', '+c+'$ bất kì, hiệu $\\\\overrightarrow{'+a+b+'} - \\\\overrightarrow{'+a+c+'}$ bằng:', options:q2opts, correctIndex:q2opts.indexOf('$\\\\overrightarrow{'+c+b+'}$'), hint:'Áp dụng quy tắc hiệu hai vectơ chung gốc $'+a+'$.', solution:['Ta có $\\\\overrightarrow{'+a+b+'} - \\\\overrightarrow{'+a+c+'} = \\\\overrightarrow{'+c+b+'}$.'] }, { id:'g8_1_3', type:'mc', level:'Tự sinh', text:'Cho 4 điểm $'+a+', '+b+', '+c+', '+d+'$. Thu gọn $\\\\overrightarrow{'+a+b+'} - \\\\overrightarrow{'+c+b+'} + \\\\overrightarrow{'+c+d+'}$ ta được:', options:q3opts, correctIndex:q3opts.indexOf('$\\\\overrightarrow{'+a+d+'}$'), hint:'Đổi $-\\\\overrightarrow{'+c+b+'} = +\\\\overrightarrow{'+b+c+'}$ rồi dùng quy tắc ba điểm.', solution:['$\\\\overrightarrow{'+a+b+'} + \\\\overrightarrow{'+b+c+'} + \\\\overrightarrow{'+c+d+'} = \\\\overrightarrow{'+a+d+'}$.'] }, { id:'g8_1_4', type:'mc', level:'Tự sinh', text:'Cho hình bình hành $'+a+b+c+d+'$. Tổng $\\\\overrightarrow{'+b+a+'} + \\\\overrightarrow{'+b+c+'}$ bằng:', options:q4opts, correctIndex:q4opts.indexOf('$\\\\overrightarrow{'+b+d+'}$'), hint:'Áp dụng quy tắc hình bình hành tại đỉnh $'+b+'$.', solution:['Vì $'+a+b+c+d+'$ là hình bình hành nên $\\\\overrightarrow{'+b+a+'} + \\\\overrightarrow{'+b+c+'} = \\\\overrightarrow{'+b+d+'}$.'] } ]; }"},{"tabTitle":"Dạng 2: Trung điểm & Trọng tâm","title":"DẠNG 2. ĐẲNG THỨC VECTƠ — TRUNG ĐIỂM VÀ TRỌNG TÂM","method":["**Tính chất trung điểm:** $I$ là trung điểm đoạn $AB \\Leftrightarrow \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$.","**Tính chất trọng tâm:** $G$ là trọng tâm tam giác $ABC \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$.","**Kĩ thuật chèn điểm:** Muốn xuất hiện điểm $M$ trong biểu thức, ta tách $\\overrightarrow{AB} = \\overrightarrow{AM} + \\overrightarrow{MB}$ (chèn cộng) hoặc $\\overrightarrow{AB} = \\overrightarrow{MB} - \\overrightarrow{MA}$ (chèn trừ)."],"examples":[{"title":"Ví dụ 1: Chứng minh đẳng thức với 4 điểm bất kì","prompt":"Cho 4 điểm $A, B, C, D$ bất kì. Chứng minh rằng $\\overrightarrow{AB} + \\overrightarrow{CD} = \\overrightarrow{AD} + \\overrightarrow{CB}$.","solution":["Biến đổi vế trái bằng cách chèn điểm $D$ vào $\\overrightarrow{AB}$ và điểm $B$ vào $\\overrightarrow{CD}$:","$VT = (\\overrightarrow{AD} + \\overrightarrow{DB}) + (\\overrightarrow{CB} + \\overrightarrow{BD})$","$= \\overrightarrow{AD} + \\overrightarrow{CB} + (\\overrightarrow{DB} + \\overrightarrow{BD}) = \\overrightarrow{AD} + \\overrightarrow{CB} + \\vec{0} = VP$ (đpcm)."]},{"title":"Ví dụ 2: Ứng dụng tính chất hình bình hành tâm $O$","prompt":"Cho hình bình hành $ABCD$ có tâm $O$. Chứng minh rằng $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = \\vec{0}$.","solution":["Vì $ABCD$ là hình bình hành tâm $O$ nên $O$ là trung điểm của cả hai đường chéo $AC$ và $BD$.","Theo tính chất trung điểm: $\\overrightarrow{OA} + \\overrightarrow{OC} = \\vec{0}$ và $\\overrightarrow{OB} + \\overrightarrow{OD} = \\vec{0}$.","Cộng vế theo vế hai đẳng thức trên, ta được: $\\overrightarrow{OA} + \\overrightarrow{OB} + \\overrightarrow{OC} + \\overrightarrow{OD} = \\vec{0}$."]}],"exercises":[{"id":"cd8_t2_q1","type":"mc","level":"Nhận biết","text":"Cho đoạn thẳng $AB$ có trung điểm là $I$. Khẳng định nào sau đây là **đúng**?","options":["$\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$","$\\overrightarrow{IA} = \\overrightarrow{IB}$","$\\overrightarrow{AI} + \\overrightarrow{BI} = \\overrightarrow{AB}$","$\\overrightarrow{IA} - \\overrightarrow{IB} = \\vec{0}$"],"correctIndex":0,"hint":"Hai vectơ $\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ cùng độ dài và ngược hướng nhau.","solution":["Vì $I$ là trung điểm $AB$ nên $\\overrightarrow{IA}$ và $\\overrightarrow{IB}$ là hai vectơ đối nhau, suy ra $\\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0}$.","Chọn đáp án **A**."]},{"id":"cd8_t2_q2","type":"mc","level":"Nhận biết","text":"Cho tam giác $ABC$ có trọng tâm $G$. Đẳng thức nào sau đây là **đúng**?","options":["$\\overrightarrow{GA} + \\overrightarrow{GB} = \\overrightarrow{GC}$","$\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$","$\\overrightarrow{AG} + \\overrightarrow{BG} = \\overrightarrow{CG}$","$\\overrightarrow{GA} + \\overrightarrow{GB} = \\vec{0}$"],"correctIndex":1,"hint":"Nhớ lại tính chất trọng tâm của tam giác.","solution":["Theo tính chất trọng tâm tam giác $ABC$, ta luôn có $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$.","Chọn đáp án **B**."]},{"id":"cd8_t2_q3","type":"mc","level":"Thông hiểu","text":"Cho 4 điểm $A, B, C, D$ bất kì. Biểu thức $\\overrightarrow{AB} - \\overrightarrow{AD} + \\overrightarrow{CD} - \\overrightarrow{CB}$ bằng:","options":["$\\overrightarrow{AC}$","$\\overrightarrow{BD}$","$\\vec{0}$","$\\overrightarrow{AD}$"],"correctIndex":2,"hint":"Áp dụng quy tắc hiệu cho từng cặp $\\overrightarrow{AB} - \\overrightarrow{AD}$ và $\\overrightarrow{CD} - \\overrightarrow{CB}$.","solution":["Ta có $\\overrightarrow{AB} - \\overrightarrow{AD} = \\overrightarrow{DB}$ và $\\overrightarrow{CD} - \\overrightarrow{CB} = \\overrightarrow{BD}$.","Suy ra tổng bằng $\\overrightarrow{DB} + \\overrightarrow{BD} = \\vec{0}$.","Chọn đáp án **C**."]},{"id":"cd8_t2_q4","type":"mc","level":"Vận dụng","text":"Cho tam giác $ABC$ có trọng tâm $G$. Nếu $\\overrightarrow{GA} + \\overrightarrow{GB} = \\overrightarrow{CG}$ thì tam giác $ABC$ như thế nào?","options":["Tam giác bất kì (luôn đúng)","Tam giác vuông tại $C$","Tam giác đều","Không tồn tại tam giác $ABC$"],"correctIndex":0,"hint":"Từ $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0}$, hãy chuyển vế $\\overrightarrow{GC}$ sang vế phải.","solution":["Với mọi tam giác $ABC$ có trọng tâm $G$, ta có $\\overrightarrow{GA} + \\overrightarrow{GB} + \\overrightarrow{GC} = \\vec{0} \\Leftrightarrow \\overrightarrow{GA} + \\overrightarrow{GB} = -\\overrightarrow{GC} = \\overrightarrow{CG}$.","Vậy đẳng thức đúng với mọi tam giác $ABC$. Chọn đáp án **A**."]}],"generatorCode":"function(rInt, rPick, rShuffle) { var sets = [['A','B','C','G','I'], ['M','N','P','G','K'], ['D','E','F','G','H']]; var s = rPick(sets); var a=s[0], b=s[1], c=s[2], g=s[3], i=s[4]; var o1 = rShuffle(['$\\\\overrightarrow{'+i+a+'} + \\\\overrightarrow{'+i+b+'} = \\\\vec{0}$', '$\\\\overrightarrow{'+i+a+'} = \\\\overrightarrow{'+i+b+'}$', '$\\\\overrightarrow{'+i+a+'} - \\\\overrightarrow{'+i+b+'} = \\\\vec{0}$', '$\\\\overrightarrow{'+a+i+'} + \\\\overrightarrow{'+i+b+'} = \\\\vec{0}$']); var o2 = rShuffle(['$\\\\overrightarrow{'+c+g+'}$', '$\\\\overrightarrow{'+g+c+'}$', '$\\\\vec{0}$', '$\\\\overrightarrow{'+a+b+'}$']); var o3 = rShuffle(['$\\\\vec{0}$', '$\\\\overrightarrow{'+a+c+'}$', '$\\\\overrightarrow{'+b+c+'}$', '$\\\\overrightarrow{'+a+b+'}$']); var o4 = rShuffle(['$\\\\overrightarrow{'+i+a+'}$', '$\\\\overrightarrow{'+a+i+'}$', '$\\\\vec{0}$', '$\\\\overrightarrow{'+b+c+'}$']); return [ { id:'g8_2_1', type:'mc', level:'Tự sinh', text:'Cho $'+i+'$ là trung điểm đoạn thẳng $'+a+b+'$. Đẳng thức đúng là:', options:o1, correctIndex:o1.indexOf('$\\\\overrightarrow{'+i+a+'} + \\\\overrightarrow{'+i+b+'} = \\\\vec{0}$'), hint:'Hai vectơ từ trung điểm tới hai đầu mút là hai vectơ đối nhau.', solution:['Vì $'+i+'$ là trung điểm $'+a+b+'$ nên $\\\\overrightarrow{'+i+a+'} + \\\\overrightarrow{'+i+b+'} = \\\\vec{0}$.'] }, { id:'g8_2_2', type:'mc', level:'Tự sinh', text:'Cho tam giác $'+a+b+c+'$ có trọng tâm $'+g+'$. Tổng $\\\\overrightarrow{'+g+a+'} + \\\\overrightarrow{'+g+b+'}$ bằng:', options:o2, correctIndex:o2.indexOf('$\\\\overrightarrow{'+c+g+'}$'), hint:'Dùng $\\\\overrightarrow{'+g+a+'} + \\\\overrightarrow{'+g+b+'} + \\\\overrightarrow{'+g+c+'} = \\\\vec{0}$.', solution:['Ta có $\\\\overrightarrow{'+g+a+'} + \\\\overrightarrow{'+g+b+'} = -\\\\overrightarrow{'+g+c+'} = \\\\overrightarrow{'+c+g+'}$.'] }, { id:'g8_2_3', type:'mc', level:'Tự sinh', text:'Cho tam giác $'+a+b+c+'$ với $'+i+'$ là trung điểm $'+b+c+'$. Rút gọn $\\\\overrightarrow{'+i+b+'} + \\\\overrightarrow{'+i+c+'} + \\\\overrightarrow{'+a+b+'} + \\\\overrightarrow{'+b+a+'}$:', options:o3, correctIndex:o3.indexOf('$\\\\vec{0}$'), hint:'Ghép hai cặp vectơ đối nhau.', solution:['Vì $\\\\overrightarrow{'+i+b+'} + \\\\overrightarrow{'+i+c+'} = \\\\vec{0}$ và $\\\\overrightarrow{'+a+b+'} + \\\\overrightarrow{'+b+a+'} = \\\\vec{0}$ nên tổng bằng $\\\\vec{0}$.'] }, { id:'g8_2_4', type:'mc', level:'Tự sinh', text:'Cho tam giác $'+a+b+c+'$ có $'+i+'$ là trung điểm $'+b+c+'$. Biểu thức $\\\\overrightarrow{'+i+a+'} + \\\\overrightarrow{'+i+b+'} + \\\\overrightarrow{'+i+c+'}$ bằng:', options:o4, correctIndex:o4.indexOf('$\\\\overrightarrow{'+i+a+'}$'), hint:'Thay $\\\\overrightarrow{'+i+b+'} + \\\\overrightarrow{'+i+c+'} = \\\\vec{0}$.', solution:['Vì $'+i+'$ là trung điểm $'+b+c+'$ nên $\\\\overrightarrow{'+i+b+'} + \\\\overrightarrow{'+i+c+'} = \\\\vec{0}$, suy ra tổng bằng $\\\\overrightarrow{'+i+a+'}$.'] } ]; }"},{"tabTitle":"Dạng 3: Độ dài & Hợp lực","title":"DẠNG 3. TÍNH ĐỘ DÀI VECTƠ TỔNG, HIỆU & BÀI TOÁN HỢP LỰC","method":["**Lưu ý quan trọng:** Tuyệt đối KHÔNG viết $|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|$ (chỉ đúng khi hai vectơ cùng hướng).","**Bước 1:** Thu gọn biểu thức bên trong dấu giá trị tuyệt đối về **một vectơ duy nhất** (dùng quy tắc ba điểm, hình bình hành hoặc quy tắc hiệu).","**Bước 2:** Tính độ dài đoạn thẳng tương ứng bằng định lí Py-ta-go (góc $90^\\circ$) hoặc công thức hợp lực theo góc $\\alpha$: $F = \\sqrt{F_1^2 + F_2^2 + 2F_1F_2\\cos\\alpha}$."],"examples":[{"title":"Ví dụ 1: Tính độ dài trong tam giác vuông","prompt":"Cho tam giác $ABC$ vuông tại $A$ có $AB = 3, AC = 4$. Tính $|\\overrightarrow{AB} - \\overrightarrow{AC}|$ và $|\\overrightarrow{AB} + \\overrightarrow{AC}|$.","solution":["Theo quy tắc hiệu: $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB} \\Rightarrow |\\overrightarrow{AB} - \\overrightarrow{AC}| = CB = \\sqrt{AB^2 + AC^2} = \\sqrt{3^2 + 4^2} = 5$.","Dựng hình chữ nhật $ABDC$. Theo quy tắc hình bình hành: $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AD}$.","Vì hai đường chéo hình chữ nhật bằng nhau nên $|\\overrightarrow{AB} + \\overrightarrow{AC}| = AD = BC = 5$."]},{"title":"Ví dụ 2: Tính độ lớn hợp lực hai lực vuông góc","prompt":"Hai lực $\\vec{F_1}, \\vec{F_2}$ tác động vào cùng một vật theo hai phương vuông góc, có độ lớn $F_1 = 6\\text{ N}$ và $F_2 = 8\\text{ N}$. Tính độ lớn hợp lực $\\vec{F} = \\vec{F_1} + \\vec{F_2}$.","solution":["Do $\\vec{F_1}$ vuông góc với $\\vec{F_2}$ nên hình bình hành lực là hình chữ nhật.","Độ lớn hợp lực là đường chéo hình chữ nhật: $F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\text{ N}$."]}],"exercises":[{"id":"cd8_t3_q1","type":"mc","level":"Nhận biết","text":"Cho hình vuông $ABCD$ cạnh $a = 5$. Tính độ dài vectơ $\\overrightarrow{AB} + \\overrightarrow{AD}$.","options":["$5\\sqrt{2}$","$10$","$5$","$25$"],"correctIndex":0,"hint":"Dùng quy tắc hình bình hành $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$, rồi tính đường chéo hình vuông.","solution":["Ta có $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$, nên $|\\overrightarrow{AB} + \\overrightarrow{AD}| = AC = 5\\sqrt{2}$.","Chọn đáp án **A**."]},{"id":"cd8_t3_q2","type":"mc","level":"Thông hiểu","text":"Cho tam giác $ABC$ vuông tại $A$ có $AB = 6, AC = 8$. Tính $|\\overrightarrow{AB} - \\overrightarrow{AC}|$.","options":["$2$","$10$","$14$","$100$"],"correctIndex":1,"hint":"Dùng quy tắc hiệu $\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB}$ rồi áp dụng Py-ta-go.","solution":["$\\overrightarrow{AB} - \\overrightarrow{AC} = \\overrightarrow{CB} \\Rightarrow |\\overrightarrow{AB} - \\overrightarrow{AC}| = BC = \\sqrt{6^2 + 8^2} = 10$.","Chọn đáp án **B**."]},{"id":"cd8_t3_q3","type":"mc","level":"Thông hiểu","text":"Cho tam giác đều $ABC$ cạnh $a = 4$. Tính độ dài vectơ $\\overrightarrow{AB} + \\overrightarrow{AC}$.","options":["$4$","$8$","$4\\sqrt{3}$","$2\\sqrt{3}$"],"correctIndex":2,"hint":"Dựng hình thoi $ABDC$ có góc $A = 60^\\circ$. Đường chéo $AD$ gấp đôi đường cao của tam giác đều $ABC$.","solution":["Dựng hình thoi $ABDC$ thì $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AD}$.","Đường cao tam giác đều cạnh $4$ là $h = \\frac{4\\sqrt{3}}{2} = 2\\sqrt{3}$. Do đó $AD = 2h = 4\\sqrt{3}$.","Chọn đáp án **C**."]},{"id":"cd8_t3_q4","type":"mc","level":"Vận dụng","text":"Hai lực $\\vec{F_1}, \\vec{F_2}$ cùng tác động vào một chất điểm, có độ lớn bằng nhau $F_1 = F_2 = 50\\text{ N}$ và tạo với nhau góc $120^\\circ$. Độ lớn hợp lực $\\vec{F} = \\vec{F_1} + \\vec{F_2}$ là:","options":["$100\\text{ N}$","$50\\sqrt{3}\\text{ N}$","$50\\text{ N}$","$25\\text{ N}$"],"correctIndex":2,"hint":"Hình thoi cạnh $50$ có một góc $120^\\circ$ được ghép từ hai tam giác đều cạnh $50$.","solution":["Dựng hình thoi $OACB$ với $OA = OB = 50$ và $\\widehat{AOB} = 120^\\circ$. Khi đó $\\triangle OAC$ là tam giác đều cạnh $50$.","Suy ra độ lớn hợp lực $F = OC = 50\\text{ N}$. Chọn đáp án **C**."]}],"generatorCode":"function(rInt, rPick, rShuffle) { var pyth = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]; var t = rPick(pyth); var a=t[0], b=t[1], c=t[2]; var sq = rInt(2,9); var eq = rPick([2,4,6,8]); var f = rPick([20,30,40,60,80]); var o1 = rShuffle(['$'+sq+'\\\\sqrt{2}$', '$'+(2*sq)+'$', '$'+sq+'$', '$'+(sq*sq)+'$']); var o2 = rShuffle(['$'+c+'$', '$'+(a+b)+'$', '$'+Math.abs(b-a)+'$', '$'+(c*c)+'$']); var o3 = rShuffle(['$'+eq+'\\\\sqrt{3}$', '$'+eq+'$', '$'+(2*eq)+'$', '$'+(eq/2)+'\\\\sqrt{3}$']); var o4 = rShuffle(['$'+f+'\\\\text{ N}$', '$'+(2*f)+'\\\\text{ N}$', '$'+f+'\\\\sqrt{3}\\\\text{ N}$', '$'+(f/2)+'\\\\text{ N}$']); return [ { id:'g8_3_1', type:'mc', level:'Tự sinh', text:'Cho hình vuông $ABCD$ cạnh $'+sq+'$. Độ dài vectơ $\\\\overrightarrow{AB} + \\\\overrightarrow{AD}$ bằng:', options:o1, correctIndex:o1.indexOf('$'+sq+'\\\\sqrt{2}$'), hint:'Dùng quy tắc hình bình hành: $\\\\overrightarrow{AB} + \\\\overrightarrow{AD} = \\\\overrightarrow{AC}$.', solution:['$|\\\\overrightarrow{AB} + \\\\overrightarrow{AD}| = AC = '+sq+'\\\\sqrt{2}$.'] }, { id:'g8_3_2', type:'mc', level:'Tự sinh', text:'Cho tam giác $ABC$ vuông tại $A$ có $AB = '+a+', AC = '+b+'$. Tính $|\\\\overrightarrow{AB} - \\\\overrightarrow{AC}|$:', options:o2, correctIndex:o2.indexOf('$'+c+'$'), hint:'Dùng quy tắc hiệu $\\\\overrightarrow{AB} - \\\\overrightarrow{AC} = \\\\overrightarrow{CB}$.', solution:['$|\\\\overrightarrow{AB} - \\\\overrightarrow{AC}| = BC = \\\\sqrt{'+a+'^2 + '+b+'^2} = '+c+'$.'] }, { id:'g8_3_3', type:'mc', level:'Tự sinh', text:'Cho tam giác đều $ABC$ cạnh $'+eq+'$. Tính độ dài vectơ $\\\\overrightarrow{AB} + \\\\overrightarrow{AC}$:', options:o3, correctIndex:o3.indexOf('$'+eq+'\\\\sqrt{3}$'), hint:'Độ dài bằng $2$ lần đường cao tam giác đều cạnh $'+eq+'$.', solution:['$AD = 2 \\\\cdot \\\\frac{'+eq+'\\\\sqrt{3}}{2} = '+eq+'\\\\sqrt{3}$.'] }, { id:'g8_3_4', type:'mc', level:'Tự sinh', text:'Hai lực $\\\\vec{F_1}, \\\\vec{F_2}$ có cùng độ lớn $'+f+'\\\\text{ N}$ hợp với nhau góc $120^\\\\circ$. Độ lớn hợp lực $\\\\vec{F_1} + \\\\vec{F_2}$ là:', options:o4, correctIndex:o4.indexOf('$'+f+'\\\\text{ N}$'), hint:'Dùng tính chất hình thoi có góc $120^\\\\circ$ tạo thành hai tam giác đều.', solution:['Độ lớn hợp lực bằng chính cạnh hình thoi: $F = '+f+'\\\\text{ N}$.'] } ]; }"}]};
+/* === DATA END === */
+
+const TEACHER_PASS = "008397";
+const STORAGE_KEY = "tuhoc_subs_" + (TOPICS_DATA.id || "default");
+
+// Kho lời khích lệ khi học sinh làm ĐÚNG 1 câu (hiện trên nền màu XANH)
+const PRAISE_MESSAGES = [
+  "🎉 Xuất sắc! Em nắm rất chắc dạng bài này rồi đấy!",
+  "🌟 Chuẩn không cần chỉnh! Tiếp tục giữ vững phong độ nhé!",
+  "👏 Tuyệt vời! Tư duy giải toán của em rất sắc bén!",
+  "🔥 Quá đỉnh! Một bước tiến cực kỳ vững chắc!",
+  "💪 Chính xác 100%! Thầy Hưng rất tự hào về em!",
+  "✨ Quá hay! Cứ đà này em sẽ chinh phục mọi bài khó!",
+  "🎯 Trúng phóc! Làm toán chuẩn sách giáo khoa luôn!"
+];
+
+// Kho câu động viên khi học sinh làm SAI 1 câu (hiện trên nền màu ĐỎ)
+const ENCOURAGE_MESSAGES = [
+  "💪 Đừng nản nhé! Sai một chút là chuyện bình thường — em thử xem 💡 Gợi ý rồi chọn lại đáp án chuẩn nào!",
+  "❤️ Cố lên em! Mình kiểm tra lại phép tính hoặc bấm 💡 Gợi ý để tìm ra hướng giải đúng nhé!",
+  "🌱 Không sao cả, mỗi lần sai là một lần nhớ kỹ hơn! Thử chọn lại câu trả lời khác xem sao em nhé!",
+  "🔥 Suýt nữa thì đúng rồi! Em bấm 💡 Gợi ý để xem mẹo làm nhanh rồi thử lại ngay nhé!"
+];
+
+// Kho Slogan cổ vũ tinh thần khi hoàn thành HẾT bài tập của một trang (1 dạng bài)
+const COMPLETION_SLOGANS = [
+  "🚀 ĐỈNH CAO! Em đã chinh phục trọn vẹn dạng bài này — Không có bài toán nào khó với người kiên trì!",
+  "🏆 TUYỆT ĐỈNH TOÁN HỌC! Hoàn thành xuất sắc — Hôm nay em đã giỏi hơn chính mình ngày hôm qua!",
+  "✨ CHIẾN THẮNG RỰC RỠ! Chinh phục xong dạng này, tự tin bước sang thử thách tiếp theo nhé!",
+  "🌟 XUẤT SẮC VƯỢT BẬC! Kiến thức vững vàng, tương lai rộng mở — Cố lên chiến binh Toán học!"
+];
+
+// Active exercises per topic index (starts with original exercises, replaced when student clicks "Sinh bài tập tương tự")
+let activeExercises = (TOPICS_DATA.topics || []).map(function(t) { return (t.exercises || []).slice(); });
+let userAnswers = {};      // { [qId]: val }
+let checkedStatus = {};    // { [tIdx]: { [qId]: true/false } }
+let memorySubs = [];
+
+// =========================================================
+// MATHML CORE PARSER (Cho các bài tập tự sinh hiển thị chuẩn trên điện thoại)
+// =========================================================
+function parseTexInner(tex) {
+  var s = String(tex || '').trim();
+  s = s.replace(/\\left\s*([\(\[\|])/g, '$1').replace(/\\right\s*([\)\]\|])/g, '$1');
+  function findBrace(str, openIdx) {
+    if (str[openIdx] !== '{') return -1;
+    var depth = 0;
+    for (var i = openIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+  }
+  function tokenizePlain(chunk) {
+    var out = '', i = 0;
+    while (i < chunk.length) {
+      var ch = chunk[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/\d/.test(ch)) {
+        var j = i;
+        while (j < chunk.length && /[\d,.]/.test(chunk[j])) {
+          if ((chunk[j] === ',' || chunk[j] === '.') && !/\d/.test(chunk[j + 1] || '')) break;
+          j++;
+        }
+        out += '<mn>' + chunk.slice(i, j) + '</mn>'; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { out += '<mi>' + ch + '</mi>'; i++; continue; }
+      var esc = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      out += '<mo>' + esc + '</mo>'; i++;
+    }
+    return out;
+  }
+  function parseSeq(str) {
+    var items = [], i = 0, n = str.length;
+    var symMap = {
+      'infty': '<mi>∞</mi>', 'Leftrightarrow': '<mo>⇔</mo>', 'iff': '<mo>⇔</mo>',
+      'Rightarrow': '<mo>⇒</mo>', 'implies': '<mo>⇒</mo>', 'to': '<mo>→</mo>',
+      'rightarrow': '<mo>→</mo>', 'setminus': '<mo>\\</mo>', 'neq': '<mo>≠</mo>', 'ne': '<mo>≠</mo>', 'vdots': '<mo>⋮</mo>',
+      'ge': '<mo>≥</mo>', 'geq': '<mo>≥</mo>', 'le': '<mo>≤</mo>', 'leq': '<mo>≤</mo>',
+      'pm': '<mo>±</mo>', 'cdot': '<mo>·</mo>', 'times': '<mo>×</mo>',
+      'in': '<mo>∈</mo>', 'notin': '<mo>∉</mo>', 'subset': '<mo>⊂</mo>',
+      'cup': '<mo>∪</mo>', 'cap': '<mo>∩</mo>', 'Delta': '<mi>Δ</mi>', 'pi': '<mi>π</mi>',
+      'dots': '<mo>…</mo>', 'ldots': '<mo>…</mo>', 'approx': '<mo>≈</mo>',
+      'quad': '<mspace width="0.9em"/>', 'max': '<mtext>max</mtext>', 'min': '<mtext>min</mtext>',
+      'circ': '<mo>°</mo>', 'sum': '<mo>∑</mo>',
+      'int': '<mo>∫</mo>', 'longrightarrow': '<mo>⟶</mo>',
+      'sin': '<mi>sin</mi>', 'cos': '<mi>cos</mi>', 'tan': '<mi>tan</mi>',
+      'cot': '<mi>cot</mi>', 'ln': '<mi>ln</mi>', 'log': '<mi>log</mi>'
+    };
+    var bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+    function readArg() {
+      while (i < n && /\s/.test(str[i])) i++;
+      if (i >= n) return '<mrow></mrow>';
+      if (str[i] === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { var inner = str.slice(i + 1, end); i = end + 1; return '<mrow>' + parseSeq(inner).join('') + '</mrow>'; }
+      }
+      if (str[i] === '\\') {
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (m) { var cmd = m[0]; i += 1 + cmd.length; return symMap[cmd] || ('<mo>' + cmd + '</mo>'); }
+      }
+      return tokenizePlain(str[i++]);
+    }
+    while (i < n) {
+      var ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(' || ch === '[') {
+        var closeCh = ch === '(' ? ')' : ']';
+        var depth = 0, j = i;
+        for (; j < n; j++) { if (str[j] === ch) depth++; else if (str[j] === closeCh) { depth--; if (depth === 0) break; } }
+        if (j < n && str[j] === closeCh) { items.push('<mrow><mo>' + ch + '</mo>' + parseSeq(str.slice(i + 1, j)).join('') + '<mo>' + closeCh + '</mo></mrow>'); i = j + 1; continue; }
+      }
+      if (ch === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { items.push('<mrow>' + parseSeq(str.slice(i + 1, end)).join('') + '</mrow>'); i = end + 1; continue; }
+      }
+      if (ch === '^' || ch === '_') {
+        var isSup = ch === '^'; i++;
+        var arg = readArg();
+        var base = items.length ? items.pop() : '<mrow></mrow>';
+        items.push(isSup ? ('<msup>' + base + arg + '</msup>') : ('<msub>' + base + arg + '</msub>'));
+        continue;
+      }
+      if (ch === '\\') {
+        if (str[i + 1] === '{' || str[i + 1] === '}' || str[i + 1] === '%') { items.push('<mo>' + str[i + 1] + '</mo>'); i += 2; continue; }
+        if (str[i + 1] === ',' || str[i + 1] === ';' || str[i + 1] === ':' || str[i + 1] === ' ') { items.push('<mspace width="0.2em"/>'); i += 2; continue; }
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (!m) { i++; continue; }
+        var cmd = m[0]; i += 1 + cmd.length;
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'mathrm' || cmd === 'text') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var endRm = findBrace(str, i); var rmTxt = endRm !== -1 ? str.slice(i + 1, endRm) : ''; i = endRm !== -1 ? endRm + 1 : i;
+          items.push('<mtext>' + rmTxt + '</mtext>'); continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') { items.push('<mfrac>' + readArg() + readArg() + '</mfrac>'); continue; }
+        if (cmd === 'sqrt') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '[') { var ci = str.indexOf(']', i); var ri = str.slice(i + 1, ci); i = ci + 1; items.push('<mroot>' + readArg() + '<mrow>' + parseSeq(ri).join('') + '</mrow></mroot>'); }
+          else items.push('<msqrt>' + readArg() + '</msqrt>');
+          continue;
+        }
+        if (cmd === 'lim') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '_') { i++; items.push('<munder><mo>lim</mo>' + readArg() + '</munder>'); }
+          else items.push('<mo>lim</mo>');
+          continue;
+        }
+        if (cmd === 'vec' || cmd === 'overrightarrow') { items.push('<mover>' + readArg() + '<mo>→</mo></mover>'); continue; }
+        if (cmd === 'mathbb') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var eb = findBrace(str, i); var cs = eb !== -1 ? str.slice(i + 1, eb).trim() : ''; i = eb !== -1 ? eb + 1 : i;
+          items.push('<mi>' + (bbMap[cs] || cs) + '</mi>'); continue;
+        }
+        if (symMap[cmd]) { items.push(symMap[cmd]); continue; }
+        items.push('<mo>' + cmd + '</mo>'); continue;
+      }
+      if (/\d/.test(ch)) {
+        var j2 = i; while (j2 < n && /[\d,.]/.test(str[j2])) { if ((str[j2] === ',' || str[j2] === '.') && !/\d/.test(str[j2 + 1] || '')) break; j2++; }
+        items.push('<mn>' + str.slice(i, j2) + '</mn>'); i = j2; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { items.push('<mi>' + ch + '</mi>'); i++; continue; }
+      var esc2 = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      items.push('<mo>' + esc2 + '</mo>'); i++;
+    }
+    return items;
+  }
+  return parseSeq(s).join('');
+}
+
+function renderMathInHtml(text) {
+  if (!text) return '';
+  var res = String(text);
+  res = res.replace(/\$\$([\s\S]+?)\$\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' + parseTexInner(tex) + '</math>'; });
+  res = res.replace(/\$([^\$]+?)\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">' + parseTexInner(tex) + '</math>'; });
+  return res;
+}
+
+function renderParagraphs(val) {
+  if (Array.isArray(val)) return val.map(function(p) { return '<p>' + renderMathInHtml(p) + '</p>'; }).join('');
+  return '<p>' + renderMathInHtml(val) + '</p>';
+}
+
+// Clean sign helper passed into topic.generatorCode
+function fmtTerm(coeff, varName, isFirst) {
+  if (coeff === 0) return '';
+  var sign = coeff > 0 ? (isFirst ? '' : '+ ') : (isFirst ? '-' : '- ');
+  var abs = Math.abs(coeff);
+  var numStr = (abs === 1 && varName) ? '' : String(abs);
+  return sign + numStr + (varName || '');
+}
+
+// =========================================================
+// CHUYỂN TRANG DẠNG BÀI & LUYỆN TẬP
+// =========================================================
+function switchTopic(idx) {
+  var pTh = document.getElementById('page-theory');
+  var tbTh = document.getElementById('tab-theory');
+  if (pTh) pTh.classList.toggle('active', idx === 'theory');
+  if (tbTh) tbTh.classList.toggle('active', idx === 'theory');
+  (TOPICS_DATA.topics || []).forEach(function(_, i) {
+    var p = document.getElementById('page-t-' + i);
+    var tb = document.getElementById('tab-t-' + i);
+    if (p) p.classList.toggle('active', i === idx);
+    if (tb) tb.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMC(tIdx, qId, oIdx) {
+  userAnswers[qId] = oIdx;
+  document.querySelectorAll('[id^="lbl-' + qId + '-"]').forEach(function(el) { el.classList.remove('selected'); });
+  var el = document.getElementById('lbl-' + qId + '-' + oIdx);
+  if (el) el.classList.add('selected');
+  // Phản hồi ngay lập tức khi học sinh bấm chọn phương án (không cần bấm nút kiểm tra!)
+  checkOne(tIdx, qId, true);
+}
+
+function setShort(tIdx, qId, val) {
+  userAnswers[qId] = String(val || '').trim();
+}
+
+function setMultiShort(tIdx, qId, fIdx, val) {
+  if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') userAnswers[qId] = {};
+  userAnswers[qId][fIdx] = String(val || '').trim();
+}
+
+function checkMultiField(tIdx, qId, fIdx) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q || !q.fields || !q.fields[fIdx]) return;
+  var f = q.fields[fIdx];
+  var raw = (userAnswers[qId] && userAnswers[qId][fIdx]) ? userAnswers[qId][fIdx] : '';
+  if (!raw) return;
+  var uNum = parseMathNumber(raw), tNum = parseMathNumber(f.answer);
+  var tol = f.tol !== undefined ? f.tol : 0.015;
+  var ok = (!isNaN(uNum) && !isNaN(tNum)) ? (Math.abs(uNum - tNum) <= tol) : (raw.toLowerCase() === String(f.answer).trim().toLowerCase());
+  var inp = document.getElementById('inp-' + qId + '-' + fIdx);
+  if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(ok ? 'is-correct' : 'is-wrong'); }
+
+  // Check if all fields in this question have been filled -> trigger instant green/red banner!
+  var filledCount = 0;
+  q.fields.forEach(function(_, i) {
+    if (userAnswers[qId] && userAnswers[qId][i]) filledCount++;
+  });
+  if (filledCount === q.fields.length) {
+    checkOne(tIdx, qId, true);
+  }
+}
+
+function parseMathNumber(raw) {
+  if (raw === undefined || raw === null) return NaN;
+  var s = String(raw).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.indexOf('/') !== -1) {
+    var p = s.split('/');
+    if (p.length === 2) { var a = parseFloat(p[0]), b = parseFloat(p[1]); if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b; }
+    return NaN;
+  }
+  return parseFloat(s);
+}
+
+// Kiểm tra 1 câu -> nếu ĐÚNG thì hiện ngay LỜI ĐỘNG VIÊN!
+function checkOne(tIdx, qId, silent) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q) return false;
+
+  var isRight = false;
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.remove('correct', 'incorrect');
+
+  if (q.type === 'mc') {
+    var chosen = userAnswers[qId];
+    if (chosen === undefined) return false;
+    isRight = chosen === q.correctIndex;
+    (q.options || []).forEach(function(_, oIdx) {
+      var lbl = document.getElementById('lbl-' + qId + '-' + oIdx);
+      if (!lbl) return;
+      lbl.classList.remove('is-correct', 'is-wrong');
+      if (isRight && oIdx === q.correctIndex) lbl.classList.add('is-correct');
+      else if (!isRight && chosen === oIdx) lbl.classList.add('is-wrong');
+    });
+  } else if (q.type === 'multi_short') {
+    var ansMap = userAnswers[qId] || {};
+    var rightFields = 0;
+    var filledFields = 0;
+    (q.fields || []).forEach(function(f, fIdx) {
+      var rawF = ansMap[fIdx] || '';
+      if (rawF) filledFields++;
+      var uNumF = parseMathNumber(rawF), tNumF = parseMathNumber(f.answer);
+      var tolF = f.tol !== undefined ? f.tol : 0.015;
+      var fOk = rawF && ((!isNaN(uNumF) && !isNaN(tNumF)) ? (Math.abs(uNumF - tNumF) <= tolF) : (rawF.toLowerCase() === String(f.answer).trim().toLowerCase()));
+      if (fOk) rightFields++;
+      var inpF = document.getElementById('inp-' + qId + '-' + fIdx);
+      if (inpF) { inpF.classList.remove('is-correct', 'is-wrong'); if (rawF) inpF.classList.add(fOk ? 'is-correct' : 'is-wrong'); }
+    });
+    if (filledFields === 0) return false;
+    isRight = (rightFields === (q.fields || []).length);
+  } else {
+    var raw = userAnswers[qId] || '';
+    if (!raw) return false;
+    var uNum = parseMathNumber(raw), tNum = parseMathNumber(q.answer);
+    var tol = q.tol !== undefined ? q.tol : 1e-3;
+    if (!isNaN(uNum) && !isNaN(tNum)) isRight = Math.abs(uNum - tNum) <= tol;
+    else isRight = raw.toLowerCase() === String(q.answer).trim().toLowerCase();
+    var inp = document.getElementById('inp-' + qId);
+    if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(isRight ? 'is-correct' : 'is-wrong'); }
+  }
+
+  if (card) card.classList.add(isRight ? 'correct' : 'incorrect');
+
+  // Phản hồi tức thì: ĐÚNG -> nền XANH + câu khích lệ; SAI -> nền ĐỎ + câu động viên
+  var toast = document.getElementById('praise-' + qId);
+  if (toast) {
+    toast.classList.remove('show-ok', 'show-err');
+    if (isRight) {
+      var msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      toast.innerText = msg;
+      toast.classList.add('show-ok');
+    } else {
+      var enc = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+      toast.innerText = enc;
+      toast.classList.add('show-err');
+    }
+  }
+
+  if (!checkedStatus[tIdx]) checkedStatus[tIdx] = {};
+  checkedStatus[tIdx][qId] = isRight;
+  updateTopicProgress(tIdx);
+  return isRight;
+}
+
+function checkTopicAll(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  list.forEach(function(q) { checkOne(tIdx, q.id, true); });
+  saveStudentTopicRecord(tIdx);
+}
+
+// Cập nhật tiến độ & hiện SLOGAN CỔ VŨ TINH THẦN khi hoàn thành hết bài tập ở 1 trang
+function updateTopicProgress(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var doneCount = Object.keys(st).length;
+  var okCount = Object.keys(st).filter(function(k) { return st[k]; }).length;
+
+  var pill = document.getElementById('prog-t-' + tIdx);
+  if (pill) pill.innerText = 'Tiến độ: ' + doneCount + '/' + list.length + ' câu (Đúng ' + okCount + ')';
+
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox && list.length > 0 && doneCount >= list.length) {
+    var slogan = COMPLETION_SLOGANS[tIdx % COMPLETION_SLOGANS.length];
+    document.getElementById('slogan-text-' + tIdx).innerText = slogan;
+    document.getElementById('slogan-sub-' + tIdx).innerText =
+      'Em đã hoàn thành hết ' + list.length + '/' + list.length + ' bài tập vận dụng của trang này (Đúng ' + okCount + '/' + list.length + ' câu)!';
+    sloganBox.classList.add('show');
+    saveStudentTopicRecord(tIdx);
+  }
+}
+
+// =========================================================
+// PHÍM TỰ SINH BÀI TẬP TƯƠNG TỰ CHO TỪNG DẠNG BÀI
+// =========================================================
+function renderDynamicExercises(tIdx, list) {
+  var wrap = document.getElementById('ex-list-' + tIdx);
+  if (!wrap) return;
+  var letters = ['A', 'B', 'C', 'D'];
+  wrap.innerHTML = list.map(function(q, qIdx) {
+    var bodyInput = '';
+    if (q.type === 'mc') {
+      bodyInput = '<div class="options-grid">' + (q.options || []).map(function(opt, oIdx) {
+        return '<label class="opt-label" id="lbl-' + q.id + '-' + oIdx + '">' +
+          '<input type="radio" name="ans-' + q.id + '" value="' + oIdx + '" onchange="setMC(' + tIdx + ', \'' + q.id + '\', ' + oIdx + ')">' +
+          '<span><strong>' + letters[oIdx] + '.</strong> ' + renderMathInHtml(opt) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (q.type === 'multi_short') {
+      bodyInput = '<div class="multi-grid">' + (q.fields || []).map(function(f, fIdx) {
+        return '<div class="multi-field"><label for="inp-' + q.id + '-' + fIdx + '">' + renderMathInHtml(f.label) + '</label>' +
+          '<input type="text" inputmode="decimal" class="short-input multi-input" id="inp-' + q.id + '-' + fIdx + '" placeholder="..." oninput="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value)" onchange="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value); checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')" onkeydown="if(event.key===\'Enter\') checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')"></div>';
+      }).join('') + '</div><div style="margin-bottom:8px;"><button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Kiểm tra đáp số</button></div>';
+    } else {
+      bodyInput = '<div class="short-row"><label for="inp-' + q.id + '"><strong>Đáp số:</strong></label>' +
+        '<input type="text" class="short-input" id="inp-' + q.id + '" placeholder="Nhập số..." oninput="setShort(' + tIdx + ', \'' + q.id + '\', this.value)" onchange="setShort(' + tIdx + ', \'' + q.id + '\', this.value); checkOne(' + tIdx + ', \'' + q.id + '\', true)" onkeydown="if(event.key===\'Enter\') checkOne(' + tIdx + ', \'' + q.id + '\', true)">' +
+        '<button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Trả lời</button></div>';
+    }
+    return '<div class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-header"><span class="q-num">Bài ' + (qIdx + 1) + '</span><span class="q-tag">' + (q.level || 'Tự sinh luyện tập') + '</span></div>' +
+      '<div class="q-text">' + renderMathInHtml(q.text) + '</div>' +
+      bodyInput +
+      '<div class="praise-toast" id="praise-' + q.id + '"></div>' +
+      '<div class="q-drawers">' +
+        '<details class="q-drawer q-drawer-hint"><summary>💡 Gợi ý</summary><div class="drawer-body">' + renderParagraphs(q.hint) + '</div></details>' +
+        '<details class="q-drawer q-drawer-sol"><summary>📖 Lời giải chi tiết</summary><div class="drawer-body">' + renderParagraphs(q.solution) + '</div></details>' +
+      '</div></div>';
+  }).join('');
+}
+
+function generateSimilar(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic || !topic.generatorCode) return;
+
+  var rInt = function(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
+  var rPick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rShuffle = function(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  };
+
+  try {
+    var genFn = new Function('rInt', 'rPick', 'rShuffle', 'fmtTerm', 'return (' + topic.generatorCode + ')(rInt, rPick, rShuffle, fmtTerm);');
+    var generated = genFn(rInt, rPick, rShuffle, fmtTerm);
+    if (!Array.isArray(generated) || !generated.length) throw new Error('Bộ sinh không trả về bài tập.');
+    var stamp = Date.now().toString(36);
+    generated.forEach(function(q, i) { q.id = 'gen_' + tIdx + '_' + stamp + '_' + i; });
+
+    activeExercises[tIdx] = generated;
+    checkedStatus[tIdx] = {};
+    var sloganBox = document.getElementById('slogan-t-' + tIdx);
+    if (sloganBox) sloganBox.classList.remove('show');
+    var origBtn = document.getElementById('btn-orig-' + tIdx);
+    if (origBtn) origBtn.style.display = 'inline-flex';
+
+    renderDynamicExercises(tIdx, generated);
+    updateTopicProgress(tIdx);
+  } catch (e) {
+    alert('Lỗi khi sinh bài tập tương tự: ' + e.message);
+  }
+}
+
+function restoreOriginal(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic) return;
+  activeExercises[tIdx] = (topic.exercises || []).slice();
+  checkedStatus[tIdx] = {};
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox) sloganBox.classList.remove('show');
+  var origBtn = document.getElementById('btn-orig-' + tIdx);
+  if (origBtn) origBtn.style.display = 'none';
+  renderDynamicExercises(tIdx, activeExercises[tIdx]);
+  updateTopicProgress(tIdx);
+}
+
+// =========================================================
+// LƯU KẾT QUẢ & CỔNG GIÁO VIÊN (MẬT KHẨU: 008397)
+// =========================================================
+function loadSubmissions() {
+  try { var r = window.localStorage.getItem(STORAGE_KEY); if (r) { memorySubs = JSON.parse(r); return memorySubs; } } catch (e) {}
+  return memorySubs;
+}
+function saveSubmissions(list) {
+  memorySubs = list;
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function saveStudentTopicRecord(tIdx) {
+  var name = (document.getElementById('stu-name').value || '').trim() || 'Học sinh ẩn danh';
+  var cls = (document.getElementById('stu-class').value || '').trim() || 'Chưa ghi lớp';
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var ok = Object.keys(st).filter(function(k) { return st[k]; }).length;
+  var subs = loadSubmissions();
+  subs.push({
+    name: name, className: cls,
+    topicTitle: topic ? (topic.tabTitle || topic.title) : ('Dạng ' + (tIdx + 1)),
+    correct: ok, total: list.length,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  saveSubmissions(subs);
+}
+
+function downloadMyProgress() {
+  var subs = loadSubmissions();
+  var blob = new Blob([JSON.stringify(subs, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'BaiLam_' + (TOPICS_DATA.id || 'pbt') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openPasswordModal() {
+  document.getElementById('teacher-pass-input').value = '';
+  document.getElementById('pass-error').innerText = '';
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(function() { document.getElementById('teacher-pass-input').focus(); }, 80);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function verifyTeacherPassword() {
+  if (document.getElementById('teacher-pass-input').value.trim() === TEACHER_PASS) {
+    closeModal('modal-pass');
+    renderTeacherTable();
+    document.getElementById('modal-teacher').classList.add('show');
+  } else {
+    document.getElementById('pass-error').innerText = 'Mật khẩu không chính xác!';
+  }
+}
+function renderTeacherTable() {
+  var subs = loadSubmissions();
+  var tb = document.getElementById('teacher-table-body');
+  if (!subs.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:14px;">Chưa có dữ liệu học sinh.</td></tr>'; return; }
+  tb.innerHTML = subs.map(function(s, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong></td><td>' + s.className + '</td><td>' + s.topicTitle + '</td><td><strong>' + s.correct + '/' + s.total + '</strong></td><td>' + s.time + '</td></tr>';
+  }).join('');
+}
+function exportCSV() {
+  var subs = loadSubmissions();
+  if (!subs.length) { alert('Chưa có dữ liệu!'); return; }
+  var header = 'STT,Ho_va_ten,Lop,Dang_bai,Ket_qua,Thoi_gian';
+  var rows = subs.map(function(s, i) { return [i + 1, '"' + s.name + '"', '"' + s.className + '"', '"' + s.topicTitle + '"', '"' + s.correct + '/' + s.total + '"', '"' + s.time + '"'].join(','); });
+  var blob = new Blob(['\uFEFF' + [header].concat(rows).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'BangDiem_' + (TOPICS_DATA.id || 'pbt') + '.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function importSubmissions(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  var subs = loadSubmissions(), done = 0;
+  files.forEach(function(f) {
+    var r = new FileReader();
+    r.onload = function(e) {
+      try { var d = JSON.parse(e.target.result); if (Array.isArray(d)) subs = subs.concat(d); else if (d && d.name) subs.push(d); } catch (err) {}
+      if (++done === files.length) { saveSubmissions(subs); renderTeacherTable(); event.target.value = ''; }
+    };
+    r.readAsText(f, 'UTF-8');
+  });
+}
+function clearAllSubmissions() {
+  if (confirm('Xóa toàn bộ kết quả đã lưu?')) { saveSubmissions([]); renderTeacherTable(); }
+}
+</script>
+</body>
+</html>
