@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>DỰ BÁO TÂM BÃO & NƯỚC ĐI QUÂN MÃ TRÊN HỆ TRỤC Oxy</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 10: Vectơ trong mặt phẳng tọa độ</div>
+    <div class="hero-title">DỰ BÁO TÂM BÃO & NƯỚC ĐI QUÂN MÃ TRÊN HỆ TRỤC Oxy</div>
+    <div class="hero-sub">Khám phá cách trung tâm khí tượng dự báo đường đi tâm bão bằng vectơ vận tốc và giải mã nước đi chữ L của quân Mã trong cờ vua!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi một cơn bão di chuyển trên Biển Đông, các nhà khí tượng gắn hệ trục tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi><mi>y</mi></math> (đơn vị km hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn><mtext> km</mtext></math>) lên bản đồ. Nếu tại thời điểm ban đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>=</mo><mn>0</mn></math>, tâm bão ở <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>)</mo></math> và di chuyển thẳng đều với vectơ vận tốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><msub><mi>v</mi><mi>x</mi></msub><mo>;</mo><msub><mi>v</mi><mi>y</mi></msub><mo>)</mo></math>, thì sau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math> giờ tâm bão ở vị trí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> thỏa mãn: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>O</mi><mi>M</mi><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>O</mi><msub><mi>M</mi><mn>0</mn></msub></mrow><mo>→</mo></mover><mo>+</mo><mi>t</mi><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><msub><mi>v</mi><mi>x</mi></msub><mo>;</mo><mo>;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>t</mi><msub><mi>v</mi><mi>y</mi></msub><mo>)</mo></math>.</p><p style="margin-bottom:8px;">Trong cờ vua, mỗi nước đi hình chữ L của **quân Mã** chính là 8 vectơ dịch chuyển có độ dài cố định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mo>±</mo><mn>1</mn><mo>;</mo><mo>±</mo><mn>2</mn><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mo>±</mo><mn>2</mn><mo>;</mo><mo>±</mo><mn>1</mn><mo>)</mo></math>. Hãy thử tự tay điều khiển cơn bão và nhảy quân Mã ngay bên dưới!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box"><div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;'><button class='btn btn-primary' id='btnStorm' onclick='setCD10Mode(1)'>🌀 Chế độ 1: Radar dự báo tâm bão</button><button class='btn btn-outline' id='btnKnight' onclick='setCD10Mode(2)'>♞ Chế độ 2: Nước đi quân Mã trên Oxy</button></div><div id='panelStorm'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;'><div><label style='font-weight:700;font-size:0.88rem;'>Thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math>: <span id='lblT'>0</span> giờ</label><input type='range' id='slT' min='0' max='10' step='0.5' value='0' style='width:100%' oninput='drawStorm()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Vận tốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mi>x</mi></msub></math>: <span id='lblVx'>-20</span> km/h</label><input type='range' id='slVx' min='-30' max='10' step='5' value='-20' style='width:100%' oninput='drawStorm()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Vận tốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mi>y</mi></msub></math>: <span id='lblVy'>10</span> km/h</label><input type='range' id='slVy' min='-15' max='20' step='5' value='10' style='width:100%' oninput='drawStorm()'></div></div><div class='btn-row'><button class='btn btn-warm' onclick='stepStorm()'>⏩ Tua +1 giờ</button><button class='btn btn-outline' onclick='resetStorm()'>↺ Về t = 0</button></div><svg id='svgStorm' viewBox='0 0 600 280' style='width:100%;max-height:280px;background:#0f172a;border-radius:12px;border:1.5px solid #334155;'></svg><div id='stormReadout' style='margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;font-size:0.9rem;'></div></div><div id='panelKnight' style='display:none;'><p style='font-size:0.9rem;margin-bottom:8px;'>Bấm vào bất kỳ ô màu xanh lá nào (8 nước đi hợp lệ của quân Mã) để di chuyển quân Mã và quan sát vectơ dịch chuyển <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math> cùng độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></math>!</p><div id='chessWrap' style='display:flex;justify-content:center;'></div><div id='knightReadout' style='margin-top:10px;padding:10px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;font-size:0.9rem;'></div></div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Trong mô phỏng radar, tâm bão xuất phát tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>0</mn></msub><mo>(</mo><mn>180</mn><mo>;</mo><mn>40</mn><mo>)</mo></math> với vectơ vận tốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mo>-</mo><mn>20</mn><mo>;</mo><mn>10</mn><mo>)</mo></math> (km/h). Sau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>=</mo><mn>6</mn></math> giờ, tâm bão nằm tại tọa độ nào?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>60</mn><mo>;</mo><mn>100</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>160</mn><mo>;</mo><mn>50</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>300</mn><mo>;</mo><mn>100</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>60</mn><mo>;</mo><mo>-</mo><mn>20</mn><mo>)</mo></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một cơn bão di chuyển với vectơ vận tốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mo>-</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo></math> (km/h). Tốc độ di chuyển của cơn bão là bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>35</mn><mtext> km/h</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn><mtext> km/h</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn><mtext> km/h</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn><mtext> km/h</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Quân Mã đứng tại ô <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>(</mo><mn>3</mn><mo>;</mo><mn>3</mn><mo>)</mo></math> nhảy một nước hợp lệ tới ô <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>(</mo><mn>5</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>. Vectơ dịch chuyển <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math> và độ dài của nó là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mo>-</mo><mn>1</mn><mo>)</mo></math>, độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mn>5</mn></mrow></msqrt></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mo>-</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>)</mo></math>, độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mn>1</mn><mo>)</mo></math>, độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mn>5</mn></mrow></msqrt></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>8</mn><mo>;</mo><mn>5</mn><mo>)</mo></math>, độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Hệ tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi><mi>y</mi></math> là ngôn ngữ chung của bản đồ GPS, radar hàng không, dự báo bão và lập trình game 2D/3D (di chuyển nhân vật bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>p</mi></mrow><mo>→</mo></mover><mrow><mtext>mới</mtext></mrow></msub><mo>=</mo><msub><mover><mrow><mi>p</mi></mrow><mo>→</mo></mover><mrow><mtext>cũ</mtext></mrow></msub><mo>+</mo><mi>t</mi><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover></math>).</p><p style="margin-bottom:6px;">• Công thức khoảng cách giữa hai điểm giúp các ứng dụng gọi xe, giao hàng tính nhanh khoảng cách đường chim bay và tìm tài xế gần nhất.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Sau <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>6</mn></math> giờ: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mn>180</mn><mo>+</mo><mn>6</mn><mo>·</mo><mo>(</mo><mo>-</mo><mn>20</mn><mo>)</mo><mo>=</mo><mn>60</mn></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>=</mo><mn>40</mn><mo>+</mo><mn>6</mn><mo>·</mo><mn>10</mn><mo>=</mo><mn>100</mn></math>. Tâm bão đi đúng vào điểm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mn>60</mn><mo>;</mo><mn>100</mn><mo>)</mo></math>!"},{"correctIndex":1,"explainHtml":"Tốc độ là độ dài vectơ vận tốc: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>|</mo><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><msqrt><mrow><mo>(</mo><mo>-</mo><mn>15</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msup><mn>20</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>225</mn><mo>+</mo><mn>400</mn></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>625</mn></mrow></msqrt><mo>=</mo><mn>25</mn><mtext> km/h</mtext></math>."},{"correctIndex":0,"explainHtml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>5</mn><mo>-</mo><mn>3</mn><mo>;</mo><mn>2</mn><mo>-</mo><mn>3</mn><mo>)</mo><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mo>-</mo><mn>1</mn><mo>)</mo></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>|</mo><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>|</mo><mo>=</mo><msqrt><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mo>(</mo><mo>-</mo><mn>1</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>5</mn></mrow></msqrt></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+function setCD10Mode(m){document.getElementById('panelStorm').style.display=m===1?'block':'none';document.getElementById('panelKnight').style.display=m===2?'block':'none';document.getElementById('btnStorm').className=m===1?'btn btn-primary':'btn btn-outline';document.getElementById('btnKnight').className=m===2?'btn btn-primary':'btn btn-outline';if(m===1)drawStorm();else drawKnight();} function drawStorm(){var t=parseFloat(document.getElementById('slT').value);var vx=parseFloat(document.getElementById('slVx').value);var vy=parseFloat(document.getElementById('slVy').value);document.getElementById('lblT').innerText=t;document.getElementById('lblVx').innerText=vx;document.getElementById('lblVy').innerText=vy;var x0=180,y0=40;var cx=x0+t*vx, cy=y0+t*vy;var cityX=60,cityY=100;var dist=Math.hypot(cx-cityX,cy-cityY);var toPx=function(x){return 160+x*1.8;};var toPy=function(y){return 240-y*1.4;};var svg='';for(var gx=-50;gx<=200;gx+=50){svg+='<line x1="'+toPx(gx)+'" y1="10" x2="'+toPx(gx)+'" y2="270" stroke="#1e293b" stroke-width="1"/>';}for(var gy=0;gy<=160;gy+=40){svg+='<line x1="10" y1="'+toPy(gy)+'" x2="590" y2="'+toPy(gy)+'" stroke="#1e293b" stroke-width="1"/>';}svg+='<line x1="10" y1="'+toPy(0)+'" x2="590" y2="'+toPy(0)+'" stroke="#64748b" stroke-width="2"/><line x1="'+toPx(0)+'" y1="10" x2="'+toPx(0)+'" y2="270" stroke="#64748b" stroke-width="2"/>';svg+='<text x="'+(toPx(0)+6)+'" y="24" fill="#94a3b8" font-size="12">Oy (km)</text><text x="535" y="'+(toPy(0)-6)+'" fill="#94a3b8" font-size="12">Ox (km)</text>';var p0x=toPx(x0),p0y=toPy(y0),pcx=toPx(cx),pcy=toPy(cy),ptx=toPx(cityX),pty=toPy(cityY);svg+='<circle cx="'+ptx+'" cy="'+pty+'" r="42" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-dasharray="4,4"/><circle cx="'+ptx+'" cy="'+pty+'" r="6" fill="#fbbf24"/><text x="'+(ptx-42)+'" y="'+(pty-10)+'" fill="#fde047" font-size="12" font-weight="700">Đảo/Đất liền (60;100)</text>';svg+='<line x1="'+p0x+'" y1="'+p0y+'" x2="'+pcx+'" y2="'+pcy+'" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5,4"/><circle cx="'+p0x+'" cy="'+p0y+'" r="5" fill="#94a3b8"/><text x="'+(p0x+8)+'" y="'+(p0y+4)+'" fill="#cbd5e1" font-size="11">M₀(180;40)</text>';svg+='<circle cx="'+pcx+'" cy="'+pcy+'" r="16" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2"/><text x="'+(pcx-8)+'" y="'+(pcy+5)+'" font-size="16">🌀</text>';document.getElementById('svgStorm').innerHTML=svg;var warn=dist<=30?'<strong style="color:#dc2626">🚨 CẢNH BÁO ĐỎ! Tâm bão đang tiến sát mục tiêu (cách '+dist.toFixed(1)+' km)!</strong>':'<span style="color:#0369a1">📡 Khoảng cách từ tâm bão đến điểm (60; 100) hiện là <strong>'+dist.toFixed(1)+' km</strong>.</span>';document.getElementById('stormReadout').innerHTML='<strong>Tọa độ tâm bão tại t = '+t+'h:</strong> M('+cx.toFixed(0)+'; '+cy.toFixed(0)+') | Tốc độ bão: |v| = '+Math.hypot(vx,vy).toFixed(1)+' km/h<br>'+warn;} function stepStorm(){var el=document.getElementById('slT');var nv=Math.min(10,parseFloat(el.value)+1);el.value=nv;drawStorm();} function resetStorm(){document.getElementById('slT').value=0;drawStorm();} var kx=3,ky=3,lastMove='Chưa di chuyển'; function isKnightMove(x,y){var dx=Math.abs(x-kx),dy=Math.abs(y-ky);return (dx===1&&dy===2)||(dx===2&&dy===1);} function moveKnight(x,y){if(!isKnightMove(x,y))return;var dx=x-kx,dy=y-ky;lastMove='Từ ('+kx+'; '+ky+') → ('+x+'; '+y+') | Vectơ dịch chuyển: ('+dx+'; '+dy+') | Độ dài: √('+dx+'² + '+dy+'²) = √5 ≈ 2,24 ô';kx=x;ky=y;drawKnight();} function drawKnight(){var html='<table style="border-collapse:collapse;border:2px solid #1e293b;">';for(var r=7;r>=0;r--){html+='<tr><td style="padding:2px 6px;font-weight:700;font-size:12px;color:#475569;">'+r+'</td>';for(var c=0;c<8;c++){var isCur=(c===kx&&r===ky);var can=isKnightMove(c,r);var bg=isCur?'#2563eb':(can?'#86efac':((r+c)%2===0?'#f1f5f9':'#cbd5e1'));html+='<td onclick="moveKnight('+c+','+r+')" style="width:34px;height:34px;text-align:center;cursor:'+(can?'pointer':'default')+';background:'+bg+';font-size:19px;font-weight:700;color:'+(isCur?'#fff':'#0f172a')+';border:1px solid #94a3b8;">'+(isCur?'♞':(can?'•':''))+'</td>';}html+='</tr>';}html+='<tr><td></td>';for(var c2=0;c2<8;c2++)html+='<td style="text-align:center;font-weight:700;font-size:12px;color:#475569;padding-top:3px;">'+c2+'</td>';html+='</tr></table>';document.getElementById('chessWrap').innerHTML=html;document.getElementById('knightReadout').innerHTML='<strong>Vị trí hiện tại của quân Mã:</strong> ('+kx+'; '+ky+')<br><strong>Nước đi vừa thực hiện:</strong> '+lastMove;} drawStorm();
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>
