@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Mệnh Đề: Bài Toán Chiếc Mũ Của Những Tù Nhân (Toán 10 - KNTT)</title>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1F4E79;
+            --primary-light: #2E75B6;
+            --accent: #D97706;
+            --accent-bg: #FFFBEB;
+            --success: #15803D;
+            --success-bg: #F0FDF4;
+            --danger: #B91C1C;
+            --danger-bg: #FEF2F2;
+            --bg: #F1F5F9;
+            --card: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --border: #CBD5E1;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px 12px 60px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 28px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(31, 78, 121, 0.18);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.92;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .story-box {
+            background: #F8FAFC;
+            border-left: 5px solid var(--primary-light);
+            padding: 16px 18px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .story-box ul {
+            margin: 10px 0 0 22px;
+        }
+
+        .story-box li {
+            margin-bottom: 6px;
+        }
+
+        /* Controls Bar */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            background: #F8FAFC;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        select, button {
+            font-family: inherit;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        select {
+            border: 1px solid var(--border);
+            background: white;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-primary:hover { background: var(--primary-light); }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            font-weight: 600;
+        }
+        .btn-outline:hover { background: #EFF6FF; }
+
+        .btn-amber {
+            background: var(--accent-bg);
+            color: #92400E;
+            border: 1px solid #F59E0B;
+            font-weight: 600;
+        }
+        .btn-amber:hover { background: #FEF3C7; }
+
+        /* Stage / Prisoners Visualization */
+        .stage {
+            background: linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 70%, #E2E8F0 100%);
+            border: 2px solid #BAE6FD;
+            border-radius: 14px;
+            padding: 24px 16px 18px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .direction-banner {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.85);
+            padding: 6px 12px;
+            border-radius: 999px;
+            display: inline-block;
+            margin: 0 auto 18px;
+            border: 1px solid #BAE6FD;
+        }
+
+        .stage-header {
+            text-align: center;
+        }
+
+        .prisoners-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 28px;
+            min-width: 480px;
+            padding: 10px 0;
+        }
+
+        .prisoner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 120px;
+        }
+
+        .hat-btn {
+            width: 68px;
+            height: 44px;
+            border-radius: 34px 34px 6px 6px;
+            border: 3px solid #1E293B;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .hat-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            width: 86px;
+            height: 6px;
+            background: #1E293B;
+            border-radius: 4px;
+        }
+
+        .hat-black {
+            background: #1E293B;
+            color: #F8FAFC;
+        }
+
+        .hat-white {
+            background: #FFFFFF;
+            color: #1E293B;
+        }
+
+        .hat-hidden {
+            background: repeating-linear-gradient(45deg, #94A3B8, #94A3B8 8px, #CBD5E1 8px, #CBD5E1 16px);
+            color: #0F172A;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #FDE68A;
+            border: 2.5px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-top: 4px;
+            position: relative;
+        }
+
+        .eye-arrow {
+            position: absolute;
+            right: -22px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        .p-name {
+            font-weight: 700;
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .p-role {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .wall {
+            width: 14px;
+            height: 125px;
+            background: repeating-linear-gradient(0deg, #78350F, #78350F 12px, #92400E 12px, #92400E 24px);
+            border-radius: 4px;
+            border: 2px solid #451A03;
+            margin: 0 6px;
+            position: relative;
+        }
+
+        .wall-label {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #78350F;
+            white-space: nowrap;
+        }
+
+        /* Interactive Deduction Panel */
+        .deduction-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .deduction-box h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .guess-buttons {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn-guess-black {
+            background: #1E293B;
+            color: white;
+            border: 2px solid #0F172A;
+            font-weight: 700;
+            padding: 10px 20px;
+        }
+        .btn-guess-black:hover { background: #334155; }
+
+        .btn-guess-white {
+            background: #FFFFFF;
+            color: #1E293B;
+            border: 2px solid #1E293B;
+            font-weight: 700;
+            padding: 10px 20px;
+        }
+        .btn-guess-white:hover { background: #F1F5F9; }
+
+        .feedback {
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: none;
+            font-size: 0.96rem;
+        }
+
+        .feedback.success {
+            display: block;
+            background: var(--success-bg);
+            border: 1px solid #86EFAC;
+            color: #14532D;
+        }
+
+        .feedback.error {
+            display: block;
+            background: var(--danger-bg);
+            border: 1px solid #FCA5A5;
+            color: #7F1D1D;
+        }
+
+        /* Logic Mapping Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) { background: #F8FAFC; }
+
+        /* Quiz Section */
+        .quiz-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            background: #FFFFFF;
+        }
+
+        .quiz-q {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .quiz-opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-opts { grid-template-columns: 1fr; }
+        }
+
+        .opt-btn {
+            text-align: left;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .opt-btn:hover { background: #EFF6FF; border-color: var(--primary-light); }
+        .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532D; font-weight: 700; }
+        .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7F1D1D; }
+
+        .quiz-explain {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #F0F9FF;
+            border-left: 4px solid var(--primary-light);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            display: none;
+        }
+
+        .toggle-btn {
+            background: var(--accent-bg);
+            color: #92400E;
+            border: 1px solid #F59E0B;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .hidden-panel {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 16px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div class="badge">TOÁN 10 — CHƯƠNG I: MỆNH ĐỀ & TẬP HỢP (KẾT NỐI TRI THỨC)</div>
+        <h1>🎩 Bài Toán "Chiếc Mũ Của Những Tù Nhân"</h1>
+        <p>Khám phá sức mạnh của <strong>Mệnh đề kéo theo ($P \Rightarrow Q$)</strong>, <strong>Mệnh đề phủ định ($\overline{P}$)</strong> và <strong>Suy luận phản chứng</strong> thông qua câu đố logic kinh điển!</p>
+    </header>
+
+    <!-- PHẦN 1: BỐI CẢNH CÂU ĐỐ -->
+    <div class="card">
+        <h2>1. Bối cảnh câu đố</h2>
+        <div class="story-box">
+            <p>Có <strong>4 tù nhân</strong> thông minh ($A, B, C, D$) bị chôn đứng thẳng hàng dọc theo cùng một hướng nhìn về phía trước (từ trái sang phải):</p>
+            <ul>
+                <li>Giữa <strong>$A$</strong> và <strong>$B$</strong> có một <strong>bức tường gạch kín</strong> không thể nhìn xuyên qua.</li>
+                <li><strong>$B$</strong> đứng sau bức tường, một mình đối diện với tường.</li>
+                <li><strong>$C$</strong> đứng sau $B$, nhìn thấy lưng và mũ của <strong>$B$</strong>.</li>
+                <li><strong>$D$</strong> đứng sau cùng, nhìn thấy lưng và mũ của cả <strong>$B$</strong> và <strong>$C$</strong>.</li>
+                <li>Quản ngục đội lên đầu họ tổng cộng <strong>2 chiếc mũ Đen</strong> và <strong>2 chiếc mũ Trắng</strong> (cả 4 người đều biết quy luật này, không ai tự thấy mũ của mình và không được quay đầu hay trao đổi).</li>
+            </ul>
+            <p style="margin-top: 10px; font-weight: 600; color: var(--primary);">🎯 Thử thách sinh tử: Chỉ cần <u>một người</u> hô chính xác màu mũ trên đầu mình (không đoán bừa, phải có căn cứ logic chắc chắn), cả 4 người sẽ được trả tự do! Ai là người lên tiếng trước và giải thích như thế nào?</p>
+        </div>
+    </div>
+
+    <!-- PHẦN 2: MÔ PHỎNG TƯƠNG TÁC -->
+    <div class="card">
+        <h2>2. Phòng thí nghiệm mô phỏng tương tác</h2>
+        <div class="controls">
+            <div class="control-group">
+                <label for="caseSelect">Chọn kịch bản phân bố mũ (2 Đen - 2 Trắng):</label>
+                <select id="caseSelect" onchange="loadScenario()">
+                    <option value="0">Kịch bản 1: A(Trắng) | Tường | B(Đen) - C(Trắng) - D(Đen)</option>
+                    <option value="1">Kịch bản 2: A(Đen) | Tường | B(Trắng) - C(Trắng) - D(Đen)</option>
+                    <option value="2">Kịch bản 3: A(Trắng) | Tường | B(Đen) - C(Đen) - D(Trắng)</option>
+                    <option value="3">Kịch bản 4: A(Đen) | Tường | B(Đen) - C(Trắng) - D(Trắng)</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <button class="btn-outline" onclick="togglePerspective()">👁️ Đổi góc nhìn: <span id="viewModeText">Toàn cảnh (Thầy/Trò)</span></button>
+                <button class="btn-amber" onclick="randomScenario()">🎲 Ngẫu nhiên</button>
+            </div>
+        </div>
+
+        <div class="stage">
+            <div class="stage-header">
+                <div class="direction-banner">⬅️ HƯỚNG NHÌN CỦA CÁC TÙ NHÂN (D nhìn thấy C và B; C chỉ nhìn thấy B; A và B bị tường ngăn)</div>
+            </div>
+            <div class="prisoners-row" id="prisonersRow">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+
+        <div class="deduction-box" id="deductionBox">
+            <!-- Rendered by JS -->
+        </div>
+    </div>
+
+    <!-- PHẦN 3: KẾT NỐI KIẾN THỨC TOÁN 10 (MỆNH ĐỀ) -->
+    <div class="card">
+        <h2>3. Giải mã dưới lăng kính Toán 10: Mệnh đề Logic</h2>
+        <p>Tại sao người tù nhân <strong>$C$</strong> lại chắc chắn $100\%$ về màu mũ của mình? Hãy xem cách bộ não của $C$ vận hành đúng theo các quy tắc trong <strong>Bài 1: Mệnh đề (SGK Kết nối tri thức)</strong>:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 24%;">Khái niệm Toán 10</th>
+                    <th style="width: 38%;">Biểu diễn trong bài toán</th>
+                    <th style="width: 38%;">Phân tích tính Đúng / Sai</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Mệnh đề $P$ và $Q$</strong></td>
+                    <td>
+                        • $P$: "Mũ của $B$ và $C$ cùng màu."<br>
+                        • $Q$: "Người $D$ biết chắc chắn màu mũ của mình và lên tiếng ngay."
+                    </td>
+                    <td>
+                        Nếu $B$ và $C$ cùng đội mũ Đen (hoặc cùng Trắng), thì $2$ chiếc mũ màu đó đã hết, nên $D$ chắc chắn biết mũ mình là màu còn lại.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Mệnh đề kéo theo<br>($P \Rightarrow Q$)</strong></td>
+                    <td>"Nếu $B$ và $C$ đội mũ cùng màu thì $D$ sẽ lên tiếng ngay lập tức."</td>
+                    <td><strong>Mệnh đề ĐÚNG</strong> (vì $D$ thông minh và tuân thủ luật chơi).</td>
+                </tr>
+                <tr>
+                    <td><strong>Sự kiện thực tế & Mệnh đề phủ định ($\overline{Q}$)</strong></td>
+                    <td>Sau một khoảng thời gian, $D$ im lặng không nói gì $\Rightarrow$ Ta có mệnh đề $\overline{Q}$: "$D$ không biết màu mũ của mình."</td>
+                    <td>Vì $Q$ sai nên $\overline{Q}$ <strong>ĐÚNG</strong>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Suy luận phản chứng<br>($\overline{Q} \Rightarrow \overline{P}$)</strong></td>
+                    <td>Vì $P \Rightarrow Q$ đúng mà $Q$ sai, nên $P$ <strong>không thể đúng</strong> (nếu $P$ đúng thì $Q$ đã phải đúng!). Do đó $\overline{P}$ đúng: "Mũ của $B$ và $C$ <strong>khác màu nhau</strong>."</td>
+                    <td>$C$ nhìn thấy mũ của $B$ nên $C$ chỉ cần hô <strong>màu ngược lại với mũ của $B$</strong>!</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button class="toggle-btn" onclick="toggleBonus()">💡 Xem thêm: Nếu $B$ và $C$ đội mũ CÙNG MÀU thì sao?</button>
+        <div class="hidden-panel" id="bonusPanel">
+            <strong>Trường hợp 2 (Kịch bản 2 & 3):</strong> Khi $B$ và $C$ đội mũ cùng màu (ví dụ cùng Trắng như Kịch bản 2, hoặc cùng Đen như Kịch bản 3):<br>
+            • Người <strong>$D$</strong> nhìn về phía trước thấy ngay $2$ chiếc mũ giống hệt nhau trên đầu $B$ và $C$.<br>
+            • Vì tổng cộng chỉ có $2$ mũ Đen và $2$ mũ Trắng, $D$ lập tức kết luận: <em>"Hai mũ loại đó đã dùng hết ở phía trước, vậy mũ trên đầu mình chắc chắn là màu còn lại!"</em> và $D$ sẽ lên tiếng cứu cả đội!
+        </div>
+    </div>
+
+    <!-- PHẦN 4: THỬ THÁCH LUYỆN TẬP NHANH -->
+    <div class="card">
+        <h2>4. Thử thách củng cố kiến thức Mệnh đề</h2>
+
+        <div class="quiz-item" id="q1">
+            <div class="quiz-q">Câu 1. Trong suy luận của tù nhân $C$, mệnh đề kéo theo $P \Rightarrow Q$: "Nếu $B$ và $C$ đội mũ cùng màu thì $D$ sẽ lên tiếng ngay" là mệnh đề đúng. Phát biểu nào sau đây đúng về điều kiện cần và điều kiện đủ?</div>
+            <div class="quiz-opts">
+                <button class="opt-btn" onclick="checkQuiz(1, this, true)">A. "$B$ và $C$ đội mũ cùng màu" là điều kiện đủ để "$D$ lên tiếng ngay".</button>
+                <button class="opt-btn" onclick="checkQuiz(1, this, false)">B. "$B$ và $C$ đội mũ cùng màu" là điều kiện cần để "$D$ lên tiếng ngay".</button>
+                <button class="opt-btn" onclick="checkQuiz(1, this, false)">C. "$D$ lên tiếng ngay" là điều kiện đủ để "$B$ và $C$ đội mũ cùng màu".</button>
+                <button class="opt-btn" onclick="checkQuiz(1, this, false)">D. Hai mệnh đề trên là hai mệnh đề tương đương.</button>
+            </div>
+            <div class="quiz-explain" id="exp1">
+                <strong>Giải thích:</strong> Khi mệnh đề kéo theo $P \Rightarrow Q$ đúng, thì giả thiết $P$ ("$B$ và $C$ đội mũ cùng màu") là <strong>điều kiện đủ</strong> để có kết luận $Q$ ("$D$ lên tiếng ngay"), còn $Q$ là điều kiện cần để có $P$. Chọn A.
+            </div>
+        </div>
+
+        <div class="quiz-item" id="q2">
+            <div class="quiz-q">Câu 2. Mệnh đề phủ định của mệnh đề $P$: "Mũ của $B$ và $C$ cùng màu" là mệnh đề nào?</div>
+            <div class="quiz-opts">
+                <button class="opt-btn" onclick="checkQuiz(2, this, false)">A. Mũ của $B$ và $C$ đều màu đen.</button>
+                <button class="opt-btn" onclick="checkQuiz(2, this, true)">B. Mũ của $B$ và $C$ khác màu nhau.</button>
+                <button class="opt-btn" onclick="checkQuiz(2, this, false)">C. Mũ của $A$ và $D$ cùng màu.</button>
+                <button class="opt-btn" onclick="checkQuiz(2, this, false)">D. Mũ của $B$ và $C$ đều màu trắng.</button>
+            </div>
+            <div class="quiz-explain" id="exp2">
+                <strong>Giải thích:</strong> Phủ định của quan hệ "cùng màu" (giống nhau về màu) là "không cùng màu", tức là "khác màu nhau". Chọn B.
+            </div>
+        </div>
+
+        <div class="quiz-item" id="q3">
+            <div class="quiz-q">Câu 3. Tại sao tù nhân $A$ (đứng một mình phía trước bức tường) không bao giờ có thể là người đầu tiên suy luận ra màu mũ của mình?</div>
+            <div class="quiz-opts">
+                <button class="opt-btn" onclick="checkQuiz(3, this, false)">A. Vì $A$ không biết có bao nhiêu mũ đen, bao nhiêu mũ trắng.</button>
+                <button class="opt-btn" onclick="checkQuiz(3, this, false)">B. Vì $A$ không nghe được tiếng của $B, C, D$.</button>
+                <button class="opt-btn" onclick="checkQuiz(3, this, true)">C. Vì $A$ bị tường chắn nên không có thông tin về màu mũ của bất kì ai khác để lập luận.</button>
+                <button class="opt-btn" onclick="checkQuiz(3, this, false)">D. Vì mũ của $A$ luôn có màu trắng.</button>
+            </div>
+            <div class="quiz-explain" id="exp3">
+                <strong>Giải thích:</strong> Bức tường gạch chặn hoàn toàn tầm nhìn của $A$. Do đó $A$ không quan sát được bất kì chiếc mũ nào, dẫn đến mọi suy luận của $C$ hoặc $D$ đều chỉ giúp $C$ hoặc $D$ xác định mũ của chính họ, còn $A$ không có dữ kiện đầu vào. Chọn C.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const scenarios = [
+        {
+            hats: { A: 'Trắng', B: 'Đen', C: 'Trắng', D: 'Đen' },
+            speaker: 'C',
+            correctColor: 'Trắng',
+            reasonSameBC: false
+        },
+        {
+            hats: { A: 'Đen', B: 'Trắng', C: 'Trắng', D: 'Đen' },
+            speaker: 'D',
+            correctColor: 'Đen',
+            reasonSameBC: true
+        },
+        {
+            hats: { A: 'Trắng', B: 'Đen', C: 'Đen', D: 'Trắng' },
+            speaker: 'D',
+            correctColor: 'Trắng',
+            reasonSameBC: true
+        },
+        {
+            hats: { A: 'Đen', B: 'Đen', C: 'Trắng', D: 'Trắng' },
+            speaker: 'C',
+            correctColor: 'Trắng',
+            reasonSameBC: false
+        }
+    ];
+
+    let currentIdx = 0;
+    let perspective = 'all'; // 'all' or 'C'
+
+    function togglePerspective() {
+        perspective = (perspective === 'all') ? 'C' : 'all';
+        document.getElementById('viewModeText').innerText =
+            (perspective === 'all') ? 'Toàn cảnh (Thầy/Trò)' : 'Góc nhìn của tù nhân C';
+        loadScenario();
+    }
+
+    function randomScenario() {
+        let next = Math.floor(Math.random() * scenarios.length);
+        if (next === currentIdx) next = (next + 1) % scenarios.length;
+        document.getElementById('caseSelect').value = next;
+        loadScenario();
+    }
+
+    function loadScenario() {
+        currentIdx = parseInt(document.getElementById('caseSelect').value);
+        const sc = scenarios[currentIdx];
+        const row = document.getElementById('prisonersRow');
+        row.innerHTML = '';
+
+        const order = ['A', 'WALL', 'B', 'C', 'D'];
+        const roles = {
+            A: 'Bị tường chắn, không thấy ai',
+            B: 'Nhìn vào tường, không thấy ai',
+            C: 'Nhìn thấy mũ của B',
+            D: 'Nhìn thấy mũ của B và C'
+        };
+
+        order.forEach(item => {
+            if (item === 'WALL') {
+                const wall = document.createElement('div');
+                wall.className = 'wall';
+                wall.innerHTML = '<div class="wall-label">🧱 TƯỜNG</div>';
+                row.appendChild(wall);
+            } else {
+                const color = sc.hats[item];
+                const isHiddenInCView = (perspective === 'C' && item !== 'B');
+                const hatClass = isHiddenInCView ? 'hat-hidden' : (color === 'Đen' ? 'hat-black' : 'hat-white');
+                const hatText = isHiddenInCView ? '?' : color.toUpperCase();
+
+                const pDiv = document.createElement('div');
+                pDiv.className = 'prisoner';
+                pDiv.innerHTML = `
+                    <div class="hat-btn ${hatClass}">${hatText}</div>
+                    <div class="avatar">🧑${item !== 'A' ? '<span class="eye-arrow">👀⬅</span>' : ''}</div>
+                    <div class="p-name">Tù nhân ${item}</div>
+                    <div class="p-role">${roles[item]}</div>
+                `;
+                row.appendChild(pDiv);
+            }
+        });
+
+        renderDeduction(sc);
+    }
+
+    function renderDeduction(sc) {
+        const box = document.getElementById('deductionBox');
+        if (sc.reasonSameBC) {
+            box.innerHTML = `
+                <h3>🕵️ Nhập vai Tù nhân ${sc.speaker}: Bạn nhìn thấy B và C đều đội mũ màu ${sc.hats.B.toUpperCase()}!</h3>
+                <p>Vì tổng cộng chỉ có <strong>2 mũ Đen</strong> và <strong>2 mũ Trắng</strong>, hãy chọn màu mũ trên đầu bạn (${sc.speaker}) để cứu cả nhóm:</p>
+                <div class="guess-buttons">
+                    <button class="btn-guess-black" onclick="evaluateGuess('Đen')">🎩 Hô to: "Mũ của tôi màu ĐEN!"</button>
+                    <button class="btn-guess-white" onclick="evaluateGuess('Trắng')">🎩 Hô to: "Mũ của tôi màu TRẮNG!"</button>
+                </div>
+                <div class="feedback" id="feedbackBox"></div>
+            `;
+        } else {
+            box.innerHTML = `
+                <h3>🕵️ Nhập vai Tù nhân ${sc.speaker}: Bạn thấy D im lặng không nói gì, và trước mặt bạn là B đội mũ ${sc.hats.B.toUpperCase()}!</h3>
+                <p>Áp dụng suy luận mệnh đề: <em>"Nếu mũ của B và C cùng màu thì D đã lên tiếng ngay. Nay D im lặng $\Rightarrow$ mũ của B và C khác màu nhau."</em> Hãy chọn màu mũ của bạn (${sc.speaker}):</p>
+                <div class="guess-buttons">
+                    <button class="btn-guess-black" onclick="evaluateGuess('Đen')">🎩 Hô to: "Mũ của tôi màu ĐEN!"</button>
+                    <button class="btn-guess-white" onclick="evaluateGuess('Trắng')">🎩 Hô to: "Mũ của tôi màu TRẮNG!"</button>
+                </div>
+                <div class="feedback" id="feedbackBox"></div>
+            `;
+        }
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([box]);
+        }
+    }
+
+    function evaluateGuess(chosen) {
+        const sc = scenarios[currentIdx];
+        const fb = document.getElementById('feedbackBox');
+        if (chosen === sc.correctColor) {
+            fb.className = 'feedback success';
+            if (sc.reasonSameBC) {
+                fb.innerHTML = `<strong>🎉 CHÍNH XÁC! Cả 4 người được tự do!</strong><br>
+                Giải thích logic: Tù nhân <strong>D</strong> thấy cả B và C đều đội mũ <strong>${sc.hats.B}</strong> (đã hết 2 chiếc mũ màu ${sc.hats.B}), nên D khẳng định chắc chắn $100\%$ mũ của mình là màu <strong>${sc.correctColor}</strong>.`;
+            } else {
+                fb.innerHTML = `<strong>🎉 CHÍNH XÁC! Cả 4 người được tự do!</strong><br>
+                Giải thích logic: Tù nhân <strong>C</strong> thấy D im lặng nên suy ra mũ của B và C <strong>khác màu nhau</strong> ($\overline{P}$ đúng). Vì B đội mũ <strong>${sc.hats.B}</strong> nên C khẳng định chắc chắn $100\%$ mũ của mình là màu <strong>${sc.correctColor}</strong>!`;
+            }
+        } else {
+            fb.className = 'feedback error';
+            fb.innerHTML = `<strong>❌ CHƯA ĐÚNG RỒI!</strong> Hãy kiểm tra lại số lượng mũ (2 Đen - 2 Trắng) và mệnh đề suy luận ở trên nhé!`;
+        }
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([fb]);
+        }
+    }
+
+    function toggleBonus() {
+        const panel = document.getElementById('bonusPanel');
+        panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function checkQuiz(qNum, btn, isCorrect) {
+        const parent = document.getElementById('q' + qNum);
+        const buttons = parent.querySelectorAll('.opt-btn');
+        buttons.forEach(b => {
+            b.classList.remove('correct', 'wrong');
+        });
+        btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        document.getElementById('exp' + qNum).style.display = 'block';
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([parent]);
+        }
+    }
+
+    // Initialize
+    loadScenario();
+</script>
+</body>
+</html>
