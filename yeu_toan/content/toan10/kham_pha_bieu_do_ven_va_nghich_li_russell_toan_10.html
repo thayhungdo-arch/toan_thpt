@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>BIỂU ĐỒ VEN & NGHỊCH LÍ THỢ CẠO RUSSELL</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 2: Tập hợp • Khám phá Toán học</div>
+    <div class="hero-title">BIỂU ĐỒ VEN & NGHỊCH LÍ THỢ CẠO RUSSELL</div>
+    <div class="hero-sub">Trực quan hóa các phép toán tập hợp bằng phòng thí nghiệm Biểu đồ Ven và đối mặt nghịch lí làm rung chuyển Toán học thế kỉ XX</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Năm 1880, nhà logic học người Anh **John Venn** giới thiệu các vòng tròn giao nhau — ngày nay gọi là **Biểu đồ Ven** — giúp con người nhìn thấy ngay lập tức mối quan hệ giao, hợp, hiệu giữa các tập hợp mà không cần tính nhẩm rối rắm.</p><p style="margin-bottom:8px;">Nhưng chỉ 21 năm sau (1901), triết gia kiêm nhà toán học **Bertrand Russell** lại phát hiện ra một câu đố tưởng như đùa nhưng đã làm lung lay cả nền tảng lí thuyết tập hợp: *Trong một ngôi làng nọ, có một bác thợ cạo chỉ cạo râu cho tất cả những người đàn ông KHÔNG tự cạo râu cho mình. Hỏi bác thợ cạo có tự cạo râu cho mình không?*</p><p style="margin-bottom:8px;">Nếu bác tự cạo thì vi phạm quy tắc; nếu bác không tự cạo thì bác lại phải cạo cho chính mình! Nghịch lí này buộc các nhà toán học phải xây dựng **Lí thuyết tập hợp tiên đề** chặt chẽ mà ngày nay chúng ta vẫn dùng trong Toán học và Khoa học máy tính.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box"><div style='margin-bottom:14px;'><div style='font-weight:700; color:#1e3a8a; margin-bottom:8px;'>🔬 Phần 1: Phòng thí nghiệm Biểu đồ Ven tương tác</div><div style='font-size:0.9rem; color:#475569; margin-bottom:10px;'>Cho tập vũ trụ E = {1; 2; 3; 4; 5; 6; 7; 8}, với tập A = {1; 2; 3; 4} và tập B = {3; 4; 5; 6}. Hãy bấm chọn phép toán để tô sáng miền kết quả:</div><div style='display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;'><button class='btn-lab' id='op-inter' onclick='selectVennOp("inter")' style='padding:8px 12px; border:1.5px solid #2563eb; border-radius:8px; background:#2563eb; color:#fff; font-weight:700; cursor:pointer;'>A ∩ B (Giao)</button><button class='btn-lab' id='op-union' onclick='selectVennOp("union")' style='padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;'>A ∪ B (Hợp)</button><button class='btn-lab' id='op-diffAB' onclick='selectVennOp("diffAB")' style='padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;'>A \ B (Hiệu)</button><button class='btn-lab' id='op-diffBA' onclick='selectVennOp("diffBA")' style='padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;'>B \ A (Hiệu)</button><button class='btn-lab' id='op-comp' onclick='selectVennOp("comp")' style='padding:8px 12px; border:1.5px solid #cbd5e1; border-radius:8px; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;'>Phần bù ngoài A ∪ B</button></div><svg viewBox='0 0 360 200' style='width:100%; max-width:420px; display:block; margin:0 auto; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px;'><rect id='venn-bg' x='8' y='8' width='344' height='184' rx='8' fill='#f8fafc' stroke='#94a3b8' stroke-dasharray='5,4'/><text x='20' y='28' font-size='13' font-weight='700' fill='#475569'>E (Vũ trụ)</text><circle id='venn-A' cx='135' cy='105' r='64' fill='#dbeafe' fill-opacity='0.45' stroke='#2563eb' stroke-width='2.5'/><circle id='venn-B' cx='225' cy='105' r='64' fill='#fef3c7' fill-opacity='0.45' stroke='#d97706' stroke-width='2.5'/><clipPath id='clipA'><circle cx='135' cy='105' r='64'/></clipPath><circle id='venn-inter' cx='225' cy='105' r='64' clip-path='url(#clipA)' fill='#22c55e' fill-opacity='0.65'/><text x='92' y='62' font-size='14' font-weight='800' fill='#1d4ed8'>A</text><text x='262' y='62' font-size='14' font-weight='800' fill='#b45309'>B</text><text x='104' y='100' font-size='15' font-weight='700' fill='#0f172a'>1</text><text x='104' y='125' font-size='15' font-weight='700' fill='#0f172a'>2</text><text x='175' y='98' font-size='15' font-weight='800' fill='#14532d'>3</text><text x='175' y='124' font-size='15' font-weight='800' fill='#14532d'>4</text><text x='246' y='100' font-size='15' font-weight='700' fill='#0f172a'>5</text><text x='246' y='125' font-size='15' font-weight='700' fill='#0f172a'>6</text><text x='312' y='44' font-size='15' font-weight='700' fill='#475569'>7</text><text x='312' y='175' font-size='15' font-weight='700' fill='#475569'>8</text></svg><div id='venn-result' style='margin-top:12px; padding:12px; background:#eff6ff; border-left:4px solid #2563eb; border-radius:8px; font-size:0.94rem;'></div></div><hr style='border:none; border-top:1px dashed #cbd5e1; margin:16px 0;'><div><div style='font-weight:700; color:#991b1b; margin-bottom:8px;'>🤯 Phần 2: Thử nghiệm Nghịch lí thợ cạo Russell</div><div style='font-size:0.9rem; color:#475569; margin-bottom:10px;'>Quy tắc làng: <strong>Bác thợ cạo cạo râu cho TẤT CẢ những ai KHÔNG tự cạo râu, và CHỈ những người đó.</strong> Hãy thử chọn một giả thiết cho chính bác thợ cạo:</div><div style='display:flex; gap:8px; flex-wrap:wrap;'><button onclick='testRussell(true)' style='padding:8px 14px; border:none; border-radius:8px; background:#0f766e; color:#fff; font-weight:700; cursor:pointer;'>Giả sử: Bác TỰ cạo râu</button><button onclick='testRussell(false)' style='padding:8px 14px; border:none; border-radius:8px; background:#b45309; color:#fff; font-weight:700; cursor:pointer;'>Giả sử: Bác KHÔNG tự cạo râu</button></div><div id='russell-box' style='margin-top:10px; padding:12px; background:#fef2f2; border-left:4px solid #ef4444; border-radius:8px; font-size:0.92rem; display:none;'></div></div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Trong phòng thí nghiệm biểu đồ Ven ở trên với A = {1; 2; 3; 4} và B = {3; 4; 5; 6}, tập hợp hiệu A \ B có bao nhiêu phần tử?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><mn>15</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>12</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>4</mn></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>)</mo></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>27</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>23</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>31</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>19</mn></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Bài học toán học lớn nhất rút ra từ Nghịch lí thợ cạo Russell là gì?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Không phải mọi mô tả tùy tiện nào bằng lời cũng tạo thành một tập hợp hợp lệ trong Toán học</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Tập rỗng có ít nhất một phần tử</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Hai tập hợp giao nhau luôn bằng tập rỗng</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Biểu đồ Ven không áp dụng được cho tập hữu hạn</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong Khoa học máy tính và SQL, các phép toán JOIN (INNER JOIN, FULL OUTER JOIN, LEFT EXCEPT) chính là các phép toán Giao, Hợp, Hiệu trên tập hợp.</p><p style="margin-bottom:6px;">• Trong Toán 10, biểu đồ Ven giúp giải nhanh gọn các bài toán đếm đối tượng và là bước đệm trực tiếp cho phần Xác suất ở Học kì II.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Các phần tử thuộc A nhưng không thuộc B là 1 và 2, nên A \\ B = {1; 2} có 2 phần tử."},{"correctIndex":1,"explainHtml":"Áp dụng công thức biểu đồ Ven: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>n</mi><mo>(</mo><mi>A</mi><mo>∪</mo><mi>B</mi><mo>)</mo><mo>=</mo><mn>15</mn><mo>+</mo><mn>12</mn><mo>-</mo><mn>4</mn><mo>=</mo><mn>23</mn></math>."},{"correctIndex":0,"explainHtml":"Nghịch lí Russell cho thấy ta không thể định nghĩa tùy tiện \"tập hợp của mọi tập hợp không chứa chính nó\" — từ đó ra đời hệ tiên đề tập hợp chặt chẽ."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+function selectVennOp(op) { var ids = ['inter', 'union', 'diffAB', 'diffBA', 'comp']; for (var i = 0; i < ids.length; i++) { var b = document.getElementById('op-' + ids[i]); if (b) { b.style.background = (ids[i] === op) ? '#2563eb' : '#fff'; b.style.color = (ids[i] === op) ? '#fff' : '#1e293b'; b.style.borderColor = (ids[i] === op) ? '#2563eb' : '#cbd5e1'; } } var bg = document.getElementById('venn-bg'); var cA = document.getElementById('venn-A'); var cB = document.getElementById('venn-B'); var cI = document.getElementById('venn-inter'); bg.setAttribute('fill', '#f8fafc'); cA.setAttribute('fill', '#e2e8f0'); cA.setAttribute('fill-opacity', '0.35'); cB.setAttribute('fill', '#e2e8f0'); cB.setAttribute('fill-opacity', '0.35'); cI.setAttribute('fill', '#cbd5e1'); cI.setAttribute('fill-opacity', '0.35'); var msg = ''; if (op === 'inter') { cI.setAttribute('fill', '#22c55e'); cI.setAttribute('fill-opacity', '0.8'); msg = '<strong>A ∩ B = {3; 4}</strong> — Số phần tử: <strong>n(A ∩ B) = 2</strong>. Chỉ lấy các phần tử nằm ở vùng giao nhau của cả hai vòng tròn.'; } else if (op === 'union') { cA.setAttribute('fill', '#3b82f6'); cA.setAttribute('fill-opacity', '0.55'); cB.setAttribute('fill', '#3b82f6'); cB.setAttribute('fill-opacity', '0.55'); cI.setAttribute('fill', '#2563eb'); cI.setAttribute('fill-opacity', '0.75'); msg = '<strong>A ∪ B = {1; 2; 3; 4; 5; 6}</strong> — Kiểm chứng công thức: n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 4 + 4 − 2 = <strong>6</strong>.'; } else if (op === 'diffAB') { cA.setAttribute('fill', '#f59e0b'); cA.setAttribute('fill-opacity', '0.7'); cI.setAttribute('fill', '#f8fafc'); cI.setAttribute('fill-opacity', '0.95'); msg = '<strong>A \ B = {1; 2}</strong> — Số phần tử: <strong>2</strong>. Lấy phần thuộc A nhưng loại bỏ hoàn toàn phần giao với B.'; } else if (op === 'diffBA') { cB.setAttribute('fill', '#ec4899'); cB.setAttribute('fill-opacity', '0.65'); cI.setAttribute('fill', '#f8fafc'); cI.setAttribute('fill-opacity', '0.95'); msg = '<strong>B \ A = {5; 6}</strong> — Số phần tử: <strong>2</strong>. Lấy phần thuộc B nhưng loại bỏ hoàn toàn phần giao với A.'; } else if (op === 'comp') { bg.setAttribute('fill', '#a7f3d0'); cA.setAttribute('fill', '#ffffff'); cA.setAttribute('fill-opacity', '0.95'); cB.setAttribute('fill', '#ffffff'); cB.setAttribute('fill-opacity', '0.95'); cI.setAttribute('fill', '#ffffff'); cI.setAttribute('fill-opacity', '1'); msg = '<strong>Phần bù của (A ∪ B) trong E là {7; 8}</strong> — Số phần tử: n(E) − n(A ∪ B) = 8 − 6 = <strong>2</strong>.'; } document.getElementById('venn-result').innerHTML = msg; } function testRussell(selfShave) { var box = document.getElementById('russell-box'); box.style.display = 'block'; if (selfShave) { box.innerHTML = '❌ <strong>MÂU THUẪN!</strong> Nếu bác thợ cạo TỰ cạo râu cho mình, thì theo quy tắc (chỉ cạo cho người KHÔNG tự cạo), bác <em>không được phép</em> cạo râu cho mình!'; } else { box.innerHTML = '❌ <strong>MÂU THUẪN!</strong> Nếu bác thợ cạo KHÔNG tự cạo râu, thì bác thuộc nhóm người không tự cạo — nên theo quy tắc, bác <em>bắt buộc phải</em> cạo râu cho chính mình!'; } } selectVennOp('inter');
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>
