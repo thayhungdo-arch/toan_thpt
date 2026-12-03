@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CÂN BẰNG ĐÒN BẨY KHỐI TÂM & PHÂN TÍCH LỰC CÁNH BUỒM</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 9: Tích của một vectơ với một số</div>
+    <div class="hero-title">CÂN BẰNG ĐÒN BẨY KHỐI TÂM & PHÂN TÍCH LỰC CÁNH BUỒM</div>
+    <div class="hero-sub">Khám phá công thức khối tâm đòn bẩy của Archimedes và cách thuyền buồm đi ngược gió nhờ phân tích vectơ!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Nhà bác học Archimedes từng nói: *"Hãy cho tôi một điểm tựa, tôi sẽ nhấc bổng cả Trái Đất!"* Điểm tựa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> giúp thanh đòn bẩy mang hai vật khối lượng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub></math> ở hai đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi></math> nằm thăng bằng hoàn hảo chính là **khối tâm** thỏa mãn đẳng thức vectơ: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>, hay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>G</mi></mrow><mo>→</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mfrac><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math>.</p><p style="margin-bottom:8px;">Không chỉ thế, khi gió thổi vào cánh buồm, lực gió <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover></math> được phân tích theo hai phương không cùng phương: một thành phần <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mrow><mtext>tiến</mtext></mrow></msub></math> đẩy thuyền lao về phía trước và một thành phần <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mrow><mtext>ngang</mtext></mrow></msub></math> bị sống thuyền (keel) triệt tiêu. Hãy tự tay trải nghiệm cả hai mô phỏng ngay dưới đây!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box"><div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;'><button class='btn btn-primary' id='btnLever' onclick='setCD9Mode(1)'>⚖️ Chế độ 1: Cân bằng đòn bẩy khối tâm</button><button class='btn btn-outline' id='btnSail' onclick='setCD9Mode(2)'>⛵ Chế độ 2: Phân tích lực cánh buồm</button></div><div id='panelLever'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;'><div><label style='font-weight:700;font-size:0.88rem;'>Khối lượng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub></math> (trái): <span id='lblM1'>4</span> kg</label><input type='range' id='slM1' min='1' max='10' step='1' value='4' style='width:100%' oninput='drawLever()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Khối lượng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>2</mn></msub></math> (phải): <span id='lblM2'>2</span> kg</label><input type='range' id='slM2' min='1' max='10' step='1' value='2' style='width:100%' oninput='drawLever()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Vị trí điểm tựa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> (từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math>): <span id='lblGx'>3.0</span> m</label><input type='range' id='slGx' min='0.5' max='5.5' step='0.1' value='3.0' style='width:100%' oninput='drawLever()'></div></div><div class='btn-row'><button class='btn btn-warm' onclick='snapBalance()'>🎯 Đặt điểm tựa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> vào đúng khối tâm cân bằng!</button></div><svg id='svgLever' viewBox='0 0 600 240' style='width:100%;max-height:240px;background:#fefce8;border-radius:12px;border:1.5px solid #fde047;'></svg><div id='leverReadout' style='margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;font-size:0.9rem;'></div></div><div id='panelSail' style='display:none;'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px;'><div><label style='font-weight:700;font-size:0.88rem;'>Lực gió tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math>: <span id='lblWind'>100</span> N</label><input type='range' id='slWind' min='40' max='160' step='10' value='100' style='width:100%' oninput='drawSail()'></div><div><label style='font-weight:700;font-size:0.88rem;'>Góc lực đẩy so với mũi thuyền: <span id='lblSailAng'>35</span>°</label><input type='range' id='slSailAng' min='10' max='80' step='5' value='35' style='width:100%' oninput='drawSail()'></div></div><svg id='svgSail' viewBox='0 0 600 250' style='width:100%;max-height:250px;background:#e0f2fe;border-radius:12px;border:1.5px solid #7dd3fc;'></svg><div id='sailReadout' style='margin-top:8px;padding:10px;background:#fff;border-radius:10px;border:1px solid #cbd5e1;font-size:0.9rem;'></div></div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Thanh đòn bẩy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mtext> m</mtext></math> treo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mtext> kg</mtext></math> tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mtext> kg</mtext></math> tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math>. Để thanh cân bằng tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math>, khoảng cách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>G</mi></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi hai vật treo ở hai đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi></math> có khối lượng bằng nhau (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub></math>), đẳng thức khối tâm trở thành hệ thức vectơ quen thuộc nào?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>G</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math>)</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mn>2</mn><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Một lực gió <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover></math> có độ lớn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mtext> N</mtext></math> tạo với phương tiến của thuyền buồm góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math>. Thành phần lực đẩy thuyền tiến lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>F</mi></mrow><mo>→</mo></mover><mrow><mtext>tiến</mtext></mrow></msub></math> có độ lớn là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mtext> N</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mtext> N</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mtext> N</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn><mtext> N</mtext></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Hệ thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math> là cơ sở để thiết kế cần cẩu tháp, cân bằng tải trọng máy bay và tìm tâm khối lượng hệ hành tinh trong Thiên văn học.</p><p style="margin-bottom:6px;">• Định lí phân tích một vectơ theo hai vectơ không cùng phương giúp các kỹ sư hàng hải thiết kế cánh buồm hiện đại có thể chạy tiến lên ngay cả khi gió thổi chếch ngược chiều.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Từ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mn>2</mn><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math> suy ra <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>G</mi><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>2</mn></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mfrac><mi>A</mi><mi>B</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mn>4</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mo>·</mo><mn>6</mn><mo>=</mo><mn>2</mn><mtext> m</mtext></math>."},{"correctIndex":1,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></math>, chia hai vế cho <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>m</mi><mn>1</mn></msub></math> ta được <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mover><mrow><mi>G</mi><mi>A</mi></mrow><mo>→</mo></mover><mo>+</mo><mover><mrow><mi>G</mi><mi>B</mi></mrow><mo>→</mo></mover><mo>=</mo><mover><mrow><mn>0</mn></mrow><mo>→</mo></mover></math>, tức <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>G</mi></math> chính là trung điểm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>B</mi></math>."},{"correctIndex":0,"explainHtml":"Độ lớn thành phần đẩy tiến là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>F</mi><mrow><mtext>tiến</mtext></mrow></msub><mo>=</mo><mi>F</mi><mi>cos</mi><msup><mn>60</mn><mo>°</mo></msup><mo>=</mo><mn>100</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>50</mn><mtext> N</mtext></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+function setCD9Mode(m){document.getElementById('panelLever').style.display=m===1?'block':'none';document.getElementById('panelSail').style.display=m===2?'block':'none';document.getElementById('btnLever').className=m===1?'btn btn-primary':'btn btn-outline';document.getElementById('btnSail').className=m===2?'btn btn-primary':'btn btn-outline';if(m===1)drawLever();else drawSail();} function arrow9(x1,y1,x2,y2,col,w){var a=Math.atan2(y2-y1,x2-x1),h=9;return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'"/><polygon points="'+x2+','+y2+' '+(x2-h*Math.cos(a-0.4))+','+(y2-h*Math.sin(a-0.4))+' '+(x2-h*Math.cos(a+0.4))+','+(y2-h*Math.sin(a+0.4))+'" fill="'+col+'"/>';} function drawLever(){var m1=parseFloat(document.getElementById('slM1').value);var m2=parseFloat(document.getElementById('slM2').value);var gx=parseFloat(document.getElementById('slGx').value);var L=6;document.getElementById('lblM1').innerText=m1;document.getElementById('lblM2').innerText=m2;document.getElementById('lblGx').innerText=gx.toFixed(1);var gOpt=(m2*L)/(m1+m2);var torque=m2*(L-gx)-m1*gx;var tilt=Math.max(-18,Math.min(18,torque*1.1));var px=100+(gx/L)*400, py=150;var rad=tilt*Math.PI/180;var ax=px-(gx/L)*400*Math.cos(rad), ay=py-(gx/L)*400*Math.sin(rad);var bx=px+((L-gx)/L)*400*Math.cos(rad), by=py+((L-gx)/L)*400*Math.sin(rad);var s1=18+m1*2.2, s2=18+m2*2.2;var svg='<polygon points="'+px+','+py+' '+(px-18)+',205 '+(px+18)+',205" fill="#b45309"/><line x1="60" y1="205" x2="540" y2="205" stroke="#78350f" stroke-width="3"/>';svg+='<line x1="'+ax+'" y1="'+ay+'" x2="'+bx+'" y2="'+by+'" stroke="#1e3a8a" stroke-width="8" stroke-linecap="round"/>';svg+='<rect x="'+(ax-s1/2)+'" y="'+(ay-s1-4)+'" width="'+s1+'" height="'+s1+'" rx="4" fill="#2563eb"/><text x="'+ax+'" y="'+(ay-s1/2)+'" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">'+m1+'kg</text>';svg+='<rect x="'+(bx-s2/2)+'" y="'+(by-s2-4)+'" width="'+s2+'" height="'+s2+'" rx="4" fill="#dc2626"/><text x="'+bx+'" y="'+(by-s2/2)+'" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">'+m2+'kg</text>';svg+='<circle cx="'+px+'" cy="'+py+'" r="6" fill="#f59e0b"/><text x="'+(px-6)+'" y="225" font-size="13" font-weight="800" fill="#92400e">G</text><text x="'+(ax-8)+'" y="'+(ay+20)+'" font-size="13" font-weight="700" fill="#1e3a8a">A</text><text x="'+(bx-4)+'" y="'+(by+20)+'" font-size="13" font-weight="700" fill="#1e3a8a">B</text>';document.getElementById('svgLever').innerHTML=svg;var ok=Math.abs(gx-gOpt)<0.12;document.getElementById('leverReadout').innerHTML='<strong>Thanh dài AB = 6 m</strong> | Vị trí khối tâm chuẩn: AG = <strong>'+gOpt.toFixed(2)+' m</strong> (tỉ lệ m₂/(m₁+m₂) = '+m2+'/'+(m1+m2)+').<br>'+(ok?'<strong style="color:#16a34a">⚖️ CÂN BẰNG HOÀN HẢO! Đẳng thức m₁·GA + m₂·GB = 0 được thỏa mãn!</strong>':(torque<0?'⚠️ Đòn bẩy đang nghiêng về phía A (trái). Hãy dịch điểm tựa G sang trái!':'⚠️ Đòn bẩy đang nghiêng về phía B (phải). Hãy dịch điểm tựa G sang phải!'));} function snapBalance(){var m1=parseFloat(document.getElementById('slM1').value),m2=parseFloat(document.getElementById('slM2').value);document.getElementById('slGx').value=((m2*6)/(m1+m2)).toFixed(1);drawLever();} function drawSail(){var F=parseFloat(document.getElementById('slWind').value);var ang=parseFloat(document.getElementById('slSailAng').value);document.getElementById('lblWind').innerText=F;document.getElementById('lblSailAng').innerText=ang;var rad=ang*Math.PI/180;var Ft=F*Math.cos(rad), Fn=F*Math.sin(rad);var ox=260,oy=195,sc=1.0;var tx=ox,ty=oy-Ft*sc;var nx=ox+Fn*sc,ny=oy;var fx=ox+Fn*sc,fy=oy-Ft*sc;var svg='<path d="M 235 215 Q 260 110 285 215 Z" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2.5"/><line x1="'+tx+'" y1="'+ty+'" x2="'+fx+'" y2="'+fy+'" stroke="#64748b" stroke-dasharray="4,4"/><line x1="'+nx+'" y1="'+ny+'" x2="'+fx+'" y2="'+fy+'" stroke="#64748b" stroke-dasharray="4,4"/>';svg+=arrow9(ox,oy,tx,ty,'#16a34a',4);svg+=arrow9(ox,oy,nx,ny,'#d97706',3.5);svg+=arrow9(ox,oy,fx,fy,'#2563eb',4);svg+='<text x="'+(tx-95)+'" y="'+(ty+10)+'" font-size="13" font-weight="800" fill="#15803d">F_tiến = '+Ft.toFixed(1)+'N</text><text x="'+(nx+6)+'" y="'+(ny+5)+'" font-size="12" font-weight="700" fill="#b45309">F_ngang = '+Fn.toFixed(1)+'N</text><text x="'+(fx+8)+'" y="'+(fy-4)+'" font-size="13" font-weight="800" fill="#1d4ed8">F_gió = '+F+'N</text>';document.getElementById('svgSail').innerHTML=svg;document.getElementById('sailReadout').innerHTML='<strong>Phân tích vectơ lực:</strong> F_gió = F_tiến + F_ngang | Lực đẩy thuyền tiến lên: <strong>'+Ft.toFixed(1)+' N</strong>, lực đẩy ngang bị sống thuyền cản lại: <strong>'+Fn.toFixed(1)+' N</strong>.';} drawLever();
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>
