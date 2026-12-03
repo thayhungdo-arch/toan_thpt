@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Yeu Toan – Toán THPT &amp; Mô phỏng STEM</title>
+  <meta name="description" content="Ứng dụng học Toán THPT, mô phỏng STEM và luyện thi theo SGK Kết nối tri thức với cuộc sống – Thầy Hưng" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Yeu Toan" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-soft: #fffbeb;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --pink: #db2777;
+      --pink-soft: #fdf2f8;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      height: 100%; overflow: hidden;
+    }
+    #app {
+      max-width: 520px; margin: 0 auto; height: 100%;
+      display: flex; flex-direction: column;
+      background: var(--bg); position: relative;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #4f46e5 100%);
+      color: #fff; padding: 12px 14px 12px;
+      border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22);
+      flex-shrink: 0; z-index: 10;
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 1rem; font-weight: 800; letter-spacing: 0.2px; line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; opacity: 0.88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-pill {
+      border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.16);
+      color: #fff; border-radius: 999px; padding: 5px 9px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .icon-pill:active { transform: scale(0.95); }
+    .icon-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.18);
+      color: #fff; font-size: 0.95rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-circle:active { transform: scale(0.94); }
+
+    /* Tier 1: Grade Switcher */
+    .grade-bar {
+      margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(15, 23, 42, 0.2); padding: 4px; border-radius: 13px;
+    }
+    .grade-btn {
+      border: none; background: transparent; color: rgba(255,255,255,0.85);
+      padding: 7px 4px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .grade-btn.active { background: #ffffff; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.14); }
+
+    /* Main Scroll Area */
+    .main-scroll {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px; box-shadow: var(--shadow);
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px 12px; box-shadow: var(--shadow);
+    }
+    .search-box input {
+      border: none; outline: none; flex: 1; font-size: 0.88rem;
+      background: transparent; color: var(--text);
+    }
+    .search-clear {
+      border: none; background: var(--bg); color: var(--muted);
+      width: 22px; height: 22px; border-radius: 50%; cursor: pointer; font-size: 0.75rem;
+    }
+
+    /* Install Banner */
+    .install-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, #eff6ff, #eef2ff);
+      border: 1px solid #bfdbfe; border-radius: 14px; padding: 10px 12px;
+    }
+    .install-banner-text { font-size: 0.78rem; color: #1e3a8a; line-height: 1.35; }
+    .btn-sm {
+      border: none; border-radius: 10px; padding: 7px 11px;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:active { opacity: 0.9; transform: scale(0.98); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
+    .btn-pink { background: linear-gradient(135deg, #ec4899, #f43f5e); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+
+    /* Pinned & Weekly Challenge */
+    .pinned-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      border: 1.5px solid #93c5fd;
+    }
+    .challenge-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d; cursor: pointer;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-amber { background: #fde68a; color: #92400e; }
+    .tag-green { background: #dcfce7; color: #15803d; }
+    .tag-purple { background: #ede9fe; color: #6d28d9; }
+
+    .section-title {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px;
+    }
+
+    /* Chapter list (Tier 2) */
+    .chapter-list { display: flex; flex-direction: column; gap: 8px; }
+    .chapter-btn {
+      width: 100%; text-align: left; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 15px; padding: 11px 12px;
+      display: flex; align-items: center; gap: 11px; cursor: pointer;
+      box-shadow: var(--shadow); transition: border-color 0.15s, transform 0.12s;
+    }
+    .chapter-btn:active { transform: scale(0.985); border-color: var(--primary); }
+    .chapter-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary-soft); display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; flex-shrink: 0;
+    }
+    .chapter-info { flex: 1; min-width: 0; }
+    .chapter-code { font-size: 0.7rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+    .chapter-title { font-size: 0.88rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-top: 1px; }
+    .chapter-counts { font-size: 0.72rem; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .chevron { color: var(--muted); font-size: 1rem; font-weight: 700; }
+
+    /* Tier 3: Topic Detail */
+    .back-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 9px 11px;
+    }
+    .back-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .folder-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .folder-tab {
+      border: 1.5px solid var(--border); background: var(--surface);
+      border-radius: 14px; padding: 10px; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 3px; transition: all 0.15s;
+    }
+    .folder-tab.active { border-color: var(--primary); background: var(--primary-soft); }
+    .folder-tab-icon { font-size: 1.2rem; }
+    .folder-tab-name { font-size: 0.78rem; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .folder-tab-sub { font-size: 0.69rem; color: var(--muted); }
+
+    /* Lesson Item Card */
+    .lesson-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 12px; display: flex; align-items: center; gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .lesson-main { flex: 1; min-width: 0; cursor: pointer; }
+    .lesson-title { font-size: 0.87rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .lesson-meta { font-size: 0.73rem; color: var(--muted); margin-top: 3px; }
+    .lesson-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .star-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .open-btn {
+      border: none; background: var(--primary); color: #fff;
+      border-radius: 10px; padding: 8px 11px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Doubt form */
+    .doubt-input, .doubt-select {
+      width: 100%; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 11px; font-size: 0.86rem; font-family: inherit;
+      background: var(--surface-2); color: var(--text); outline: none;
+    }
+    .doubt-input:focus { border-color: var(--primary); background: #fff; }
+    .doubt-item {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px; font-size: 0.82rem;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+      flex-shrink: 0; z-index: 15;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 5px 2px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+
+    /* Embedded HTML Viewer Overlay */
+    .overlay {
+      position: fixed; inset: 0; max-width: 520px; margin: 0 auto;
+      background: var(--bg); z-index: 50; display: none; flex-direction: column;
+    }
+    .overlay.open { display: flex; }
+    .viewer-bar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 9px 10px; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .viewer-title {
+      flex: 1; font-size: 0.84rem; font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .viewer-frame { flex: 1; width: 100%; border: none; background: #fff; }
+
+    /* Modal Backdrop */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      z-index: 60; display: none; align-items: flex-end; justify-content: center;
+      padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 540px) { .modal-bg { align-items: center; } }
+    .modal-box {
+      width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto;
+      background: var(--surface); border-radius: 22px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25); display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-title { font-size: 1rem; font-weight: 800; }
+    .close-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 5px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Formula pills */
+    .formula-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 12px;
+    }
+    .formula-name { font-size: 0.78rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
+    .formula-math { font-size: 0.96rem; overflow-x: auto; padding: 2px 0; }
+
+    /* Chips */
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; z-index: 80; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s; box-shadow: 0 8px 20px rgba(0,0,0,0.22); white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+    .empty-box {
+      text-align: center; padding: 22px 14px; color: var(--muted); font-size: 0.83rem;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">π</div>
+          <div style="min-width:0">
+            <div class="brand-title">Yeu Toan</div>
+            <div class="brand-sub" id="hdr-greeting">Toán THPT • Thầy Hưng</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-pill" onclick="setTab('profile')" title="Chuỗi ngày học &amp; XP">
+            <span id="hdr-streak">🔥 1</span>
+            <span>•</span>
+            <span id="hdr-xp">0 XP</span>
+          </button>
+          <button class="icon-circle" onclick="openFormulas()" title="Bảng công thức nhanh">🧮</button>
+          <button class="icon-circle" onclick="openQrModal()" title="Mua sữa cho con thầy Hưng">🍼</button>
+        </div>
+      </div>
+
+      <!-- TIER 1: GRADE SWITCHER -->
+      <div class="grade-bar" role="tablist" aria-label="Chọn khối lớp">
+        <button class="grade-btn" id="grade-10" onclick="setGrade('10')">Lớp 10</button>
+        <button class="grade-btn" id="grade-11" onclick="setGrade('11')">Lớp 11</button>
+        <button class="grade-btn" id="grade-12" onclick="setGrade('12')">Lớp 12</button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-scroll" id="main-content">
+      <div class="empty-box">Đang tải dữ liệu Yeu Toan...</div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION (4 BUTTONS) -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="nav-btn active" id="nav-home" onclick="setTab('home')">
+        <span class="ico">🏠</span><span>Trang chủ</span>
+      </button>
+      <button class="nav-btn" id="nav-lab" onclick="setTab('lab')">
+        <span class="ico">🔬</span><span>Mô phỏng</span>
+      </button>
+      <button class="nav-btn" id="nav-practice" onclick="setTab('practice')">
+        <span class="ico">📝</span><span>Luyện tập</span>
+      </button>
+      <button class="nav-btn" id="nav-profile" onclick="setTab('profile')">
+        <span class="ico">👤</span><span>Của tôi</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- EMBEDDED HTML VIEWER OVERLAY -->
+  <div class="overlay" id="viewer-overlay">
+    <div class="viewer-bar">
+      <button class="back-btn" onclick="closeViewer()">← Quay lại</button>
+      <div class="viewer-title" id="viewer-title">Bài học</div>
+      <button class="star-btn" id="viewer-star" onclick="toggleStarCurrent()" title="Đánh dấu yêu thích">☆</button>
+      <button class="btn-sm btn-primary" id="viewer-done" onclick="markDoneCurrent()">✅ Xong</button>
+      <a id="viewer-ext" href="#" target="_blank" rel="noopener" class="star-btn" title="Mở toàn màn hình" style="text-decoration:none;color:var(--text);">↗</a>
+    </div>
+    <iframe id="viewer-frame" class="viewer-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-modals"></iframe>
+  </div>
+
+  <!-- FORMULA MODAL (MATHML CORE - OFFLINE) -->
+  <div class="modal-bg" id="formula-modal" onclick="if(event.target===this) closeModal('formula-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">🧮 Bảng công thức nhanh (Offline)</div>
+        <button class="close-btn" onclick="closeModal('formula-modal')">Đóng</button>
+      </div>
+      <div class="chips" id="formula-grade-chips">
+        <button class="chip" id="fchip-10" onclick="renderFormulas('10')">Lớp 10</button>
+        <button class="chip" id="fchip-11" onclick="renderFormulas('11')">Lớp 11</button>
+        <button class="chip" id="fchip-12" onclick="renderFormulas('12')">Lớp 12</button>
+      </div>
+      <div id="formula-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- QR GIFT MODAL ("MUA SỮA CHO CON THẦY HƯNG") -->
+  <div class="modal-bg" id="qr-modal" onclick="if(event.target===this) closeModal('qr-modal')">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-head">
+        <div class="modal-title" id="qr-title">🍼 Mua sữa cho con thầy Hưng</div>
+        <button class="close-btn" onclick="closeModal('qr-modal')">Đóng</button>
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:16px;padding:14px;">
+        <img id="qr-img" src="./assets/qr_sua.svg" alt="Mã QR mua sữa cho con thầy Hưng" style="width:230px;max-width:100%;border-radius:12px;display:block;margin:0 auto;" />
+      </div>
+      <p id="qr-note" style="margin:0;font-size:0.84rem;color:var(--muted);line-height:1.5;"></p>
+      <button class="btn-sm btn-pink" style="width:100%;padding:10px;font-size:0.86rem;" onclick="closeModal('qr-modal')">
+        ❤️ Cảm ơn thầy Hưng nhiều ạ!
+      </button>
+    </div>
+  </div>
+
+  <!-- INSTALL PWA GUIDE MODAL -->
+  <div class="modal-bg" id="install-modal" onclick="if(event.target===this) closeModal('install-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">📲 Cài App Yeu Toan lên điện thoại</div>
+        <button class="close-btn" onclick="closeModal('install-modal')">Đóng</button>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">🍎 Trên iPhone / iPad (Safari)</div>
+        <div style="font-size:0.82rem;color:var(--muted);line-height:1.55;">
+          1. Bấm biểu tượng <strong>Chia sẻ (⎋)</strong> ở thanh dưới cùng của Safari.<br/>
+          2. Kéo xuống chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong> → bấm <strong>Thêm</strong>.
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-name">🤖 Trên Android (Chrome)</div>
+        <div style="font-size:0.82rem;color:var(--muted);line-height:1.55;">
+          1. Bấm dấu <strong>⋮ (3 chấm)</strong> ở góc phải trên của Chrome.<br/>
+          2. Chọn <strong>"Cài đặt ứng dụng"</strong> hoặc <strong>"Thêm vào màn hình chính"</strong>.
+        </div>
+      </div>
+      <button id="native-install-btn" class="btn-sm btn-primary" style="display:none;width:100%;padding:10px;" onclick="triggerNativeInstall()">
+        ⚡ Cài đặt App Yeu Toan ngay
+      </button>
+    </div>
+  </div>
+
+  <!-- TEACHER PORTAL MODAL (PASSCODE 008397) -->
+  <div class="modal-bg" id="teacher-modal" onclick="if(event.target===this) closeModal('teacher-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">👨‍🏫 Cổng Giáo viên – Thầy Hưng</div>
+        <button class="close-btn" onclick="closeModal('teacher-modal')">Đóng</button>
+      </div>
+      <div id="teacher-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./data/catalog.js"></script>
+  <script>
+    const STORAGE_KEY = 'yeu_toan_state_v1';
+    let CATALOG = null;
+    let deferredPrompt = null;
+    let teacherUnlocked = false;
+    let currentViewerItem = null;
+
+    let state = loadState();
+
+    function loadState() {
+      const def = {
+        grade: '10',
+        tab: 'home',
+        selectedChapterId: null,
+        selectedFolder: 'theory',
+        practiceFilter: 'all',
+        search: '',
+        studentName: '',
+        studentClass: '',
+        xp: 0,
+        streak: 1,
+        lastActiveDate: '',
+        completedIds: [],
+        bookmarks: [],
+        doubts: []
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...def, ...JSON.parse(raw) } : def;
+      } catch {
+        return def;
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (!state.lastActiveDate) {
+        state.streak = 1;
+        state.lastActiveDate = today;
+      } else if (state.lastActiveDate !== today) {
+        const prev = new Date(state.lastActiveDate);
+        const curr = new Date(today);
+        const diffDays = Math.round((curr - prev) / 86400000);
+        state.streak = diffDays === 1 ? state.streak + 1 : 1;
+        state.lastActiveDate = today;
+      }
+      saveState();
+    }
+
+    function addXp(amount, msg) {
+      state.xp += amount;
+      saveState();
+      updateHeader();
+      if (msg) showToast(msg);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function updateHeader() {
+      document.getElementById('hdr-streak').textContent = `🔥 ${state.streak}`;
+      document.getElementById('hdr-xp').textContent = `${state.xp} XP`;
+      document.getElementById('hdr-greeting').textContent = state.studentName
+        ? `Chào ${state.studentName}${state.studentClass ? ' • ' + state.studentClass : ''}`
+        : 'Toán THPT • Kết nối tri thức';
+      ['10', '11', '12'].forEach(g => {
+        document.getElementById('grade-' + g).classList.toggle('active', state.grade === g);
+      });
+      ['home', 'lab', 'practice', 'profile'].forEach(t => {
+        document.getElementById('nav-' + t).classList.toggle('active', state.tab === t);
+      });
+    }
+
+    function setGrade(g) {
+      state.grade = g;
+      state.selectedChapterId = null;
+      saveState();
+      updateHeader();
+      render();
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      if (t !== 'home') state.selectedChapterId = null;
+      saveState();
+      updateHeader();
+      render();
+    }
+
+    function openChapter(chapId) {
+      state.selectedChapterId = chapId;
+      state.selectedFolder = 'theory';
+      render();
+    }
+
+    function backToChapters() {
+      state.selectedChapterId = null;
+      render();
+    }
+
+    function setFolder(folder) {
+      state.selectedFolder = folder;
+      render();
+    }
+
+    function isBookmarked(id) {
+      return state.bookmarks.some(b => b.id === id);
+    }
+
+    function toggleBookmark(item) {
+      const idx = state.bookmarks.findIndex(b => b.id === item.id);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Đã bỏ đánh dấu bài này');
+      } else {
+        state.bookmarks.unshift({ id: item.id, title: item.title, meta: item.meta || '', url: item.url, grade: state.grade });
+        showToast('⭐ Đã lưu vào mục Yêu thích!');
+      }
+      saveState();
+      if (currentViewerItem && currentViewerItem.id === item.id) {
+        updateViewerButtons();
+      }
+      render();
+    }
+
+    function openLesson(item) {
+      currentViewerItem = item;
+      document.getElementById('viewer-title').textContent = item.title;
+      document.getElementById('viewer-frame').src = item.url;
+      document.getElementById('viewer-ext').href = item.url;
+      updateViewerButtons();
+      document.getElementById('viewer-overlay').classList.add('open');
+    }
+
+    function updateViewerButtons() {
+      if (!currentViewerItem) return;
+      const starred = isBookmarked(currentViewerItem.id);
+      const starBtn = document.getElementById('viewer-star');
+      starBtn.textContent = starred ? '★' : '☆';
+      starBtn.style.color = starred ? '#d97706' : 'var(--text)';
+      const done = state.completedIds.includes(currentViewerItem.id);
+      const doneBtn = document.getElementById('viewer-done');
+      doneBtn.textContent = done ? '🎉 Đã xong' : '✅ Xong';
+      doneBtn.style.background = done ? 'var(--success)' : 'var(--primary)';
+    }
+
+    function toggleStarCurrent() {
+      if (currentViewerItem) toggleBookmark(currentViewerItem);
+    }
+
+    function markDoneCurrent() {
+      if (!currentViewerItem) return;
+      if (!state.completedIds.includes(currentViewerItem.id)) {
+        state.completedIds.push(currentViewerItem.id);
+        const reward = currentViewerItem.xp || 20;
+        addXp(reward, `🎉 Tuyệt vời! Hoàn thành bài (+${reward} XP)`);
+      } else {
+        showToast('Em đã hoàn thành bài này rồi!');
+      }
+      updateViewerButtons();
+      render();
+    }
+
+    function closeViewer() {
+      document.getElementById('viewer-overlay').classList.remove('open');
+      document.getElementById('viewer-frame').src = 'about:blank';
+      currentViewerItem = null;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getAllLessonsForGrade(g) {
+      const gradeObj = CATALOG.grades[g];
+      if (!gradeObj) return [];
+      const list = [];
+      gradeObj.chapters.forEach(ch => {
+        ['theory', 'stem', 'exam'].forEach(cat => {
+          (ch[cat] || []).forEach(item => {
+            list.push({ ...item, cat, chapterCode: ch.code, chapterTitle: ch.title, chapterId: ch.id });
+          });
+        });
+      });
+      return list;
+    }
+
+    function renderLessonRow(item) {
+      const starred = isBookmarked(item.id);
+      const done = state.completedIds.includes(item.id);
+      const safeJson = esc(JSON.stringify(item));
+      return `
+        <div class="lesson-card">
+          <div class="lesson-main" onclick='openLesson(${safeJson})'>
+            <div class="lesson-title">${done ? '✅ ' : ''}${esc(item.title)}</div>
+            <div class="lesson-meta">${esc(item.meta || (item.chapterCode ? item.chapterCode + ' • ' + item.chapterTitle : 'Tài liệu HTML tương tác'))}</div>
+          </div>
+          <div class="lesson-actions">
+            <button class="star-btn" style="color:${starred ? '#d97706' : 'var(--muted)'}" onclick='toggleBookmark(${safeJson})' title="Đánh dấu">${starred ? '★' : '☆'}</button>
+            <button class="open-btn" onclick='openLesson(${safeJson})'>Mở</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      if (!CATALOG) return;
+      const root = document.getElementById('main-content');
+      const g = state.grade;
+      const gradeData = CATALOG.grades[g];
+
+      // TAB 1: HOME (3-TIER STRUCTURE)
+      if (state.tab === 'home') {
+        if (state.selectedChapterId) {
+          const ch = gradeData.chapters.find(c => c.id === state.selectedChapterId);
+          if (ch) {
+            renderChapterDetail(root, ch);
+            return;
+          }
+        }
+        const pinned = CATALOG.pinnedByGrade[g];
+        const challenge = CATALOG.weeklyChallenge[g];
+        const q = (state.search || '').trim().toLowerCase();
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+        let html = '';
+
+        if (!isStandalone) {
+          html += `
+            <div class="install-banner">
+              <div class="install-banner-text">
+                <strong>📲 Cài Yeu Toan lên điện thoại</strong><br/>Mở toàn màn hình, học nhanh &amp; tra công thức Offline.
+              </div>
+              <button class="btn-sm btn-primary" onclick="openInstallModal()">Cài ngay</button>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Tìm chủ đề, mô phỏng, đề thi Lớp ${g}..." value="${esc(state.search)}" oninput="state.search=this.value; render();" />
+            ${state.search ? `<button class="search-clear" onclick="state.search=''; render();">✕</button>` : ''}
+          </div>
+        `;
+
+        if (q) {
+          const matchedLessons = getAllLessonsForGrade(g).filter(it =>
+            it.title.toLowerCase().includes(q) ||
+            it.chapterTitle.toLowerCase().includes(q) ||
+            (it.meta || '').toLowerCase().includes(q)
+          );
+          const matchedChapters = gradeData.chapters.filter(c =>
+            c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q)
+          );
+          html += `<div class="section-title"><span>Kết quả tìm kiếm Lớp ${g}</span><span>${matchedLessons.length + matchedChapters.length} mục</span></div>`;
+          if (matchedLessons.length) {
+            html += matchedLessons.map(renderLessonRow).join('');
+          }
+          if (matchedChapters.length) {
+            html += `<div class="chapter-list">` + matchedChapters.map(renderChapterCard).join('') + `</div>`;
+          }
+          if (!matchedLessons.length && !matchedChapters.length) {
+            html += `<div class="empty-box">Không tìm thấy kết quả cho "<strong>${esc(state.search)}</strong>". Thử từ khóa khác nhé!</div>`;
+          }
+          root.innerHTML = html;
+          return;
+        }
+
+        // Pinned assignment
+        if (pinned && pinned.url) {
+          const pinItem = { id: 'pin-' + g, title: pinned.title, meta: pinned.subtitle, url: pinned.url };
+          html += `
+            <div class="card pinned-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="tag tag-blue">📌 Bài thầy giao tuần này</span>
+                <span class="tag tag-green">${esc(pinned.badge || 'Mới')}</span>
+              </div>
+              <div style="font-size:0.95rem;font-weight:800;line-height:1.3;">${esc(pinned.title)}</div>
+              <div style="font-size:0.76rem;color:var(--muted);margin:3px 0 10px;">${esc(pinned.subtitle)}</div>
+              <button class="btn-sm btn-primary" style="width:100%;padding:9px;font-size:0.83rem;" onclick='openLesson(${esc(JSON.stringify(pinItem))})'>
+                ▶ Vào học ngay
+              </button>
+            </div>
+          `;
+        }
+
+        // Weekly Maths Challenge button for this grade
+        if (challenge) {
+          const chalItem = { id: 'weekly-' + g + '-' + challenge.week, title: challenge.title, meta: challenge.week, url: challenge.url, xp: challenge.xp || 50 };
+          html += `
+            <div class="card challenge-card" onclick='openLesson(${esc(JSON.stringify(chalItem))})'>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="tag tag-amber">🏆 ${esc(challenge.week)} • +${challenge.xp || 50} XP</span>
+                <span style="font-size:0.74rem;font-weight:800;color:#b45309;">Tham gia →</span>
+              </div>
+              <div style="font-size:0.95rem;font-weight:800;color:#78350f;margin-top:6px;">${esc(challenge.title)}</div>
+              <div style="font-size:0.77rem;color:#92400e;margin-top:3px;line-height:1.4;">${esc(challenge.desc)}</div>
+            </div>
+          `;
+        }
+
+        // Tier 2: Danh sách Chủ đề theo SGK Kết nối tri thức (nhóm theo Chương nếu có)
+        const hk1 = gradeData.chapters.filter(c => c.term === 1);
+        const hk2 = gradeData.chapters.filter(c => c.term === 2);
+
+        const renderGroupedTopics = (list) => {
+          let out = '';
+          let lastGroup = null;
+          list.forEach(item => {
+            if (item.chapterGroup && item.chapterGroup !== lastGroup) {
+              lastGroup = item.chapterGroup;
+              out += `<div style="font-size:0.74rem;font-weight:800;color:var(--primary-dark);padding:6px 4px 2px;margin-top:4px;">📂 ${esc(item.chapterGroup)}</div>`;
+            }
+            out += renderChapterCard(item);
+          });
+          return `<div class="chapter-list">${out}</div>`;
+        };
+
+        const hk1HasTopics = hk1.some(c => c.chapterGroup);
+        const hk2HasTopics = hk2.some(c => c.chapterGroup);
+
+        html += `<div class="section-title"><span>📚 Học kì I – Kết nối tri thức</span><span>${hk1.length} ${hk1HasTopics ? 'chủ đề' : 'chương'}</span></div>`;
+        html += renderGroupedTopics(hk1);
+
+        html += `<div class="section-title" style="margin-top:6px;"><span>📚 Học kì II – Kết nối tri thức</span><span>${hk2.length} ${hk2HasTopics ? 'chủ đề' : 'chương'}</span></div>`;
+        html += renderGroupedTopics(hk2);
+
+        root.innerHTML = html;
+        return;
+      }
+
+      // TAB 2: MÔ PHỎNG STEM
+      if (state.tab === 'lab') {
+        const labs = getAllLessonsForGrade(g).filter(it => it.cat === 'stem');
+        let html = `
+          <div class="card" style="background:linear-gradient(135deg,#f5f3ff,#ffffff);border-color:#ddd6fe;">
+            <div style="font-size:0.95rem;font-weight:800;color:var(--purple);">🔬 Phòng Thí nghiệm &amp; Mô phỏng STEM – Lớp ${g}</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">Tương tác trực tiếp với thí nghiệm khoa học, đồ thị động và các bài toán thực tiễn sinh động.</div>
+          </div>
+        `;
+        html += labs.length
+          ? labs.map(renderLessonRow).join('')
+          : `<div class="empty-box">🔬 Các mô phỏng STEM cho Lớp ${g} đang được thầy Hưng cập nhật thêm.<br/>Thử xem <strong>Lớp 10</strong> để trải nghiệm ngay mô phỏng <em>Quỹ đạo Parabol</em> nhé!</div>`;
+        root.innerHTML = html;
+        return;
+      }
+
+      // TAB 3: LUYỆN TẬP
+      if (state.tab === 'practice') {
+        const allP = getAllLessonsForGrade(g).filter(it => it.cat === 'theory' || it.cat === 'exam');
+        const filtered = state.practiceFilter === 'all' ? allP : allP.filter(it => it.cat === state.practiceFilter);
+        let html = `
+          <div class="chips">
+            <button class="chip ${state.practiceFilter === 'all' ? 'active' : ''}" onclick="state.practiceFilter='all'; render();">Tất cả (${allP.length})</button>
+            <button class="chip ${state.practiceFilter === 'theory' ? 'active' : ''}" onclick="state.practiceFilter='theory'; render();">📌 Lí thuyết &amp; Dạng bài</button>
+            <button class="chip ${state.practiceFilter === 'exam' ? 'active' : ''}" onclick="state.practiceFilter='exam'; render();">🎯 Đề thi &amp; Tự luận AI</button>
+          </div>
+        `;
+        html += filtered.length
+          ? filtered.map(renderLessonRow).join('')
+          : `<div class="empty-box">Chưa có bài luyện tập nào trong mục này cho Lớp ${g}. Thầy Hưng sẽ gắn thêm sớm nhé!</div>`;
+        root.innerHTML = html;
+        return;
+      }
+
+      // TAB 4: CỦA TÔI
+      if (state.tab === 'profile') {
+        const badges = [];
+        if (state.streak >= 1) badges.push('🔥 Khởi đầu chăm chỉ');
+        if (state.streak >= 3) badges.push('⚡ Chuỗi 3 ngày');
+        if (state.xp >= 20) badges.push('🔬 Nhà khám phá Toán học');
+        if (state.xp >= 100) badges.push('🏆 Cao thủ Yeu Toan');
+        if (state.doubts.length >= 1) badges.push('🙋 Dám hỏi để giỏi');
+
+        root.innerHTML = `
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0;">
+                ${esc((state.studentName || 'YT').slice(0,2).toUpperCase())}
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.96rem;font-weight:800;">${esc(state.studentName || 'Học sinh Yeu Toan')}</div>
+                <div style="font-size:0.78rem;color:var(--muted);">Khối ${g}${state.studentClass ? ' • Lớp ' + esc(state.studentClass) : ''}</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;">
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px;">
+                <div style="font-size:1rem;font-weight:800;color:#ea580c;">🔥 ${state.streak}</div>
+                <div style="font-size:0.7rem;color:var(--muted);">Chuỗi ngày</div>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px;">
+                <div style="font-size:1rem;font-weight:800;color:var(--primary);">⭐ ${state.xp}</div>
+                <div style="font-size:0.7rem;color:var(--muted);">Điểm XP</div>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px;">
+                <div style="font-size:1rem;font-weight:800;color:var(--success);">✅ ${state.completedIds.length}</div>
+                <div style="font-size:0.7rem;color:var(--muted);">Đã hoàn thành</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 90px auto;gap:6px;margin-top:10px;">
+              <input id="inp-sname" class="doubt-input" style="padding:7px 9px;font-size:0.8rem;" placeholder="Họ và tên em..." value="${esc(state.studentName)}" />
+              <input id="inp-sclass" class="doubt-input" style="padding:7px 9px;font-size:0.8rem;" placeholder="Lớp (10A1)" value="${esc(state.studentClass)}" />
+              <button class="btn-sm btn-primary" onclick="saveProfile()">Lưu</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:0.84rem;font-weight:800;margin-bottom:8px;">🏆 Huy hiệu của em (${badges.length})</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${badges.map(b => `<span class="tag tag-purple">${b}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:0.84rem;font-weight:800;margin-bottom:8px;">⭐ Bài đã đánh dấu (${state.bookmarks.length})</div>
+            ${state.bookmarks.length
+              ? `<div style="display:flex;flex-direction:column;gap:8px;">${state.bookmarks.map(renderLessonRow).join('')}</div>`
+              : `<div style="font-size:0.78rem;color:var(--muted);">Bấm biểu tượng ☆ ở bất kỳ bài nào để lưu lại ôn tập nhanh trước kiểm tra nhé!</div>`
+            }
+          </div>
+
+          <button class="card" style="width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,#fdf2f8,#ffffff);border-color:#fbcfe8;display:flex;align-items:center;justify-content:space-between;gap:10px;" onclick="openQrModal()">
+            <div>
+              <div style="font-size:0.88rem;font-weight:800;color:var(--pink);">🍼 Quà tặng mua sữa cho con thầy Hưng</div>
+              <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">Bấm vào để hiện mã QR ủng hộ thầy Hưng ❤️</div>
+            </div>
+            <span style="font-size:1.3rem;">🎁</span>
+          </button>
+
+          <button class="card" style="width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;" onclick="openInstallModal()">
+            <div>
+              <div style="font-size:0.86rem;font-weight:800;">📲 Hướng dẫn cài App lên điện thoại</div>
+              <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">Cách thêm biểu tượng Yeu Toan ra màn hình chính</div>
+            </div>
+            <span class="chevron">›</span>
+          </button>
+
+          <button class="card" style="width:100%;text-align:left;cursor:pointer;border-color:#93c5fd;display:flex;align-items:center;justify-content:space-between;" onclick="openTeacherPortal()">
+            <div>
+              <div style="font-size:0.86rem;font-weight:800;color:var(--primary-dark);">👨‍🏫 Cổng Giáo viên (Thầy Hưng)</div>
+              <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">Quản lý file HTML, ghim bài giao &amp; xem thắc mắc</div>
+            </div>
+            <span>🔒</span>
+          </button>
+        `;
+      }
+    }
+
+    function renderChapterCard(ch) {
+      const nTheory = (ch.theory || []).length;
+      const nStem = (ch.stem || []).length;
+      const nExam = (ch.exam || []).length;
+      const total = nTheory + nStem + nExam;
+      return `
+        <button class="chapter-btn" onclick="openChapter('${ch.id}')">
+          <div class="chapter-icon">${ch.icon}</div>
+          <div class="chapter-info">
+            <div class="chapter-code">${esc(ch.code)}</div>
+            <div class="chapter-title">${esc(ch.title)}</div>
+            <div class="chapter-counts">
+              <span>📌 ${nTheory}</span>
+              <span>🔬 ${nStem}</span>
+              <span>🎯 ${nExam}</span>
+              ${total > 0 ? `<span style="color:var(--success);font-weight:700;">• Có bài</span>` : ''}
+            </div>
+          </div>
+          <span class="chevron">›</span>
+        </button>
+      `;
+    }
+
+    function renderChapterDetail(root, ch) {
+      const f = state.selectedFolder;
+      const chapterDoubts = state.doubts.filter(d => d.chapterId === ch.id);
+
+      let bodyHtml = '';
+      if (f === 'doubt') {
+        bodyHtml = `
+          <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+            <div style="font-size:0.9rem;font-weight:800;color:var(--primary-dark);">❓ Điều em còn thắc mắc – gặp khó khăn</div>
+            <div style="font-size:0.78rem;color:var(--muted);">Ghi lại phần em chưa hiểu rõ trong <strong>${esc(ch.code)}: ${esc(ch.title)}</strong> để thầy Hưng hỗ trợ ngay trên lớp!</div>
+            <select id="doubt-level" class="doubt-select">
+              <option value="Chưa hiểu lí thuyết">🤔 Em chưa hiểu rõ phần lí thuyết / công thức</option>
+              <option value="Khó phần vận dụng">🧩 Em vướng ở dạng bài tập vận dụng</option>
+              <option value="Cần thêm ví dụ">📘 Em muốn thầy thêm ví dụ minh họa / mô phỏng</option>
+              <option value="Khác">💬 Thắc mắc khác</option>
+            </select>
+            <textarea id="doubt-text" rows="3" class="doubt-input" placeholder="Ví dụ: Em chưa hiểu cách tìm đỉnh parabol trong bài toán thực tiễn..."></textarea>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-sm btn-primary" style="flex:1;padding:10px;" onclick="submitDoubt('${ch.id}', '${esc(ch.code + ': ' + ch.title)}')">💾 Lưu thắc mắc (+10 XP)</button>
+              <button class="btn-sm btn-soft" style="padding:10px;" onclick="copyDoubtForZalo('${esc(ch.code + ': ' + ch.title)}')">📋 Copy gửi Zalo</button>
+            </div>
+          </div>
+          <div class="section-title"><span>Ghi chú thắc mắc của em (${chapterDoubts.length})</span></div>
+          ${chapterDoubts.length
+            ? chapterDoubts.map(d => `
+                <div class="doubt-item">
+                  <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-bottom:4px;">
+                    <strong>${esc(d.level)}</strong><span>${esc(d.date)}</span>
+                  </div>
+                  <div>${esc(d.text)}</div>
+                </div>
+              `).join('')
+            : `<div class="empty-box">Em chưa ghi thắc mắc nào ở chủ đề này. Nếu có chỗ khó, cứ mạnh dạn ghi lại nhé!</div>`
+          }
+        `;
+      } else {
+        const items = ch[f] || [];
+        const labelMap = {
+          theory: '📌 1. Lí thuyết và dạng bài',
+          stem: '🔬 2. Mô phỏng Toán',
+          exam: '🎯 3. Luyện thi'
+        };
+        bodyHtml = `<div class="section-title"><span>${labelMap[f]}</span><span>${items.length} bài</span></div>`;
+        bodyHtml += items.length
+          ? items.map(it => renderLessonRow({ ...it, chapterCode: ch.code, chapterTitle: ch.title })).join('')
+          : `<div class="empty-box">Mục này đang chờ thầy Hưng gắn thêm file HTML.<br/>Thầy có thể dùng skill <strong>cap_nhat_yeu_toan</strong> để thêm bài trong 1 bước!</div>`;
+      }
+
+      root.innerHTML = `
+        <div class="back-bar">
+          <button class="back-btn" onclick="backToChapters()">← Chủ đề</button>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:0.7rem;font-weight:800;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(ch.code)}${ch.chapterGroup ? ' • ' + esc(ch.chapterGroup) : ' • Lớp ' + state.grade}</div>
+            <div style="font-size:0.86rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${ch.icon} ${esc(ch.title)}</div>
+          </div>
+        </div>
+
+        <!-- TIER 3: 4 PHẦN TRONG MỖI CHỦ ĐỀ -->
+        <div class="folder-tabs">
+          <button class="folder-tab ${f === 'theory' ? 'active' : ''}" onclick="setFolder('theory')">
+            <span class="folder-tab-icon">📌</span>
+            <span class="folder-tab-name">1. Lí thuyết và dạng bài</span>
+            <span class="folder-tab-sub">${(ch.theory || []).length} bài HTML</span>
+          </button>
+          <button class="folder-tab ${f === 'stem' ? 'active' : ''}" onclick="setFolder('stem')">
+            <span class="folder-tab-icon">🔬</span>
+            <span class="folder-tab-name">2. Mô phỏng Toán</span>
+            <span class="folder-tab-sub">${(ch.stem || []).length} mô phỏng</span>
+          </button>
+          <button class="folder-tab ${f === 'exam' ? 'active' : ''}" onclick="setFolder('exam')">
+            <span class="folder-tab-icon">🎯</span>
+            <span class="folder-tab-name">3. Luyện thi</span>
+            <span class="folder-tab-sub">${(ch.exam || []).length} đề luyện</span>
+          </button>
+          <button class="folder-tab ${f === 'doubt' ? 'active' : ''}" onclick="setFolder('doubt')">
+            <span class="folder-tab-icon">❓</span>
+            <span class="folder-tab-name">4. Điều em còn thắc mắc</span>
+            <span class="folder-tab-sub">${chapterDoubts.length} ghi chú khó khăn</span>
+          </button>
+        </div>
+
+        ${bodyHtml}
+      `;
+    }
+
+    function submitDoubt(chapterId, chapterLabel) {
+      const text = (document.getElementById('doubt-text').value || '').trim();
+      const level = document.getElementById('doubt-level').value;
+      if (!text) { showToast('Em hãy nhập nội dung thắc mắc trước nhé!'); return; }
+      const item = {
+        id: 'd-' + Date.now(),
+        grade: state.grade,
+        chapterId,
+        chapterLabel,
+        level,
+        text,
+        student: state.studentName || 'Học sinh',
+        studentClass: state.studentClass || '',
+        date: new Date().toLocaleDateString('vi-VN')
+      };
+      state.doubts.unshift(item);
+      saveState();
+      addXp(10, '✅ Đã lưu thắc mắc (+10 XP)!');
+      render();
+    }
+
+    function copyDoubtForZalo(chapterLabel) {
+      const text = (document.getElementById('doubt-text').value || '').trim();
+      const level = document.getElementById('doubt-level').value;
+      const msg = `[Yeu Toan - Lớp ${state.grade}] Em ${state.studentName || '...'} (${state.studentClass || '...'}) có thắc mắc ở ${chapterLabel} (${level}): ${text || '(chưa nhập nội dung)'}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).then(() => showToast('📋 Đã sao chép! Em dán gửi Zalo thầy Hưng nhé'));
+      } else {
+        showToast('Hãy sao chép nội dung để gửi thầy Hưng nhé!');
+      }
+    }
+
+    function saveProfile() {
+      state.studentName = (document.getElementById('inp-sname').value || '').trim();
+      state.studentClass = (document.getElementById('inp-sclass').value || '').trim();
+      saveState();
+      updateHeader();
+      render();
+      showToast('✅ Đã lưu thông tin học sinh!');
+    }
+
+    // FORMULAS (MATHML CORE - 100% OFFLINE)
+    const FORMULAS = {
+      '10': [
+        {
+          name: 'Định lí Côsin & Định lí Sin trong tam giác',
+          math: `<math display="block"><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>b</mi><mi>c</mi><mi>cos</mi><mi>A</mi><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mfrac><mi>a</mi><mrow><mi>sin</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mi>b</mi><mrow><mi>sin</mi><mi>B</mi></mrow></mfrac><mo>=</mo><mfrac><mi>c</mi><mrow><mi>sin</mi><mi>C</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>R</mi></math>`
+        },
+        {
+          name: 'Đỉnh Parabol của hàm số bậc hai',
+          math: `<math display="block"><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mspace width="0.8em"/><mo>⇒</mo><mspace width="0.8em"/><mi>I</mi><mrow><mo>(</mo><mo>−</mo><mfrac><mi>b</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>;</mo><mo>−</mo><mfrac><mi>Δ</mi><mrow><mn>4</mn><mi>a</mi></mrow></mfrac><mo>)</mo></mrow></math>`
+        },
+        {
+          name: 'Tích vô hướng hai vectơ & Khoảng cách từ điểm đến đường thẳng',
+          math: `<math display="block"><mover><mi>u</mi><mo>→</mo></mover><mo>⋅</mo><mover><mi>v</mi><mo>→</mo></mover><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>y</mi><mn>1</mn></msub><msub><mi>y</mi><mn>2</mn></msub><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mi>d</mi><mrow><mo>(</mo><mi>M</mi><mo>,</mo><mi>Δ</mi><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mo>|</mo><mi>a</mi><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>b</mi><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>c</mi><mo>|</mo></mrow><msqrt><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></msqrt></mfrac></math>`
+        },
+        {
+          name: 'Tổ hợp & Xác suất cổ điển',
+          math: `<math display="block"><msubsup><mi>C</mi><mi>n</mi><mi>k</mi></msubsup><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mo>(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo>)</mo><mo>!</mo></mrow></mfrac><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow><mrow><mi>n</mi><mo>(</mo><mi>Ω</mi><mo>)</mo></mrow></mfrac></math>`
+        }
+      ],
+      '11': [
+        {
+          name: 'Công thức lượng giác cơ bản & Nhân đôi',
+          math: `<math display="block"><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>x</mi><mo>=</mo><mn>1</mn><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mi>sin</mi><mn>2</mn><mi>x</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mi>x</mi><mi>cos</mi><mi>x</mi></math>`
+        },
+        {
+          name: 'Cấp số cộng & Cấp số nhân',
+          math: `<math display="block"><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><mo>(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>)</mo><mi>d</mi><mspace width="1em"/><mo>;</mo><mspace width="1em"/><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><msub><mi>u</mi><mn>1</mn></msub><mo>⋅</mo><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>`
+        },
+        {
+          name: 'Lôgarit & Đạo hàm cơ bản',
+          math: `<math display="block"><msub><mi>log</mi><mi>a</mi></msub><mo>(</mo><mi>x</mi><mi>y</mi><mo>)</mo><mo>=</mo><msub><mi>log</mi><mi>a</mi></msub><mi>x</mi><mo>+</mo><msub><mi>log</mi><mi>a</mi></msub><mi>y</mi><mspace width="1em"/><mo>;</mo><mspace width="1em"/><msup><mrow><mo>(</mo><msup><mi>x</mi><mi>n</mi></msup><mo>)</mo></mrow><mo>′</mo></msup><mo>=</mo><mi>n</mi><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></math>`
+        }
+      ],
+      '12': [
+        {
+          name: 'Nguyên hàm & Tích phân xác định',
+          math: `<math display="block"><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi><mo>=</mo><mi>F</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>−</mo><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mi>V</mi><mo>=</mo><mi>π</mi><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><msup><mrow><mo>[</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>]</mo></mrow><mn>2</mn></msup><mi>d</mi><mi>x</mi></math>`
+        },
+        {
+          name: 'Phương trình mặt phẳng & Khoảng cách trong Oxyz',
+          math: `<math display="block"><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>y</mi><mo>+</mo><mi>C</mi><mi>z</mi><mo>+</mo><mi>D</mi><mo>=</mo><mn>0</mn><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mi>d</mi><mo>(</mo><mi>M</mi><mo>,</mo><mo>(</mo><mi>P</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mo>|</mo><mi>A</mi><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>B</mi><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>C</mi><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>D</mi><mo>|</mo></mrow><msqrt><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><msup><mi>C</mi><mn>2</mn></msup></msqrt></mfrac></math>`
+        },
+        {
+          name: 'Xác suất có điều kiện & Công thức Bayes',
+          math: `<math display="block"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac><mspace width="1em"/><mo>;</mo><mspace width="1em"/><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow></mfrac></math>`
+        }
+      ]
+    };
+
+    function openFormulas() {
+      renderFormulas(state.grade);
+      document.getElementById('formula-modal').classList.add('open');
+    }
+
+    function renderFormulas(g) {
+      ['10', '11', '12'].forEach(k => document.getElementById('fchip-' + k).classList.toggle('active', k === g));
+      document.getElementById('formula-list').innerHTML = (FORMULAS[g] || []).map(f => `
+        <div class="formula-card">
+          <div class="formula-name">${f.name}</div>
+          <div class="formula-math">${f.math}</div>
+        </div>
+      `).join('');
+    }
+
+    function openQrModal() {
+      if (CATALOG && CATALOG.teacher) {
+        document.getElementById('qr-title').textContent = CATALOG.teacher.qrTitle || '🍼 Mua sữa cho con thầy Hưng';
+        document.getElementById('qr-img').src = CATALOG.teacher.qrImage || './assets/qr_sua.svg';
+        document.getElementById('qr-note').textContent = CATALOG.teacher.qrNote || '';
+      }
+      document.getElementById('qr-modal').classList.add('open');
+    }
+
+    function openInstallModal() {
+      document.getElementById('native-install-btn').style.display = deferredPrompt ? 'block' : 'none';
+      document.getElementById('install-modal').classList.add('open');
+    }
+
+    async function triggerNativeInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      closeModal('install-modal');
+    }
+
+    function openTeacherPortal() {
+      renderTeacherBody();
+      document.getElementById('teacher-modal').classList.add('open');
+    }
+
+    function renderTeacherBody() {
+      const box = document.getElementById('teacher-body');
+      const pass = (CATALOG && CATALOG.teacher && CATALOG.teacher.passcode) || '008397';
+      if (!teacherUnlocked) {
+        box.innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:0.82rem;color:var(--muted);">Nhập mật khẩu quản trị của thầy Hưng để mở Cổng Giáo viên:</div>
+            <input id="t-pass" type="password" inputmode="numeric" class="doubt-input" placeholder="Nhập mật khẩu..." onkeydown="if(event.key==='Enter') checkTeacherPass()" />
+            <button class="btn-sm btn-primary" style="padding:10px;" onclick="checkTeacherPass()">🔓 Mở khóa</button>
+          </div>
+        `;
+        return;
+      }
+
+      const counts = ['10', '11', '12'].map(g => {
+        const list = getAllLessonsForGrade(g);
+        return `Lớp ${g}: <strong>${list.length}</strong> bài`;
+      }).join(' • ');
+
+      box.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="formula-card">
+            <div class="formula-name">📊 Tổng quan kho tài liệu hiện tại</div>
+            <div style="font-size:0.82rem;">${counts}</div>
+            <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;">Phiên bản dữ liệu: ${esc(CATALOG.version)} (${esc(CATALOG.updatedAt)})</div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">⚡ Cập nhật tài liệu / QR / Weekly Challenge</div>
+            <div style="font-size:0.78rem;color:var(--muted);line-height:1.5;">
+              Trên máy tính, thầy chỉ cần gọi skill <strong>cap_nhat_yeu_toan</strong> để tự động gắn file HTML mới, ghim bài tuần này hoặc thay ảnh QR mua sữa lên App cho toàn bộ học sinh!
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-name">❓ Thắc mắc học sinh ghi trên máy này (${state.doubts.length})</div>
+            ${state.doubts.length
+              ? state.doubts.slice(0, 5).map(d => `<div style="font-size:0.77rem;padding:6px 0;border-bottom:1px solid var(--border);"><strong>${esc(d.student)} (Lớp ${esc(d.grade)})</strong> – ${esc(d.chapterLabel)}:<br/>${esc(d.text)}</div>`).join('')
+              : `<div style="font-size:0.77rem;color:var(--muted);">Chưa có thắc mắc nào được ghi trên thiết bị này.</div>`
+            }
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button class="btn-sm btn-soft" style="flex:1;padding:9px;" onclick="exportCatalogJson()">⬇️ Tải catalog.json</button>
+            <button class="btn-sm btn-primary" style="flex:1;padding:9px;" onclick="teacherUnlocked=false; closeModal('teacher-modal');">🔒 Khóa lại</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkTeacherPass() {
+      const val = (document.getElementById('t-pass').value || '').trim();
+      const pass = (CATALOG && CATALOG.teacher && CATALOG.teacher.passcode) || '008397';
+      if (val === pass) {
+        teacherUnlocked = true;
+        renderTeacherBody();
+      } else {
+        showToast('❌ Mật khẩu chưa đúng!');
+      }
+    }
+
+    function exportCatalogJson() {
+      const blob = new Blob([JSON.stringify(CATALOG, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'catalog.json';
+      a.click();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function init() {
+      updateStreak();
+      updateHeader();
+      try {
+        if (location.protocol === 'file:' && window.YEU_TOAN_CATALOG) {
+          CATALOG = window.YEU_TOAN_CATALOG;
+          render();
+        } else {
+          const res = await fetch('./data/catalog.json?v=' + Date.now());
+          CATALOG = await res.json();
+          render();
+        }
+      } catch (err) {
+        if (window.YEU_TOAN_CATALOG) {
+          CATALOG = window.YEU_TOAN_CATALOG;
+          render();
+        } else {
+          document.getElementById('main-content').innerHTML = `<div class="empty-box">Không tải được dữ liệu danh mục. Em hãy kiểm tra kết nối mạng và tải lại trang nhé!</div>`;
+        }
+      }
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
