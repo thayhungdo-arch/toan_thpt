@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>BÍ MẬT CHIẾC KIỀNG BA CHÂN & GIAO TUYẾN TRONG HÌNH CHÓP</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 10: Đường thẳng & Mặt phẳng KG • Mô phỏng SVG</div>
+    <div class="hero-title">BÍ MẬT CHIẾC KIỀNG BA CHÂN & GIAO TUYẾN TRONG HÌNH CHÓP</div>
+    <div class="hero-sub">Giải mã vì sao chân máy ảnh, kiềng 3 chân không bao giờ khập khiễng và thực hành dựng từng bước giao tuyến hai mặt phẳng trong hình chóp!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Em có bao giờ thắc mắc: vì sao **chân máy ảnh (tripod)**, **kiềng bếp**, hay **ghế đẩu 3 chân** đặt trên nền đất gồ ghề đến đâu cũng luôn đứng vững vàng, trong khi **bàn ghế 4 chân** lại rất dễ bị cập kênh, khập khiễng?</p><p style="margin-bottom:8px;">Bí mật nằm ngay ở **Tính chất thừa nhận số 2** của Hình học không gian: *Qua ba điểm không thẳng hàng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi></math> luôn có một và chỉ một mặt phẳng duy nhất*. Còn khi có điểm thứ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi></math>), nó rất dễ nằm ngoài mặt phẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>)</mo></math>, gây ra tình trạng kênh chân!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button id="btn-kg-tripod" onclick="setKgMode('tripod')" style="padding:8px 14px; border-radius:8px; border:1.5px solid #1d4ed8; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">📷 Kiềng 3 chân vs Ghế 4 chân</button>
+      <button id="btn-kg-pyr" onclick="setKgMode('pyr')" style="padding:8px 14px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;">🔺 Dựng Giao tuyến Hình chóp</button>
+    </div>
+
+    <div id="kg-panel-tripod">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:10px;">
+        <button id="btn-leg-3" onclick="setLegs(3)" style="padding:7px 12px; border-radius:7px; border:1.5px solid #15803d; background:#15803d; color:#fff; font-weight:700; cursor:pointer;">✅ 3 chân (Kiềng / Tripod)</button>
+        <button id="btn-leg-4" onclick="setLegs(4)" style="padding:7px 12px; border-radius:7px; border:1.5px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;">⚠️ 4 chân (Bàn / Ghế)</button>
+        <div style="flex:1; min-width:180px;">
+          <label style="font-weight:700; font-size:0.86rem; display:block;">Độ gồ ghề mặt đất: <span id="bump-val" style="color:#b45309;">18 mm</span></label>
+          <input type="range" id="rng-bump" min="0" max="30" value="18" oninput="drawTripod()" style="width:100%;">
+        </div>
+      </div>
+      <div id="tripod-status" style="padding:10px 12px; border-radius:8px; font-weight:700; font-size:0.9rem; margin-bottom:10px; background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;"></div>
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:8px;">
+        <svg id="tripod-svg" viewBox="0 0 540 250" style="width:100%; max-width:540px; height:auto; display:block; margin:0 auto;"></svg>
+      </div>
+    </div>
+
+    <div id="kg-panel-pyr" style="display:none;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button id="btn-pyr-1" onclick="setPyrCase(1)" style="padding:7px 12px; border-radius:7px; border:1.5px solid #1d4ed8; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">(SAC) ∩ (SBD)</button>
+        <button id="btn-pyr-2" onclick="setPyrCase(2)" style="padding:7px 12px; border-radius:7px; border:1.5px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;">(SAB) ∩ (SCD)</button>
+        <button onclick="nextPyrStep()" style="padding:7px 14px; border-radius:7px; border:none; background:#0d9488; color:#fff; font-weight:700; cursor:pointer;">▶ Bước dựng tiếp theo (<span id="pyr-step-lbl">1/3</span>)</button>
+      </div>
+      <div id="pyr-explain" style="padding:10px 12px; border-radius:8px; font-weight:600; font-size:0.9rem; margin-bottom:10px; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe;"></div>
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:8px;">
+        <svg id="pyr-svg" viewBox="0 0 540 280" style="width:100%; max-width:540px; height:auto; display:block; margin:0 auto;"></svg>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Vì sao chân máy ảnh (3 chân) luôn đứng vững trên nền đất gồ ghề mà không bị khập khiễng?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> điểm không thẳng hàng luôn xác định duy nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> mặt phẳng</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> chân nhẹ hơn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> chân</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> chân luôn song song với nhau</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> chân tạo thành hình vuông</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Trong hình chóp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> (đáy tứ giác lồi có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mo>=</mo><mi>A</mi><mi>C</mi><mo>∩</mo><mi>B</mi><mi>D</mi></math>), giao tuyến của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math> là:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>O</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>D</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>C</mi></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Để hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> trong không gian cắt nhau tại một điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>E</mi></math>, điều kiện cần trước hết là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Chúng phải cùng nằm trong một mặt phẳng và không song song</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Chúng chỉ cần nằm ở hai mặt phẳng bất kỳ</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Chúng phải vuông góc với nhau</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Chúng phải cùng đi qua đỉnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Nguyên lý <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> điểm không thẳng hàng xác định mặt phẳng được ứng dụng rộng rãi trong **kỹ thuật trắc địa (máy kinh vĩ 3 chân), nhiếp ảnh, thiết kế kiềng bếp và chân đế kính thiên văn**.</p><p style="margin-bottom:6px;">• Khi vẽ hình không gian, nhớ nguyên tắc vàng: cạnh nhìn thấy vẽ **nét liền**, cạnh bị che khuất vẽ **nét đứt**, và chỉ cho hai đường thẳng cắt nhau khi chúng cùng thuộc một mặt phẳng!</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Theo tính chất thừa nhận số 2, ba đầu chân không thẳng hàng luôn nằm trên một mặt phẳng duy nhất nên cả ba chân luôn cùng tiếp xúc đất."},{"correctIndex":0,"explainHtml":"Hai điểm chung phân biệt của <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>S</mi><mi>A</mi><mi>C</mi><mo>)</mo></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>S</mi><mi>B</mi><mi>D</mi><mo>)</mo></math> là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>O</mi><mo>=</mo><mi>A</mi><mi>C</mi><mo>∩</mo><mi>B</mi><mi>D</mi></math>, nên giao tuyến là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi><mi>O</mi></math>."},{"correctIndex":0,"explainHtml":"Trong không gian, hai đường thẳng chỉ có thể cắt nhau khi chúng đồng phẳng (cùng thuộc một mặt phẳng) và không song song."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var curLegs = 3, curPyrCase = 1, curPyrStep = 1;
+
+    function setKgMode(m) {
+      document.getElementById('kg-panel-tripod').style.display = m === 'tripod' ? 'block' : 'none';
+      document.getElementById('kg-panel-pyr').style.display = m === 'pyr' ? 'block' : 'none';
+      var bt = document.getElementById('btn-kg-tripod');
+      var bp = document.getElementById('btn-kg-pyr');
+      bt.style.background = m === 'tripod' ? '#1d4ed8' : '#fff';
+      bt.style.color = m === 'tripod' ? '#fff' : '#1e293b';
+      bp.style.background = m === 'pyr' ? '#1d4ed8' : '#fff';
+      bp.style.color = m === 'pyr' ? '#fff' : '#1e293b';
+      if (m === 'pyr') drawPyramid();
+    }
+
+    function setLegs(n) {
+      curLegs = n;
+      var b3 = document.getElementById('btn-leg-3');
+      var b4 = document.getElementById('btn-leg-4');
+      b3.style.background = n === 3 ? '#15803d' : '#fff';
+      b3.style.color = n === 3 ? '#fff' : '#1e293b';
+      b4.style.background = n === 4 ? '#dc2626' : '#fff';
+      b4.style.color = n === 4 ? '#fff' : '#1e293b';
+      drawTripod();
+    }
+
+    function drawTripod() {
+      var bump = parseInt(document.getElementById('rng-bump').value, 10);
+      document.getElementById('bump-val').innerText = bump + ' mm';
+      var st = document.getElementById('tripod-status');
+      var svg = document.getElementById('tripod-svg');
+      var out = '';
+
+      // Mặt đất gồ ghề
+      var gY = 205;
+      out += '<path d="M 30 ' + gY + ' Q 160 ' + (gY - bump * 0.6) + ' 270 ' + gY + ' T 510 ' + (gY + bump * 0.5) + ' L 510 245 L 30 245 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>';
+
+      if (curLegs === 3) {
+        st.style.background = '#f0fdf4'; st.style.color = '#166534'; st.style.borderColor = '#bbf7d0';
+        st.innerText = '✅ VỮNG CHẮC 100%: 3 đầu chân A, B, C không thẳng hàng luôn xác định duy nhất 1 mặt phẳng tiếp xúc nên cả 3 chân đều chạm đất!';
+        var ax = 155, ay = gY - bump * 0.35;
+        var bx = 275, by = gY + 12;
+        var cx = 385, cy = gY - bump * 0.15;
+        var topX = 270, topY = 65;
+        // Tam giác mặt phẳng (ABC)
+        out += '<polygon points="' + ax + ',' + ay + ' ' + bx + ',' + by + ' ' + cx + ',' + cy + '" fill="#86efac" fill-opacity="0.45" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5,4"/>';
+        // 3 chân
+        out += '<line x1="' + topX + '" y1="' + topY + '" x2="' + ax + '" y2="' + ay + '" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>';
+        out += '<line x1="' + topX + '" y1="' + topY + '" x2="' + bx + '" y2="' + by + '" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>';
+        out += '<line x1="' + topX + '" y1="' + topY + '" x2="' + cx + '" y2="' + cy + '" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>';
+        // Máy ảnh trên đỉnh
+        out += '<rect x="242" y="34" width="56" height="32" rx="6" fill="#1d4ed8"/><circle cx="270" cy="50" r="10" fill="#93c5fd" stroke="#fff" stroke-width="2"/>';
+        out += '<circle cx="' + ax + '" cy="' + ay + '" r="5" fill="#15803d"/><text x="' + (ax - 14) + '" y="' + (ay + 18) + '" font-size="12" font-weight="700" fill="#166534">A</text>';
+        out += '<circle cx="' + bx + '" cy="' + by + '" r="5" fill="#15803d"/><text x="' + (bx - 4) + '" y="' + (by + 18) + '" font-size="12" font-weight="700" fill="#166534">B</text>';
+        out += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#15803d"/><text x="' + (cx + 8) + '" y="' + (cy + 18) + '" font-size="12" font-weight="700" fill="#166534">C</text>';
+      } else {
+        var gap = bump;
+        if (gap > 2) {
+          st.style.background = '#fef2f2'; st.style.color = '#991b1b'; st.style.borderColor = '#fecaca';
+          st.innerText = '⚠️ BỊ CẬP KÊNH (' + gap + ' mm): 3 chân A, B, C đã xác định mặt phẳng (ABC), chân thứ 4 (D) bị lơ lửng ngoài mặt phẳng đất!';
+        } else {
+          st.style.background = '#f0fdf4'; st.style.color = '#166534'; st.style.borderColor = '#bbf7d0';
+          st.innerText = '✅ Mặt đất phẳng tuyệt đối (0 mm) nên 4 chân A, B, C, D đồng phẳng. Hãy kéo thanh độ gồ ghề lên xem ghế bị kênh!';
+        }
+        // Mặt bàn
+        out += '<polygon points="150,78 390,78 420,104 120,104" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>';
+        // 4 chân bàn
+        out += '<line x1="160" y1="88" x2="160" y2="195" stroke="#334155" stroke-width="5"/>';
+        out += '<line x1="380" y1="88" x2="380" y2="198" stroke="#334155" stroke-width="5"/>';
+        out += '<line x1="138" y1="104" x2="138" y2="212" stroke="#1e293b" stroke-width="5"/>';
+        var dEndY = 212 - gap * 0.85;
+        out += '<line x1="402" y1="104" x2="402" y2="' + dEndY + '" stroke="#dc2626" stroke-width="5"/>';
+        if (gap > 2) {
+          out += '<line x1="402" y1="' + dEndY + '" x2="402" y2="' + (214 + bump * 0.25) + '" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3"/>';
+          out += '<text x="412" y="' + (dEndY + 8) + '" font-size="11.5" font-weight="800" fill="#dc2626">Chân D hở ' + gap + ' mm!</text>';
+        }
+        out += '<circle cx="160" cy="195" r="4.5" fill="#15803d"/><text x="144" y="195" font-size="11" font-weight="700" fill="#166534">A</text>';
+        out += '<circle cx="138" cy="212" r="4.5" fill="#15803d"/><text x="122" y="216" font-size="11" font-weight="700" fill="#166534">B</text>';
+        out += '<circle cx="380" cy="198" r="4.5" fill="#15803d"/><text x="386" y="198" font-size="11" font-weight="700" fill="#166534">C</text>';
+        out += '<circle cx="402" cy="' + dEndY + '" r="5" fill="#dc2626"/><text x="386" y="' + (dEndY - 6) + '" font-size="11" font-weight="700" fill="#dc2626">D</text>';
+      }
+      svg.innerHTML = out;
+    }
+
+    function setPyrCase(c) {
+      curPyrCase = c; curPyrStep = 1;
+      var b1 = document.getElementById('btn-pyr-1');
+      var b2 = document.getElementById('btn-pyr-2');
+      b1.style.background = c === 1 ? '#1d4ed8' : '#fff'; b1.style.color = c === 1 ? '#fff' : '#1e293b';
+      b2.style.background = c === 2 ? '#1d4ed8' : '#fff'; b2.style.color = c === 2 ? '#fff' : '#1e293b';
+      drawPyramid();
+    }
+
+    function nextPyrStep() {
+      curPyrStep = curPyrStep >= 3 ? 1 : curPyrStep + 1;
+      drawPyramid();
+    }
+
+    function drawPyramid() {
+      document.getElementById('pyr-step-lbl').innerText = curPyrStep + '/3';
+      var exp = document.getElementById('pyr-explain');
+      var svg = document.getElementById('pyr-svg');
+      // Tọa độ hình chóp S.ABCD (đáy tứ giác lồi có AB cắt CD tại E)
+      var S = {x: 185, y: 28};
+      var A = {x: 95, y: 175}, B = {x: 165, y: 242}, C = {x: 340, y: 225}, D = {x: 285, y: 165};
+      // Giao điểm O = AC ∩ BD
+      var O = {x: 222, y: 201};
+      // Giao điểm E = AB ∩ CD (kéo dài về phía phải-dưới hoặc chọn sẵn toạ độ đẹp)
+      var E = {x: 470, y: 255};
+      // Chỉnh B, C, D sao cho A, B, E gần thẳng hàng và D, C, E gần thẳng hàng:
+      // A(80,175), B(210,210), E(470,280)? Giữ gọn trong viewBox 540x280:
+      A = {x: 75, y: 165}; D = {x: 265, y: 145}; B = {x: 185, y: 235}; C = {x: 345, y: 215};
+      // Đường thẳng AB: qua (75,165) & (185,235) -> vector (110, 70)
+      // Đường thẳng DC: qua (265,145) & (345,215) -> vector (80, 70)
+      // Giao AB & DC: 75 + 110t = 265 + 80u; 165 + 70t = 145 + 70u => u - t = 2/7 => 110t = 190 + 80t + 160/7 => 30t = 212.8 => lớn.
+      // Đổi D(230, 150), C(320, 210), A(80, 185), B(200, 235):
+      // AB: dx=120, dy=50; DC: dx=90, dy=60 -> cắt tại E(440, 260) đẹp gọn trong khung!
+      // Kiểm tra: A(80,185), E(440,260): t=1/3 -> B(200,210). D(200,150), E(440,260): u=0.5 -> C(320,205).
+      A = {x: 80, y: 195}; B = {x: 200, y: 235}; E = {x: 440, y: 265}; // thử: A(80,175), B(200,205), E(440,265) -> thẳng hàng 100%!
+      A = {x: 75, y: 175}; B = {x: 195, y: 205}; E = {x: 435, y: 265};
+      D = {x: 235, y: 145}; C = {x: 335, y: 205}; // D(235,145), E(435,265): trung điểm C(335,205) -> thẳng hàng 100%!
+      // Tính chính xác O = AC ∩ BD:
+      // AC: (75,175) -> (335,205), y = 175 + 30/260*(x-75)
+      // BD: (195,205) -> (235,145), y = 205 - 60/40*(x-195)
+      // Giải: 175 + 0.1154(x-75) = 205 - 1.5(x-195) => 1.6154x = 322.5 + 8.65 = 331.15 => x = 205, y = 190
+      O = {x: 205, y: 190};
+
+      var out = '';
+      // Vẽ hình chóp S.ABCD cơ bản (AD nét đứt, AB/BC/CD nét liền, SA/SB/SC/SD nét liền)
+      out += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + D.x + '" y2="' + D.y + '" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>';
+      out += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + B.x + '" y2="' + B.y + '" stroke="#1e293b" stroke-width="2"/>';
+      out += '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + C.x + '" y2="' + C.y + '" stroke="#1e293b" stroke-width="2"/>';
+      out += '<line x1="' + C.x + '" y1="' + C.y + '" x2="' + D.x + '" y2="' + D.y + '" stroke="#1e293b" stroke-width="2"/>';
+      out += '<line x1="' + S.x + '" y1="' + S.y + '" x2="' + A.x + '" y2="' + A.y + '" stroke="#1e293b" stroke-width="2"/>';
+      out += '<line x1="' + S.x + '" y1="' + S.y + '" x2="' + B.x + '" y2="' + B.y + '" stroke="#1e293b" stroke-width="2"/>';
+      out += '<line x1="' + S.x + '" y1="' + S.y + '" x2="' + C.x + '" y2="' + C.y + '" stroke="#1e293b" stroke-width="2"/>';
+      out += '<line x1="' + S.x + '" y1="' + S.y + '" x2="' + D.x + '" y2="' + D.y + '" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6,4"/>';
+
+      if (curPyrCase === 1) {
+        if (curPyrStep === 1) {
+          exp.innerText = 'Bước 1/3: Nhận diện điểm chung thứ nhất: đỉnh S thuộc cả hai mặt phẳng (SAC) và (SBD).';
+          out += '<circle cx="' + S.x + '" cy="' + S.y + '" r="7" fill="#dc2626"/>';
+        } else if (curPyrStep === 2) {
+          exp.innerText = 'Bước 2/3: Trong mặt đáy (ABCD), vẽ hai đường chéo AC và BD cắt nhau tại O ⇒ O là điểm chung thứ hai!';
+          out += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + C.x + '" y2="' + C.y + '" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>';
+          out += '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + D.x + '" y2="' + D.y + '" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,4"/>';
+          out += '<circle cx="' + S.x + '" cy="' + S.y + '" r="6" fill="#dc2626"/>';
+          out += '<circle cx="' + O.x + '" cy="' + O.y + '" r="6" fill="#dc2626"/>';
+          out += '<text x="' + (O.x + 8) + '" y="' + (O.y + 15) + '" font-size="13" font-weight="800" fill="#dc2626">O</text>';
+        } else {
+          exp.innerText = 'Bước 3/3: Nối S với O! Đường thẳng SO (màu đỏ) chính là giao tuyến của hai mặt phẳng (SAC) và (SBD).';
+          out += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + C.x + '" y2="' + C.y + '" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>';
+          out += '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + D.x + '" y2="' + D.y + '" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5,4"/>';
+          out += '<line x1="' + S.x + '" y1="' + S.y + '" x2="' + O.x + '" y2="' + O.y + '" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="7,4"/>';
+          out += '<circle cx="' + S.x + '" cy="' + S.y + '" r="6" fill="#dc2626"/>';
+          out += '<circle cx="' + O.x + '" cy="' + O.y + '" r="6" fill="#dc2626"/>';
+          out += '<text x="' + (O.x + 8) + '" y="' + (O.y + 15) + '" font-size="13" font-weight="800" fill="#dc2626">O</text>';
+        }
+      } else {
+        if (curPyrStep === 1) {
+          exp.innerText = 'Bước 1/3: Nhận diện điểm chung thứ nhất: đỉnh S thuộc cả hai mặt phẳng (SAB) và (SCD).';
+          out += '<circle cx="' + S.x + '" cy="' + S.y + '" r="7" fill="#dc2626"/>';
+        } else if (curPyrStep === 2) {
+          exp.innerText = 'Bước 2/3: Trong mặt đáy (ABCD), kéo dài AB và DC cắt nhau tại E ⇒ E là điểm chung thứ hai!';
+          out += '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>';
+          out += '<line x1="' + C.x + '" y1="' + C.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,3"/>';
+          out += '<circle cx="' + S.x + '" cy="' + S.y + '" r="6" fill="#dc2626"/>';
+          out += '<circle cx="' + E.x + '" cy="' + E.y + '" r="6" fill="#dc2626"/>';
+          out += '<text x="' + (E.x + 8) + '" y="' + (E.y + 5) + '" font-size="13" font-weight="800" fill="#dc2626">E</text>';
+        } else {
+          exp.innerText = 'Bước 3/3: Nối S với E! Đường thẳng SE (màu đỏ) chính là giao tuyến của hai mặt phẳng (SAB) và (SCD).';
+          out += '<line x1="' + B.x + '" y1="' + B.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>';
+          out += '<line x1="' + C.x + '" y1="' + C.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5,3"/>';
+          out += '<line x1="' + S.x + '" y1="' + S.y + '" x2="' + E.x + '" y2="' + E.y + '" stroke="#dc2626" stroke-width="3.5"/>';
+          out += '<circle cx="' + S.x + '" cy="' + S.y + '" r="6" fill="#dc2626"/>';
+          out += '<circle cx="' + E.x + '" cy="' + E.y + '" r="6" fill="#dc2626"/>';
+          out += '<text x="' + (E.x + 8) + '" y="' + (E.y + 5) + '" font-size="13" font-weight="800" fill="#dc2626">E</text>';
+        }
+      }
+
+      // Nhãn các đỉnh
+      out += '<text x="' + (S.x - 5) + '" y="' + (S.y - 10) + '" font-size="13" font-weight="800" fill="#1e293b">S</text>';
+      out += '<text x="' + (A.x - 16) + '" y="' + (A.y + 5) + '" font-size="13" font-weight="800" fill="#1e293b">A</text>';
+      out += '<text x="' + (B.x - 12) + '" y="' + (B.y + 18) + '" font-size="13" font-weight="800" fill="#1e293b">B</text>';
+      out += '<text x="' + (C.x + 8) + '" y="' + (C.y + 6) + '" font-size="13" font-weight="800" fill="#1e293b">C</text>';
+      out += '<text x="' + (D.x + 6) + '" y="' + (D.y - 6) + '" font-size="13" font-weight="800" fill="#475569">D</text>';
+      svg.innerHTML = out;
+    }
+
+    drawTripod();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

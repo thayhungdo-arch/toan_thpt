@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: MÁY BAY CẤT CÁNH & MẶT TRỜI NỬA ĐÊM BẮC CỰC</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 KNTT • Chủ đề 24 • Khám phá & Mô phỏng</div>
+    <div class="hero-title">KHÁM PHÁ: MÁY BAY CẤT CÁNH & MẶT TRỜI NỬA ĐÊM BẮC CỰC</div>
+    <div class="hero-sub">Từ góc cất cánh của máy bay trên đường băng đến góc nghiêng 66,5° của trục Trái Đất tạo nên hiện tượng Mặt Trời nửa đêm kì diệu!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi một chiếc <strong>máy bay cất cánh</strong> theo đường thẳng hợp với mặt đường băng phẳng ngang một góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>varphi</mo></math>, đường bay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> có hình chiếu vuông góc trên mặt đất là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>H</mi><mo>=</mo><mi>s</mi><mi>cos</mi><mo>varphi</mo></math>, còn độ cao của máy bay so với mặt đất là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>H</mi><mo>=</mo><mi>s</mi><mi>sin</mi><mo>varphi</mo></math>.</p><p style="margin-bottom:8px;">Ở tầm vĩ mô hơn, <strong>trục tự quay của Trái Đất</strong> không vuông góc với mặt phẳng quỹ đạo quanh Mặt Trời (mặt phẳng hoàng đạo) mà nghiêng một góc gần như không đổi là <strong><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math></strong> (hay lệch <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>23,5</mn><mo>°</mo></msup></math> so với pháp tuyến).</p><p style="margin-bottom:8px;">Chính góc nghiêng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math> này tạo ra 4 mùa Xuân – Hạ – Thu – Đông và khiến các vùng từ <strong>vòng Bắc Cực (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math> Bắc)</strong> trở lên có trọn vẹn 24 giờ ban ngày vào ngày Hạ chí — hiện tượng thiên nhiên kì thú mang tên <strong>"Mặt Trời nửa đêm"</strong>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="btn btn-primary" onclick="setMode24('plane')">✈️ Mô phỏng Máy bay cất cánh</button>
+      <button class="btn btn-accent" onclick="setMode24('earth')">🌍 Trục Trái Đất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math> & Mặt Trời nửa đêm</button>
+    </div>
+    <canvas id="cv24" width="760" height="330" style="width:100%; height:auto; background:#0f172a; border-radius:12px; display:block;"></canvas>
+    <div id="ctrlPlane24" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px;">
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Góc cất cánh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>varphi</mo></math>: <span id="vPhi24" style="color:#1d4ed8;">15</span>°</label>
+        <input id="slPhi24" type="range" min="5" max="35" step="1" value="15" style="width:100%;" oninput="draw24()">
+      </div>
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Quãng đường bay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>s</mi></math>: <span id="vS24" style="color:#7c3aed;">2000</span> m</label>
+        <input id="slS24" type="range" min="400" max="3000" step="100" value="2000" style="width:100%;" oninput="draw24()">
+      </div>
+    </div>
+    <div id="ctrlEarth24" style="display:none; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px;">
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Góc trục Trái Đất với mặt quỹ đạo (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo></math>): <span id="vAl24" style="color:#1d4ed8;">66.5</span>°</label>
+        <input id="slAl24" type="range" min="50" max="90" step="0.5" value="66.5" style="width:100%;" oninput="draw24()">
+      </div>
+      <div style="display:flex; align-items:center;">
+        <button class="btn btn-warm" style="width:100%; justify-content:center;" onclick="document.getElementById('slAl24').value=66.5;draw24();">🌍 Chuẩn Trái Đất (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math>)</button>
+      </div>
+    </div>
+    <div id="info24" style="margin-top:12px; padding:12px; background:#eff6ff; border-radius:10px; border:1px solid #bfdbfe; font-size:0.93rem;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một máy bay cất cánh tạo với mặt đường băng phẳng ngang góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math>. Sau khi bay theo đường thẳng được <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2000</mn><mtext> m</mtext></math>, máy bay ở độ cao:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>500</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1500</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Trong bài toán máy bay cất cánh trên, độ dài hình chiếu vuông góc của quãng đường bay lên mặt đường băng bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><msqrt><mrow><mn>2</mn></mrow></msqrt><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2000</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Trục tự quay của Trái Đất hợp với mặt phẳng quỹ đạo một góc xấp xỉ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math>. Vậy trục Trái Đất hợp với đường thẳng vuông góc với mặt phẳng quỹ đạo một góc bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>23,5</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>33,5</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>66,5</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></button><div class="fb-box" id="eq-fb-2"></div></div>
+<div class="quiz-item" id="eq-3"><div style="font-weight:700;">Thử thách 4: Nếu giả sử trục tự quay của Trái Đất vuông góc hoàn toàn với mặt phẳng quỹ đạo (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math>) thì điều gì sẽ xảy ra?</div><button class="opt-btn" onclick="checkExploreQuiz(3, 0, this)"><strong>A.</strong> Mọi nơi có 24 giờ ban ngày</button><button class="opt-btn" onclick="checkExploreQuiz(3, 1, this)"><strong>B.</strong> Không có hiện tượng Mặt Trời nửa đêm và không có sự phân chia 4 mùa rõ rệt</button><button class="opt-btn" onclick="checkExploreQuiz(3, 2, this)"><strong>C.</strong> Trái Đất ngừng quay</button><button class="opt-btn" onclick="checkExploreQuiz(3, 3, this)"><strong>D.</strong> Bắc Cực luôn tối quanh năm</button><div class="fb-box" id="eq-fb-3"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Góc giữa đường thẳng và mặt phẳng là công cụ nền tảng trong hàng không (góc cất cánh, góc hạ cánh) và thiên văn học (độ nghiêng trục hành tinh).</p><p style="margin-bottom:6px;">• Hình chiếu vuông góc giúp chuyển bài toán độ cao và khoảng cách trong không gian 3D về tam giác vuông 2D cực kì gọn gàng.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Độ cao <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>h</mi><mo>=</mo><mi>s</mi><mo>·</mo><mi>sin</mi><msup><mn>30</mn><mo>°</mo></msup><mo>=</mo><mn>2000</mn><mo>·</mo><mn>0,5</mn><mo>=</mo><mn>1000</mn><mtext> m</mtext></math>."},{"correctIndex":2,"explainHtml":"Hình chiếu ngang <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi><mo>=</mo><mi>s</mi><mo>·</mo><mi>cos</mi><msup><mn>30</mn><mo>°</mo></msup><mo>=</mo><mn>2000</mn><mo>·</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>1000</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mtext> m</mtext></math>."},{"correctIndex":0,"explainHtml":"Hai góc phụ nhau nên góc lệch so với pháp tuyến là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>90</mn><mo>°</mo></msup><mo>-</mo><msup><mn>66,5</mn><mo>°</mo></msup><mo>=</mo><msup><mn>23,5</mn><mo>°</mo></msup></math>."},{"correctIndex":1,"explainHtml":"Khi góc giữa trục và mặt phẳng quỹ đạo bằng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>90</mn><mo>°</mo></msup></math>, đường phân chia sáng – tối luôn đi qua hai cực nên ngày và đêm luôn dài <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>12</mn></math> giờ khắp mọi nơi."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var mode24 = 'plane';
+    function setMode24(m) {
+      mode24 = m;
+      document.getElementById('ctrlPlane24').style.display = m === 'plane' ? 'grid' : 'none';
+      document.getElementById('ctrlEarth24').style.display = m === 'earth' ? 'grid' : 'none';
+      draw24();
+    }
+    function draw24() {
+      var cv = document.getElementById('cv24');
+      var ctx = cv.getContext('2d');
+      var W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (mode24 === 'plane') {
+        var phi = parseFloat(document.getElementById('slPhi24').value);
+        var s = parseFloat(document.getElementById('slS24').value);
+        document.getElementById('vPhi24').textContent = phi;
+        document.getElementById('vS24').textContent = s;
+
+        var rad = phi * Math.PI / 180;
+        var h = s * Math.sin(rad);
+        var d = s * Math.cos(rad);
+
+        // Runway
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(50, 270, 660, 26);
+        ctx.setLineDash([16, 12]); ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(60, 283); ctx.lineTo(700, 283); ctx.stroke();
+        ctx.setLineDash([]);
+
+        var ax = 120, ay = 270;
+        var scale = 0.175;
+        var bx = ax + d * scale;
+        var by = ay - h * scale;
+
+        // Projection AH
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, ay); ctx.stroke();
+
+        // Height BH
+        ctx.setLineDash([6, 5]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, ay); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Right angle mark at H
+        ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.8;
+        ctx.strokeRect(bx - 12, ay - 12, 12, 12);
+
+        // Flight path AB
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+
+        // Angle arc
+        ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(ax, ay, 48, -rad, 0); ctx.stroke();
+
+        // Plane icon
+        ctx.fillStyle = '#f8fafc'; ctx.font = '24px sans-serif';
+        ctx.fillText('✈️', bx - 12, by + 6);
+
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('A (Cất cánh)', ax - 30, ay + 42);
+        ctx.fillText('H (Hình chiếu)', bx - 40, ay + 42);
+        ctx.fillStyle = '#fb923c'; ctx.fillText('φ = ' + phi + '°', ax + 55, ay - 12);
+        ctx.fillStyle = '#4ade80'; ctx.fillText('h = ' + h.toFixed(0) + ' m', bx + 10, (ay + by) / 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('d = ' + d.toFixed(0) + ' m', (ax + bx) / 2 - 30, ay - 8);
+
+        document.getElementById('info24').innerHTML =
+          '<strong>Kết quả bay:</strong> Quãng đường <strong>s = ' + s + ' m</strong> • Góc cất cánh <strong>φ = ' + phi + '°</strong> • ' +
+          'Độ cao đạt được <strong>h = s·sin φ ≈ ' + h.toFixed(1) + ' m</strong> • ' +
+          'Hình chiếu trên đường băng <strong>d = s·cos φ ≈ ' + d.toFixed(1) + ' m</strong>.';
+      } else {
+        var al = parseFloat(document.getElementById('slAl24').value);
+        document.getElementById('vAl24').textContent = al.toFixed(1);
+        var tilt = (90 - al) * Math.PI / 180;
+
+        // Sunlight rays from left
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+        for (var y = 65; y <= 265; y += 40) {
+          ctx.beginPath(); ctx.moveTo(45, y); ctx.lineTo(250, y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(240, y - 5); ctx.lineTo(250, y); ctx.lineTo(240, y + 5); ctx.stroke();
+        }
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 14px sans-serif';
+        ctx.fillText('☀️ ÁNH SÁNG MẶT TRỜI', 55, 38);
+
+        // Orbital plane (P)
+        ctx.setLineDash([8, 6]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(260, 165); ctx.lineTo(680, 165); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif';
+        ctx.fillText('Mặt phẳng quỹ đạo (Hoàng đạo)', 510, 155);
+
+        // Earth sphere
+        var ex = 440, ey = 165, R = 95;
+        // Day side (left half)
+        ctx.fillStyle = '#2563eb';
+        ctx.beginPath(); ctx.arc(ex, ey, R, Math.PI / 2, -Math.PI / 2, false); ctx.closePath(); ctx.fill();
+        // Night side (right half)
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.arc(ex, ey, R, -Math.PI / 2, Math.PI / 2, false); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ex, ey, R, 0, Math.PI * 2); ctx.stroke();
+
+        // Day-night terminator (vertical)
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ex, ey - R); ctx.lineTo(ex, ey + R); ctx.stroke();
+
+        // Earth's rotation axis tilted toward Sun (Summer Solstice)
+        var axDx = Math.sin(tilt) * (R + 36);
+        var axDy = Math.cos(tilt) * (R + 36);
+        ctx.strokeStyle = '#f97316'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(ex - axDx, ey - axDy); ctx.lineTo(ex + axDx, ey + axDy); ctx.stroke();
+
+        // North pole label
+        ctx.fillStyle = '#fb923c'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('Bắc Cực (luôn sáng!)', ex - axDx - 65, ey - axDy - 8);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText('Góc trục & quỹ đạo α = ' + al.toFixed(1) + '°', 475, 295);
+
+        document.getElementById('info24').innerHTML =
+          '<strong>Giải thích thiên văn học:</strong> Khi trục Trái Đất hợp với mặt phẳng quỹ đạo góc <strong>α = ' + al.toFixed(1) + '°</strong> (lệch <strong>' + (90 - al).toFixed(1) + '°</strong> so với phương vuông góc), ' +
+          'vào ngày Hạ chí toàn bộ vùng từ vĩ độ <strong>' + al.toFixed(1) + '° Bắc</strong> đến Bắc Cực nằm trọn trong nửa chiếu sáng — tạo ra hiện tượng <strong>Mặt Trời nửa đêm</strong> (24 giờ không lặn)!';
+      }
+    }
+    draw24();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

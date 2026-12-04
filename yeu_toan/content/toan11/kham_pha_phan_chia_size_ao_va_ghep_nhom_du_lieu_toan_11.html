@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>PHÂN CHIA SIZE ÁO & PHÒNG THÍ NGHIỆM GHÉP NHÓM DỮ LIỆU</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương III • Khám phá & Ứng dụng thực tế</div>
+    <div class="hero-title">PHÂN CHIA SIZE ÁO & PHÒNG THÍ NGHIỆM GHÉP NHÓM DỮ LIỆU</div>
+    <div class="hero-sub">Vì sao xưởng may lại chia size S, M, L, XL? Hãy tự tay điều chỉnh số nhóm k và quan sát biểu đồ tần số thay đổi tức thì!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Mỗi đầu năm học, xưởng may đồng phục nhận số đo chiều cao của hàng nghìn học sinh THPT. Nếu may riêng từng chiếc áo theo đúng từng milimet thì chi phí sẽ tăng vọt và không thể sản xuất hàng loạt.</p><p style="margin-bottom:8px;">Thay vào đó, các kỹ sư dùng chính **mẫu số liệu ghép nhóm**: chia toàn bộ chiều cao thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> nhóm có độ dài đều nhau (tương ứng size S, M, L, XL, XXL) để vừa tiết kiệm chi phí, vừa đảm bảo đa số học sinh mặc vừa vặn!</p><p style="margin-bottom:8px;">Hãy dùng phòng thí nghiệm dưới đây để thay đổi số nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn></math> và xem phân bố dữ liệu (Histogram) biến đổi ra sao khi chia quá ít hoặc quá nhiều nhóm.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <button class="btn-lab" id="btn-ds-height" onclick="setDataset('height')" style="padding:8px 12px; border-radius:8px; border:1.5px solid #2563eb; background:#2563eb; color:#fff; font-weight:700; cursor:pointer;">📏 Chiều cao 40 HS (cm)</button>
+      <button class="btn-lab" id="btn-ds-score" onclick="setDataset('score')" style="padding:8px 12px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;">📝 Điểm Toán 40 HS</button>
+      <button class="btn-lab" onclick="randomizeData()" style="padding:8px 12px; border-radius:8px; border:1.5px solid #0d9488; background:#f0fdfa; color:#0f766e; font-weight:700; cursor:pointer;">🎲 Tạo mẫu ngẫu nhiên</button>
+    </div>
+    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:12px;">
+      <label style="font-weight:700; display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span>Số nhóm muốn chia (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math>):</span>
+        <span id="k-val-lbl" style="color:#2563eb; font-size:1.1rem;">5 nhóm</span>
+      </label>
+      <input type="range" id="k-slider" min="3" max="8" value="5" oninput="updateLab()" style="width:100%; accent-color:#2563eb;">
+      <div id="lab-summary" style="margin-top:8px; font-size:0.9rem; color:#334155;"></div>
+    </div>
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:12px;">
+      <div style="font-weight:700; font-size:0.92rem; color:#1e3a8a; margin-bottom:6px;">📊 Biểu đồ tần số ghép nhóm (Histogram)</div>
+      <svg id="hist-svg" viewBox="0 0 560 230" style="width:100%; height:auto; display:block;"></svg>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="grp-table" style="width:100%; border-collapse:collapse; font-size:0.88rem; text-align:center;">
+        <thead>
+          <tr style="background:#eff6ff; color:#1e3a8a;">
+            <th style="border:1px solid #cbd5e1; padding:6px;">Nhóm</th>
+            <th style="border:1px solid #cbd5e1; padding:6px;">Giá trị đại diện</th>
+            <th style="border:1px solid #cbd5e1; padding:6px;">Tần số</th>
+            <th style="border:1px solid #cbd5e1; padding:6px;">Tần suất</th>
+            <th style="border:1px solid #cbd5e1; padding:6px;">Tần số tích lũy</th>
+          </tr>
+        </thead>
+        <tbody id="grp-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Trong phòng thí nghiệm với bộ chiều cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>150</mn><mo>;</mo><mn>180</mn><mo>)</mo></math>, nếu chia thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi><mo>=</mo><mn>5</mn></math> nhóm (tương ứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math> size áo) thì độ dài mỗi nhóm là:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn><mtext> cm</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mtext> cm</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7,5</mn><mtext> cm</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn><mtext> cm</mtext></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một bạn học sinh cao đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>162</mn><mtext> cm</mtext></math>. Với các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>150</mn><mo>;</mo><mn>156</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>156</mn><mo>;</mo><mn>162</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>162</mn><mo>;</mo><mn>168</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>168</mn><mo>;</mo><mn>174</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>174</mn><mo>;</mo><mn>180</mn><mo>)</mo></math>, bạn ấy thuộc nhóm nào?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>156</mn><mo>;</mo><mn>162</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>162</mn><mo>;</mo><mn>168</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Cả hai nhóm</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Không thuộc nhóm nào</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Điều gì xảy ra nếu ta chọn số nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> quá ít (ví dụ chỉ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> nhóm) khi phân loại đồng phục?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Tốn ít thông tin hơn</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Mất chi tiết phân bố, nhiều bạn mặc quá chật hoặc quá rộng</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Không tính được cỡ mẫu</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Tần số tích lũy nhỏ hơn cỡ mẫu</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong khoa học dữ liệu (Data Science), biểu đồ tần số ghép nhóm gọi là **Histogram** – công cụ đầu tiên để nhận diện dạng phân bố (đối xứng, lệch trái, lệch phải).</p><p style="margin-bottom:6px;">• Ở Chủ đề 9 tiếp theo, từ chính bảng tần số ghép nhóm này, ta sẽ ước lượng các số đặc trưng đo xu thế trung tâm: số trung bình, trung vị, tứ phân vị và mốt.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Độ dài mỗi nhóm là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>L</mi><mo>=</mo><mfrac><mrow><mn>180</mn><mo>-</mo><mn>150</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>6</mn><mtext> cm</mtext></math>."},{"correctIndex":1,"explainHtml":"Vì nhóm dạng nửa khoảng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></math> chứa đầu mút trái nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>162</mn><mo>∈</mo><mo>[</mo><mn>162</mn><mo>;</mo><mn>168</mn><mo>)</mo></math>."},{"correctIndex":1,"explainHtml":"Chia quá ít nhóm làm mỗi nhóm quá rộng, đánh mất thông tin chi tiết về sự phân bố chiều cao."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var DATASETS = {
+      height: {
+        name: 'Chiều cao (cm)', unit: 'cm', minBase: 150, maxBase: 180,
+        data: [151,152,153,154,155,156,157,158,158,159,160,160,161,161,162,162,163,163,164,164,164,165,165,166,166,167,167,168,168,169,170,170,171,172,173,174,175,176,177,178]
+      },
+      score: {
+        name: 'Điểm kiểm tra Toán', unit: 'điểm', minBase: 4, maxBase: 10,
+        data: [4.2,4.5,4.8,5.0,5.2,5.5,5.8,6.0,6.1,6.2,6.4,6.5,6.6,6.8,7.0,7.0,7.2,7.3,7.4,7.5,7.5,7.6,7.8,7.9,8.0,8.0,8.1,8.2,8.4,8.5,8.5,8.6,8.8,9.0,9.1,9.2,9.4,9.5,9.6,9.8]
+      }
+    };
+    var currentKey = 'height';
+    var currentData = DATASETS.height.data.slice();
+
+    function setDataset(key) {
+      currentKey = key;
+      currentData = DATASETS[key].data.slice();
+      document.getElementById('btn-ds-height').style.background = key === 'height' ? '#2563eb' : '#fff';
+      document.getElementById('btn-ds-height').style.color = key === 'height' ? '#fff' : '#1e293b';
+      document.getElementById('btn-ds-score').style.background = key === 'score' ? '#2563eb' : '#fff';
+      document.getElementById('btn-ds-score').style.color = key === 'score' ? '#fff' : '#1e293b';
+      updateLab();
+    }
+
+    function randomizeData() {
+      var ds = DATASETS[currentKey];
+      var arr = [];
+      for (var i = 0; i < 40; i++) {
+        var r = (Math.random() + Math.random() + Math.random()) / 3;
+        var val = ds.minBase + r * (ds.maxBase - ds.minBase - 0.5);
+        arr.push(currentKey === 'height' ? Math.round(val) : Math.round(val * 10) / 10);
+      }
+      arr.sort(function(a, b){ return a - b; });
+      currentData = arr;
+      updateLab();
+    }
+
+    function fmtNum(v) {
+      return Number(v.toFixed(2)).toString().replace('.', ',');
+    }
+
+    function updateLab() {
+      var k = parseInt(document.getElementById('k-slider').value, 10);
+      document.getElementById('k-val-lbl').innerText = k + ' nhóm';
+      var ds = DATASETS[currentKey];
+      var n = currentData.length;
+      var xMin = Math.min.apply(null, currentData);
+      var xMax = Math.max.apply(null, currentData);
+      var u1 = ds.minBase;
+      var uEnd = ds.maxBase;
+      var L = (uEnd - u1) / k;
+
+      var groups = [];
+      var cf = 0;
+      var maxFreq = 1;
+      for (var i = 0; i < k; i++) {
+        var a = u1 + i * L;
+        var b = u1 + (i + 1) * L;
+        var cnt = 0;
+        for (var j = 0; j < n; j++) {
+          if (i === k - 1) {
+            if (currentData[j] >= a && currentData[j] <= b) cnt++;
+          } else {
+            if (currentData[j] >= a && currentData[j] < b) cnt++;
+          }
+        }
+        cf += cnt;
+        if (cnt > maxFreq) maxFreq = cnt;
+        groups.push({ a: a, b: b, c: (a + b) / 2, m: cnt, cf: cf });
+      }
+
+      document.getElementById('lab-summary').innerHTML =
+        '<strong>Bộ dữ liệu:</strong> ' + ds.name + ' | <strong>Cỡ mẫu:</strong> n = ' + n +
+        ' | <strong>Min – Max:</strong> ' + fmtNum(xMin) + ' – ' + fmtNum(xMax) +
+        ' | <strong>Độ dài mỗi nhóm:</strong> L = ' + fmtNum(L) + ' ' + ds.unit;
+
+      var tbody = document.getElementById('grp-tbody');
+      tbody.innerHTML = groups.map(function(g) {
+        var pct = ((g.m / n) * 100).toFixed(1).replace('.', ',');
+        return '<tr>' +
+          '<td style="border:1px solid #cbd5e1; padding:6px; font-weight:700;">[' + fmtNum(g.a) + '; ' + fmtNum(g.b) + ')</td>' +
+          '<td style="border:1px solid #cbd5e1; padding:6px;">' + fmtNum(g.c) + '</td>' +
+          '<td style="border:1px solid #cbd5e1; padding:6px; color:#2563eb; font-weight:700;">' + g.m + '</td>' +
+          '<td style="border:1px solid #cbd5e1; padding:6px;">' + pct + '%</td>' +
+          '<td style="border:1px solid #cbd5e1; padding:6px;">' + g.cf + '</td>' +
+        '</tr>';
+      }).join('');
+
+      var svg = document.getElementById('hist-svg');
+      var W = 560, H = 230, padL = 42, padR = 16, padT = 20, padB = 42;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var barW = plotW / k;
+      var out = '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="#475569" stroke-width="1.5"/>';
+      out += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (padT + plotH) + '" stroke="#475569" stroke-width="1.5"/>';
+      var colors = ['#3b82f6','#2563eb','#1d4ed8','#0ea5e9','#0d9488','#10b981','#6366f1','#8b5cf6'];
+      for (var i = 0; i < k; i++) {
+        var g = groups[i];
+        var bh = (g.m / maxFreq) * (plotH - 12);
+        var x = padL + i * barW + 4;
+        var y = padT + plotH - bh;
+        var bw = Math.max(12, barW - 8);
+        out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="5" fill="' + colors[i % colors.length] + '" opacity="0.88"/>';
+        out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">' + g.m + '</text>';
+        out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (padT + plotH + 16) + '" text-anchor="middle" font-size="10.5" fill="#334155">[' + fmtNum(g.a) + ';' + fmtNum(g.b) + ')</text>';
+      }
+      svg.innerHTML = out;
+    }
+    updateLab();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

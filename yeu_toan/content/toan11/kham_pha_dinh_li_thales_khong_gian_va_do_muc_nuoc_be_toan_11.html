@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: ĐỊNH LÍ THALÈS TRONG KHÔNG GIAN & MẸO ĐO MỰC NƯỚC BẰNG QUE THẲNG</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 13 • Mô phỏng tương tác</div>
+    <div class="hero-title">KHÁM PHÁ: ĐỊNH LÍ THALÈS TRONG KHÔNG GIAN & MẸO ĐO MỰC NƯỚC BẰNG QUE THẲNG</div>
+    <div class="hero-sub">Tại sao cắm que nghiêng góc nào vào bể nước thì tỉ lệ phần que ướt vẫn luôn cho biết chính xác tỉ lệ mực nước?</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Giả sử trong một bể nước sâu hình hộp chữ nhật, em chỉ có một chiếc que gỗ thẳng dài và không thể cúi xuống nhìn thẳng đứng để đo. Em cắm chiếc que <strong>xiên nghiêng một góc bất kì</strong> từ mép miệng bể xuống chạm đáy bể rồi rút lên xem vạch ướt!</p><p style="margin-bottom:8px;">Theo <strong>Định lí Thalès trong không gian</strong>, ba mặt phẳng <strong>(Đáy bể)</strong>, <strong>(Mặt nước)</strong> và <strong>(Miệng bể)</strong> đôi một song song nhau. Chúng cắt cạnh thẳng đứng của bể và chiếc que cắm nghiêng theo những đoạn thẳng <strong>tương ứng tỉ lệ</strong>! Vì thế dù em cắm que nghiêng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>15</mn><mo>°</mo></msup></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math> hay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math>, tỉ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>Đoạn que ướt</mtext></mrow><mrow><mtext>Đoạn que trong bể</mtext></mrow></mfrac></math> luôn bằng đúng tỉ lệ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mtext>Mực nước</mtext></mrow><mrow><mtext>Chiều cao bể</mtext></mrow></mfrac></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <canvas id="sim13" width="640" height="330" style="width:100%;max-width:640px;height:auto;background:#0f172a;border-radius:14px;display:block;margin:0 auto;"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #cbd5e1;">
+        <label style="font-size:0.9rem;font-weight:600;">Mực nước trong bể (%): <span id="vWater">60%</span>
+          <input type="range" id="rngWater" min="10" max="90" value="60" oninput="draw13()" style="width:100%;">
+        </label>
+        <label style="font-size:0.9rem;font-weight:600;">Góc nghiêng của que cắm: <span id="vTilt">30°</span>
+          <input type="range" id="rngTilt" min="0" max="50" value="30" oninput="draw13()" style="width:100%;">
+        </label>
+      </div>
+      <div id="st13" style="padding:10px 14px;border-radius:10px;background:#eff6ff;border-left:4px solid #2563eb;font-weight:600;color:#1e3a8a;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Trong mô phỏng đo mực nước, khi ta tăng góc nghiêng của chiếc que từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math> lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math> (giữ nguyên mực nước <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn><mo>%</mo></math>), điều gì xảy ra với chiều dài đoạn que bị ướt và tỉ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></mrow><mrow><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo></mrow></mfrac></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> Cả hai đều tăng</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> Đoạn que bị ướt dài hơn, nhưng tỉ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></mrow><mrow><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo></mrow></mfrac></math> vẫn không đổi bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,60</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> Đoạn que bị ướt không đổi, tỉ số giảm</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> Cả hai đều giảm</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một bể nước cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>120</mn><mtext> cm</mtext></math>. Cắm que thẳng nghiêng vào bể thấy tổng phần que trong bể dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>150</mn><mtext> cm</mtext></math>, phần ướt nước dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mtext> cm</mtext></math>. Mực nước trong bể cao bao nhiêu cm?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn><mtext> cm</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>80</mn><mtext> cm</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>90</mn><mtext> cm</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mtext> cm</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Cơ sở toán học nào đảm bảo các tỉ số bằng nhau trong thí nghiệm đo mực nước trên?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Định lí Pythagore</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Định lí Thalès trong không gian cho 3 mặt phẳng song song</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Tính chất hai đường thẳng chéo nhau</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Định lí giao tuyến của 3 mặt phẳng cắt nhau</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Định lí Thalès trong không gian là cầu nối tuyệt vời giúp mở rộng tỉ lệ thức quen thuộc ở lớp 8 lên không gian 3 chiều.</p><p style="margin-bottom:6px;">• Chủ đề tiếp theo (Chủ đề 14: Phép chiếu song song) sẽ giải thích vì sao ta có thể vẽ các hình 3D như hình hộp, hình lăng trụ lên trang giấy phẳng 2D!</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Khi nghiêng que, cả <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo></math> đều tăng lên theo hệ số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><mn>1</mn></mrow><mrow><mi>cos</mi><mo>theta</mo></mrow></mfrac></math>, nên tỉ số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></mrow><mrow><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo></mrow></mfrac></math> vẫn bất biến bằng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0,60</mn></math> theo Định lí Thalès!"},{"correctIndex":1,"explainHtml":"Theo Định lí Thalès: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>h</mi><mo>=</mo><mn>120</mn><mo>·</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mn>150</mn></mrow></mfrac><mo>=</mo><mn>80</mn><mtext> cm</mtext></math>."},{"correctIndex":1,"explainHtml":"Ba mặt phẳng đáy bể, mặt nước và miệng bể đôi một song song nên chắn trên hai cát tuyến (thành bể và chiếc que) các đoạn thẳng tương ứng tỉ lệ."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function draw13() {
+      var cvs = document.getElementById('sim13');
+      if (!cvs) return;
+      var ctx = cvs.getContext('2d');
+      var W = cvs.width, H = cvs.height;
+      var pct = Number(document.getElementById('rngWater').value);
+      var tilt = Number(document.getElementById('rngTilt').value);
+      document.getElementById('vWater').textContent = pct + '%';
+      document.getElementById('vTilt').textContent = tilt + '°';
+      ctx.clearRect(0, 0, W, H);
+
+      var tankH = 200; // px represents 100 cm
+      var xL = 130, xR = 510, yTop = 65, yBot = yTop + tankH;
+      var yWater = yBot - tankH * (pct / 100);
+
+      // 3 parallel plane labels
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.setLineDash([5,4]); ctx.lineWidth = 1.5;
+      [yTop, yWater, yBot].forEach(function(yy){
+        ctx.beginPath(); ctx.moveTo(40, yy); ctx.lineTo(600, yy); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Water fill
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.32)';
+      ctx.fillRect(xL, yWater, xR - xL, yBot - yWater);
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(xL, yWater); ctx.lineTo(xR, yWater); ctx.stroke();
+
+      // Tank walls
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 3;
+      ctx.strokeRect(xL, yTop, xR - xL, tankH);
+
+      // Vertical ruler d (A, B, C)
+      var rx = xL + 45;
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(rx, yBot); ctx.lineTo(rx, yWater); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(rx, yWater); ctx.lineTo(rx, yTop); ctx.stroke();
+
+      // Tilted stick d' (A', B', C')
+      var rad = tilt * Math.PI / 180;
+      var bx = 300;
+      var dx = tankH * Math.tan(rad);
+      var tx = bx + dx;
+      var wx = bx + (tankH * (pct / 100)) * Math.tan(rad);
+      // Wet part
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(bx, yBot); ctx.lineTo(wx, yWater); ctx.stroke();
+      // Dry part inside tank
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(wx, yWater); ctx.lineTo(tx, yTop); ctx.stroke();
+
+      // Points & Labels
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('(P) Miệng bể', 14, yTop - 6);
+      ctx.fillText('(Q) Mặt nước', 14, yWater - 6);
+      ctx.fillText('(R) Đáy bể', 14, yBot - 6);
+      ctx.fillText('A', rx - 16, yTop + 14);
+      ctx.fillText('B', rx - 16, yWater + 4);
+      ctx.fillText('C', rx - 16, yBot - 4);
+      ctx.fillText("A'", tx + 8, yTop + 14);
+      ctx.fillText("B'", wx + 10, yWater + 4);
+      ctx.fillText("C'", bx - 18, yBot - 4);
+
+      var hReal = pct; // out of 100 cm
+      var totalStick = (100 / Math.cos(rad));
+      var wetStick = (hReal / Math.cos(rad));
+      var ratio1 = (hReal / 100).toFixed(2);
+      var ratio2 = (wetStick / totalStick).toFixed(2);
+      document.getElementById('st13').textContent =
+        "📏 Bể cao 100 cm, mực nước BC = " + hReal + " cm (BC/AC = " + ratio1 + ") | Que nghiêng " + tilt + "°: phần trong bể A'C' = " + totalStick.toFixed(1) + " cm, phần ướt B'C' = " + wetStick.toFixed(1) + " cm ⇒ Tỉ số B'C'/A'C' = " + ratio2 + " (BẰNG NHAU TUYỆT ĐỐI!).";
+    }
+    setTimeout(draw13, 60);
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

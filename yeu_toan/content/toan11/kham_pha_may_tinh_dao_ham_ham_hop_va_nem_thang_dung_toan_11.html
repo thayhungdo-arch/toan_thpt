@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: PHÒNG THÍ NGHIỆM QUY TẮC ĐẠO HÀM & NÉM THẲNG ĐỨNG</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương IX • Khám phá Các quy tắc tính Đạo hàm</div>
+    <div class="hero-title">KHÁM PHÁ: PHÒNG THÍ NGHIỆM QUY TẮC ĐẠO HÀM & NÉM THẲNG ĐỨNG</div>
+    <div class="hero-sub">Kiểm chứng trực tiếp quy tắc đạo hàm tổng/tích/thương/hàm hợp và mô phỏng vật ném thẳng đứng h(t) = v0t - 1/2 gt^2</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Một trong những lỗi sai kinh điển nhất khi học đạo hàm là nghĩ rằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>u</mi><mo>·</mo><mi>v</mi><mo>)</mo><mo>'</mo><mo>=</mo><mi>u</mi><mo>'</mo><mo>·</mo><mi>v</mi><mo>'</mo></math> hoặc quên nhân thêm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>u</mi><mo>'</mo></math> khi tính đạo hàm hàm hợp!</p><p style="margin-bottom:8px;">Hãy thử nghiệm ngay tại **Máy kiểm tra quy tắc đạo hàm** bên dưới để thấy bằng con số thực tế tại sao công thức chuẩn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>u</mi><mo>·</mo><mi>v</mi><mo>)</mo><mo>'</mo><mo>=</mo><mi>u</mi><mo>'</mo><mi>v</mi><mo>+</mo><mi>u</mi><mi>v</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>f</mi><mo>(</mo><mi>u</mi><mo>)</mo><mo>)</mo><mo>'</mo><mo>=</mo><mi>f</mi><mo>'</mo><mo>(</mo><mi>u</mi><mo>)</mo><mo>·</mo><mi>u</mi><mo>'</mo></math> luôn khớp tuyệt đối với giới hạn đạo hàm, rồi phóng thử quả bóng trong **Thí nghiệm ném thẳng đứng** để tìm đỉnh cao nhất bằng phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+<div style="display:grid; gap:18px;">
+  <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:14px;">
+    <h3 style="margin:0 0 10px; color:#1e3a8a; font-size:1.05rem;">🧪 Thí nghiệm 1: Máy kiểm chứng Quy tắc Đạo hàm (Tổng / Tích / Thương / Hàm hợp)</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
+      <label style="font-size:0.9rem;">Chọn quy tắc:
+        <select id="rule-sel" style="padding:6px 10px; border-radius:8px; border:1px solid #94a3b8; font-weight:600;">
+          <option value="sum">Tổng: f(x) = ax² + sin(bx)</option>
+          <option value="prod">Tích: f(x) = (ax + 1) · e^(bx)</option>
+          <option value="quot">Thương: f(x) = (ax + 1) / (x + b)</option>
+          <option value="comp">Hàm hợp: f(x) = sin(ax + b)</option>
+        </select>
+      </label>
+      <label style="font-size:0.9rem;">a = <strong id="lbl-a">2</strong>
+        <input id="sl-a" type="range" min="1" max="5" step="1" value="2" style="width:85px; vertical-align:middle;">
+      </label>
+      <label style="font-size:0.9rem;">b = <strong id="lbl-b">1</strong>
+        <input id="sl-b" type="range" min="1" max="4" step="1" value="1" style="width:85px; vertical-align:middle;">
+      </label>
+      <label style="font-size:0.9rem;">x₀ = <strong id="lbl-rx">1,0</strong>
+        <input id="sl-rx" type="range" min="0" max="3" step="0.5" value="1" style="width:95px; vertical-align:middle;">
+      </label>
+    </div>
+    <div id="rule-box" style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:12px; font-size:0.92rem; line-height:1.7;"></div>
+  </div>
+
+  <div style="background:#fff7ed; border:1px solid #fdba74; border-radius:14px; padding:14px;">
+    <h3 style="margin:0 0 8px; color:#9a3412; font-size:1.05rem;">🚀 Thí nghiệm 2: Vật ném thẳng đứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>g</mi><mo>=</mo><mn>9,8</mn><msup><mtext> m/s</mtext><mn>2</mn></msup></math>)</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:10px;">
+      <label style="font-size:0.9rem;">Vận tốc đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mn>0</mn></msub></math>: <strong id="lbl-v0">19,6 m/s</strong>
+        <input id="sl-v0" type="range" min="9.8" max="39.2" step="4.9" value="19.6" style="width:130px; vertical-align:middle;">
+      </label>
+      <label style="font-size:0.9rem;">Thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math>: <strong id="lbl-vt">0,00 s</strong>
+        <input id="sl-vt" type="range" min="0" max="8" step="0.05" value="1" style="width:140px; vertical-align:middle;">
+      </label>
+      <button type="button" id="btn-launch" style="padding:7px 12px; border:none; border-radius:8px; background:#ea580c; color:#fff; font-weight:700; cursor:pointer;">▶ Ném lên</button>
+      <button type="button" id="btn-stop-v" style="padding:7px 12px; border:1px solid #fdba74; border-radius:8px; background:#fff; color:#9a3412; font-weight:600; cursor:pointer;">⏸ Dừng</button>
+    </div>
+    <svg id="svg-throw" viewBox="0 0 420 220" style="width:100%; max-width:520px; display:block; margin:0 auto; background:#fff; border:1px solid #fed7aa; border-radius:10px;"></svg>
+    <div id="throw-readout" style="margin-top:10px; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; font-size:0.9rem;"></div>
+  </div>
+</div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>u</mi><mo>=</mo><mi>u</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi><mo>=</mo><mi>v</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> có đạo hàm, công thức đúng cho đạo hàm của tích <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>u</mi><mo>·</mo><mi>v</mi><mo>)</mo><mo>'</mo></math> là:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>u</mi><mo>'</mo><mi>v</mi><mo>+</mo><mi>u</mi><mi>v</mi><mo>'</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>u</mi><mo>'</mo><mi>v</mi><mo>'</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>u</mi><mo>'</mo><mi>v</mi><mo>-</mo><mi>u</mi><mi>v</mi><mo>'</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>u</mi><mo>'</mo><mo>+</mo><mi>v</mi><mo>'</mo></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một vật được ném thẳng đứng lên cao với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mn>19,6</mn><mtext> m/s</mtext></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>g</mi><mo>=</mo><mn>9,8</mn><msup><mtext> m/s</mtext><mn>2</mn></msup></math>). Sau bao lâu vật đạt độ cao cực đại?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> giây</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> giây</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> giây</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> giây</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Đạo hàm của hàm hợp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>sin</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mi>cos</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>3</mn><mi>cos</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>cos</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Quy tắc đạo hàm hàm hợp (Chain Rule) chính là nền tảng cốt lõi của thuật toán **Lan truyền ngược (Backpropagation)** dùng để huấn luyện mọi mô hình Trí tuệ nhân tạo (AI) ngày nay!</p><p style="margin-bottom:6px;">• Trong vật lí và thể thao, giải phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math> giúp tìm chính xác thời điểm bóng rổ, tên lửa hay vòi phun nước đạt đỉnh cao nhất.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Quy tắc đạo hàm của tích là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>u</mi><mo>·</mo><mi>v</mi><mo>)</mo><mo>'</mo><mo>=</mo><mi>u</mi><mo>'</mo><mi>v</mi><mo>+</mo><mi>u</mi><mi>v</mi><mo>'</mo></math>."},{"correctIndex":1,"explainHtml":"Tại độ cao cực đại, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>h</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>19,6</mn><mo>-</mo><mn>9,8</mn><mi>t</mi><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>t</mi><mo>=</mo><mn>2</mn></math> giây."},{"correctIndex":1,"explainHtml":"Áp dụng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>sin</mi><mi>u</mi><mo>)</mo><mo>'</mo><mo>=</mo><mi>u</mi><mo>'</mo><mi>cos</mi><mi>u</mi></math> với <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>u</mi><mo>=</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>⇒</mo><mi>u</mi><mo>'</mo><mo>=</mo><mn>3</mn></math>, ta được <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>'</mo><mo>=</mo><mn>3</mn><mi>cos</mi><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+(function() {
+  var sel = document.getElementById('rule-sel');
+  var slA = document.getElementById('sl-a'), slB = document.getElementById('sl-b'), slX = document.getElementById('sl-rx');
+  var lA = document.getElementById('lbl-a'), lB = document.getElementById('lbl-b'), lX = document.getElementById('lbl-rx');
+  var rBox = document.getElementById('rule-box');
+
+  function updateRule() {
+    var mode = sel.value;
+    var a = parseFloat(slA.value), b = parseFloat(slB.value), x = parseFloat(slX.value);
+    lA.textContent = a; lB.textContent = b; lX.textContent = x.toFixed(1).replace('.', ',');
+    var f, df, wrongVal, formulaHtml, wrongHtml;
+    var eps = 1e-6;
+    if (mode === 'sum') {
+      f = function(t) { return a * t * t + Math.sin(b * t); };
+      df = 2 * a * x + b * Math.cos(b * x);
+      wrongVal = 2 * a * x + Math.cos(b * x);
+      formulaHtml = '<strong>Quy tắc tổng + hàm hợp:</strong> f&apos;(x) = ' + (2 * a) + 'x + ' + b + '·cos(' + b + 'x)';
+      wrongHtml = 'Nếu quên nhân hệ số b ở sin(bx): ' + wrongVal.toFixed(4).replace('.', ',');
+    } else if (mode === 'prod') {
+      f = function(t) { return (a * t + 1) * Math.exp(b * t); };
+      df = a * Math.exp(b * x) + (a * x + 1) * b * Math.exp(b * x);
+      wrongVal = a * b * Math.exp(b * x);
+      formulaHtml = '<strong>Quy tắc tích (u·v)&apos; = u&apos;v + uv&apos;:</strong> f&apos;(x) = ' + a + 'e<sup>' + b + 'x</sup> + (' + a + 'x+1)·' + b + 'e<sup>' + b + 'x</sup>';
+      wrongHtml = 'Lỗi kinh điển dùng u&apos;·v&apos;: ' + wrongVal.toFixed(4).replace('.', ',') + ' (SAI HOÀN TOÀN!)';
+    } else if (mode === 'quot') {
+      f = function(t) { return (a * t + 1) / (t + b); };
+      df = (a * b - 1) / Math.pow(x + b, 2);
+      wrongVal = a / 1;
+      formulaHtml = '<strong>Quy tắc thương (u/v)&apos; = (u&apos;v − uv&apos;)/v²:</strong> f&apos;(x) = (' + (a * b - 1) + ') / (x + ' + b + ')²';
+      wrongHtml = 'Lỗi kinh điển dùng u&apos;/v&apos;: ' + wrongVal.toFixed(4).replace('.', ',') + ' (SAI HOÀN TOÀN!)';
+    } else {
+      f = function(t) { return Math.sin(a * t + b); };
+      df = a * Math.cos(a * x + b);
+      wrongVal = Math.cos(a * x + b);
+      formulaHtml = '<strong>Quy tắc hàm hợp (sin u)&apos; = u&apos;·cos u:</strong> f&apos;(x) = ' + a + '·cos(' + a + 'x + ' + b + ')';
+      wrongHtml = 'Lỗi quên nhân u&apos; = ' + a + ': ' + wrongVal.toFixed(4).replace('.', ',') + ' (SAI!)';
+    }
+    var numDf = (f(x + eps) - f(x - eps)) / (2 * eps);
+    rBox.innerHTML =
+      '<div>' + formulaHtml + '</div>' +
+      '<div style="margin-top:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">' +
+        '<div style="background:#dcfce7;color:#166534;padding:8px;border-radius:8px;"><strong>Theo công thức chuẩn:</strong><br>f&apos;(x₀) = ' + df.toFixed(5).replace('.', ',') + '</div>' +
+        '<div style="background:#eff6ff;color:#1e40af;padding:8px;border-radius:8px;"><strong>Kiểm tra bằng giới hạn số:</strong><br>≈ ' + numDf.toFixed(5).replace('.', ',') + '</div>' +
+        '<div style="background:#fee2e2;color:#991b1b;padding:8px;border-radius:8px;"><strong>Cảnh báo lỗi sai:</strong><br>' + wrongHtml + '</div>' +
+      '</div>';
+  }
+  [sel, slA, slB, slX].forEach(function(el) { el.addEventListener('input', updateRule); });
+  updateRule();
+
+  // Lab 2: Vertical throw
+  var g = 9.8;
+  var slV0 = document.getElementById('sl-v0'), slT = document.getElementById('sl-vt');
+  var lV0 = document.getElementById('lbl-v0'), lT = document.getElementById('lbl-vt');
+  var svgT = document.getElementById('svg-throw'), outT = document.getElementById('throw-readout');
+  var timerV = null;
+
+  function drawThrow() {
+    var v0 = parseFloat(slV0.value);
+    var tFlight = 2 * v0 / g;
+    slT.max = tFlight.toFixed(2);
+    var t = Math.min(tFlight, parseFloat(slT.value));
+    lV0.textContent = v0.toFixed(1).replace('.', ',') + ' m/s';
+    lT.textContent = t.toFixed(2).replace('.', ',') + ' s';
+
+    var h = Math.max(0, v0 * t - 0.5 * g * t * t);
+    var v = v0 - g * t;
+    var tPeak = v0 / g;
+    var hMax = (v0 * v0) / (2 * g);
+
+    var padL = 42, padR = 20, padT = 20, padB = 28;
+    var w = 420 - padL - padR, ht = 220 - padT - padB;
+    function gx(ti) { return padL + (ti / Math.max(2, tFlight)) * w; }
+    function gy(hi) { return 220 - padB - (hi / Math.max(5, hMax * 1.15)) * ht; }
+
+    var pts = [];
+    for (var i = 0; i <= 60; i++) {
+      var ti = (tFlight * i) / 60;
+      var hi = v0 * ti - 0.5 * g * ti * ti;
+      pts.push(gx(ti).toFixed(1) + ',' + gy(hi).toFixed(1));
+    }
+
+    svgT.innerHTML =
+      '<line x1="' + padL + '" y1="' + gy(0) + '" x2="405" y2="' + gy(0) + '" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<line x1="' + padL + '" y1="12" x2="' + padL + '" y2="' + gy(0) + '" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<text x="392" y="' + (gy(0) + 16) + '" font-size="11" fill="#475569">t (s)</text>' +
+      '<text x="8" y="20" font-size="11" fill="#475569">h (m)</text>' +
+      '<polyline fill="none" stroke="#ea580c" stroke-width="2.5" points="' + pts.join(' ') + '"/>' +
+      '<line x1="' + gx(tPeak).toFixed(1) + '" y1="' + gy(hMax).toFixed(1) + '" x2="' + gx(tPeak).toFixed(1) + '" y2="' + gy(0).toFixed(1) + '" stroke="#16a34a" stroke-dasharray="4,3"/>' +
+      '<circle cx="' + gx(tPeak).toFixed(1) + '" cy="' + gy(hMax).toFixed(1) + '" r="4.5" fill="#16a34a"/>' +
+      '<text x="' + (gx(tPeak) - 34).toFixed(1) + '" y="' + (gy(hMax) - 7).toFixed(1) + '" font-size="10" font-weight="700" fill="#166534">Đỉnh (v=0)</text>' +
+      '<circle cx="' + gx(t).toFixed(1) + '" cy="' + gy(h).toFixed(1) + '" r="7" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>';
+
+    outT.innerHTML =
+      '<div style="background:#ffedd5;padding:8px;border-radius:8px;color:#9a3412;"><strong>Độ cao hiện tại h(t):</strong><br>' + h.toFixed(2).replace('.', ',') + ' m</div>' +
+      '<div style="background:#fee2e2;padding:8px;border-radius:8px;color:#991b1b;"><strong>Vận tốc v(t) = h&apos;(t):</strong><br>' + v.toFixed(2).replace('.', ',') + ' m/s ' + (v > 0.05 ? '(đang lên)' : (v < -0.05 ? '(đang rơi)' : '(tại đỉnh!)')) + '</div>' +
+      '<div style="background:#dcfce7;padding:8px;border-radius:8px;color:#166534;"><strong>Đỉnh cao nhất (v = 0):</strong><br>t = ' + tPeak.toFixed(2).replace('.', ',') + ' s • h_max = ' + hMax.toFixed(2).replace('.', ',') + ' m</div>';
+  }
+  slV0.addEventListener('input', drawThrow);
+  slT.addEventListener('input', drawThrow);
+  document.getElementById('btn-launch').addEventListener('click', function() {
+    if (timerV) clearInterval(timerV);
+    var tFlight = 2 * parseFloat(slV0.value) / g;
+    if (parseFloat(slT.value) >= tFlight - 0.05) slT.value = 0;
+    timerV = setInterval(function() {
+      var cur = parseFloat(slT.value) + 0.06;
+      if (cur >= tFlight) { slT.value = tFlight.toFixed(2); drawThrow(); clearInterval(timerV); timerV = null; return; }
+      slT.value = cur.toFixed(2);
+      drawThrow();
+    }, 35);
+  });
+  document.getElementById('btn-stop-v').addEventListener('click', function() {
+    if (timerV) { clearInterval(timerV); timerV = null; }
+  });
+  drawThrow();
+})();
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

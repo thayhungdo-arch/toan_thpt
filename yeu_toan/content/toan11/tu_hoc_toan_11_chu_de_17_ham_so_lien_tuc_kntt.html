@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CHỦ ĐỀ 17. HÀM SỐ LIÊN TỤC</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      padding: 12px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .no-js-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+    }
+    html.no-js .no-js-banner { display: block; }
+    html.no-js .page-content { display: block !important; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 800; margin-top: 8px; }
+    .hero-subtitle { font-size: 0.93rem; opacity: 0.92; margin-top: 4px; }
+
+    /* Topic Tabs Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #ffffff;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--gray-100); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .teacher-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #c4b5fd;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .teacher-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Student bar */
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.88rem;
+    }
+    .student-strip input {
+      padding: 7px 10px;
+      min-height: 38px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .student-strip input:focus { border-color: var(--primary); }
+
+    /* Pages */
+    .page-content {
+      padding: 20px 24px 28px;
+      display: none;
+    }
+    .page-content.active { display: block; }
+
+    .topic-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      background: var(--primary-light);
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0 12px;
+    }
+
+    /* Method card */
+    .method-card {
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .method-card p { margin-bottom: 6px; }
+
+    /* Example card */
+    .example-card {
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .example-header {
+      background: var(--primary-light);
+      padding: 9px 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .example-body { padding: 14px 16px; overflow-x: auto; }
+    details.example-details {
+      margin-top: 10px;
+      background: var(--success-light);
+      border-left: 3.5px solid var(--success);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #14532d;
+    }
+    details.example-details summary {
+      font-weight: 700;
+      color: var(--success);
+      cursor: pointer;
+      list-style: none;
+      min-height: 30px;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details[open] summary { margin-bottom: 6px; }
+
+    /* Practice toolbar */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Buttons */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; min-height: 38px; font-size: 0.84rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+    .btn-outline:hover { background: var(--gray-100); }
+
+    /* Exercise cards */
+    .q-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .q-card.correct { border-left: 5px solid var(--success); }
+    .q-card.incorrect { border-left: 5px solid var(--danger); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    .q-text { margin-bottom: 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+    .opt-label.selected { background: var(--primary-light); border-color: var(--primary); }
+    .opt-label.is-correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-label.is-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .short-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 7px;
+      font-size: 1rem;
+      width: 210px;
+      max-width: 100%;
+    }
+    .short-input.is-correct { border-color: var(--success); background: var(--success-light); }
+    .short-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Multi-short grid (mobile 2-col friendly for Statistics) */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .multi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .multi-field label { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); }
+    .multi-input { width: 100%; min-height: 40px; padding: 7px 10px; font-size: 0.96rem; }
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .freq-table th, .freq-table td {
+      border: 1px solid var(--gray-300);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .freq-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+
+    .q-check-row { margin-bottom: 8px; }
+
+    /* Feedback toast: Green background when right (khích lệ), Red background when wrong (động viên) */
+    .praise-toast {
+      display: none;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    .praise-toast.show-ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .praise-toast.show-err {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Native <details> drawers for 2 shortcuts: Gợi ý & Lời giải chi tiết */
+    .q-drawers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    details.q-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.q-drawer summary::-webkit-details-marker { display: none; }
+    details.q-drawer-hint summary { background: var(--warning-light); border: 1px solid #fcd34d; color: var(--warning); }
+    details.q-drawer-sol summary { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+    details.q-drawer .drawer-body {
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    details.q-drawer-hint .drawer-body { background: var(--warning-light); border-left: 3.5px solid #f59e0b; color: #78350f; }
+    details.q-drawer-sol .drawer-body { background: var(--success-light); border-left: 3.5px solid var(--success); color: #14532d; }
+
+    /* Completion Slogan Banner when all exercises on a page are completed */
+    .slogan-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: popIn 0.35s ease;
+    }
+    .slogan-banner.show { display: block; }
+    .slogan-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .slogan-text { font-size: 1.18rem; font-weight: 900; color: #92400e; }
+    .slogan-sub { font-size: 0.94rem; color: var(--gray-700); margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box.modal-wide { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--gray-600); padding: 2px 8px; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; min-height: 18px; font-weight: 600; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 12px; }
+    .data-table th, .data-table td { border: 1px solid var(--gray-200); padding: 8px; text-align: left; }
+    .data-table th { background: var(--gray-100); font-weight: 700; }
+    .file-btn-wrap { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+    .file-btn-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+    math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; font-size: 1.05em; }
+    math[display="block"] { display: block; overflow-x: auto; padding: 6px 0; text-align: center; }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: 0.82rem;
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      .hero-header, .page-content { padding: 14px; }
+      .nav-bar { padding: 8px 10px; }
+      .teacher-btn { width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phần 1: Lí thuyết trọng tâm */
+    .theory-goal-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .theory-goal-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 0.98rem; }
+    .theory-card {
+      background: #ffffff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .theory-card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .theory-note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .theory-table th, .theory-table td {
+      border: 1px solid var(--gray-300);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .theory-table th { background: #eff6ff; color: var(--primary-dark); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="no-js-banner">
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem tệp hiện đang tắt JavaScript, em vẫn xem được đầy đủ Cách giải, Ví dụ, Bài tập và Gợi ý / Lời giải chi tiết. Hãy mở bằng <strong>Chrome / Safari</strong> để dùng tính năng <em>Kiểm tra nhận lời động viên</em> và <em>Sinh bài tập tương tự</em>!
+  </div>
+
+  <header class="hero-header">
+    <div class="hero-top">
+      <span>Chương trình GDPT 2018 • Công văn 5512 • Kết nối tri thức</span>
+      <span class="hero-tag">Toán 11 • Chương V • Giới hạn & Hàm số liên tục</span>
+    </div>
+    <div class="hero-title">CHỦ ĐỀ 17. HÀM SỐ LIÊN TỤC</div>
+    <div class="hero-subtitle">Tự học Lí thuyết trọng tâm + 3 Dạng bài chuẩn SGK KNTT • Tối ưu cho điện thoại</div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-tabs"><button class="tab-btn active" id="tab-theory" onclick="switchTopic('theory')">📖 Phần 1: Lí thuyết</button>
+<button class="tab-btn " id="tab-t-0" onclick="switchTopic(0)">📘 Dạng 1: Xét tính liên tục</button>
+<button class="tab-btn " id="tab-t-1" onclick="switchTopic(1)">📘 Dạng 2: Tìm m để liên tục</button>
+<button class="tab-btn " id="tab-t-2" onclick="switchTopic(2)">📘 Dạng 3: Chứng minh có nghiệm</button></div>
+    <button class="teacher-btn" onclick="openPasswordModal()">🔒 Giáo viên: Xem kết quả</button>
+  </nav>
+
+  <div class="student-strip">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%; align-items:center;">
+      <input type="text" id="stu-name" placeholder="Họ và tên học sinh..." style="flex:1; min-width:160px;">
+      <input type="text" id="stu-class" placeholder="Lớp (VD: 11A1)" style="width:125px;">
+      <button class="btn btn-outline btn-sm" onclick="downloadMyProgress()">📥 Tải bài làm</button>
+    </div>
+  </div>
+
+  <!-- CÁC TRANG DẠNG BÀI (MỖI TRANG = 1 DẠNG BÀI) -->
+  
+      <main id="page-theory" class="page-content active">
+        <div class="topic-banner">PHẦN 1. LÍ THUYẾT TRỌNG TÂM: HÀM SỐ LIÊN TỤC</div>
+        <div class="theory-goal-box"><div class="theory-goal-title">🎯 Mục tiêu tự học &amp; Yêu cầu cần đạt (Chuẩn CV 5512)</div><p style="margin:4px 0;">• Nắm chắc điều kiện để hàm số liên tục tại một điểm, trên một khoảng và trên một đoạn.</p><p style="margin:4px 0;">• Giải thành thạo bài toán tìm tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math> để hàm số liên tục tại điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math> hoặc liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math>.</p><p style="margin:4px 0;">• Vận dụng định lí về dấu của hàm số liên tục (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>·</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math>) để chứng minh phương trình có nghiệm trên khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></mrow></math>.</p></div>
+        <div class="theory-card"><div class="theory-card-title">1. Định nghĩa hàm số liên tục tại một điểm & trên khoảng, đoạn</div><p>• Hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> xác định trên khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>K</mi></math> chứa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math> được gọi là **liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>** nếu: <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow></math></p><p>• Nếu hàm số cho bởi 2 công thức hai bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>: liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub><mo>⇔</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo></msup></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><msub><mi>x</mi><mn>0</mn></msub><mo>-</mo></msup></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow></math>.</p><p>• **Hàm sơ cấp:** Hàm đa thức liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math>; hàm phân thức hữu tỉ và hàm lượng giác liên tục trên từng khoảng xác định của chúng.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Về mặt hình học, đồ thị của hàm số liên tục trên một khoảng là một **đường cong liền nét** (vẽ không cần nhấc bút). Nếu tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math> đồ thị bị đứt gãy hoặc nhảy bậc thì hàm số **gián đoạn** tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>.</div></div>
+<div class="theory-card"><div class="theory-card-title">2. Ứng dụng chứng minh phương trình có nghiệm (Định lí giá trị trung gian)</div><p>• **Hệ quả quan trọng:** Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> **liên tục trên đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>]</mo></mrow></math>** và **<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>·</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math>** thì tồn tại ít nhất một số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>∈</mo><mrow><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></mrow></math> sao cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>c</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math>.</p><p>• Để chứng minh phương trình có ít nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> nghiệm, ta chọn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> khoảng rời nhau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>;</mo><msub><mi>b</mi><mn>1</mn></msub><mo>)</mo></mrow><mo>,</mo><mo>…</mo><mo>,</mo><mrow><mo>(</mo><msub><mi>a</mi><mi>k</mi></msub><mo>;</mo><msub><mi>b</mi><mi>k</mi></msub><mo>)</mo></mrow></math> sao cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> đổi dấu trên từng khoảng.</p><div style="overflow-x:auto;"><table class="theory-table"><thead><tr><th>Loại hàm số</th><th>Miền liên tục</th><th>Điểm gián đoạn (nếu có)</th></tr></thead><tbody><tr><td>Đa thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math></td><td>Toàn bộ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math></td><td>Không có</td></tr><tr><td>Phân thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>P</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow><mrow><mi>Q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mrow></mfrac></math></td><td>Từng khoảng nơi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>Q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>≠</mo><mn>0</mn></math></td><td>Các nghiệm của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>Q</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>x</mi><mo>,</mo><mi>cos</mi><mi>x</mi></math></td><td>Toàn bộ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math></td><td>Không có</td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mi>x</mi></math></td><td>Từng khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>≠</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>k</mi><mi>π</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi>k</mi><mi>π</mi></math></td></tr></tbody></table></div></div>
+        <div style="text-align:right; margin-top:18px;">
+          <button class="btn btn-primary" onclick="switchTopic(0)">Đã nắm vững lí thuyết → Sang Dạng 1: Xét tính liên tục →</button>
+        </div>
+      </main>
+    
+
+      <main id="page-t-0" class="page-content ">
+        <div class="topic-banner">DẠNG 1. XÉT TÍNH LIÊN TỤC CỦA HÀM SỐ TẠI MỘT ĐIỂM VÀ TRÊN KHOẢNG</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>• **Bước 1:** Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow></math> (nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math> không thuộc tập xác định thì kết luận ngay gián đoạn tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>).</p><p>• **Bước 2:** Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> (hoặc tính riêng giới hạn phải và giới hạn trái nếu hàm phân nhánh).</p><p>• **Bước 3:** So sánh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow></math>: bằng nhau thì **liên tục**, khác nhau thì **gián đoạn**.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1. Xét tính liên tục của hàm phân nhánh tại x = 2</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Xét tính liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math> của hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>4</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>2</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>2</mn></mtd></mtr><mtr><mtd><mn>5</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable></mrow></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>• Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>5</mn></math>.</p><p>• Tính giới hạn: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mfrac><mrow><mrow><mo>(</mo><mi>x</mi><mo>-</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mo>-</mo><mn>2</mn></mrow></mfrac><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>4</mn></math>.</p><p>• Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>2</mn></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>≠</mo><mn>5</mn><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math> nên hàm số **gián đoạn** tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-0">Tiến độ: 0/3 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-0" style="display:none;" onclick="restoreOriginal(0)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-0">
+    <div class="q-card" id="card-d1_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Hàm số nào sau đây liên tục trên toàn bộ tập số thực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math>?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d1_q1-0">
+        <input type="radio" name="ans-d1_q1" value="0" onchange="setMC(0, 'd1_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q1-1">
+        <input type="radio" name="ans-d1_q1" value="1" onchange="setMC(0, 'd1_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>tan</mi><mi>x</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q1-2">
+        <input type="radio" name="ans-d1_q1" value="2" onchange="setMC(0, 'd1_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q1-3">
+        <input type="radio" name="ans-d1_q1" value="3" onchange="setMC(0, 'd1_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msqrt><mrow><mi>x</mi><mo>-</mo><mn>1</mn></mrow></msqrt></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d1_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Hàm đa thức luôn liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>5</mn></math> là hàm đa thức nên liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math>. Chọn **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-d1_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mo>-</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>4</mn></mrow></mfrac></math> gián đoạn tại những điểm nào?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d1_q2-0">
+        <input type="radio" name="ans-d1_q2" value="0" onchange="setMC(0, 'd1_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>2</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mo>-</mo><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q2-1">
+        <input type="radio" name="ans-d1_q2" value="1" onchange="setMC(0, 'd1_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q2-2">
+        <input type="radio" name="ans-d1_q2" value="2" onchange="setMC(0, 'd1_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>4</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q2-3">
+        <input type="radio" name="ans-d1_q2" value="3" onchange="setMC(0, 'd1_q2', 3)">
+        <span><strong>D.</strong> Không có điểm gián đoạn</span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d1_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Hàm phân thức gián đoạn tại các nghiệm của mẫu số.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Mẫu số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>4</mn><mo>=</mo><mn>0</mn><mo>⇔</mo><mi>x</mi><mo>=</mo><mo>±</mo><mn>2</mn></math>. Chọn **A**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-d1_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>1</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>1</mn></mtd></mtr></mtable></mrow></math>. Khẳng định nào đúng?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d1_q3-0">
+        <input type="radio" name="ans-d1_q3" value="0" onchange="setMC(0, 'd1_q3', 0)">
+        <span><strong>A.</strong> Hàm số gián đoạn tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q3-1">
+        <input type="radio" name="ans-d1_q3" value="1" onchange="setMC(0, 'd1_q3', 1)">
+        <span><strong>B.</strong> Hàm số liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q3-2">
+        <input type="radio" name="ans-d1_q3" value="2" onchange="setMC(0, 'd1_q3', 2)">
+        <span><strong>C.</strong> Hàm số không xác định tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d1_q3-3">
+        <input type="radio" name="ans-d1_q3" value="3" onchange="setMC(0, 'd1_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>1</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d1_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>1</mn></mrow></mfrac></math> rồi so với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mo>=</mo><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>, nên hàm số liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>1</mn></math>. Chọn **B**.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-0">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-0"></div>
+          <div class="slogan-sub" id="slogan-sub-0"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(1)">Sang Dạng 2: Tìm m để liên tục →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-1" class="page-content ">
+        <div class="topic-banner">DẠNG 2. TÌM THAM SỐ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math> ĐỂ HÀM SỐ LIÊN TỤC TẠI MỘT ĐIỂM</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>• **Bước 1:** Tính giới hạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msub><mi>x</mi><mn>0</mn></msub></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> (thường phải khử dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>0</mn></mrow><mrow><mn>0</mn></mrow></mfrac></math>).</p><p>• **Bước 2:** Tính biểu thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow></math> chứa tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math>.</p><p>• **Bước 3:** Giải phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow><mo>=</mo><mi>L</mi></math> (hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo></msup></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><msub><mi>x</mi><mn>0</mn></msub><mo>-</mo></msup></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow></math>) để tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2. Tìm m để hàm số liên tục tại x = 3</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Tìm giá trị tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math> để hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>9</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>3</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>3</mn></mtd></mtr><mtr><mtd><mn>2</mn><mi>m</mi><mo>-</mo><mn>4</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>3</mn></mtd></mtr></mtable></mrow></math> liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>3</mn></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>• Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>3</mn></mrow></munder><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn><mi>m</mi><mo>-</mo><mn>4</mn></math>.</p><p>• Để hàm số liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>3</mn></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>m</mi><mo>-</mo><mn>4</mn><mo>=</mo><mn>6</mn><mo>⇔</mo><mn>2</mn><mi>m</mi><mo>=</mo><mn>10</mn><mo>⇔</mo><mi>m</mi><mo>=</mo><mn>5</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-1">Tiến độ: 0/3 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-1" style="display:none;" onclick="restoreOriginal(1)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-1">
+    <div class="q-card" id="card-d2_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math> để hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>4</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>4</mn></mtd></mtr><mtr><mtd><mi>m</mi><mo>+</mo><mn>2</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>4</mn></mtd></mtr></mtable></mrow></math> liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>4</mn></math>.</div>
+      
+      <div class="short-row">
+        <label for="inp-d2_q1"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-d2_q1" placeholder="Nhập số..." oninput="setShort(1, 'd2_q1', this.value)" onchange="setShort(1, 'd2_q1', this.value); checkOne(1, 'd2_q1', true)" onkeydown="if(event.key==='Enter') checkOne(1, 'd2_q1', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(1, 'd2_q1', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-d2_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>4</mn></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>16</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>8</mn></math> rồi cho bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi><mo>+</mo><mn>2</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>4</mn></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>8</mn></math>. Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>8</mn><mo>⇒</mo><mi>m</mi><mo>=</mo><mn>6</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-d2_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math> để hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mn>3</mn><mi>x</mi><mo>-</mo><mn>1</mn></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≥</mo><mn>2</mn></mtd></mtr><mtr><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>&lt;</mo><mn>2</mn></mtd></mtr></mtable></mrow></math> liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>2</mn></math>.</div>
+      
+      <div class="short-row">
+        <label for="inp-d2_q2"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-d2_q2" placeholder="Nhập số..." oninput="setShort(1, 'd2_q2', this.value)" onchange="setShort(1, 'd2_q2', this.value); checkOne(1, 'd2_q2', true)" onkeydown="if(event.key==='Enter') checkOne(1, 'd2_q2', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(1, 'd2_q2', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-d2_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Cho giới hạn phải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math> bằng giới hạn trái.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>+</mo></msup></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>5</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><msup><mn>2</mn><mo>-</mo></msup></mrow></munder><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>4</mn><mo>+</mo><mi>m</mi></math>. Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mo>+</mo><mi>m</mi><mo>=</mo><mn>5</mn><mo>⇒</mo><mi>m</mi><mo>=</mo><mn>1</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-d2_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math> để hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>{</mo><mtable columnalign="left"><mtr><mtd><mfrac><mrow><msqrt><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></msqrt><mo>-</mo><mn>2</mn></mrow><mrow><mi>x</mi><mo>-</mo><mn>1</mn></mrow></mfrac></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>≠</mo><mn>1</mn></mtd></mtr><mtr><mtd><mi>m</mi></mtd><mtd><mtext>khi </mtext><mi>x</mi><mo>=</mo><mn>1</mn></mtd></mtr></mtable></mrow></math> liên tục tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>1</mn></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d2_q3-0">
+        <input type="radio" name="ans-d2_q3" value="0" onchange="setMC(1, 'd2_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d2_q3-1">
+        <input type="radio" name="ans-d2_q3" value="1" onchange="setMC(1, 'd2_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d2_q3-2">
+        <input type="radio" name="ans-d2_q3" value="2" onchange="setMC(1, 'd2_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d2_q3-3">
+        <input type="radio" name="ans-d2_q3" value="3" onchange="setMC(1, 'd2_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d2_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Nhân liên hợp tử và mẫu với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></msqrt><mo>+</mo><mn>2</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mfrac><mrow><mi>x</mi><mo>-</mo><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><msqrt><mrow><mi>x</mi><mo>+</mo><mn>3</mn></mrow></msqrt><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>⇒</mo><mi>m</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>. Chọn **B**.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-1">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-1"></div>
+          <div class="slogan-sub" id="slogan-sub-1"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(2)">Sang Dạng 3: Chứng minh có nghiệm →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-2" class="page-content ">
+        <div class="topic-banner">DẠNG 3. CHỨNG MINH PHƯƠNG TRÌNH CÓ NGHIỆM BẰNG HÀM LIÊN TỤC</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>• **Bước 1:** Chuyển phương trình về dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math> và khẳng định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> liên tục trên đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>]</mo></mrow></math> (ví dụ vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> là hàm đa thức).</p><p>• **Bước 2:** Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow></math> rồi chứng tỏ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>a</mi><mo>)</mo></mrow><mo>·</mo><mi>f</mi><mrow><mo>(</mo><mi>b</mi><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math>.</p><p>• **Bước 3:** Kết luận phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math> có ít nhất một nghiệm thuộc khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></mrow></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 3. Khoanh vùng nghiệm của phương trình bậc ba</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Chứng minh phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>5</mn><mo>=</mo><mn>0</mn></math> có ít nhất một nghiệm trong khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>)</mo></mrow></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>• Xét hàm đa thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>-</mo><mn>5</mn></math>, liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math> nên liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>]</mo></mrow></math>.</p><p>• Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>-</mo><mn>5</mn><mo>=</mo><mo>-</mo><mn>2</mn><mo>&lt;</mo><mn>0</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>-</mo><mn>5</mn><mo>=</mo><mn>7</mn><mo>&gt;</mo><mn>0</mn></math>.</p><p>• Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>·</mo><mi>f</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mn>14</mn><mo>&lt;</mo><mn>0</mn></math> nên phương trình có ít nhất một nghiệm thuộc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>)</mo></mrow></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-2">Tiến độ: 0/3 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-2" style="display:none;" onclick="restoreOriginal(2)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-2">
+    <div class="q-card" id="card-d3_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math> chắc chắn có ít nhất một nghiệm trong khoảng nào sau đây?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d3_q1-0">
+        <input type="radio" name="ans-d3_q1" value="0" onchange="setMC(2, 'd3_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q1-1">
+        <input type="radio" name="ans-d3_q1" value="1" onchange="setMC(2, 'd3_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>2</mn><mo>;</mo><mn>3</mn><mo>)</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q1-2">
+        <input type="radio" name="ans-d3_q1" value="2" onchange="setMC(2, 'd3_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>3</mn><mo>;</mo><mn>4</mn><mo>)</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q1-3">
+        <input type="radio" name="ans-d3_q1" value="3" onchange="setMC(2, 'd3_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>)</mo></mrow></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d3_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math> rồi kiểm tra dấu của tích <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>·</mo><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mn>1</mn><mo>&lt;</mo><mn>0</mn><mo>⇒</mo><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>·</mo><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math>. Chọn **A**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-d3_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math> liên tục trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mo>-</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo>]</mo></mrow></math> thỏa mãn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mn>3</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mn>5</mn></math>. Phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math> có ít nhất bao nhiêu nghiệm trên khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo>)</mo></mrow></math>?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d3_q2-0">
+        <input type="radio" name="ans-d3_q2" value="0" onchange="setMC(2, 'd3_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q2-1">
+        <input type="radio" name="ans-d3_q2" value="1" onchange="setMC(2, 'd3_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q2-2">
+        <input type="radio" name="ans-d3_q2" value="2" onchange="setMC(2, 'd3_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q2-3">
+        <input type="radio" name="ans-d3_q2" value="3" onchange="setMC(2, 'd3_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d3_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Kiểm tra tích <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></math> trên hai khoảng rời nhau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo>)</mo></mrow></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mn>6</mn><mo>&lt;</mo><mn>0</mn></math> (có ít nhất 1 nghiệm trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math>) và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mi>f</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mn>15</mn><mo>&lt;</mo><mn>0</mn></math> (có ít nhất 1 nghiệm trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>3</mn><mo>)</mo></mrow></math>). Tổng cộng có ít nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> nghiệm. Chọn **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-d3_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>5</mn></msup><mo>+</mo><mi>x</mi><mo>-</mo><mn>1</mn><mo>=</mo><mn>0</mn></math> có nghiệm thuộc khoảng nào dưới đây?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-d3_q3-0">
+        <input type="radio" name="ans-d3_q3" value="0" onchange="setMC(2, 'd3_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mo>-</mo><mn>2</mn><mo>;</mo><mo>-</mo><mn>1</mn><mo>)</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q3-1">
+        <input type="radio" name="ans-d3_q3" value="1" onchange="setMC(2, 'd3_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mo>-</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo>)</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q3-2">
+        <input type="radio" name="ans-d3_q3" value="2" onchange="setMC(2, 'd3_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-d3_q3-3">
+        <input type="radio" name="ans-d3_q3" value="3" onchange="setMC(2, 'd3_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>)</mo></mrow></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-d3_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Thử tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>-</mo><mn>1</mn><mo>&lt;</mo><mn>0</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>&gt;</mo><mn>0</mn><mo>⇒</mo><mi>f</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mi>f</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>&lt;</mo><mn>0</mn></math>, nên có nghiệm trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo></mrow></math>. Chọn **C**.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-2">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-2"></div>
+          <div class="slogan-sub" id="slogan-sub-2"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Luyện thêm bộ bài tương tự</button>
+            
+          </div>
+        </div>
+      </main>
+    
+
+  <footer>
+    Phiếu Bài Tập Theo Từng Dạng Bài • Thiết kế bởi Skill tu_hoc (Lí thuyết & Dạng bài) (GDPT 2018 – Công văn 5512 – Kết Nối Tri Thức)
+  </footer>
+</div>
+
+<!-- MODAL MẬT KHẨU GIÁO VIÊN (008397) -->
+<div id="modal-pass" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔒 Xác thực Giáo viên</div>
+      <button class="close-btn" onclick="closeModal('modal-pass')">&times;</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:10px;">Nhập mật khẩu giáo viên để xem kết quả luyện tập của học sinh.</p>
+    <input type="password" id="teacher-pass-input" inputmode="numeric" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; min-height:44px; border:1.5px solid var(--gray-300); border-radius:7px; font-size:1rem;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+    <div id="pass-error" class="error-msg"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-pass')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="verifyTeacherPassword()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CỔNG GIÁO VIÊN -->
+<div id="modal-teacher" class="modal-backdrop">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">👩‍🏫 Bảng kết quả luyện tập theo Dạng bài</div>
+      <button class="close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-success btn-sm" onclick="exportCSV()">📊 Xuất bảng điểm Excel (.csv)</button>
+      <div class="btn btn-outline btn-sm file-btn-wrap">
+        <span>📂 Nhập / Gộp bài làm HS (.json)</span>
+        <input type="file" accept=".json" multiple onchange="importSubmissions(event)">
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑️ Xóa tất cả</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Dạng bài</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
+        <tbody id="teacher-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+
+/* === DATA START === */
+const TOPICS_DATA = {"title":"CHỦ ĐỀ 17. HÀM SỐ LIÊN TỤC","curriculum":"Chương trình GDPT 2018 • Công văn 5512 • Kết nối tri thức","grade":"Toán 11 • Chương V • Giới hạn & Hàm số liên tục","subtitle":"Tự học Lí thuyết trọng tâm + 3 Dạng bài chuẩn SGK KNTT • Tối ưu cho điện thoại","theory":{"tabTitle":"Phần 1: Lí thuyết","title":"PHẦN 1. LÍ THUYẾT TRỌNG TÂM: HÀM SỐ LIÊN TỤC","goals":["Nắm chắc điều kiện để hàm số liên tục tại một điểm, trên một khoảng và trên một đoạn.","Giải thành thạo bài toán tìm tham số $m$ để hàm số liên tục tại điểm $x_0$ hoặc liên tục trên $\\mathbb{R}$.","Vận dụng định lí về dấu của hàm số liên tục ($f(a)\\cdot f(b) < 0$) để chứng minh phương trình có nghiệm trên khoảng $(a; b)$."],"sections":[{"title":"1. Định nghĩa hàm số liên tục tại một điểm & trên khoảng, đoạn","items":["• Hàm số $y = f(x)$ xác định trên khoảng $K$ chứa $x_0$ được gọi là **liên tục tại $x_0$** nếu: $$\\lim_{x \\to x_0} f(x) = f(x_0)$$","• Nếu hàm số cho bởi 2 công thức hai bên $x_0$: liên tục tại $x_0 \\Leftrightarrow \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$.","• **Hàm sơ cấp:** Hàm đa thức liên tục trên $\\mathbb{R}$; hàm phân thức hữu tỉ và hàm lượng giác liên tục trên từng khoảng xác định của chúng."],"note":"Về mặt hình học, đồ thị của hàm số liên tục trên một khoảng là một **đường cong liền nét** (vẽ không cần nhấc bút). Nếu tại $x_0$ đồ thị bị đứt gãy hoặc nhảy bậc thì hàm số **gián đoạn** tại $x_0$."},{"title":"2. Ứng dụng chứng minh phương trình có nghiệm (Định lí giá trị trung gian)","items":["• **Hệ quả quan trọng:** Nếu $y = f(x)$ **liên tục trên đoạn $[a; b]$** và **$f(a) \\cdot f(b) < 0$** thì tồn tại ít nhất một số $c \\in (a; b)$ sao cho $f(c) = 0$.","• Để chứng minh phương trình có ít nhất $k$ nghiệm, ta chọn $k$ khoảng rời nhau $(a_1; b_1), \\dots, (a_k; b_k)$ sao cho $f(x)$ đổi dấu trên từng khoảng."],"table":{"headers":["Loại hàm số","Miền liên tục","Điểm gián đoạn (nếu có)"],"rows":[["Đa thức $P(x)$","Toàn bộ $\\mathbb{R}$","Không có"],["Phân thức $\\frac{P(x)}{Q(x)}$","Từng khoảng nơi $Q(x) \\neq 0$","Các nghiệm của $Q(x) = 0$"],["$\\sin x, \\cos x$","Toàn bộ $\\mathbb{R}$","Không có"],["$\\tan x$","Từng khoảng $x \\neq \\frac{\\pi}{2} + k\\pi$","$x = \\frac{\\pi}{2} + k\\pi$"]]}}]},"topics":[{"tabTitle":"Dạng 1: Xét tính liên tục","title":"DẠNG 1. XÉT TÍNH LIÊN TỤC CỦA HÀM SỐ TẠI MỘT ĐIỂM VÀ TRÊN KHOẢNG","method":["• **Bước 1:** Tính $f(x_0)$ (nếu $x_0$ không thuộc tập xác định thì kết luận ngay gián đoạn tại $x_0$).","• **Bước 2:** Tính $\\lim_{x \\to x_0} f(x)$ (hoặc tính riêng giới hạn phải và giới hạn trái nếu hàm phân nhánh).","• **Bước 3:** So sánh $\\lim_{x \\to x_0} f(x)$ với $f(x_0)$: bằng nhau thì **liên tục**, khác nhau thì **gián đoạn**."],"examples":[{"title":"Ví dụ 1. Xét tính liên tục của hàm phân nhánh tại x = 2","prompt":"Xét tính liên tục tại $x_0 = 2$ của hàm số $f(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2} & \\text{khi } x \\neq 2 \\\\ 5 & \\text{khi } x = 2 \\end{cases}$.","solution":["• Ta có $f(2) = 5$.","• Tính giới hạn: $\\lim_{x \\to 2} f(x) = \\lim_{x \\to 2} \\frac{(x - 2)(x + 2)}{x - 2} = \\lim_{x \\to 2} (x + 2) = 4$.","• Vì $\\lim_{x \\to 2} f(x) = 4 \\neq 5 = f(2)$ nên hàm số **gián đoạn** tại $x_0 = 2$."]}],"exercises":[{"id":"d1_q1","type":"mc","level":"Nhận biết","text":"Hàm số nào sau đây liên tục trên toàn bộ tập số thực $\\mathbb{R}$?","options":["$y = \\frac{x + 1}{x - 2}$","$y = \\tan x$","$y = x^3 - 2x + 5$","$y = \\sqrt{x - 1}$"],"correctIndex":2,"hint":["Hàm đa thức luôn liên tục trên $\\mathbb{R}$."],"solution":["$y = x^3 - 2x + 5$ là hàm đa thức nên liên tục trên $\\mathbb{R}$. Chọn **C**."]},{"id":"d1_q2","type":"mc","level":"Nhận biết","text":"Hàm số $y = \\frac{2x - 1}{x^2 - 4}$ gián đoạn tại những điểm nào?","options":["$x = 2$ và $x = -2$","$x = \\frac{1}{2}$","$x = 4$","Không có điểm gián đoạn"],"correctIndex":0,"hint":["Hàm phân thức gián đoạn tại các nghiệm của mẫu số."],"solution":["Mẫu số $x^2 - 4 = 0 \\Leftrightarrow x = \\pm 2$. Chọn **A**."]},{"id":"d1_q3","type":"mc","level":"Thông hiểu","text":"Cho hàm số $f(x) = \\begin{cases} \\frac{x^2 - 1}{x - 1} & \\text{khi } x \\neq 1 \\\\ 2 & \\text{khi } x = 1 \\end{cases}$. Khẳng định nào đúng?","options":["Hàm số gián đoạn tại $x = 1$","Hàm số liên tục tại $x = 1$","Hàm số không xác định tại $x = 1$","$\\lim_{x \\to 1} f(x) = 1$"],"correctIndex":1,"hint":["Tính $\\lim_{x \\to 1} \\frac{x^2 - 1}{x - 1}$ rồi so với $f(1) = 2$."],"solution":["$\\lim_{x \\to 1} f(x) = \\lim_{x \\to 1} (x + 1) = 2 = f(1)$, nên hàm số liên tục tại $x = 1$. Chọn **B**."]}],"generatorCode":"function(rInt) { var a = rInt(1, 5); var b = rInt(a + 1, a + 4); return [{ id: 'g1_1', type: 'mc', level: 'Nhận biết', text: 'Hàm số $y = \\frac{x + 3}{(x - ' + a + ')(x - ' + b + ')}$ gián đoạn tại các điểm:', options: ['$x = ' + a + '$ và $x = ' + b + '$', '$x = -3$', '$x = -' + a + '$ và $x = -' + b + '$', 'Liên tục trên $\\mathbb{R}$'], correctIndex: 0, hint: ['Tìm nghiệm của mẫu số.'], solution: ['Mẫu bằng $0$ tại $x = ' + a + '$ và $x = ' + b + '$, nên hàm gián đoạn tại hai điểm này.'] }]; }"},{"tabTitle":"Dạng 2: Tìm m để liên tục","title":"DẠNG 2. TÌM THAM SỐ $m$ ĐỂ HÀM SỐ LIÊN TỤC TẠI MỘT ĐIỂM","method":["• **Bước 1:** Tính giới hạn $L = \\lim_{x \\to x_0} f(x)$ (thường phải khử dạng $\\frac{0}{0}$).","• **Bước 2:** Tính biểu thức $f(x_0)$ chứa tham số $m$.","• **Bước 3:** Giải phương trình $f(x_0) = L$ (hoặc $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$) để tìm $m$."],"examples":[{"title":"Ví dụ 2. Tìm m để hàm số liên tục tại x = 3","prompt":"Tìm giá trị tham số $m$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 9}{x - 3} & \\text{khi } x \\neq 3 \\\\ 2m - 4 & \\text{khi } x = 3 \\end{cases}$ liên tục tại $x = 3$.","solution":["• Ta có $\\lim_{x \\to 3} f(x) = \\lim_{x \\to 3} (x + 3) = 6$ và $f(3) = 2m - 4$.","• Để hàm số liên tục tại $x = 3$ thì $2m - 4 = 6 \\Leftrightarrow 2m = 10 \\Leftrightarrow m = 5$."]}],"exercises":[{"id":"d2_q1","type":"short","level":"Thông hiểu","text":"Tìm $m$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 16}{x - 4} & \\text{khi } x \\neq 4 \\\\ m + 2 & \\text{khi } x = 4 \\end{cases}$ liên tục tại $x = 4$.","answer":"6","hint":["Tính $\\lim_{x \\to 4} \\frac{x^2 - 16}{x - 4} = 8$ rồi cho bằng $m + 2$."],"solution":["$\\lim_{x \\to 4} f(x) = 8$. Suy ra $m + 2 = 8 \\Rightarrow m = 6$."]},{"id":"d2_q2","type":"short","level":"Thông hiểu","text":"Tìm $m$ để hàm số $f(x) = \\begin{cases} 3x - 1 & \\text{khi } x \\ge 2 \\\\ x^2 + m & \\text{khi } x < 2 \\end{cases}$ liên tục tại $x = 2$.","answer":"1","hint":["Cho giới hạn phải $f(2)$ bằng giới hạn trái."],"solution":["$f(2) = \\lim_{x \\to 2^+} f(x) = 5$; $\\lim_{x \\to 2^-} f(x) = 4 + m$. Suy ra $4 + m = 5 \\Rightarrow m = 1$."]},{"id":"d2_q3","type":"mc","level":"Vận dụng","text":"Giá trị của $m$ để hàm số $f(x) = \\begin{cases} \\frac{\\sqrt{x + 3} - 2}{x - 1} & \\text{khi } x \\neq 1 \\\\ m & \\text{khi } x = 1 \\end{cases}$ liên tục tại $x = 1$ là:","options":["$\\frac{1}{2}$","$\\frac{1}{4}$","$2$","$4$"],"correctIndex":1,"hint":["Nhân liên hợp tử và mẫu với $\\sqrt{x + 3} + 2$."],"solution":["$\\lim_{x \\to 1} \\frac{x - 1}{(x - 1)(\\sqrt{x + 3} + 2)} = \\frac{1}{4} \\Rightarrow m = \\frac{1}{4}$. Chọn **B**."]}],"generatorCode":"function(rInt) { var a = rInt(2, 6); var k = rInt(1, 5); var m = 2 * a - k; return [{ id: 'g2_1', type: 'short', level: 'Thông hiểu', text: 'Tìm $m$ để $f(x) = \\begin{cases} \\frac{x^2 - ' + (a * a) + '}{x - ' + a + '} & \\text{khi } x \\neq ' + a + ' \\\\ m + ' + k + ' & \\text{khi } x = ' + a + ' \\end{cases}$ liên tục tại $x = ' + a + '$.', answer: String(m), hint: ['Tính $\\lim_{x \\to ' + a + '} (x + ' + a + ') = ' + (2 * a) + '$ rồi giải $m + ' + k + ' = ' + (2 * a) + '$.'], solution: ['Ta có $m + ' + k + ' = ' + (2 * a) + ' \\Rightarrow m = ' + m + '$.'] }]; }"},{"tabTitle":"Dạng 3: Chứng minh có nghiệm","title":"DẠNG 3. CHỨNG MINH PHƯƠNG TRÌNH CÓ NGHIỆM BẰNG HÀM LIÊN TỤC","method":["• **Bước 1:** Chuyển phương trình về dạng $f(x) = 0$ và khẳng định $f(x)$ liên tục trên đoạn $[a; b]$ (ví dụ vì $f(x)$ là hàm đa thức).","• **Bước 2:** Tính $f(a)$ và $f(b)$ rồi chứng tỏ $f(a) \\cdot f(b) < 0$.","• **Bước 3:** Kết luận phương trình $f(x) = 0$ có ít nhất một nghiệm thuộc khoảng $(a; b)$."],"examples":[{"title":"Ví dụ 3. Khoanh vùng nghiệm của phương trình bậc ba","prompt":"Chứng minh phương trình $x^3 + 2x - 5 = 0$ có ít nhất một nghiệm trong khoảng $(1; 2)$.","solution":["• Xét hàm đa thức $f(x) = x^3 + 2x - 5$, liên tục trên $\\mathbb{R}$ nên liên tục trên $[1; 2]$.","• Ta có $f(1) = 1 + 2 - 5 = -2 < 0$ và $f(2) = 8 + 4 - 5 = 7 > 0$.","• Vì $f(1) \\cdot f(2) = -14 < 0$ nên phương trình có ít nhất một nghiệm thuộc $(1; 2)$."]}],"exercises":[{"id":"d3_q1","type":"mc","level":"Thông hiểu","text":"Phương trình $x^3 - 3x + 1 = 0$ chắc chắn có ít nhất một nghiệm trong khoảng nào sau đây?","options":["$(0; 1)$","$(2; 3)$","$(3; 4)$","$(4; 5)$"],"correctIndex":0,"hint":["Tính $f(0)$ và $f(1)$ rồi kiểm tra dấu của tích $f(0) \\cdot f(1)$."],"solution":["$f(0) = 1 > 0$, $f(1) = -1 < 0 \\Rightarrow f(0) \\cdot f(1) < 0$. Chọn **A**."]},{"id":"d3_q2","type":"mc","level":"Thông hiểu","text":"Cho hàm số $f(x)$ liên tục trên $[-1; 3]$ thỏa mãn $f(-1) = 2$, $f(1) = -3$, $f(3) = 5$. Phương trình $f(x) = 0$ có ít nhất bao nhiêu nghiệm trên khoảng $(-1; 3)$?","options":["$0$","$1$","$2$","$3$"],"correctIndex":2,"hint":["Kiểm tra tích $f(-1)f(1)$ và $f(1)f(3)$ trên hai khoảng rời nhau $(-1; 1)$ và $(1; 3)$."],"solution":["Ta có $f(-1)f(1) = -6 < 0$ (có ít nhất 1 nghiệm trên $(-1; 1)$) và $f(1)f(3) = -15 < 0$ (có ít nhất 1 nghiệm trên $(1; 3)$). Tổng cộng có ít nhất $2$ nghiệm. Chọn **C**."]},{"id":"d3_q3","type":"mc","level":"Vận dụng","text":"Phương trình $x^5 + x - 1 = 0$ có nghiệm thuộc khoảng nào dưới đây?","options":["$(-2; -1)$","$(-1; 0)$","$(0; 1)$","$(1; 2)$"],"correctIndex":2,"hint":["Thử tính $f(0)$ và $f(1)$."],"solution":["$f(0) = -1 < 0$, $f(1) = 1 > 0 \\Rightarrow f(0)f(1) < 0$, nên có nghiệm trong $(0; 1)$. Chọn **C**."]}],"generatorCode":"function(rInt) { var c = rInt(2, 6); var fa = -c; var fb = 8 + 2 - c; return [{ id: 'g3_1', type: 'mc', level: 'Thông hiểu', text: 'Xét $f(x) = x^3 + x - ' + c + '$. Giá trị tích $f(0) \\cdot f(2)$ bằng bao nhiêu và suy ra được điều gì?', options: ['$' + (fa * fb) + ' < 0$, phương trình có ít nhất 1 nghiệm trên $(0; 2)$', '$' + (-fa * fb) + ' > 0$, phương trình vô nghiệm', '$0$, phương trình có nghiệm $x = 0$', 'Không kết luận được gì'], correctIndex: 0, hint: ['Tính $f(0) = -' + c + '$ và $f(2) = 10 - ' + c + '$.'], solution: ['Ta có $f(0) = ' + fa + ' < 0$ và $f(2) = ' + fb + ' > 0 \\Rightarrow f(0)f(2) = ' + (fa * fb) + ' < 0$, suy ra có ít nhất 1 nghiệm trên $(0; 2)$.'] }]; }"}]};
+/* === DATA END === */
+
+const TEACHER_PASS = "008397";
+const STORAGE_KEY = "tuhoc_subs_" + (TOPICS_DATA.id || "default");
+
+// Kho lời khích lệ khi học sinh làm ĐÚNG 1 câu (hiện trên nền màu XANH)
+const PRAISE_MESSAGES = [
+  "🎉 Xuất sắc! Em nắm rất chắc dạng bài này rồi đấy!",
+  "🌟 Chuẩn không cần chỉnh! Tiếp tục giữ vững phong độ nhé!",
+  "👏 Tuyệt vời! Tư duy giải toán của em rất sắc bén!",
+  "🔥 Quá đỉnh! Một bước tiến cực kỳ vững chắc!",
+  "💪 Chính xác 100%! Thầy Hưng rất tự hào về em!",
+  "✨ Quá hay! Cứ đà này em sẽ chinh phục mọi bài khó!",
+  "🎯 Trúng phóc! Làm toán chuẩn sách giáo khoa luôn!"
+];
+
+// Kho câu động viên khi học sinh làm SAI 1 câu (hiện trên nền màu ĐỎ)
+const ENCOURAGE_MESSAGES = [
+  "💪 Đừng nản nhé! Sai một chút là chuyện bình thường — em thử xem 💡 Gợi ý rồi chọn lại đáp án chuẩn nào!",
+  "❤️ Cố lên em! Mình kiểm tra lại phép tính hoặc bấm 💡 Gợi ý để tìm ra hướng giải đúng nhé!",
+  "🌱 Không sao cả, mỗi lần sai là một lần nhớ kỹ hơn! Thử chọn lại câu trả lời khác xem sao em nhé!",
+  "🔥 Suýt nữa thì đúng rồi! Em bấm 💡 Gợi ý để xem mẹo làm nhanh rồi thử lại ngay nhé!"
+];
+
+// Kho Slogan cổ vũ tinh thần khi hoàn thành HẾT bài tập của một trang (1 dạng bài)
+const COMPLETION_SLOGANS = [
+  "🚀 ĐỈNH CAO! Em đã chinh phục trọn vẹn dạng bài này — Không có bài toán nào khó với người kiên trì!",
+  "🏆 TUYỆT ĐỈNH TOÁN HỌC! Hoàn thành xuất sắc — Hôm nay em đã giỏi hơn chính mình ngày hôm qua!",
+  "✨ CHIẾN THẮNG RỰC RỠ! Chinh phục xong dạng này, tự tin bước sang thử thách tiếp theo nhé!",
+  "🌟 XUẤT SẮC VƯỢT BẬC! Kiến thức vững vàng, tương lai rộng mở — Cố lên chiến binh Toán học!"
+];
+
+// Active exercises per topic index (starts with original exercises, replaced when student clicks "Sinh bài tập tương tự")
+let activeExercises = (TOPICS_DATA.topics || []).map(function(t) { return (t.exercises || []).slice(); });
+let userAnswers = {};      // { [qId]: val }
+let checkedStatus = {};    // { [tIdx]: { [qId]: true/false } }
+let memorySubs = [];
+
+// =========================================================
+// MATHML CORE PARSER (Cho các bài tập tự sinh hiển thị chuẩn trên điện thoại)
+// =========================================================
+function parseTexInner(tex) {
+  var s = String(tex || '').trim();
+  s = s.replace(/\\left\s*([\(\[\|])/g, '$1').replace(/\\right\s*([\)\]\|])/g, '$1');
+  function findBrace(str, openIdx) {
+    if (str[openIdx] !== '{') return -1;
+    var depth = 0;
+    for (var i = openIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+  }
+  function tokenizePlain(chunk) {
+    var out = '', i = 0;
+    while (i < chunk.length) {
+      var ch = chunk[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/\d/.test(ch)) {
+        var j = i;
+        while (j < chunk.length && /[\d,.]/.test(chunk[j])) {
+          if ((chunk[j] === ',' || chunk[j] === '.') && !/\d/.test(chunk[j + 1] || '')) break;
+          j++;
+        }
+        out += '<mn>' + chunk.slice(i, j) + '</mn>'; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { out += '<mi>' + ch + '</mi>'; i++; continue; }
+      var esc = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      out += '<mo>' + esc + '</mo>'; i++;
+    }
+    return out;
+  }
+  function parseSeq(str) {
+    var items = [], i = 0, n = str.length;
+    var symMap = {
+      'infty': '<mi>∞</mi>', 'Leftrightarrow': '<mo>⇔</mo>', 'iff': '<mo>⇔</mo>',
+      'Rightarrow': '<mo>⇒</mo>', 'implies': '<mo>⇒</mo>', 'to': '<mo>→</mo>',
+      'rightarrow': '<mo>→</mo>', 'setminus': '<mo>\\</mo>', 'neq': '<mo>≠</mo>', 'ne': '<mo>≠</mo>', 'vdots': '<mo>⋮</mo>',
+      'ge': '<mo>≥</mo>', 'geq': '<mo>≥</mo>', 'le': '<mo>≤</mo>', 'leq': '<mo>≤</mo>',
+      'pm': '<mo>±</mo>', 'cdot': '<mo>·</mo>', 'times': '<mo>×</mo>',
+      'in': '<mo>∈</mo>', 'notin': '<mo>∉</mo>', 'subset': '<mo>⊂</mo>',
+      'cup': '<mo>∪</mo>', 'cap': '<mo>∩</mo>', 'Delta': '<mi>Δ</mi>', 'pi': '<mi>π</mi>',
+      'dots': '<mo>…</mo>', 'ldots': '<mo>…</mo>', 'approx': '<mo>≈</mo>',
+      'quad': '<mspace width="0.9em"/>', 'max': '<mtext>max</mtext>', 'min': '<mtext>min</mtext>',
+      'circ': '<mo>°</mo>', 'sum': '<mo>∑</mo>',
+      'int': '<mo>∫</mo>', 'longrightarrow': '<mo>⟶</mo>',
+      'sin': '<mi>sin</mi>', 'cos': '<mi>cos</mi>', 'tan': '<mi>tan</mi>',
+      'cot': '<mi>cot</mi>', 'ln': '<mi>ln</mi>', 'log': '<mi>log</mi>'
+    };
+    var bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+    function readArg() {
+      while (i < n && /\s/.test(str[i])) i++;
+      if (i >= n) return '<mrow></mrow>';
+      if (str[i] === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { var inner = str.slice(i + 1, end); i = end + 1; return '<mrow>' + parseSeq(inner).join('') + '</mrow>'; }
+      }
+      if (str[i] === '\\') {
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (m) { var cmd = m[0]; i += 1 + cmd.length; return symMap[cmd] || ('<mo>' + cmd + '</mo>'); }
+      }
+      return tokenizePlain(str[i++]);
+    }
+    while (i < n) {
+      var ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(' || ch === '[') {
+        var closeCh = ch === '(' ? ')' : ']';
+        var depth = 0, j = i;
+        for (; j < n; j++) { if (str[j] === ch) depth++; else if (str[j] === closeCh) { depth--; if (depth === 0) break; } }
+        if (j < n && str[j] === closeCh) { items.push('<mrow><mo>' + ch + '</mo>' + parseSeq(str.slice(i + 1, j)).join('') + '<mo>' + closeCh + '</mo></mrow>'); i = j + 1; continue; }
+      }
+      if (ch === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { items.push('<mrow>' + parseSeq(str.slice(i + 1, end)).join('') + '</mrow>'); i = end + 1; continue; }
+      }
+      if (ch === '^' || ch === '_') {
+        var isSup = ch === '^'; i++;
+        var arg = readArg();
+        var base = items.length ? items.pop() : '<mrow></mrow>';
+        items.push(isSup ? ('<msup>' + base + arg + '</msup>') : ('<msub>' + base + arg + '</msub>'));
+        continue;
+      }
+      if (ch === '\\') {
+        if (str[i + 1] === '{' || str[i + 1] === '}' || str[i + 1] === '%') { items.push('<mo>' + str[i + 1] + '</mo>'); i += 2; continue; }
+        if (str[i + 1] === ',' || str[i + 1] === ';' || str[i + 1] === ':' || str[i + 1] === ' ') { items.push('<mspace width="0.2em"/>'); i += 2; continue; }
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (!m) { i++; continue; }
+        var cmd = m[0]; i += 1 + cmd.length;
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'mathrm' || cmd === 'text') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var endRm = findBrace(str, i); var rmTxt = endRm !== -1 ? str.slice(i + 1, endRm) : ''; i = endRm !== -1 ? endRm + 1 : i;
+          items.push('<mtext>' + rmTxt + '</mtext>'); continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') { items.push('<mfrac>' + readArg() + readArg() + '</mfrac>'); continue; }
+        if (cmd === 'sqrt') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '[') { var ci = str.indexOf(']', i); var ri = str.slice(i + 1, ci); i = ci + 1; items.push('<mroot>' + readArg() + '<mrow>' + parseSeq(ri).join('') + '</mrow></mroot>'); }
+          else items.push('<msqrt>' + readArg() + '</msqrt>');
+          continue;
+        }
+        if (cmd === 'lim') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '_') { i++; items.push('<munder><mo>lim</mo>' + readArg() + '</munder>'); }
+          else items.push('<mo>lim</mo>');
+          continue;
+        }
+        if (cmd === 'vec' || cmd === 'overrightarrow') { items.push('<mover>' + readArg() + '<mo>→</mo></mover>'); continue; }
+        if (cmd === 'mathbb') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var eb = findBrace(str, i); var cs = eb !== -1 ? str.slice(i + 1, eb).trim() : ''; i = eb !== -1 ? eb + 1 : i;
+          items.push('<mi>' + (bbMap[cs] || cs) + '</mi>'); continue;
+        }
+        if (symMap[cmd]) { items.push(symMap[cmd]); continue; }
+        items.push('<mo>' + cmd + '</mo>'); continue;
+      }
+      if (/\d/.test(ch)) {
+        var j2 = i; while (j2 < n && /[\d,.]/.test(str[j2])) { if ((str[j2] === ',' || str[j2] === '.') && !/\d/.test(str[j2 + 1] || '')) break; j2++; }
+        items.push('<mn>' + str.slice(i, j2) + '</mn>'); i = j2; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { items.push('<mi>' + ch + '</mi>'); i++; continue; }
+      var esc2 = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      items.push('<mo>' + esc2 + '</mo>'); i++;
+    }
+    return items;
+  }
+  return parseSeq(s).join('');
+}
+
+function renderMathInHtml(text) {
+  if (!text) return '';
+  var res = String(text);
+  res = res.replace(/\$\$([\s\S]+?)\$\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' + parseTexInner(tex) + '</math>'; });
+  res = res.replace(/\$([^\$]+?)\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">' + parseTexInner(tex) + '</math>'; });
+  return res;
+}
+
+function renderParagraphs(val) {
+  if (Array.isArray(val)) return val.map(function(p) { return '<p>' + renderMathInHtml(p) + '</p>'; }).join('');
+  return '<p>' + renderMathInHtml(val) + '</p>';
+}
+
+// Clean sign helper passed into topic.generatorCode
+function fmtTerm(coeff, varName, isFirst) {
+  if (coeff === 0) return '';
+  var sign = coeff > 0 ? (isFirst ? '' : '+ ') : (isFirst ? '-' : '- ');
+  var abs = Math.abs(coeff);
+  var numStr = (abs === 1 && varName) ? '' : String(abs);
+  return sign + numStr + (varName || '');
+}
+
+// =========================================================
+// CHUYỂN TRANG DẠNG BÀI & LUYỆN TẬP
+// =========================================================
+function switchTopic(idx) {
+  var pTh = document.getElementById('page-theory');
+  var tbTh = document.getElementById('tab-theory');
+  if (pTh) pTh.classList.toggle('active', idx === 'theory');
+  if (tbTh) tbTh.classList.toggle('active', idx === 'theory');
+  (TOPICS_DATA.topics || []).forEach(function(_, i) {
+    var p = document.getElementById('page-t-' + i);
+    var tb = document.getElementById('tab-t-' + i);
+    if (p) p.classList.toggle('active', i === idx);
+    if (tb) tb.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMC(tIdx, qId, oIdx) {
+  userAnswers[qId] = oIdx;
+  document.querySelectorAll('[id^="lbl-' + qId + '-"]').forEach(function(el) { el.classList.remove('selected'); });
+  var el = document.getElementById('lbl-' + qId + '-' + oIdx);
+  if (el) el.classList.add('selected');
+  // Phản hồi ngay lập tức khi học sinh bấm chọn phương án (không cần bấm nút kiểm tra!)
+  checkOne(tIdx, qId, true);
+}
+
+function setShort(tIdx, qId, val) {
+  userAnswers[qId] = String(val || '').trim();
+}
+
+function setMultiShort(tIdx, qId, fIdx, val) {
+  if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') userAnswers[qId] = {};
+  userAnswers[qId][fIdx] = String(val || '').trim();
+}
+
+function checkMultiField(tIdx, qId, fIdx) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q || !q.fields || !q.fields[fIdx]) return;
+  var f = q.fields[fIdx];
+  var raw = (userAnswers[qId] && userAnswers[qId][fIdx]) ? userAnswers[qId][fIdx] : '';
+  if (!raw) return;
+  var uNum = parseMathNumber(raw), tNum = parseMathNumber(f.answer);
+  var tol = f.tol !== undefined ? f.tol : 0.015;
+  var ok = (!isNaN(uNum) && !isNaN(tNum)) ? (Math.abs(uNum - tNum) <= tol) : (raw.toLowerCase() === String(f.answer).trim().toLowerCase());
+  var inp = document.getElementById('inp-' + qId + '-' + fIdx);
+  if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(ok ? 'is-correct' : 'is-wrong'); }
+
+  // Check if all fields in this question have been filled -> trigger instant green/red banner!
+  var filledCount = 0;
+  q.fields.forEach(function(_, i) {
+    if (userAnswers[qId] && userAnswers[qId][i]) filledCount++;
+  });
+  if (filledCount === q.fields.length) {
+    checkOne(tIdx, qId, true);
+  }
+}
+
+function parseMathNumber(raw) {
+  if (raw === undefined || raw === null) return NaN;
+  var s = String(raw).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.indexOf('/') !== -1) {
+    var p = s.split('/');
+    if (p.length === 2) { var a = parseFloat(p[0]), b = parseFloat(p[1]); if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b; }
+    return NaN;
+  }
+  return parseFloat(s);
+}
+
+// Kiểm tra 1 câu -> nếu ĐÚNG thì hiện ngay LỜI ĐỘNG VIÊN!
+function checkOne(tIdx, qId, silent) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q) return false;
+
+  var isRight = false;
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.remove('correct', 'incorrect');
+
+  if (q.type === 'mc') {
+    var chosen = userAnswers[qId];
+    if (chosen === undefined) return false;
+    isRight = chosen === q.correctIndex;
+    (q.options || []).forEach(function(_, oIdx) {
+      var lbl = document.getElementById('lbl-' + qId + '-' + oIdx);
+      if (!lbl) return;
+      lbl.classList.remove('is-correct', 'is-wrong');
+      if (isRight && oIdx === q.correctIndex) lbl.classList.add('is-correct');
+      else if (!isRight && chosen === oIdx) lbl.classList.add('is-wrong');
+    });
+  } else if (q.type === 'multi_short') {
+    var ansMap = userAnswers[qId] || {};
+    var rightFields = 0;
+    var filledFields = 0;
+    (q.fields || []).forEach(function(f, fIdx) {
+      var rawF = ansMap[fIdx] || '';
+      if (rawF) filledFields++;
+      var uNumF = parseMathNumber(rawF), tNumF = parseMathNumber(f.answer);
+      var tolF = f.tol !== undefined ? f.tol : 0.015;
+      var fOk = rawF && ((!isNaN(uNumF) && !isNaN(tNumF)) ? (Math.abs(uNumF - tNumF) <= tolF) : (rawF.toLowerCase() === String(f.answer).trim().toLowerCase()));
+      if (fOk) rightFields++;
+      var inpF = document.getElementById('inp-' + qId + '-' + fIdx);
+      if (inpF) { inpF.classList.remove('is-correct', 'is-wrong'); if (rawF) inpF.classList.add(fOk ? 'is-correct' : 'is-wrong'); }
+    });
+    if (filledFields === 0) return false;
+    isRight = (rightFields === (q.fields || []).length);
+  } else {
+    var raw = userAnswers[qId] || '';
+    if (!raw) return false;
+    var uNum = parseMathNumber(raw), tNum = parseMathNumber(q.answer);
+    var tol = q.tol !== undefined ? q.tol : 1e-3;
+    if (!isNaN(uNum) && !isNaN(tNum)) isRight = Math.abs(uNum - tNum) <= tol;
+    else isRight = raw.toLowerCase() === String(q.answer).trim().toLowerCase();
+    var inp = document.getElementById('inp-' + qId);
+    if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(isRight ? 'is-correct' : 'is-wrong'); }
+  }
+
+  if (card) card.classList.add(isRight ? 'correct' : 'incorrect');
+
+  // Phản hồi tức thì: ĐÚNG -> nền XANH + câu khích lệ; SAI -> nền ĐỎ + câu động viên
+  var toast = document.getElementById('praise-' + qId);
+  if (toast) {
+    toast.classList.remove('show-ok', 'show-err');
+    if (isRight) {
+      var msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      toast.innerText = msg;
+      toast.classList.add('show-ok');
+    } else {
+      var enc = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+      toast.innerText = enc;
+      toast.classList.add('show-err');
+    }
+  }
+
+  if (!checkedStatus[tIdx]) checkedStatus[tIdx] = {};
+  checkedStatus[tIdx][qId] = isRight;
+  updateTopicProgress(tIdx);
+  return isRight;
+}
+
+function checkTopicAll(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  list.forEach(function(q) { checkOne(tIdx, q.id, true); });
+  saveStudentTopicRecord(tIdx);
+}
+
+// Cập nhật tiến độ & hiện SLOGAN CỔ VŨ TINH THẦN khi hoàn thành hết bài tập ở 1 trang
+function updateTopicProgress(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var doneCount = Object.keys(st).length;
+  var okCount = Object.keys(st).filter(function(k) { return st[k]; }).length;
+
+  var pill = document.getElementById('prog-t-' + tIdx);
+  if (pill) pill.innerText = 'Tiến độ: ' + doneCount + '/' + list.length + ' câu (Đúng ' + okCount + ')';
+
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox && list.length > 0 && doneCount >= list.length) {
+    var slogan = COMPLETION_SLOGANS[tIdx % COMPLETION_SLOGANS.length];
+    document.getElementById('slogan-text-' + tIdx).innerText = slogan;
+    document.getElementById('slogan-sub-' + tIdx).innerText =
+      'Em đã hoàn thành hết ' + list.length + '/' + list.length + ' bài tập vận dụng của trang này (Đúng ' + okCount + '/' + list.length + ' câu)!';
+    sloganBox.classList.add('show');
+    saveStudentTopicRecord(tIdx);
+  }
+}
+
+// =========================================================
+// PHÍM TỰ SINH BÀI TẬP TƯƠNG TỰ CHO TỪNG DẠNG BÀI
+// =========================================================
+function renderDynamicExercises(tIdx, list) {
+  var wrap = document.getElementById('ex-list-' + tIdx);
+  if (!wrap) return;
+  var letters = ['A', 'B', 'C', 'D'];
+  wrap.innerHTML = list.map(function(q, qIdx) {
+    var bodyInput = '';
+    if (q.type === 'mc') {
+      bodyInput = '<div class="options-grid">' + (q.options || []).map(function(opt, oIdx) {
+        return '<label class="opt-label" id="lbl-' + q.id + '-' + oIdx + '">' +
+          '<input type="radio" name="ans-' + q.id + '" value="' + oIdx + '" onchange="setMC(' + tIdx + ', \'' + q.id + '\', ' + oIdx + ')">' +
+          '<span><strong>' + letters[oIdx] + '.</strong> ' + renderMathInHtml(opt) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (q.type === 'multi_short') {
+      bodyInput = '<div class="multi-grid">' + (q.fields || []).map(function(f, fIdx) {
+        return '<div class="multi-field"><label for="inp-' + q.id + '-' + fIdx + '">' + renderMathInHtml(f.label) + '</label>' +
+          '<input type="text" inputmode="decimal" class="short-input multi-input" id="inp-' + q.id + '-' + fIdx + '" placeholder="..." oninput="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value)" onchange="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value); checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')" onkeydown="if(event.key===\'Enter\') checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')"></div>';
+      }).join('') + '</div><div style="margin-bottom:8px;"><button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Kiểm tra đáp số</button></div>';
+    } else {
+      bodyInput = '<div class="short-row"><label for="inp-' + q.id + '"><strong>Đáp số:</strong></label>' +
+        '<input type="text" class="short-input" id="inp-' + q.id + '" placeholder="Nhập số..." oninput="setShort(' + tIdx + ', \'' + q.id + '\', this.value)" onchange="setShort(' + tIdx + ', \'' + q.id + '\', this.value); checkOne(' + tIdx + ', \'' + q.id + '\', true)" onkeydown="if(event.key===\'Enter\') checkOne(' + tIdx + ', \'' + q.id + '\', true)">' +
+        '<button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Trả lời</button></div>';
+    }
+    return '<div class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-header"><span class="q-num">Bài ' + (qIdx + 1) + '</span><span class="q-tag">' + (q.level || 'Tự sinh luyện tập') + '</span></div>' +
+      '<div class="q-text">' + renderMathInHtml(q.text) + '</div>' +
+      bodyInput +
+      '<div class="praise-toast" id="praise-' + q.id + '"></div>' +
+      '<div class="q-drawers">' +
+        '<details class="q-drawer q-drawer-hint"><summary>💡 Gợi ý</summary><div class="drawer-body">' + renderParagraphs(q.hint) + '</div></details>' +
+        '<details class="q-drawer q-drawer-sol"><summary>📖 Lời giải chi tiết</summary><div class="drawer-body">' + renderParagraphs(q.solution) + '</div></details>' +
+      '</div></div>';
+  }).join('');
+}
+
+function generateSimilar(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic || !topic.generatorCode) return;
+
+  var rInt = function(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
+  var rPick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rShuffle = function(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  };
+
+  try {
+    var genFn = new Function('rInt', 'rPick', 'rShuffle', 'fmtTerm', 'return (' + topic.generatorCode + ')(rInt, rPick, rShuffle, fmtTerm);');
+    var generated = genFn(rInt, rPick, rShuffle, fmtTerm);
+    if (!Array.isArray(generated) || !generated.length) throw new Error('Bộ sinh không trả về bài tập.');
+    var stamp = Date.now().toString(36);
+    generated.forEach(function(q, i) { q.id = 'gen_' + tIdx + '_' + stamp + '_' + i; });
+
+    activeExercises[tIdx] = generated;
+    checkedStatus[tIdx] = {};
+    var sloganBox = document.getElementById('slogan-t-' + tIdx);
+    if (sloganBox) sloganBox.classList.remove('show');
+    var origBtn = document.getElementById('btn-orig-' + tIdx);
+    if (origBtn) origBtn.style.display = 'inline-flex';
+
+    renderDynamicExercises(tIdx, generated);
+    updateTopicProgress(tIdx);
+  } catch (e) {
+    alert('Lỗi khi sinh bài tập tương tự: ' + e.message);
+  }
+}
+
+function restoreOriginal(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic) return;
+  activeExercises[tIdx] = (topic.exercises || []).slice();
+  checkedStatus[tIdx] = {};
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox) sloganBox.classList.remove('show');
+  var origBtn = document.getElementById('btn-orig-' + tIdx);
+  if (origBtn) origBtn.style.display = 'none';
+  renderDynamicExercises(tIdx, activeExercises[tIdx]);
+  updateTopicProgress(tIdx);
+}
+
+// =========================================================
+// LƯU KẾT QUẢ & CỔNG GIÁO VIÊN (MẬT KHẨU: 008397)
+// =========================================================
+function loadSubmissions() {
+  try { var r = window.localStorage.getItem(STORAGE_KEY); if (r) { memorySubs = JSON.parse(r); return memorySubs; } } catch (e) {}
+  return memorySubs;
+}
+function saveSubmissions(list) {
+  memorySubs = list;
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function saveStudentTopicRecord(tIdx) {
+  var name = (document.getElementById('stu-name').value || '').trim() || 'Học sinh ẩn danh';
+  var cls = (document.getElementById('stu-class').value || '').trim() || 'Chưa ghi lớp';
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var ok = Object.keys(st).filter(function(k) { return st[k]; }).length;
+  var subs = loadSubmissions();
+  subs.push({
+    name: name, className: cls,
+    topicTitle: topic ? (topic.tabTitle || topic.title) : ('Dạng ' + (tIdx + 1)),
+    correct: ok, total: list.length,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  saveSubmissions(subs);
+}
+
+function downloadMyProgress() {
+  var subs = loadSubmissions();
+  var blob = new Blob([JSON.stringify(subs, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'BaiLam_' + (TOPICS_DATA.id || 'pbt') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openPasswordModal() {
+  document.getElementById('teacher-pass-input').value = '';
+  document.getElementById('pass-error').innerText = '';
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(function() { document.getElementById('teacher-pass-input').focus(); }, 80);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function verifyTeacherPassword() {
+  if (document.getElementById('teacher-pass-input').value.trim() === TEACHER_PASS) {
+    closeModal('modal-pass');
+    renderTeacherTable();
+    document.getElementById('modal-teacher').classList.add('show');
+  } else {
+    document.getElementById('pass-error').innerText = 'Mật khẩu không chính xác!';
+  }
+}
+function renderTeacherTable() {
+  var subs = loadSubmissions();
+  var tb = document.getElementById('teacher-table-body');
+  if (!subs.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:14px;">Chưa có dữ liệu học sinh.</td></tr>'; return; }
+  tb.innerHTML = subs.map(function(s, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong></td><td>' + s.className + '</td><td>' + s.topicTitle + '</td><td><strong>' + s.correct + '/' + s.total + '</strong></td><td>' + s.time + '</td></tr>';
+  }).join('');
+}
+function exportCSV() {
+  var subs = loadSubmissions();
+  if (!subs.length) { alert('Chưa có dữ liệu!'); return; }
+  var header = 'STT,Ho_va_ten,Lop,Dang_bai,Ket_qua,Thoi_gian';
+  var rows = subs.map(function(s, i) { return [i + 1, '"' + s.name + '"', '"' + s.className + '"', '"' + s.topicTitle + '"', '"' + s.correct + '/' + s.total + '"', '"' + s.time + '"'].join(','); });
+  var blob = new Blob(['\uFEFF' + [header].concat(rows).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'BangDiem_' + (TOPICS_DATA.id || 'pbt') + '.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function importSubmissions(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  var subs = loadSubmissions(), done = 0;
+  files.forEach(function(f) {
+    var r = new FileReader();
+    r.onload = function(e) {
+      try { var d = JSON.parse(e.target.result); if (Array.isArray(d)) subs = subs.concat(d); else if (d && d.name) subs.push(d); } catch (err) {}
+      if (++done === files.length) { saveSubmissions(subs); renderTeacherTable(); event.target.value = ''; }
+    };
+    r.readAsText(f, 'UTF-8');
+  });
+}
+function clearAllSubmissions() {
+  if (confirm('Xóa toàn bộ kết quả đã lưu?')) { saveSubmissions([]); renderTeacherTable(); }
+}
+</script>
+</body>
+</html>

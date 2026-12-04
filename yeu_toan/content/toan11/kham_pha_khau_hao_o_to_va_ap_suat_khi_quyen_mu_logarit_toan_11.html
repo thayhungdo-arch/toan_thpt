@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>MÔ PHỎNG KHẤU HAO GIÁ XE Ô TÔ & ÁP SUẤT KHÍ QUYỂN THEO ĐỘ CAO</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 21 • Khám phá ứng dụng PT & BPT Mũ – Lôgarit</div>
+    <div class="hero-title">MÔ PHỎNG KHẤU HAO GIÁ XE Ô TÔ & ÁP SUẤT KHÍ QUYỂN THEO ĐỘ CAO</div>
+    <div class="hero-sub">Cùng giải mã bài toán tài chính "xe ô tô mất giá sau bao nhiêu năm?" và chinh phục độ cao đỉnh Fansipan, Everest qua mô hình áp suất khí quyển!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi mua một chiếc ô tô mới giá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>780</mn></math> triệu đồng, mỗi năm xe mất khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9,5</mn><mo>%</mo></math> giá trị còn lại, tuân theo hàm mũ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>780</mn><mo>·</mo><mo>(</mo><mn>0,905</mn><msup><mo>)</mo><mi>t</mi></msup></math>. Để biết sau bao lâu xe rớt xuống dưới <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>400</mn></math> triệu đồng, ta giải ngay bất phương trình mũ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>780</mn><mo>·</mo><mo>(</mo><mn>0,905</mn><msup><mo>)</mo><mi>t</mi></msup><mo>≤</mo><mn>400</mn></math>!</p><p style="margin-bottom:8px;">Càng leo lên núi cao hay bay trên máy bay, không khí càng loãng và áp suất khí quyển giảm theo quy luật hàm mũ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>(</mo><mi>h</mi><mo>)</mo><mo>=</mo><mn>760</mn><mo>·</mo><msup><mi>e</mi><mrow><mo>-</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mn>7</mn></mrow></mfrac></mrow></msup></math> (mmHg, với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi></math> là độ cao tính bằng km). Chỉ cần đo áp suất bằng khí áp kế, phi công và nhà leo núi có thể giải ngược phương trình mũ để biết ngay độ cao hiện tại!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn-lab" id="tab21-car" onclick="setTab21('car')">🚗 Khấu hao giá xe ô tô</button>
+      <button class="btn-lab" id="tab21-air" style="background:#64748b;" onclick="setTab21('air')">🏔️ Áp suất khí quyển theo độ cao</button>
+    </div>
+
+    <div id="box21-car">
+      <div class="ctrl-row">
+        <label style="min-width:190px;">Số năm sử dụng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math>: <strong id="v21-t">5</strong> năm</label>
+        <input type="range" id="sl21-t" min="0" max="20" step="1" value="5" oninput="drawLab21()" style="flex:1;">
+      </div>
+      <div class="ctrl-row">
+        <label style="min-width:190px;">Ngưỡng giá mục tiêu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>V</mi><mn>0</mn></msub></math>: <strong id="v21-v0">400</strong> triệu</label>
+        <input type="range" id="sl21-v0" min="150" max="700" step="10" value="400" oninput="drawLab21()" style="flex:1;">
+      </div>
+      <canvas id="cv21-car" width="600" height="230" style="width:100%; height:auto; background:#fff; border:1px solid #cbd5e1; border-radius:10px; display:block; margin:8px 0;"></canvas>
+      <div id="res21-car" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+
+    <div id="box21-air" style="display:none;">
+      <div class="ctrl-row">
+        <label style="min-width:190px;">Độ cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi></math>: <strong id="v21-h">3,14</strong> km</label>
+        <input type="range" id="sl21-h" min="0" max="12" step="0.1" value="3.1" oninput="drawLab21()" style="flex:1;">
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+        <button class="btn-lab" style="background:#0284c7; padding:5px 10px; font-size:0.8rem;" onclick="setAlt21(0)">🌊 Biển (0 km)</button>
+        <button class="btn-lab" style="background:#0284c7; padding:5px 10px; font-size:0.8rem;" onclick="setAlt21(3.14)">⛰️ Fansipan (3,14 km)</button>
+        <button class="btn-lab" style="background:#0284c7; padding:5px 10px; font-size:0.8rem;" onclick="setAlt21(8.85)">🏔️ Everest (8,85 km)</button>
+        <button class="btn-lab" style="background:#0284c7; padding:5px 10px; font-size:0.8rem;" onclick="setAlt21(10.5)">✈️ Máy bay (10,5 km)</button>
+      </div>
+      <canvas id="cv21-air" width="600" height="220" style="width:100%; height:auto; background:#fff; border:1px solid #cbd5e1; border-radius:10px; display:block; margin:8px 0;"></canvas>
+      <div id="res21-air" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Khi giải bất phương trình khấu hao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>0,905</mn><msup><mo>)</mo><mi>t</mi></msup><mo>≤</mo><mn>0,5</mn></math>, bước biến đổi nào sau đây <strong>ĐÚNG</strong>?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>≥</mo><msub><mo>log</mo><mrow><mn>0,905</mn></mrow></msub><mo>(</mo><mn>0,5</mn><mo>)</mo></math> (phải đảo chiều vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>&lt;</mo><mn>0,905</mn><mo>&lt;</mo><mn>1</mn></math>)</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>≤</mo><msub><mo>log</mo><mrow><mn>0,905</mn></mrow></msub><mo>(</mo><mn>0,5</mn><mo>)</mo></math> (giữ nguyên chiều)</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>≥</mo><mn>0,5</mn><mo>/</mo><mn>0,905</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>≤</mo><mn>0,905</mn><mo>·</mo><mn>0,5</mn></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Tại đỉnh Everest cao khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8,85</mn></math> km, áp suất khí quyển <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>=</mo><mn>760</mn><mo>·</mo><msup><mi>e</mi><mrow><mo>-</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mn>7</mn></mrow></mfrac></mrow></msup></math> chỉ còn khoảng bao nhiêu phần trăm so với mực nước biển?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>28</mn><mo>%</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>80</mn><mo>%</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mo>%</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>90</mn><mo>%</mo></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nghiệm của phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>e</mi><mrow><mo>-</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mn>7</mn></mrow></mfrac></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>e</mi><mn>2</mn></msup></mrow></mfrac></math> là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>14</mn></math> km</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>7</mn></math> km</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>3,5</mn></math> km</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>2</mn></math> km</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Phương trình và bất phương trình mũ – lôgarit giúp trả lời câu hỏi "sau bao lâu?" hoặc "ở độ cao nào?" trong hầu hết các mô hình tăng trưởng và suy giảm tự nhiên.</p><p style="margin-bottom:6px;">• Luôn kiểm tra kỹ 2 điểm chốt: <strong>Điều kiện xác định</strong> của lôgarit và <strong>chiều cơ số</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>&gt;</mo><mn>1</mn></math> hay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>1</mn></math>).</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Vì cơ số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0,905</mn><mo>∈</mo><mo>(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>)</mo></math> nên khi lấy lôgarit cơ số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0,905</mn></math> hai vế, ta bắt buộc phải đảo chiều bất đẳng thức thành <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>t</mi><mo>≥</mo><msub><mo>log</mo><mrow><mn>0,905</mn></mrow></msub><mo>(</mo><mn>0,5</mn><mo>)</mo></math>!"},{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mi>e</mi><mrow><mo>-</mo><mn>8,85</mn><mo>/</mo><mn>7</mn></mrow></msup><mo>≈</mo><msup><mi>e</mi><mrow><mo>-</mo><mn>1,264</mn></mrow></msup><mo>≈</mo><mn>0,282</mn><mo>≈</mo><mn>28</mn><mo>%</mo></math>, đó là lí do người leo đỉnh Everest phải mang bình dưỡng khí!"},{"correctIndex":0,"explainHtml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mi>e</mi><mrow><mo>-</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mn>7</mn></mrow></mfrac></mrow></msup><mo>=</mo><msup><mi>e</mi><mrow><mo>-</mo><mn>2</mn></mrow></msup><mo>⇔</mo><mo>-</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mn>7</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mn>2</mn><mo>⇔</mo><mi>h</mi><mo>=</mo><mn>14</mn></math> km."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var curTab21 = 'car';
+    function setTab21(t) {
+      curTab21 = t;
+      document.getElementById('box21-car').style.display = t === 'car' ? 'block' : 'none';
+      document.getElementById('box21-air').style.display = t === 'air' ? 'block' : 'none';
+      document.getElementById('tab21-car').style.background = t === 'car' ? '#0f766e' : '#64748b';
+      document.getElementById('tab21-air').style.background = t === 'air' ? '#0f766e' : '#64748b';
+      drawLab21();
+    }
+    function setAlt21(h) {
+      document.getElementById('sl21-h').value = h;
+      drawLab21();
+    }
+    function drawLab21() {
+      // 1. Car depreciation
+      var t = Number(document.getElementById('sl21-t').value);
+      var v0 = Number(document.getElementById('sl21-v0').value);
+      document.getElementById('v21-t').innerText = t;
+      document.getElementById('v21-v0').innerText = v0;
+      var vt = 780 * Math.pow(0.905, t);
+      var tCross = Math.log(v0 / 780) / Math.log(0.905);
+      var minYears = Math.ceil(tCross);
+
+      var cv = document.getElementById('cv21-car');
+      if (cv) {
+        var ctx = cv.getContext('2d');
+        var W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        var pL = 52, pR = 20, pT = 20, pB = 34, pw = W - pL - pR, ph = H - pT - pB;
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pL, pT); ctx.lineTo(pL, H - pB); ctx.lineTo(W - pR, H - pB); ctx.stroke();
+
+        // Target horizontal line
+        var ty = pT + (1 - v0 / 800) * ph;
+        ctx.strokeStyle = '#ef4444'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(pL, ty); ctx.lineTo(W - pR, ty); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Curve
+        ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 3; ctx.beginPath();
+        for (var i = 0; i <= 80; i++) {
+          var ti = (20 * i) / 80;
+          var vi = 780 * Math.pow(0.905, ti);
+          var cx = pL + (ti / 20) * pw, cy = pT + (1 - vi / 800) * ph;
+          if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+        }
+        ctx.stroke();
+
+        // Current point
+        var px = pL + (t / 20) * pw, py = pT + (1 - vt / 800) * ph;
+        ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#334155'; ctx.font = '11px sans-serif';
+        ctx.fillText('780tr', 8, pT + 10); ctx.fillText('400tr', 8, pT + ph / 2 + 4); ctx.fillText('0', 34, H - pB);
+        ctx.fillText('0 năm', pL, H - 12); ctx.fillText('20 năm', W - 56, H - 12);
+      }
+      document.getElementById('res21-car').innerHTML = 'Sau <strong>' + t + ' năm</strong>: Xe còn giá <strong>' + vt.toFixed(1).replace('.', ',') + ' triệu đồng</strong> • Để V(t) ≤ ' + v0 + 'tr cần t ≥ <strong>' + tCross.toFixed(2).replace('.', ',') + '</strong> (tức ít nhất <strong>' + minYears + ' năm nguyên</strong>).';
+
+      // 2. Atmospheric pressure
+      var h = Number(document.getElementById('sl21-h').value);
+      document.getElementById('v21-h').innerText = h.toFixed(2).replace('.', ',');
+      var p = 760 * Math.exp(-h / 7);
+      var pctOxy = Math.round((p / 760) * 100);
+      var cv2 = document.getElementById('cv21-air');
+      if (cv2) {
+        var ctx2 = cv2.getContext('2d');
+        var W2 = cv2.width, H2 = cv2.height;
+        ctx2.clearRect(0, 0, W2, H2);
+        var pL2 = 52, pR2 = 20, pT2 = 20, pB2 = 34, pw2 = W2 - pL2 - pR2, ph2 = H2 - pT2 - pB2;
+        ctx2.strokeStyle = '#334155'; ctx2.lineWidth = 1.5;
+        ctx2.beginPath(); ctx2.moveTo(pL2, pT2); ctx2.lineTo(pL2, H2 - pB2); ctx2.lineTo(W2 - pR2, H2 - pB2); ctx2.stroke();
+
+        ctx2.strokeStyle = '#0284c7'; ctx2.lineWidth = 3; ctx2.beginPath();
+        for (var j = 0; j <= 80; j++) {
+          var hj = (12 * j) / 80;
+          var pj = 760 * Math.exp(-hj / 7);
+          var x2 = pL2 + (hj / 12) * pw2, y2 = pT2 + (1 - pj / 800) * ph2;
+          if (j === 0) ctx2.moveTo(x2, y2); else ctx2.lineTo(x2, y2);
+        }
+        ctx2.stroke();
+        var hx = pL2 + (h / 12) * pw2, hy = pT2 + (1 - p / 800) * ph2;
+        ctx2.fillStyle = '#dc2626'; ctx2.beginPath(); ctx2.arc(hx, hy, 6, 0, Math.PI * 2); ctx2.fill();
+        ctx2.fillStyle = '#334155'; ctx2.font = '11px sans-serif';
+        ctx2.fillText('760', 18, pT2 + 12); ctx2.fillText('380', 18, pT2 + ph2 * 0.52); ctx2.fillText('0', 34, H2 - pB2);
+        ctx2.fillText('0 km', pL2, H2 - 12); ctx2.fillText('12 km', W2 - 48, H2 - 12);
+      }
+      document.getElementById('res21-air').innerHTML = 'Tại độ cao <strong>' + h.toFixed(2).replace('.', ',') + ' km</strong>: Áp suất p = <strong>' + p.toFixed(1).replace('.', ',') + ' mmHg</strong> (bằng <strong>' + pctOxy + '%</strong> áp suất tại mặt biển).';
+    }
+    drawLab21();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

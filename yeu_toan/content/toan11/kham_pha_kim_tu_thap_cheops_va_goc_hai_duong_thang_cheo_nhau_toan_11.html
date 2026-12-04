@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: KIM TỰ THÁP CHEOPS & GÓC HAI ĐƯỜNG THẲNG CHÉO NHAU</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 KNTT • Chủ đề 22 • Khám phá & Mô phỏng</div>
+    <div class="hero-title">KHÁM PHÁ: KIM TỰ THÁP CHEOPS & GÓC HAI ĐƯỜNG THẲNG CHÉO NHAU</div>
+    <div class="hero-sub">Từ kỳ quan cổ đại Ai Cập đến cầu vượt nút giao thông khác mức hiện đại — góc giữa hai đường thẳng chéo nhau hiện diện khắp nơi!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;"><strong>Kim tự tháp Cheops (Khufu)</strong> tại Giza, Ai Cập được xây dựng khoảng 4.500 năm trước với dạng một <strong>hình chóp tứ giác đều</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>: cạnh đáy ban đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>≈</mo><mn>230</mn><mtext> m</mtext></math> và chiều cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>≈</mo><mn>146,6</mn><mtext> m</mtext></math>.</p><p style="margin-bottom:8px;">Nếu nhìn vào cạnh bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi></math> và cạnh đáy đối diện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math>, chúng là <strong>hai đường thẳng chéo nhau</strong>! Nhưng chỉ cần dời <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math> về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math>), ta biến bài toán không gian thành góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi></math> ngay trên mặt bên tam giác cân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>.</p><p style="margin-bottom:8px;">Tương tự, ở các <strong>nút giao thông khác mức</strong> (cầu vượt bắc ngang qua đại lộ), hai làn đường ở hai cao độ khác nhau không hề cắt nhau nhưng vẫn <strong>vuông góc với nhau</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> để tối ưu luồng giao thông!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="btn btn-primary" onclick="setPreset22(230, 146.6)">🏛️ Cheops (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>230</mn><mo>,</mo><mi>h</mi><mo>=</mo><mn>146,6</mn></math>)</button>
+      <button class="btn btn-accent" onclick="setPreset22(200, 141.4)">📐 Chóp đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mi>a</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math>)</button>
+      <button class="btn btn-warm" onclick="setPreset22(200, 200)">🗼 Chóp cao (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mi>a</mi></math>)</button>
+    </div>
+    <canvas id="cv22" width="760" height="330" style="width:100%; height:auto; background:#0f172a; border-radius:12px; display:block;"></canvas>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px;">
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Cạnh đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>: <span id="valA22" style="color:#1d4ed8;">230</span> m</label>
+        <input id="slA22" type="range" min="100" max="300" step="5" value="230" style="width:100%;" oninput="draw22()">
+      </div>
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Chiều cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi></math>: <span id="valH22" style="color:#7c3aed;">146.6</span> m</label>
+        <input id="slH22" type="range" min="60" max="280" step="0.2" value="146.6" style="width:100%;" oninput="draw22()">
+      </div>
+    </div>
+    <div id="info22" style="margin-top:12px; padding:12px; background:#eff6ff; border-radius:10px; border:1px solid #bfdbfe; font-size:0.93rem;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Trong Kim tự tháp Cheops (hình chóp tứ giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>), để tính góc giữa cạnh bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi></math> và cạnh đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math>, ta dời <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math> về đường thẳng nào?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>C</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>D</mi></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Nếu một mô hình kim tự tháp hình chóp tứ giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có tất cả các cạnh bằng nhau (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mi>A</mi><mi>B</mi><mo>=</mo><mi>a</mi></math>) thì góc giữa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Tại một nút giao thông khác mức, cầu vượt (đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>) bắc vuông góc qua đại lộ bên dưới (đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>). Khẳng định nào đúng về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> cắt nhau và vuông góc</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> chéo nhau và vuông góc</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> song song</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Không tồn tại góc giữa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math></button><div class="fb-box" id="eq-fb-2"></div></div>
+<div class="quiz-item" id="eq-3"><div style="font-weight:700;">Thử thách 4: Với hình chóp tứ giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có cạnh đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>200</mn><mtext> m</mtext></math> và cạnh bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mn>250</mn><mtext> m</mtext></math>, giá trị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(3, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,4</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(3, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(3, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,6</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(3, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,8</mn></math></button><div class="fb-box" id="eq-fb-3"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Góc giữa hai đường thẳng chéo nhau trong không gian luôn quy về góc giữa hai đường thẳng cắt nhau bằng phép dời song song.</p><p style="margin-bottom:6px;">• Trong kiến trúc và giao thông hiện đại, quan hệ vuông góc của hai đường thẳng chéo nhau giúp tối ưu không gian 3D mà không gây xung đột giao cắt.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Vì đáy <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình vuông nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>D</mi><mo>∥</mo><mi>B</mi><mi>C</mi></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>D</mi></math> cắt <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi><mi>A</mi></math> tại <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi></math>. Do đó <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>A</mi><mi>D</mi><mo>)</mo><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>."},{"correctIndex":2,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi><mi>A</mi><mo>=</mo><mi>S</mi><mi>D</mi><mo>=</mo><mi>A</mi><mi>D</mi><mo>=</mo><mi>a</mi></math> thì tam giác <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi><mi>A</mi><mi>D</mi></math> là tam giác đều, suy ra <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>."},{"correctIndex":1,"explainHtml":"Hai tuyến đường nằm ở hai độ cao khác nhau nên không có điểm chung (chéo nhau), nhưng hình chiếu/đường song song tạo góc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>90</mn><mo>°</mo></msup></math> nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>⊥</mo><mi>b</mi></math>."},{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>cos</mi><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo><mo>=</mo><mi>cos</mi><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>/</mo><mn>2</mn></mrow><mrow><mi>S</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>100</mn></mrow><mrow><mn>250</mn></mrow></mfrac><mo>=</mo><mn>0,4</mn></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function setPreset22(a, h) {
+      document.getElementById('slA22').value = a;
+      document.getElementById('slH22').value = h;
+      draw22();
+    }
+    function draw22() {
+      var a = parseFloat(document.getElementById('slA22').value);
+      var h = parseFloat(document.getElementById('slH22').value);
+      document.getElementById('valA22').textContent = a.toFixed(1).replace(/\.0$/, '');
+      document.getElementById('valH22').textContent = h.toFixed(1).replace(/\.0$/, '');
+
+      var SA = Math.sqrt(h * h + (a * a) / 2);
+      var cosG = (a / 2) / SA;
+      var deg = Math.acos(Math.min(1, Math.max(-1, cosG))) * 180 / Math.PI;
+
+      var cv = document.getElementById('cv22');
+      var ctx = cv.getContext('2d');
+      var W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Isometric-like projection of S.ABCD on left, overpass diagram on right
+      var cx = 230, cy = 245;
+      var scale = 0.62;
+      var dx = a * scale * 0.55;
+      var dy = a * scale * 0.22;
+      var sh = h * scale * 0.78;
+
+      var A = { x: cx - dx, y: cy + dy };
+      var B = { x: cx + dx * 0.55, y: cy + dy * 1.35 };
+      var C = { x: cx + dx, y: cy - dy };
+      var D = { x: cx - dx * 0.55, y: cy - dy * 1.35 };
+      var O = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+      var S = { x: O.x, y: O.y - sh };
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('HÌNH CHÓP TỨ GIÁC ĐỀU S.ABCD', 110, 26);
+
+      // Hidden edges
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(C.x, C.y); ctx.moveTo(S.x, S.y); ctx.lineTo(D.x, D.y); ctx.moveTo(S.x, S.y); ctx.lineTo(O.x, O.y); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Visible base & edges
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.moveTo(S.x, S.y); ctx.lineTo(B.x, B.y); ctx.moveTo(S.x, S.y); ctx.lineTo(C.x, C.y); ctx.stroke();
+
+      // Highlight SA (yellow), BC (cyan), AD (dashed cyan - shifted)
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(S.x, S.y); ctx.lineTo(A.x, A.y); ctx.stroke();
+
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.stroke();
+
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(D.x, D.y); ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText('S', S.x - 5, S.y - 10);
+      ctx.fillText('A', A.x - 16, A.y + 12);
+      ctx.fillText('B', B.x + 8, B.y + 12);
+      ctx.fillText('C', C.x + 8, C.y - 4);
+      ctx.fillText('D', D.x - 16, D.y - 4);
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('(SA, BC) = ∠SAD ≈ ' + deg.toFixed(1) + '°', 70, 312);
+
+      // Right side: Overpass (2 skew perpendicular roads)
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(465, 20); ctx.lineTo(465, 310); ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('NÚT GIAO THÔNG KHÁC MỨC', 515, 26);
+
+      // Lower road (a)
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(495, 165, 235, 36);
+      ctx.setLineDash([10, 8]); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(500, 183); ctx.lineTo(725, 183); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Upper overpass (b)
+      ctx.fillStyle = '#1e40af';
+      ctx.fillRect(592, 65, 40, 215);
+      ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
+      ctx.strokeRect(592, 65, 40, 215);
+      ctx.setLineDash([8, 6]); ctx.strokeStyle = '#ffffff';
+      ctx.beginPath(); ctx.moveTo(612, 72); ctx.lineTo(612, 274); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '13px sans-serif';
+      ctx.fillText('Đường trên b', 640, 92);
+      ctx.fillText('Đường dưới a', 500, 222);
+      ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText('a, b chéo nhau nhưng a ⊥ b (90°)', 498, 312);
+
+      document.getElementById('info22').innerHTML =
+        '<strong>Kết quả tính toán:</strong> Cạnh bên <strong>SA = ' + SA.toFixed(2) + ' m</strong> • ' +
+        'Vì <strong>BC ∥ AD</strong> nên <strong>(SA, BC) = ∠SAD</strong> • ' +
+        '<strong>cos(SA, BC) = (a/2) / SA = ' + cosG.toFixed(4) + '</strong> ⇒ ' +
+        '<span style="color:#1d4ed8; font-weight:800;">(SA, BC) ≈ ' + deg.toFixed(1) + '°</span>.';
+    }
+    draw22();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

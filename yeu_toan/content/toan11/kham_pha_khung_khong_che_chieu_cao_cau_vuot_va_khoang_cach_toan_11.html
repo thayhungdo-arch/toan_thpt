@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ KHOẢNG CÁCH: KHUNG KHỐNG CHẾ CHIỀU CAO CẦU VƯỢT & HAI ĐƯỜNG CHÉO NHAU</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương VII • Ứng dụng Khoảng cách</div>
+    <div class="hero-title">KHÁM PHÁ KHOẢNG CÁCH: KHUNG KHỐNG CHẾ CHIỀU CAO CẦU VƯỢT & HAI ĐƯỜNG CHÉO NHAU</div>
+    <div class="hero-sub">Vì sao xe cao 3,45 m lại bị kẹt dưới khung khống chế cao 3,5 m trên dốc cầu nghiêng 15°?</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Trên các đường dẫn lên cầu vượt đô thị, người ta thường đặt **khung khống chế chiều cao** bằng hai cột cắm thẳng đứng cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi></math> (ví dụ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,5</mn><mtext> m</mtext></math>) so với mặt đường tại chân cột. Nhiều tài xế lầm tưởng xe cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,45</mn><mtext> m</mtext></math> chắc chắn đi lọt!</p><p style="margin-bottom:8px;">Nhưng khi đường dốc nghiêng góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo><mo>=</mo><msup><mn>15</mn><mo>°</mo></msup></math> so với phương ngang, chiếc xe chạy song song mặt đường nên chiều cao an toàn thực sự là **khoảng cách vuông góc từ thanh ngang đến mặt phẳng đường dốc**: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mi>H</mi><mo>·</mo><mi>cos</mi><mo>alpha</mo><mo>&lt;</mo><mi>H</mi></math>. Hãy kéo thanh trượt bên dưới để kiểm chứng ngay!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="btn btn-primary" id="btn-m26-bridge" onclick="setMode26('bridge')">🌉 Khung cầu vượt trên dốc</button>
+      <button type="button" class="btn btn-outline" id="btn-m26-skew" onclick="setMode26('skew')">🛣️ Khoảng cách 2 đường chéo nhau</button>
+    </div>
+
+    <div id="panel26-bridge">
+      <div class="ctrl-row">
+        <div class="ctrl-item">
+          <label>Góc dốc cầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo></math>: <strong id="v26-ang">15</strong>°</label>
+          <input type="range" id="s26-ang" min="0" max="30" step="1" value="15" oninput="drawLab26()">
+        </div>
+        <div class="ctrl-item">
+          <label>Chiều cao cột thẳng đứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi></math>: <strong id="v26-H">3.50</strong> m</label>
+          <input type="range" id="s26-H" min="2.5" max="5.0" step="0.1" value="3.5" oninput="drawLab26()">
+        </div>
+        <div class="ctrl-item">
+          <label>Chiều cao xe tải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>h</mi><mrow><mtext>xe</mtext></mrow></msub></math>: <strong id="v26-car">3.45</strong> m</label>
+          <input type="range" id="s26-car" min="2.0" max="4.5" step="0.05" value="3.45" oninput="drawLab26()">
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="cv26-bridge" width="680" height="320" style="width:100%;max-width:680px;height:auto;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;"></canvas>
+      </div>
+      <div class="stat-grid" style="margin-top:10px;">
+        <div class="stat-box"><div class="stat-label">Khoảng cách thực <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mi>H</mi><mi>cos</mi><mo>alpha</mo></math></div><div class="stat-val" id="o26-d">3.38 m</div></div>
+        <div class="stat-box"><div class="stat-label">Chênh lệch <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>-</mo><msub><mi>h</mi><mrow><mtext>xe</mtext></mrow></msub></math></div><div class="stat-val" id="o26-diff">-0.07 m</div></div>
+        <div class="stat-box"><div class="stat-label">Trạng thái xe đi qua</div><div class="stat-val" id="o26-status">⚠️ VA CHẠM KHUNG!</div></div>
+      </div>
+    </div>
+
+    <div id="panel26-skew" style="display:none;">
+      <div class="ctrl-row">
+        <div class="ctrl-item">
+          <label>Chiều rộng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mi>a</mi></math>: <strong id="v26-a">6</strong> m</label>
+          <input type="range" id="s26-a" min="2" max="12" step="1" value="6" oninput="drawLab26()">
+        </div>
+        <div class="ctrl-item">
+          <label>Chiều dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>=</mo><mi>b</mi></math>: <strong id="v26-b">8</strong> m</label>
+          <input type="range" id="s26-b" min="2" max="12" step="1" value="8" oninput="drawLab26()">
+        </div>
+        <div class="ctrl-item">
+          <label>Chiều cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>A</mi><mo>'</mo><mo>=</mo><mi>h</mi></math>: <strong id="v26-c">5</strong> m</label>
+          <input type="range" id="s26-c" min="2" max="10" step="1" value="5" oninput="drawLab26()">
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="cv26-skew" width="680" height="320" style="width:100%;max-width:680px;height:auto;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;"></canvas>
+      </div>
+      <div class="stat-grid" style="margin-top:10px;">
+        <div class="stat-box"><div class="stat-label"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>(</mo><mi>A</mi><mi>A</mi><mo>'</mo><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo><mo>=</mo><mi>A</mi><mi>B</mi></math></div><div class="stat-val" id="o26-s1">6.00 m</div></div>
+        <div class="stat-box"><div class="stat-label"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>(</mo><mi>A</mi><mi>A</mi><mo>'</mo><mo>,</mo><mi>B</mi><mi>D</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></math></div><div class="stat-val" id="o26-s2">4.80 m</div></div>
+        <div class="stat-box"><div class="stat-label"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo><mo>)</mo><mo>=</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt></math></div><div class="stat-val" id="o26-s3">9.43 m</div></div>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một đường dốc cầu vượt nghiêng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>15</mn><mo>°</mo></msup></math> so với phương ngang có khung khống chế chiều cao dựng thẳng đứng cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi><mo>=</mo><mn>3,5</mn><mtext> m</mtext></math>. Chiều cao tối đa của xe đi lọt (làm tròn 2 chữ số thập phân, biết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>15</mn><mo>°</mo></msup><mo>≈</mo><mn>0,9659</mn></math>) là:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,50</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,38</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,62</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,91</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Hai cây cầu vượt giao nhau khác mức tạo thành hai đường thẳng chéo nhau trong không gian. Khoảng cách an toàn ngắn nhất giữa hai cây cầu này được định nghĩa là:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Độ dài đoạn thẳng nối hai điểm bất kì trên hai cầu</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Độ dài đoạn vuông góc chung của hai đường thẳng đó</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Tổng chiều cao hai trụ cầu</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Chiều dài nhịp cầu dài hơn</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Trong hình hộp chữ nhật kích thước <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>6</mn><mtext> m</mtext><mo>,</mo><mi>A</mi><mi>D</mi><mo>=</mo><mn>8</mn><mtext> m</mtext><mo>,</mo><mi>A</mi><mi>A</mi><mo>'</mo><mo>=</mo><mn>5</mn><mtext> m</mtext></math>, khoảng cách giữa hai đường thẳng chéo nhau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>A</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>D</mi></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5,0</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,8</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6,0</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10,0</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong thiết kế giao thông, biển báo giới hạn chiều cao trên dốc cầu luôn phải tính theo khoảng cách vuông góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi><mi>cos</mi><mo>alpha</mo></math> để tránh tai nạn kẹt xe.</p><p style="margin-bottom:6px;">• Trong xây dựng nhà xưởng và cầu vượt khác mức, bài toán khoảng cách hai đường thẳng chéo nhau giúp đảm bảo tĩnh không an toàn giữa các dầm cầu và đường ống kỹ thuật.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Khoảng cách vuông góc từ thanh ngang đến mặt đường dốc là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi><mo>=</mo><mi>H</mi><mo>·</mo><mi>cos</mi><msup><mn>15</mn><mo>°</mo></msup><mo>≈</mo><mn>3,5</mn><mo>·</mo><mn>0,9659</mn><mo>≈</mo><mn>3,38</mn><mtext> m</mtext></math>."},{"correctIndex":1,"explainHtml":"Khoảng cách giữa hai đường thẳng chéo nhau chính là độ dài đoạn vuông góc chung của chúng (và là khoảng cách ngắn nhất giữa hai điểm bất kì thuộc hai đường thẳng)."},{"correctIndex":1,"explainHtml":"Kẻ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>H</mi><mo>⊥</mo><mi>B</mi><mi>D</mi><mo>⇒</mo><mi>A</mi><mi>H</mi></math> là đoạn vuông góc chung của <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>A</mi><mo>'</mo></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>B</mi><mi>D</mi></math>. Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>H</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>B</mi><mo>·</mo><mi>A</mi><mi>D</mi></mrow><mrow><msqrt><mrow><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><mi>A</mi><msup><mi>D</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mo>·</mo><mn>8</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>4,8</mn><mtext> m</mtext></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var mode26 = 'bridge';
+    function setMode26(m) {
+      mode26 = m;
+      document.getElementById('panel26-bridge').style.display = m === 'bridge' ? 'block' : 'none';
+      document.getElementById('panel26-skew').style.display = m === 'skew' ? 'block' : 'none';
+      document.getElementById('btn-m26-bridge').className = m === 'bridge' ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btn-m26-skew').className = m === 'skew' ? 'btn btn-primary' : 'btn btn-outline';
+      drawLab26();
+    }
+    function drawLab26() {
+      if (mode26 === 'bridge') {
+        var ang = parseFloat(document.getElementById('s26-ang').value);
+        var H = parseFloat(document.getElementById('s26-H').value);
+        var hCar = parseFloat(document.getElementById('s26-car').value);
+        document.getElementById('v26-ang').innerText = ang;
+        document.getElementById('v26-H').innerText = H.toFixed(2);
+        document.getElementById('v26-car').innerText = hCar.toFixed(2);
+
+        var rad = ang * Math.PI / 180;
+        var dReal = H * Math.cos(rad);
+        var diff = dReal - hCar;
+        var ok = diff >= 0;
+        document.getElementById('o26-d').innerText = dReal.toFixed(2) + ' m';
+        document.getElementById('o26-diff').innerText = (diff >= 0 ? '+' : '') + diff.toFixed(2) + ' m';
+        var st = document.getElementById('o26-status');
+        st.innerText = ok ? '✅ ĐI LỌT AN TOÀN' : '⚠️ VA CHẠM KHUNG!';
+        st.style.color = ok ? '#15803d' : '#dc2626';
+
+        var cv = document.getElementById('cv26-bridge');
+        var ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+
+        // Horizontal reference line
+        var x0 = 60, y0 = 285, scale = 38;
+        ctx.strokeStyle = '#94a3b8';
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(640, y0);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Inclined road
+        var roadLen = 580;
+        var rx2 = x0 + roadLen * Math.cos(-rad);
+        var ry2 = y0 + roadLen * Math.sin(-rad);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(rx2, ry2);
+        ctx.stroke();
+
+        // Gate post (vertical) at s = 340 px along road
+        var sGate = 350;
+        var gx = x0 + sGate * Math.cos(-rad);
+        var gy = y0 + sGate * Math.sin(-rad);
+        var tx = gx;
+        var ty = gy - H * scale;
+
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(gx, gy);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        // Crossbar dot at top of post
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(tx, ty, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Perpendicular distance line from top (tx, ty) to inclined road
+        // Normal vector pointing down-right into road: (sin(rad), cos(rad))
+        var px = tx + (dReal * scale) * Math.sin(rad);
+        var py = ty + (dReal * scale) * Math.cos(rad);
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Truck on the inclined road
+        ctx.save();
+        ctx.translate(x0 + 185 * Math.cos(-rad), y0 + 185 * Math.sin(-rad));
+        ctx.rotate(-rad);
+        ctx.fillStyle = ok ? 'rgba(22,163,74,0.22)' : 'rgba(220,38,38,0.25)';
+        ctx.strokeStyle = ok ? '#15803d' : '#dc2626';
+        ctx.lineWidth = 2.5;
+        var tw = 115, th = hCar * scale;
+        ctx.fillRect(0, -th - 4, tw, th);
+        ctx.strokeRect(0, -th - 4, tw, th);
+        ctx.fillStyle = ok ? '#15803d' : '#b91c1c';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('XE TẢI (' + hCar.toFixed(2) + 'm)', 12, -th / 2);
+        ctx.restore();
+
+        // Labels
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('α = ' + ang + '°', x0 + 68, y0 - 8);
+        ctx.fillStyle = '#b45309';
+        ctx.fillText('Cột H=' + H.toFixed(2) + 'm', gx + 8, (gy + ty) / 2);
+        ctx.fillStyle = '#0f766e';
+        ctx.fillText('d = H·cosα = ' + dReal.toFixed(2) + 'm', px + 8, (ty + py) / 2 - 6);
+      } else {
+        var a = parseFloat(document.getElementById('s26-a').value);
+        var b = parseFloat(document.getElementById('s26-b').value);
+        var c = parseFloat(document.getElementById('s26-c').value);
+        document.getElementById('v26-a').innerText = a;
+        document.getElementById('v26-b').innerText = b;
+        document.getElementById('v26-c').innerText = c;
+
+        var d1 = a;
+        var d2 = (a * b) / Math.sqrt(a * a + b * b);
+        var d3 = Math.sqrt(b * b + c * c);
+        document.getElementById('o26-s1').innerText = d1.toFixed(2) + ' m';
+        document.getElementById('o26-s2').innerText = d2.toFixed(2) + ' m';
+        document.getElementById('o26-s3').innerText = d3.toFixed(2) + ' m';
+
+        var cv2 = document.getElementById('cv26-skew');
+        var ctx2 = cv2.getContext('2d');
+        ctx2.clearRect(0, 0, cv2.width, cv2.height);
+
+        // Simple 3D oblique projection of rectangular box
+        var ox = 230, oy = 250, sc = 16;
+        function proj(x, y, z) {
+          return { x: ox + x * sc - y * sc * 0.55, y: oy + y * sc * 0.32 - z * sc };
+        }
+        var A = proj(0, 0, 0), B = proj(a, 0, 0), C = proj(a, b, 0), D = proj(0, b, 0);
+        var A1 = proj(0, 0, c), B1 = proj(a, 0, c), C1 = proj(a, b, c), D1 = proj(0, b, c);
+
+        function seg(p, q, col, w, dash) {
+          ctx2.strokeStyle = col; ctx2.lineWidth = w;
+          ctx2.setLineDash(dash ? [5, 4] : []);
+          ctx2.beginPath(); ctx2.moveTo(p.x, p.y); ctx2.lineTo(q.x, q.y); ctx2.stroke();
+          ctx2.setLineDash([]);
+        }
+        // Edges
+        seg(A, B, '#94a3b8', 1.5, true); seg(A, D, '#94a3b8', 1.5, true);
+        seg(B, C, '#334155', 2, false); seg(C, D, '#334155', 2, false);
+        seg(A1, B1, '#334155', 2, false); seg(B1, C1, '#334155', 2, false);
+        seg(C1, D1, '#334155', 2, false); seg(D1, A1, '#334155', 2, false);
+        seg(B, B1, '#334155', 2, false); seg(C, C1, '#334155', 2, false); seg(D, D1, '#334155', 2, false);
+
+        // Highlight skew lines AA' (red) and BD (blue)
+        seg(A, A1, '#dc2626', 3.5, false);
+        seg(B, D, '#2563eb', 3.5, false);
+
+        // Foot of perpendicular H from A to BD
+        var tH = (a * a) / (a * a + b * b);
+        var H = proj(a * (1 - tH), b * tH, 0);
+        seg(A, H, '#16a34a', 3, false);
+
+        ctx2.fillStyle = '#0f172a'; ctx2.font = 'bold 12px sans-serif';
+        ctx2.fillText('A', A.x - 14, A.y + 4); ctx2.fillText('B', B.x + 6, B.y + 4);
+        ctx2.fillText('C', C.x + 6, C.y + 12); ctx2.fillText('D', D.x - 16, D.y + 12);
+        ctx2.fillText("A'", A1.x - 16, A1.y - 4); ctx2.fillText('H', H.x + 5, H.y - 5);
+
+        ctx2.fillStyle = '#dc2626'; ctx2.fillText("Đường 1: AA' (cột đứng)", 460, 48);
+        ctx2.fillStyle = '#2563eb'; ctx2.fillText('Đường 2: BD (chéo đáy)', 460, 72);
+        ctx2.fillStyle = '#16a34a'; ctx2.fillText('Đoạn vuông góc chung AH = ' + d2.toFixed(2) + 'm', 460, 96);
+      }
+    }
+    window.addEventListener('load', drawLab26);
+    setTimeout(drawLab26, 100);
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

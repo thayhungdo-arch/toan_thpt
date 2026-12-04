@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ CÁC PHA MẶT TRĂNG & PHƯƠNG TRÌNH LƯỢNG GIÁC</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 4: Phương trình lượng giác cơ bản • Thiên văn học</div>
+    <div class="hero-title">KHÁM PHÁ CÁC PHA MẶT TRĂNG & PHƯƠNG TRÌNH LƯỢNG GIÁC</div>
+    <div class="hero-sub">Giải trực quan cos α = m và sin α = m trên đường tròn lượng giác gắn với mô hình các pha Mặt Trăng F = (1 - cos α)/2</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Tại sao Mặt Trăng lúc tròn vành vạnh (rằm), lúc lại chỉ sáng một nửa (trăng bán nguyệt), lúc lại mảnh như lưỡi liềm? Thiên văn học chứng minh rằng tỉ lệ phần bề mặt Mặt Trăng được chiếu sáng nhìn từ Trái Đất tuân theo công thức lượng giác cực đẹp: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><mn>1</mn><mo>-</mo><mi>cos</mi><mo>alpha</mo><mo>)</mo></math>, trong đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo><mo>∈</mo><mo>[</mo><msup><mn>0</mn><mo>°</mo></msup><mo>;</mo><msup><mn>360</mn><mo>°</mo></msup><mo>)</mo></math> là góc pha Mặt Trời – Trái Đất – Mặt Trăng.</p><p style="margin-bottom:8px;">Muốn biết khi nào Mặt Trăng sáng đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>75</mn><mo>%</mo></math> hay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mo>%</mo></math>, ta chỉ cần giải phương trình lượng giác cơ bản <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mi>F</mi></math>! Trên đường tròn lượng giác, đường thẳng đứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mi>m</mi></math> cắt đường tròn tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> điểm đối xứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>±</mo><mo>alpha</mo></math>, tương ứng đúng **trăng đầu tháng (đang lớn dần)** và **trăng cuối tháng (đang khuyết dần)**!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="margin-bottom:10px; font-weight:700; color:#1e3a8a;">🌙 Chọn pha Mặt Trăng hoặc kéo thanh trượt tỉ lệ sáng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math>:</div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="setMoonF(0)">🌑 Trăng mới (0%)</button>
+      <button class="btn btn-primary" onclick="setMoonF(0.25)">🌒 Trăng lưỡi liềm (25%)</button>
+      <button class="btn btn-accent" onclick="setMoonF(0.5)">🌓 Bán nguyệt (50%)</button>
+      <button class="btn btn-warm" onclick="setMoonF(0.75)">🌔 Trăng khuyết (75%)</button>
+      <button class="btn btn-primary" onclick="setMoonF(1)">🌕 Trăng tròn (100%)</button>
+    </div>
+    <div style="background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin:10px 0;">
+      <label style="font-weight:700; font-size:0.9rem;">Tỉ lệ bề mặt được chiếu sáng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math>: <span id="moon-f-val" style="color:#1d4ed8;">50%</span> &nbsp;|&nbsp; Phương trình: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mi>F</mi><mo>=</mo></math> <span id="moon-m-val" style="color:#7c3aed;">0.00</span></label>
+      <input id="sl-moon" type="range" min="0" max="1" step="0.01" value="0.5" style="width:100%; margin-top:6px;" oninput="drawMoonLab()">
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:12px; align-items:center;">
+      <div style="background:#0f172a; border-radius:12px; padding:10px;">
+        <svg id="unit-circle-svg" viewBox="0 0 300 260" style="width:100%; height:auto; display:block;"></svg>
+      </div>
+      <div style="background:#020617; border-radius:12px; padding:14px; text-align:center; color:#e2e8f0;">
+        <div style="font-size:0.85rem; color:#94a3b8; margin-bottom:8px;">Hình ảnh đĩa Mặt Trăng nhìn từ Trái Đất</div>
+        <svg id="moon-disc-svg" viewBox="0 0 180 180" style="width:150px; height:150px; margin:0 auto; display:block;"></svg>
+        <div id="moon-sol-text" style="margin-top:10px; font-size:0.88rem; line-height:1.5; color:#fde68a; font-weight:700;"></div>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Vào ngày Trăng bán nguyệt (nửa đĩa Mặt Trăng sáng, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>), phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mi>F</mi></math> trở thành:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>0</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>1</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mo>-</mo><mn>1</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Trên một chu kì Mặt Trăng (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo><mo>∈</mo><mo>[</mo><msup><mn>0</mn><mo>°</mo></msup><mo>;</mo><msup><mn>360</mn><mo>°</mo></msup><mo>)</mo></math>), có bao nhiêu thời điểm Mặt Trăng được chiếu sáng đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>75</mn><mo>%</mo></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac></math>)?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> thời điểm (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>240</mn><mo>°</mo></msup></math>)</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> thời điểm (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math>)</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> thời điểm</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Không có thời điểm nào</button><div class="fb-box" id="eq-fb-1"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Đường tròn lượng giác giúp hình dung trực quan số nghiệm của phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>x</mi><mo>=</mo><mi>m</mi></math> (giao điểm với đường thẳng đứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mi>m</mi></math>) và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>x</mi><mo>=</mo><mi>m</mi></math> (giao điểm với đường nằm ngang <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>m</mi></math>).</p><p style="margin-bottom:6px;">• Với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1</mn><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mn>1</mn></math>, trên một vòng tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mi>π</mi><mo>)</mo></math> phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mi>x</mi><mo>=</mo><mi>m</mi></math> luôn có đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> nghiệm đối xứng nhau qua trục hoành.</p><p style="margin-bottom:6px;">• Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi><mo>=</mo><mn>1</mn></math> (Trăng mới) hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi><mo>=</mo><mo>-</mo><mn>1</mn></math> (Trăng tròn), đường thẳng tiếp xúc đường tròn lượng giác nên chỉ có đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> nghiệm trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mi>π</mi><mo>)</mo></math>.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Thay <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>F</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math> vào <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mi>F</mi></math> ta được <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>0</mn><mo>⇒</mo><mo>alpha</mo><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> hoặc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>alpha</mo><mo>=</mo><msup><mn>270</mn><mo>°</mo></msup></math>."},{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>cos</mi><mo>alpha</mo><mo>=</mo><mn>1</mn><mo>-</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn></math> nghiệm trên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><msup><mn>0</mn><mo>°</mo></msup><mo>;</mo><msup><mn>360</mn><mo>°</mo></msup><mo>)</mo></math> là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>120</mn><mo>°</mo></msup></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>240</mn><mo>°</mo></msup></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function setMoonF(val) {
+      document.getElementById('sl-moon').value = val;
+      drawMoonLab();
+    }
+    function drawMoonLab() {
+      var F = parseFloat(document.getElementById('sl-moon').value);
+      var m = 1 - 2 * F;
+      if (m > 1) m = 1;
+      if (m < -1) m = -1;
+      var alphaRad = Math.acos(m);
+      var alphaDeg = alphaRad * 180 / Math.PI;
+      var alpha2Deg = (360 - alphaDeg) % 360;
+
+      document.getElementById('moon-f-val').innerText = Math.round(F * 100) + '%';
+      document.getElementById('moon-m-val').innerText = m.toFixed(2);
+
+      // 1. Unit Circle SVG solving cos(alpha) = m
+      var cx = 150, cy = 130, R = 90;
+      var xLine = cx + m * R;
+      var y1 = cy - Math.sin(alphaRad) * R;
+      var y2 = cy + Math.sin(alphaRad) * R;
+
+      var uSvg = '';
+      uSvg += '<line x1="25" y1="' + cy + '" x2="275" y2="' + cy + '" stroke="#475569" stroke-width="1.5"/>';
+      uSvg += '<line x1="' + cx + '" y1="20" x2="' + cx + '" y2="240" stroke="#475569" stroke-width="1.5"/>';
+      uSvg += '<text x="266" y="' + (cy - 6) + '" fill="#94a3b8" font-size="11">cos</text>';
+      uSvg += '<text x="' + (cx + 6) + '" y="26" fill="#94a3b8" font-size="11">sin</text>';
+      uSvg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#38bdf8" stroke-width="2.2"/>';
+      // Vertical line x = m
+      uSvg += '<line x1="' + xLine.toFixed(1) + '" y1="24" x2="' + xLine.toFixed(1) + '" y2="236" stroke="#f59e0b" stroke-dasharray="5,4" stroke-width="2"/>';
+      // Radii to two solutions
+      uSvg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + xLine.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="#4ade80" stroke-width="2.2"/>';
+      uSvg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + xLine.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#c084fc" stroke-width="2.2"/>';
+      uSvg += '<circle cx="' + xLine.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="5.5" fill="#4ade80"/>';
+      uSvg += '<circle cx="' + xLine.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="5.5" fill="#c084fc"/>';
+      uSvg += '<text x="12" y="252" fill="#4ade80" font-size="11" font-weight="bold">α₁ = ' + alphaDeg.toFixed(0) + '° (đầu tháng)</text>';
+      uSvg += '<text x="162" y="252" fill="#c084fc" font-size="11" font-weight="bold">α₂ = ' + alpha2Deg.toFixed(0) + '° (cuối tháng)</text>';
+      document.getElementById('unit-circle-svg').innerHTML = uSvg;
+
+      // 2. Moon Disc SVG
+      var rM = 70, mx = 90, my = 90;
+      var rx = Math.abs(m) * rM;
+      var mSvg = '<circle cx="' + mx + '" cy="' + my + '" r="' + rM + '" fill="#1e293b" stroke="#475569" stroke-width="2"/>';
+      if (F > 0.005) {
+        if (F >= 0.995) {
+          mSvg += '<circle cx="' + mx + '" cy="' + my + '" r="' + rM + '" fill="#fef08a"/>';
+        } else {
+          // Right semicircle lit
+          mSvg += '<path d="M ' + mx + ' ' + (my - rM) + ' A ' + rM + ' ' + rM + ' 0 0 1 ' + mx + ' ' + (my + rM) + ' Z" fill="#fef08a"/>';
+          // Terminator ellipse
+          var ellFill = F > 0.5 ? '#fef08a' : '#1e293b';
+          mSvg += '<ellipse cx="' + mx + '" cy="' + my + '" rx="' + rx.toFixed(1) + '" ry="' + rM + '" fill="' + ellFill + '"/>';
+        }
+      }
+      document.getElementById('moon-disc-svg').innerHTML = mSvg;
+
+      var phaseName = F < 0.05 ? 'Trăng mới (Không trăng)' : (F < 0.45 ? 'Trăng lưỡi liềm' : (F <= 0.55 ? 'Trăng bán nguyệt' : (F < 0.95 ? 'Trăng khuyết' : 'Trăng tròn (Rằm)')));
+      document.getElementById('moon-sol-text').innerHTML = phaseName + '<br>Nghiệm trên [0°; 360°): α = ' + alphaDeg.toFixed(0) + '° và α = ' + alpha2Deg.toFixed(0) + '°';
+    }
+    drawMoonLab();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

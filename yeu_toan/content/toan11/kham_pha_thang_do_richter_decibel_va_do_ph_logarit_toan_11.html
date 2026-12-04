@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>PHÒNG THÍ NGHIỆM 3 THANG ĐO LÔGARIT KINH ĐIỂN: pH, RICHTER & DECIBEL</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 19 • Khám phá ứng dụng Lôgarit trong Khoa học</div>
+    <div class="hero-title">PHÒNG THÍ NGHIỆM 3 THANG ĐO LÔGARIT KINH ĐIỂN: pH, RICHTER & DECIBEL</div>
+    <div class="hero-sub">Tại sao các nhà khoa học không đo trực tiếp nồng độ ion, năng lượng động đất hay cường độ âm mà lại dùng LÔGARIT? Hãy tự tay thử nghiệm trên 3 máy đo mô phỏng dưới đây!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Trong tự nhiên, nhiều đại lượng biến thiên hàng <strong>nghìn tỷ lần</strong>: cường độ âm từ tiếng lá rơi (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>10</mn><mrow><mo>-</mo><mn>11</mn></mrow></msup><msup><mtext> W/m</mtext><mn>2</mn></msup></math>) đến động cơ phản lực (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>10</mn><mrow><mn>1</mn></mrow></msup><msup><mtext> W/m</mtext><mn>2</mn></msup></math>) chênh nhau tới <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>10</mn><mrow><mn>12</mn></mrow></msup></math> lần! Nếu vẽ trên trục số thông thường thì hoàn toàn bất khả thi.</p><p style="margin-bottom:8px;">Nhờ phép toán <strong>Lôgarit thập phân</strong> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>log</mo><mrow><mn>10</mn></mrow></msub></math>), khoảng cách khổng lồ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>10</mn><mrow><mn>12</mn></mrow></msup></math> lần được "nén" gọn gàng thành thang từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>120</mn></math> dB, độ pH gọn trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mn>14</mn><mo>]</mo></math> và độ Richter gọn trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>1</mn><mo>;</mo><mn>9</mn><mo>]</mo></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn-lab" id="tab19-ph" onclick="setTab19('ph')">🧪 Độ pH Hóa học</button>
+      <button class="btn-lab" id="tab19-ri" style="background:#64748b;" onclick="setTab19('ri')">🌋 Thang Richter</button>
+      <button class="btn-lab" id="tab19-db" style="background:#64748b;" onclick="setTab19('db')">🔊 Cường độ âm (dB)</button>
+    </div>
+
+    <div id="box19-ph">
+      <div class="ctrl-row">
+        <label style="min-width:190px;">Nồng độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msup><mi>H</mi><mo>+</mo></msup><mo>]</mo><mo>=</mo><msup><mn>10</mn><mrow><mo>-</mo><mi>k</mi></mrow></msup></math> với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi><mo>=</mo></math> <strong id="v19-ph">7,0</strong></label>
+        <input type="range" id="sl19-ph" min="0" max="14" step="0.5" value="7" oninput="updateLab19()" style="flex:1;">
+      </div>
+      <div id="ph-strip" style="height:26px; border-radius:999px; background:linear-gradient(90deg,#dc2626,#f97316,#facc15,#22c55e,#06b6d4,#3b82f6,#7c3aed); position:relative; margin:12px 0;">
+        <div id="ph-pin" style="position:absolute; top:-5px; width:16px; height:36px; background:#0f172a; border:2px solid #fff; border-radius:6px; transform:translateX(-50%); left:50%;"></div>
+      </div>
+      <div id="res19-ph" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+
+    <div id="box19-ri" style="display:none;">
+      <div class="ctrl-row">
+        <label style="min-width:165px;">Trận động đất 1: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>1</mn></msub><mo>=</mo></math> <strong id="v19-m1">5,0</strong></label>
+        <input type="range" id="sl19-m1" min="2" max="8" step="0.5" value="5" oninput="updateLab19()" style="flex:1;">
+      </div>
+      <div class="ctrl-row">
+        <label style="min-width:165px;">Trận động đất 2: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo></math> <strong id="v19-m2">7,0</strong></label>
+        <input type="range" id="sl19-m2" min="2" max="9" step="0.5" value="7" oninput="updateLab19()" style="flex:1;">
+      </div>
+      <canvas id="cv19-ri" width="600" height="140" style="width:100%; height:auto; background:#0f172a; border-radius:10px; display:block; margin:8px 0;"></canvas>
+      <div id="res19-ri" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+
+    <div id="box19-db" style="display:none;">
+      <div class="ctrl-row">
+        <label style="min-width:190px;">Mức cường độ âm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math>: <strong id="v19-db">60</strong> dB</label>
+        <input type="range" id="sl19-db" min="0" max="130" step="10" value="60" oninput="updateLab19()" style="flex:1;">
+      </div>
+      <div style="background:#e2e8f0; border-radius:999px; height:22px; overflow:hidden; margin:10px 0;">
+        <div id="db-bar" style="height:100%; width:46%; background:#0f766e; transition:width 0.2s;"></div>
+      </div>
+      <div id="res19-db" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một dung dịch A có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>mathrm</mo><mo>{</mo><mi>p</mi><mi>H</mi><mo>}</mo><mo>=</mo><mn>3</mn></math> và dung dịch B có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>mathrm</mo><mo>{</mo><mi>p</mi><mi>H</mi><mo>}</mo><mo>=</mo><mn>5</mn></math>. Nồng độ ion <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msup><mi>H</mi><mo>+</mo></msup><mo>]</mo></math> của dung dịch A lớn gấp bao nhiêu lần dung dịch B?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> lần</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi tăng mức cường độ âm từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn></math> dB lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>90</mn></math> dB, cường độ âm thực tế <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math> đã tăng lên bao nhiêu lần?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1,5</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>30</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math> lần</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Một trận động đất mạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7,5</mn></math> độ Richter có biên độ sóng lớn hơn trận <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6,5</mn></math> độ Richter bao nhiêu lần?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math> lần</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> lần</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Thang đo lôgarit biến phép nhân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> lần thành phép cộng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> đơn vị, giúp con người dễ dàng cảm nhận và so sánh các hiện tượng tự nhiên cực đoan.</p><p style="margin-bottom:6px;">• Trong Tin học, độ phức tạp thuật toán tìm kiếm nhị phân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mo>(</mo><msub><mo>log</mo><mn>2</mn></msub><mi>n</mi><mo>)</mo></math> cũng ứng dụng trực tiếp phép toán Lôgarit!</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><msup><mi>H</mi><mo>+</mo></msup><msub><mo>]</mo><mi>A</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><mo>-</mo><mn>3</mn></mrow></msup></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><msup><mi>H</mi><mo>+</mo></msup><msub><mo>]</mo><mi>B</mi></msub><mo>=</mo><msup><mn>10</mn><mrow><mo>-</mo><mn>5</mn></mrow></msup></math>, suy ra tỉ số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><msup><mn>10</mn><mrow><mo>-</mo><mn>3</mn></mrow></msup></mrow><mrow><msup><mn>10</mn><mrow><mo>-</mo><mn>5</mn></mrow></msup></mrow></mfrac><mo>=</mo><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></math> lần!"},{"correctIndex":0,"explainHtml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>L</mi><mn>2</mn></msub><mo>-</mo><msub><mi>L</mi><mn>1</mn></msub><mo>=</mo><mn>30</mn><mo>=</mo><mn>10</mn><mo>log</mo><mfrac><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>⇒</mo><mo>log</mo><mfrac><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mn>3</mn><mo>⇒</mo><mfrac><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><msup><mn>10</mn><mn>3</mn></msup><mo>=</mo><mn>1000</mn></math> lần."},{"correctIndex":0,"explainHtml":"Mỗi khi tăng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>1</mn></math> độ trên thang Richter, biên độ sóng địa chấn tăng gấp <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>10</mn><mn>1</mn></msup><mo>=</mo><mn>10</mn></math> lần!"}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var curTab19 = 'ph';
+    function setTab19(t) {
+      curTab19 = t;
+      ['ph','ri','db'].forEach(function(k) {
+        document.getElementById('box19-' + k).style.display = k === t ? 'block' : 'none';
+        document.getElementById('tab19-' + k).style.background = k === t ? '#0f766e' : '#64748b';
+      });
+      updateLab19();
+    }
+    function updateLab19() {
+      // 1. pH
+      var ph = Number(document.getElementById('sl19-ph').value);
+      document.getElementById('v19-ph').innerText = ph.toFixed(1).replace('.', ',');
+      document.getElementById('ph-pin').style.left = ((ph / 14) * 100) + '%';
+      var env = ph < 7 ? 'Môi trường AXIT' : (ph === 7 ? 'Môi trường TRUNG TÍNH' : 'Môi trường BAZƠ (kiềm)');
+      var sample = ph <= 2.5 ? 'Nước chanh / Axit dạ dày' : (ph <= 5.5 ? 'Cà phê / Nước mưa axit' : (ph <= 7.5 ? 'Nước tinh khiết / Máu người' : (ph <= 10.5 ? 'Xà phòng / Baking soda' : 'Nước tẩy rửa mạnh')));
+      document.getElementById('res19-ph').innerHTML = 'pH = <strong>' + ph.toFixed(1).replace('.', ',') + '</strong> • ' + env + ' • Ví dụ: <em>' + sample + '</em>';
+
+      // 2. Richter
+      var m1 = Number(document.getElementById('sl19-m1').value);
+      var m2 = Number(document.getElementById('sl19-m2').value);
+      document.getElementById('v19-m1').innerText = m1.toFixed(1).replace('.', ',');
+      document.getElementById('v19-m2').innerText = m2.toFixed(1).replace('.', ',');
+      var diff = Math.abs(m2 - m1);
+      var ratio = Math.pow(10, diff);
+      var bigger = m2 >= m1 ? 'Trận 2' : 'Trận 1';
+      document.getElementById('res19-ri').innerHTML = 'Chênh lệch ΔM = <strong>' + diff.toFixed(1).replace('.', ',') + '</strong> → ' + bigger + ' có biên độ sóng mạnh gấp <strong>' + (ratio >= 1000 ? Math.round(ratio).toLocaleString('vi-VN') : ratio.toFixed(1).replace('.', ',')) + ' lần</strong>!';
+      var cv = document.getElementById('cv19-ri');
+      if (cv) {
+        var ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        var drawWave = function(mag, cy, color) {
+          ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+          var amp = Math.min(28, 3 + (mag - 2) * 3.5);
+          for (var x = 0; x < cv.width; x++) {
+            var envlp = Math.exp(-Math.pow((x - cv.width / 2) / 140, 2));
+            var y = cy + Math.sin(x * 0.22) * Math.cos(x * 0.05) * amp * envlp;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        };
+        drawWave(m1, 38, '#38bdf8');
+        drawWave(m2, 102, '#fb923c');
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+        ctx.fillText('M₁ = ' + m1.toFixed(1), 10, 20);
+        ctx.fillText('M₂ = ' + m2.toFixed(1), 10, 84);
+      }
+
+      // 3. Decibel
+      var db = Number(document.getElementById('sl19-db').value);
+      document.getElementById('v19-db').innerText = db;
+      var bar = document.getElementById('db-bar');
+      bar.style.width = ((db / 130) * 100) + '%';
+      bar.style.background = db < 60 ? '#16a34a' : (db < 90 ? '#d97706' : '#dc2626');
+      var desc = db <= 20 ? 'Tiếng lá rơi thì thầm' : (db <= 50 ? 'Thư viện yên tĩnh' : (db <= 70 ? 'Trò chuyện bình thường' : (db <= 90 ? 'Giao thông giờ cao điểm' : (db <= 110 ? 'Buổi hòa nhạc Rock (hại tai)' : 'Động cơ máy bay phản lực (ngưỡng đau!)'))));
+      document.getElementById('res19-db').innerHTML = 'L = <strong>' + db + ' dB</strong> → Tỉ số cường độ I/I₀ = <strong>10<sup>' + (db/10) + '</sup></strong> • Nguồn âm: <em>' + desc + '</em>';
+    }
+    updateLab19();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

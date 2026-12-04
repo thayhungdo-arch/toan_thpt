@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: CON LẮC LÒ XO — LI ĐỘ, VẬN TỐC & GIA TỐC TỨC THỜI</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương IX • Khám phá Đạo hàm cấp hai & Dao động điều hòa</div>
+    <div class="hero-title">KHÁM PHÁ: CON LẮC LÒ XO — LI ĐỘ, VẬN TỐC & GIA TỐC TỨC THỜI</div>
+    <div class="hero-sub">Quan sát đồng thời chuyển động của con lắc lò xo cùng 3 đồ thị x(t), v(t) = x'(t) và a(t) = x''(t) theo thời gian thực</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi một con lắc lò xo dao động điều hòa quanh vị trí cân bằng, li độ của nó được mô tả bởi hàm cosin <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi><mi>cos</mi><mo>(</mo><mo>ω</mo><mi>t</mi><mo>+</mo><mo>φ</mo><mo>)</mo></math>.</p><p style="margin-bottom:8px;">Điều kì diệu của **đạo hàm cấp hai** thể hiện rõ nhất ở đây: đạo hàm bậc nhất cho ta **vận tốc tức thời** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><mi>A</mi><mo>ω</mo><mi>sin</mi><mo>(</mo><mo>ω</mo><mi>t</mi><mo>+</mo><mo>φ</mo><mo>)</mo></math> (nhanh nhất khi qua vị trí cân bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>0</mn></math>), còn đạo hàm bậc hai cho ta **gia tốc tức thời** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>'</mo><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><msup><mo>ω</mo><mn>2</mn></msup><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> — luôn hướng ngược chiều với li độ để kéo vật trở về vị trí cân bằng!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+<div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:14px;">
+  <h3 style="margin:0 0 10px; color:#1e3a8a; font-size:1.05rem;">🔬 Phòng thí nghiệm Con lắc lò xo: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi><mi>cos</mi><mo>(</mo><mo>ω</mo><mi>t</mi><mo>+</mo><mo>φ</mo><mo>)</mo></math></h3>
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
+    <label style="font-size:0.88rem;">Biên độ A: <strong id="lbl-amp">2,0 cm</strong>
+      <input id="sl-amp" type="range" min="1" max="3" step="0.5" value="2" style="width:95px; vertical-align:middle;">
+    </label>
+    <label style="font-size:0.88rem;">Tần số góc ω: <strong id="lbl-w">2,0 rad/s</strong>
+      <input id="sl-w" type="range" min="1" max="3" step="0.5" value="2" style="width:95px; vertical-align:middle;">
+    </label>
+    <label style="font-size:0.88rem;">Thời gian t: <strong id="lbl-pt">0,00 s</strong>
+      <input id="sl-pt" type="range" min="0" max="6.28" step="0.04" value="0.5" style="width:120px; vertical-align:middle;">
+    </label>
+    <button type="button" id="btn-play-osc" style="padding:7px 12px; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:700; cursor:pointer;">▶ Chạy mô phỏng</button>
+    <button type="button" id="btn-stop-osc" style="padding:7px 12px; border:1px solid #94a3b8; border-radius:8px; background:#fff; color:#334155; font-weight:600; cursor:pointer;">⏸ Dừng</button>
+  </div>
+
+  <svg id="svg-spring" viewBox="0 0 420 75" style="width:100%; max-width:540px; display:block; margin:0 auto 10px; background:#fff; border:1px solid #e2e8f0; border-radius:10px;"></svg>
+  <svg id="svg-osc" viewBox="0 0 420 220" style="width:100%; max-width:540px; display:block; margin:0 auto; background:#fff; border:1px solid #e2e8f0; border-radius:10px;"></svg>
+  <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; font-size:0.84rem; margin-top:8px;">
+    <span style="color:#2563eb;font-weight:700;">━ Li độ x(t)</span>
+    <span style="color:#16a34a;font-weight:700;">━ Vận tốc v(t) = x'(t)</span>
+    <span style="color:#dc2626;font-weight:700;">━ Gia tốc a(t) = x''(t)</span>
+  </div>
+  <div id="osc-readout" style="margin-top:10px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; font-size:0.88rem;"></div>
+</div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với con lắc lò xo dao động điều hòa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi><mi>cos</mi><mo>(</mo><mo>ω</mo><mi>t</mi><mo>)</mo></math>, biểu thức nào đúng cho gia tốc tức thời <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>'</mo><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><msup><mo>ω</mo><mn>2</mn></msup><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mo>ω</mo><mn>2</mn></msup><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><mo>ω</mo><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>ω</mo><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi con lắc đi qua vị trí cân bằng (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>0</mn></math>), gia tốc tức thời <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> có giá trị bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><msup><mo>ω</mo><mn>2</mn></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mi>A</mi><msup><mo>ω</mo><mn>2</mn></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>ω</mo></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mo>(</mo><mn>3</mn><mi>t</mi><mo>)</mo></math> (cm). Độ lớn gia tốc cực đại của con lắc là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><msup><mtext> cm/s</mtext><mn>2</mn></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>12</mn><msup><mtext> cm/s</mtext><mn>2</mn></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>18</mn><msup><mtext> cm/s</mtext><mn>2</mn></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn><msup><mtext> cm/s</mtext><mn>2</mn></msup></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Đạo hàm cấp hai xuất hiện trong Định luật II Newton <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi><mo>=</mo><mi>m</mi><mo>·</mo><mi>a</mi><mo>=</mo><mi>m</mi><mo>·</mo><mi>s</mi><mo>'</mo><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo></math> — phương trình cơ bản nhất của cơ học cổ điển!</p><p style="margin-bottom:6px;">• Hệ thống giảm xóc ô tô, tòa nhà chống động đất và mạch điện xoay chiều đều được thiết kế dựa trên phương trình đạo hàm cấp hai của dao động.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><mi>A</mi><mo>ω</mo><mi>sin</mi><mo>(</mo><mo>ω</mo><mi>t</mi><mo>)</mo><mo>⇒</mo><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>'</mo><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><mi>A</mi><msup><mo>ω</mo><mn>2</mn></msup><mi>cos</mi><mo>(</mo><mo>ω</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><msup><mo>ω</mo><mn>2</mn></msup><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math>."},{"correctIndex":0,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><msup><mo>ω</mo><mn>2</mn></msup><mi>x</mi><mo>(</mo><mi>t</mi><mo>)</mo></math> nên tại vị trí cân bằng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mn>0</mn></math> ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>=</mo><mn>0</mn></math>."},{"correctIndex":2,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>-</mo><mn>18</mn><mi>cos</mi><mo>(</mo><mn>3</mn><mi>t</mi><mo>)</mo></math>, nên độ lớn gia tốc cực đại là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><msup><mo>ω</mo><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo>·</mo><msup><mn>3</mn><mn>2</mn></msup><mo>=</mo><mn>18</mn><msup><mtext> cm/s</mtext><mn>2</mn></msup></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+(function() {
+  var slA = document.getElementById('sl-amp');
+  var slW = document.getElementById('sl-w');
+  var slT = document.getElementById('sl-pt');
+  var lA = document.getElementById('lbl-amp');
+  var lW = document.getElementById('lbl-w');
+  var lT = document.getElementById('lbl-pt');
+  var svgSp = document.getElementById('svg-spring');
+  var svgG = document.getElementById('svg-osc');
+  var out = document.getElementById('osc-readout');
+  var timer = null;
+
+  function draw() {
+    var A = parseFloat(slA.value);
+    var w = parseFloat(slW.value);
+    var t = parseFloat(slT.value);
+    lA.textContent = A.toFixed(1).replace('.', ',') + ' cm';
+    lW.textContent = w.toFixed(1).replace('.', ',') + ' rad/s';
+    lT.textContent = t.toFixed(2).replace('.', ',') + ' s';
+
+    var x = A * Math.cos(w * t);
+    var v = -A * w * Math.sin(w * t);
+    var a = -A * w * w * Math.cos(w * t);
+
+    // Draw spring + block
+    var wallX = 24, eqX = 225, scaleX = 48;
+    var blockX = eqX + x * scaleX;
+    var coils = 12, springPts = [wallX + ',38'];
+    var span = blockX - 18 - wallX;
+    for (var i = 1; i < coils; i++) {
+      var px = wallX + (span * i) / coils;
+      var py = (i % 2 === 1) ? 24 : 52;
+      springPts.push(px.toFixed(1) + ',' + py);
+    }
+    springPts.push((blockX - 18).toFixed(1) + ',38');
+
+    svgSp.innerHTML =
+      '<rect x="14" y="10" width="10" height="56" fill="#64748b"/>' +
+      '<line x1="' + eqX + '" y1="8" x2="' + eqX + '" y2="68" stroke="#94a3b8" stroke-dasharray="4,3"/>' +
+      '<text x="' + (eqX - 12) + '" y="72" font-size="9" fill="#64748b">O (x=0)</text>' +
+      '<polyline fill="none" stroke="#475569" stroke-width="2" points="' + springPts.join(' ') + '"/>' +
+      '<rect x="' + (blockX - 18).toFixed(1) + '" y="20" width="36" height="36" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>' +
+      '<text x="' + (blockX - 6).toFixed(1) + '" y="42" font-size="11" font-weight="700" fill="#fff">m</text>';
+
+    // Draw 3 simultaneous curves
+    var padL = 34, padR = 16, midY = 110;
+    var gw = 420 - padL - padR;
+    var tMax = 6.28;
+    var maxY = Math.max(4, A * w * w * 1.15);
+    function gx(ti) { return padL + (ti / tMax) * gw; }
+    function gy(val) { return midY - (val / maxY) * 90; }
+
+    var pX = [], pV = [], pA = [];
+    for (var k = 0; k <= 120; k++) {
+      var ti = (tMax * k) / 120;
+      pX.push(gx(ti).toFixed(1) + ',' + gy(A * Math.cos(w * ti)).toFixed(1));
+      pV.push(gx(ti).toFixed(1) + ',' + gy(-A * w * Math.sin(w * ti)).toFixed(1));
+      pA.push(gx(ti).toFixed(1) + ',' + gy(-A * w * w * Math.cos(w * ti)).toFixed(1));
+    }
+    var curX = gx(t).toFixed(1);
+
+    svgG.innerHTML =
+      '<line x1="' + padL + '" y1="' + midY + '" x2="408" y2="' + midY + '" stroke="#94a3b8" stroke-width="1.2"/>' +
+      '<line x1="' + padL + '" y1="12" x2="' + padL + '" y2="208" stroke="#94a3b8" stroke-width="1.2"/>' +
+      '<polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="' + pX.join(' ') + '"/>' +
+      '<polyline fill="none" stroke="#16a34a" stroke-width="2" points="' + pV.join(' ') + '"/>' +
+      '<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" points="' + pA.join(' ') + '"/>' +
+      '<line x1="' + curX + '" y1="12" x2="' + curX + '" y2="208" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3,3"/>' +
+      '<circle cx="' + curX + '" cy="' + gy(x).toFixed(1) + '" r="4.5" fill="#2563eb"/>' +
+      '<circle cx="' + curX + '" cy="' + gy(v).toFixed(1) + '" r="4.5" fill="#16a34a"/>' +
+      '<circle cx="' + curX + '" cy="' + gy(a).toFixed(1) + '" r="4.5" fill="#dc2626"/>';
+
+    var checkZero = a + w * w * x;
+    out.innerHTML =
+      '<div style="background:#eff6ff;padding:8px;border-radius:8px;color:#1e40af;"><strong>Li độ x(t):</strong><br>' + x.toFixed(2).replace('.', ',') + ' cm</div>' +
+      '<div style="background:#dcfce7;padding:8px;border-radius:8px;color:#166534;"><strong>Vận tốc v(t) = x&apos;(t):</strong><br>' + v.toFixed(2).replace('.', ',') + ' cm/s</div>' +
+      '<div style="background:#fee2e2;padding:8px;border-radius:8px;color:#991b1b;"><strong>Gia tốc a(t) = x&apos;&apos;(t):</strong><br>' + a.toFixed(2).replace('.', ',') + ' cm/s²</div>' +
+      '<div style="background:#fef9c3;padding:8px;border-radius:8px;color:#854d0e;"><strong>Kiểm chứng a + ω²x:</strong><br>' + checkZero.toFixed(4).replace('.', ',') + ' (= 0!)</div>';
+  }
+
+  [slA, slW, slT].forEach(function(el) { el.addEventListener('input', draw); });
+  document.getElementById('btn-play-osc').addEventListener('click', function() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function() {
+      var cur = parseFloat(slT.value) + 0.05;
+      if (cur > 6.28) cur = 0;
+      slT.value = cur.toFixed(2);
+      draw();
+    }, 40);
+  });
+  document.getElementById('btn-stop-osc').addEventListener('click', function() {
+    if (timer) { clearInterval(timer); timer = null; }
+  });
+  draw();
+})();
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

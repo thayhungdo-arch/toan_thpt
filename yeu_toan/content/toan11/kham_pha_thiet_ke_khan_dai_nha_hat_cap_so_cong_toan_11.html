@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>THIẾT KẾ KHÁN ĐÀI NHÀ HÁT & LỘ TRÌNH TĂNG LƯƠNG</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 6: Cấp số cộng • Mô phỏng thực tế</div>
+    <div class="hero-title">THIẾT KẾ KHÁN ĐÀI NHÀ HÁT & LỘ TRÌNH TĂNG LƯƠNG</div>
+    <div class="hero-sub">Kéo thanh trượt u_1, d, n để trực tiếp thiết kế sơ đồ hàng ghế nhà hát hình quạt và tính nhanh tổng thu nhập tăng lương định kỳ!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi kiến trúc sư thiết kế khán đài rạp hát, sân vận động hình vòng cung, mỗi hàng ghế càng xa sân khấu lại có vòng cung rộng hơn nên xếp thêm một số ghế cố định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>. Nhờ đó, số ghế ở các hàng lập thành một **cấp số cộng** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><msub><mi>u</mi><mi>n</mi></msub><mo>)</mo></math> với số hạng đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mn>1</mn></msub></math> và công sai <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>.</p><p style="margin-bottom:8px;">Tương tự, khi ký hợp đồng lao động với mức lương khởi điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mn>1</mn></msub></math> và mức tăng cố định mỗi năm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math>, tổng thu nhập sau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> năm chính là tổng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> số hạng đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mi>n</mi></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button id="btn-mode-theater" onclick="setCscMode('theater')" style="padding:8px 14px; border-radius:8px; border:1.5px solid #1d4ed8; background:#1d4ed8; color:#fff; font-weight:700; cursor:pointer;">🎭 Khán đài Nhà hát</button>
+      <button id="btn-mode-salary" onclick="setCscMode('salary')" style="padding:8px 14px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; color:#1e293b; font-weight:700; cursor:pointer;">💼 Lộ trình Tăng lương</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:12px;">
+      <div>
+        <label style="font-weight:700; font-size:0.9rem; display:block;" id="lbl-u1">Hàng đầu u₁: <span id="val-u1" style="color:#1d4ed8;">10</span></label>
+        <input type="range" id="rng-u1" min="4" max="25" value="10" oninput="updateCscLab()" style="width:100%;">
+      </div>
+      <div>
+        <label style="font-weight:700; font-size:0.9rem; display:block;" id="lbl-d">Tăng mỗi hàng d: <span id="val-d" style="color:#0f766e;">2</span></label>
+        <input type="range" id="rng-d" min="0" max="8" value="2" oninput="updateCscLab()" style="width:100%;">
+      </div>
+      <div>
+        <label style="font-weight:700; font-size:0.9rem; display:block;" id="lbl-n">Số hàng n: <span id="val-n" style="color:#7c3aed;">8</span></label>
+        <input type="range" id="rng-n" min="3" max="15" value="8" oninput="updateCscLab()" style="width:100%;">
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px; text-align:center;">
+        <div style="font-size:0.8rem; color:#1e40af; font-weight:700;" id="kpi-un-lbl">Số ghế hàng cuối (uₙ)</div>
+        <div id="kpi-un" style="font-size:1.5rem; font-weight:800; color:#1d4ed8;">24</div>
+      </div>
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px; text-align:center;">
+        <div style="font-size:0.8rem; color:#166534; font-weight:700;" id="kpi-sn-lbl">Tổng số ghế (Sₙ)</div>
+        <div id="kpi-sn" style="font-size:1.5rem; font-weight:800; color:#15803d;">136</div>
+      </div>
+      <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:10px; padding:10px; text-align:center;">
+        <div style="font-size:0.8rem; color:#6b21a8; font-weight:700;">Công thức tính nhanh</div>
+        <div id="kpi-formula" style="font-size:0.92rem; font-weight:700; color:#7c3aed; margin-top:4px;">8·(10+24)/2 = 136</div>
+      </div>
+    </div>
+
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:10px; overflow-x:auto;">
+      <svg id="csc-svg" viewBox="0 0 560 280" style="width:100%; max-width:560px; height:auto; display:block; margin:0 auto;"></svg>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một khán đài có hàng đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>12</mn></math> ghế, mỗi hàng sau tăng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>=</mo><mn>2</mn></math> ghế. Hỏi hàng thứ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> có bao nhiêu ghế?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>30</mn></math> ghế</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>32</mn></math> ghế</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>28</mn></math> ghế</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>24</mn></math> ghế</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Với khán đài ở câu trên (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>12</mn><mo>,</mo><mi>d</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>n</mi><mo>=</mo><mn>10</mn></math>), tổng sức chứa của cả <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> hàng ghế là:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>210</mn></math> ghế</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>420</mn></math> ghế</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>180</mn></math> ghế</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>220</mn></math> ghế</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu lương năm đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math> triệu đồng, mỗi năm tăng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn></math> triệu đồng, sau <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math> năm tổng thu nhập là bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>700</mn></math> triệu đồng</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>600</mn></math> triệu đồng</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>750</mn></math> triệu đồng</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>650</mn></math> triệu đồng</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Cấp số cộng biểu diễn sự **tăng trưởng tuyến tính** (cùng một lượng không đổi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> sau mỗi bước).</p><p style="margin-bottom:6px;">• Khi thiết kế kiến trúc hoặc lập kế hoạch tài chính cá nhân, công thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><msub><mi>u</mi><mn>1</mn></msub><mo>+</mo><msub><mi>u</mi><mi>n</mi></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac></math> giúp dự trù tổng ngân sách cực nhanh mà không cần cộng thủ công từng hạng tử.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Số ghế hàng thứ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>10</mn></math> là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>u</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><mn>12</mn><mo>+</mo><mn>9</mn><mo>·</mo><mn>2</mn><mo>=</mo><mn>30</mn></math> ghế."},{"correctIndex":0,"explainHtml":"Tổng số ghế là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>S</mi><mrow><mn>10</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mo>(</mo><mn>12</mn><mo>+</mo><mn>30</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>5</mn><mo>·</mo><mn>42</mn><mo>=</mo><mn>210</mn></math> ghế."},{"correctIndex":0,"explainHtml":"Năm thứ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>5</mn></math> lương là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>u</mi><mn>5</mn></msub><mo>=</mo><mn>100</mn><mo>+</mo><mn>4</mn><mo>·</mo><mn>20</mn><mo>=</mo><mn>180</mn></math> triệu. Tổng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>S</mi><mn>5</mn></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mo>(</mo><mn>100</mn><mo>+</mo><mn>180</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>700</mn></math> triệu đồng."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var cscMode = 'theater';
+    function setCscMode(mode) {
+      cscMode = mode;
+      var bt = document.getElementById('btn-mode-theater');
+      var bs = document.getElementById('btn-mode-salary');
+      bt.style.background = mode === 'theater' ? '#1d4ed8' : '#fff';
+      bt.style.color = mode === 'theater' ? '#fff' : '#1e293b';
+      bs.style.background = mode === 'salary' ? '#1d4ed8' : '#fff';
+      bs.style.color = mode === 'salary' ? '#fff' : '#1e293b';
+      var rU1 = document.getElementById('rng-u1');
+      var rD = document.getElementById('rng-d');
+      var rN = document.getElementById('rng-n');
+      if (mode === 'theater') {
+        rU1.min = 4; rU1.max = 20; rU1.value = 10;
+        rD.min = 0; rD.max = 6; rD.value = 2;
+        rN.min = 3; rN.max = 12; rN.value = 8;
+      } else {
+        rU1.min = 80; rU1.max = 200; rU1.value = 120;
+        rD.min = 5; rD.max = 30; rD.value = 15;
+        rN.min = 3; rN.max = 12; rN.value = 8;
+      }
+      updateCscLab();
+    }
+
+    function updateCscLab() {
+      var u1 = parseInt(document.getElementById('rng-u1').value, 10);
+      var d = parseInt(document.getElementById('rng-d').value, 10);
+      var n = parseInt(document.getElementById('rng-n').value, 10);
+      var un = u1 + (n - 1) * d;
+      var sn = Math.round(n * (u1 + un) / 2);
+
+      if (cscMode === 'theater') {
+        document.getElementById('lbl-u1').innerHTML = 'Hàng đầu u₁: <span style="color:#1d4ed8;">' + u1 + ' ghế</span>';
+        document.getElementById('lbl-d').innerHTML = 'Tăng mỗi hàng d: <span style="color:#0f766e;">+' + d + ' ghế</span>';
+        document.getElementById('lbl-n').innerHTML = 'Số hàng n: <span style="color:#7c3aed;">' + n + ' hàng</span>';
+        document.getElementById('kpi-un-lbl').innerText = 'Số ghế hàng cuối (u' + n + ')';
+        document.getElementById('kpi-sn-lbl').innerText = 'Tổng số ghế (S' + n + ')';
+        document.getElementById('kpi-un').innerText = un + ' ghế';
+        document.getElementById('kpi-sn').innerText = sn + ' ghế';
+      } else {
+        document.getElementById('lbl-u1').innerHTML = 'Lương năm 1 (u₁): <span style="color:#1d4ed8;">' + u1 + ' tr</span>';
+        document.getElementById('lbl-d').innerHTML = 'Tăng mỗi năm (d): <span style="color:#0f766e;">+' + d + ' tr</span>';
+        document.getElementById('lbl-n').innerHTML = 'Số năm (n): <span style="color:#7c3aed;">' + n + ' năm</span>';
+        document.getElementById('kpi-un-lbl').innerText = 'Lương năm thứ ' + n + ' (u' + n + ')';
+        document.getElementById('kpi-sn-lbl').innerText = 'Tổng thu nhập (S' + n + ')';
+        document.getElementById('kpi-un').innerText = un + ' triệu';
+        document.getElementById('kpi-sn').innerText = sn + ' triệu';
+      }
+      document.getElementById('kpi-formula').innerText = n + '·(' + u1 + ' + ' + un + ')/2 = ' + sn;
+
+      var svg = document.getElementById('csc-svg');
+      var out = '';
+      if (cscMode === 'theater') {
+        out += '<rect x="170" y="10" width="220" height="26" rx="8" fill="#1e293b"/>';
+        out += '<text x="280" y="28" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">SÂN KHẤU NHÀ HÁT</text>';
+        var cx = 280, cy = 18;
+        for (var r = 0; r < n; r++) {
+          var seats = u1 + r * d;
+          var rad = 52 + r * ((210) / Math.max(1, n));
+          var maxAng = Math.min(1.25, 0.45 + seats * 0.016);
+          for (var s = 0; s < seats; s++) {
+            var frac = seats === 1 ? 0.5 : s / (seats - 1);
+            var ang = -maxAng + frac * (2 * maxAng);
+            var x = cx + rad * Math.sin(ang);
+            var y = cy + rad * Math.cos(ang);
+            var col = r % 2 === 0 ? '#2563eb' : '#0d9488';
+            out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" fill="' + col + '"/>';
+          }
+          out += '<text x="16" y="' + (cy + rad).toFixed(1) + '" fill="#475569" font-size="10.5" font-weight="700">H' + (r + 1) + ': ' + seats + '</text>';
+        }
+      } else {
+        out += '<line x1="48" y1="240" x2="535" y2="240" stroke="#94a3b8" stroke-width="1.5"/>';
+        out += '<line x1="48" y1="25" x2="48" y2="240" stroke="#94a3b8" stroke-width="1.5"/>';
+        var maxV = un * 1.15;
+        var bw = Math.min(34, (460 / n) - 8);
+        for (var k = 0; k < n; k++) {
+          var val = u1 + k * d;
+          var h = (val / maxV) * 195;
+          var bx = 60 + k * (470 / n);
+          var by = 240 - h;
+          out += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="#2563eb" opacity="0.88"/>';
+          out += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by - 5).toFixed(1) + '" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">' + val + '</text>';
+          out += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="256" text-anchor="middle" fill="#475569" font-size="10">N' + (k + 1) + '</text>';
+        }
+        out += '<text x="290" y="274" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700">Biểu đồ lương từng năm (đơn vị: triệu đồng) — Tăng tuyến tính theo đường thẳng</text>';
+      }
+      svg.innerHTML = out;
+    }
+    updateCscLab();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

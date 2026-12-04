@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>ĐỒ THỊ ĐỐI XỨNG MŨ – LÔGARIT & CỖ MÁY ĐỊNH TUỔI CỔ VẬT CARBON-14</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 20 • Khám phá đồ thị & Ứng dụng Khảo cổ học</div>
+    <div class="hero-title">ĐỒ THỊ ĐỐI XỨNG MŨ – LÔGARIT & CỖ MÁY ĐỊNH TUỔI CỔ VẬT CARBON-14</div>
+    <div class="hero-sub">Quan sát phép đối xứng tuyệt đẹp giữa đồ thị y = aˣ và y = logₐ(x) qua đường phân giác y = x, và thử làm nhà khảo cổ học định tuổi cổ vật bằng Carbon-14!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Đồ thị hàm số mũ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>a</mi><mi>x</mi></msup></math> và hàm số lôgarit <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msub><mo>log</mo><mi>a</mi></msub><mi>x</mi></math> giống như hai hình ảnh phản chiếu trong gương qua đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>x</mi></math>. Khi kéo cơ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> vượt qua mốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>1</mn></math>, cả hai đồ thị đồng loạt đổi chiều từ <strong>nghịch biến</strong> sang <strong>đồng biến</strong>!</p><p style="margin-bottom:8px;">Năm 1960, nhà hóa học Willard Libby nhận giải <strong>Nobel Hóa học</strong> nhờ phương pháp định tuổi bằng đồng vị phóng xạ Carbon-14 (chu kì bán rã <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><mn>5730</mn></math> năm), giúp đọc ra niên đại của các xác ướp Ai Cập, trống đồng cổ và hóa thạch hàng vạn năm tuổi.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn-lab" id="tab20-gr" onclick="setTab20('gr')">📈 Đồ thị đối xứng y = a^x &amp; y = log_a(x)</button>
+      <button class="btn-lab" id="tab20-c14" style="background:#64748b;" onclick="setTab20('c14')">🏺 Định tuổi cổ vật Carbon-14</button>
+    </div>
+
+    <div id="box20-gr">
+      <div class="ctrl-row">
+        <label style="min-width:175px;">Cơ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo></math> <strong id="v20-a">2,0</strong></label>
+        <input type="range" id="sl20-a" min="0.25" max="3.5" step="0.05" value="2.0" oninput="drawLab20()" style="flex:1;">
+      </div>
+      <div class="ctrl-row">
+        <label style="min-width:175px;">Điểm mẫu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo></math> <strong id="v20-x0">1,0</strong></label>
+        <input type="range" id="sl20-x0" min="-1.5" max="2.0" step="0.1" value="1.0" oninput="drawLab20()" style="flex:1;">
+      </div>
+      <canvas id="cv20-gr" width="520" height="320" style="width:100%; max-width:520px; height:auto; background:#fff; border:1px solid #cbd5e1; border-radius:10px; display:block; margin:8px auto;"></canvas>
+      <div id="res20-gr" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+
+    <div id="box20-c14" style="display:none;">
+      <div class="ctrl-row">
+        <label style="min-width:210px;">Tỉ lệ C-14 còn lại: <strong id="v20-pct">50</strong>%</label>
+        <input type="range" id="sl20-pct" min="5" max="98" step="1" value="50" oninput="drawLab20()" style="flex:1;">
+      </div>
+      <canvas id="cv20-c14" width="600" height="220" style="width:100%; height:auto; background:#fff; border:1px solid #cbd5e1; border-radius:10px; display:block; margin:8px 0;"></canvas>
+      <div id="res20-c14" class="result-pill" style="display:block; text-align:center;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Nếu điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><mn>2</mn><mo>;</mo><mn>9</mn><mo>)</mo></math> nằm trên đồ thị hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mn>3</mn><mi>x</mi></msup></math> thì điểm đối xứng của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> qua đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>x</mi></math> nằm trên đồ thị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msub><mo>log</mo><mn>3</mn></msub><mi>x</mi></math> là:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>'</mo><mo>(</mo><mn>9</mn><mo>;</mo><mn>2</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>'</mo><mo>(</mo><mo>-</mo><mn>2</mn><mo>;</mo><mn>9</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>'</mo><mo>(</mo><mn>2</mn><mo>;</mo><mo>-</mo><mn>9</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>'</mo><mo>(</mo><mn>3</mn><mo>;</mo><mn>9</mn><mo>)</mo></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Tại sao đồ thị hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msub><mo>log</mo><mi>a</mi></msub><mi>x</mi></math> không bao giờ cắt trục tung <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>y</mi></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Vì điều kiện xác định là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>&gt;</mo><mn>0</mn></math> nên trục tung <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>0</mn></math> là tiệm cận đứng</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>log</mo><mi>a</mi></msub><mn>0</mn><mo>=</mo><mn>1</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Vì hàm số luôn nhận giá trị dương</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>&gt;</mo><mn>1</mn></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu một cổ vật gỗ chỉ còn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mo>%</mo></math> lượng Carbon-14 ban đầu (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><mn>5730</mn></math> năm), tuổi của nó là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5730</mn></math> năm</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2865</mn></math> năm</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>11460</mn></math> năm</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10000</mn></math> năm</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Sự đối xứng qua <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>x</mi></math> phản ánh mối quan hệ hàm ngược: biết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>a</mi><mi>x</mi></msup></math> thì tìm ngược lại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><msub><mo>log</mo><mi>a</mi></msub><mi>y</mi></math>.</p><p style="margin-bottom:6px;">• Tính đơn điệu của hàm số mũ và hàm số lôgarit là chìa khóa trực tiếp để giải các phương trình và bất phương trình ở Chủ đề 21!</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Phép đối xứng qua đường thẳng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>=</mo><mi>x</mi></math> hoán đổi tọa độ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>)</mo><mo>mapsto</mo><mo>(</mo><mi>y</mi><mo>;</mo><mi>x</mi><mo>)</mo></math>, nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>M</mi><mo>(</mo><mn>2</mn><mo>;</mo><mn>9</mn><mo>)</mo><mo>mapsto</mo><mi>M</mi><mo>'</mo><mo>(</mo><mn>9</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>."},{"correctIndex":0,"explainHtml":"Hàm lôgarit có tập xác định <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mn>0</mn><mo>;</mo><mo>+</mo><mi>∞</mi><mo>)</mo></math> nên toàn bộ đồ thị nằm hẳn bên phải trục tung <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>O</mi><mi>y</mi></math>."},{"correctIndex":0,"explainHtml":"Còn đúng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>50</mn><mo>%</mo></math> nghĩa là vừa trải qua đúng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>1</mn></math> chu kì bán rã <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>T</mi><mo>=</mo><mn>5730</mn></math> năm!"}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var curTab20 = 'gr';
+    function setTab20(t) {
+      curTab20 = t;
+      document.getElementById('box20-gr').style.display = t === 'gr' ? 'block' : 'none';
+      document.getElementById('box20-c14').style.display = t === 'c14' ? 'block' : 'none';
+      document.getElementById('tab20-gr').style.background = t === 'gr' ? '#0f766e' : '#64748b';
+      document.getElementById('tab20-c14').style.background = t === 'c14' ? '#0f766e' : '#64748b';
+      drawLab20();
+    }
+    function drawLab20() {
+      // 1. Symmetric Graphs
+      var a = Number(document.getElementById('sl20-a').value);
+      if (Math.abs(a - 1) < 0.04) a = 1.05;
+      var x0 = Number(document.getElementById('sl20-x0').value);
+      document.getElementById('v20-a').innerText = a.toFixed(2).replace('.', ',');
+      document.getElementById('v20-x0').innerText = x0.toFixed(1).replace('.', ',');
+
+      var cv = document.getElementById('cv20-gr');
+      if (cv) {
+        var ctx = cv.getContext('2d');
+        var W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+        var scale = 36, ox = W * 0.45, oy = H * 0.58;
+        var toX = function(x) { return ox + x * scale; };
+        var toY = function(y) { return oy - y * scale; };
+
+        // Grid
+        ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+        for (var gx = -6; gx <= 8; gx++) { ctx.beginPath(); ctx.moveTo(toX(gx), 0); ctx.lineTo(toX(gx), H); ctx.stroke(); }
+        for (var gy = -5; gy <= 6; gy++) { ctx.beginPath(); ctx.moveTo(0, toY(gy)); ctx.lineTo(W, toY(gy)); ctx.stroke(); }
+
+        // Axes
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+
+        // y = x mirror line
+        ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(toX(-6), toY(-6)); ctx.lineTo(toX(7), toY(7)); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // y = a^x
+        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.5; ctx.beginPath();
+        var started = false;
+        for (var px = -6; px <= 7; px += 0.05) {
+          var py = Math.pow(a, px);
+          if (py > 7 || py < -5) { started = false; continue; }
+          if (!started) { ctx.moveTo(toX(px), toY(py)); started = true; } else ctx.lineTo(toX(px), toY(py));
+        }
+        ctx.stroke();
+
+        // y = log_a(x)
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.5; ctx.beginPath();
+        started = false;
+        var lnA = Math.log(a);
+        for (var lx = 0.04; lx <= 8; lx += 0.05) {
+          var ly = Math.log(lx) / lnA;
+          if (ly > 7 || ly < -5) { started = false; continue; }
+          if (!started) { ctx.moveTo(toX(lx), toY(ly)); started = true; } else ctx.lineTo(toX(lx), toY(ly));
+        }
+        ctx.stroke();
+
+        // Symmetric points M(x0, a^x0) and M'(a^x0, x0)
+        var y0 = Math.pow(a, x0);
+        if (y0 <= 6.5) {
+          ctx.strokeStyle = '#10b981'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(toX(x0), toY(y0)); ctx.lineTo(toX(y0), toY(x0)); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(toX(x0), toY(y0), 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(toX(y0), toY(x0), 5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('— y = aˣ', 12, 20);
+        ctx.fillStyle = '#d97706'; ctx.fillText('— y = logₐ(x)', 12, 38);
+        ctx.fillStyle = '#64748b'; ctx.fillText('--- y = x (trục đối xứng)', 12, 56);
+      }
+      var mono = a > 1 ? 'ĐỒNG BIẾN (a > 1)' : 'NGHỊCH BIẾN (0 < a < 1)';
+      document.getElementById('res20-gr').innerHTML = 'Trạng thái: <strong>' + mono + '</strong> • Điểm M(' + x0.toFixed(1).replace('.', ',') + '; ' + Math.pow(a, x0).toFixed(2).replace('.', ',') + ') đối xứng M′(' + Math.pow(a, x0).toFixed(2).replace('.', ',') + '; ' + x0.toFixed(1).replace('.', ',') + ') qua y = x';
+
+      // 2. Carbon-14
+      var pct = Number(document.getElementById('sl20-pct').value);
+      document.getElementById('v20-pct').innerText = pct;
+      var age = Math.round(-5730 * Math.log(pct / 100) / Math.LN2);
+      var era = age < 500 ? 'Thời cận đại' : (age < 2500 ? 'Thời kỳ đồ sắt / Cổ đại' : (age < 5500 ? 'Thời Kim tự tháp Ai Cập' : (age < 12000 ? 'Cuối kỷ Băng hà' : 'Thời Tiền sử xa xưa')));
+      document.getElementById('res20-c14').innerHTML = 'Còn lại <strong>' + pct + '%</strong> C-14 → Niên đại cổ vật: <strong>' + age.toLocaleString('vi-VN') + ' năm tuổi</strong> (<em>' + era + '</em>)';
+
+      var cv2 = document.getElementById('cv20-c14');
+      if (cv2) {
+        var ctx2 = cv2.getContext('2d');
+        var W2 = cv2.width, H2 = cv2.height;
+        ctx2.clearRect(0, 0, W2, H2);
+        var pL = 50, pR = 20, pT = 20, pB = 34, pw = W2 - pL - pR, ph = H2 - pT - pB;
+        var maxT = 26000;
+        ctx2.strokeStyle = '#334155'; ctx2.lineWidth = 1.5;
+        ctx2.beginPath(); ctx2.moveTo(pL, pT); ctx2.lineTo(pL, H2 - pB); ctx2.lineTo(W2 - pR, H2 - pB); ctx2.stroke();
+        ctx2.strokeStyle = '#0f766e'; ctx2.lineWidth = 3; ctx2.beginPath();
+        for (var i = 0; i <= 100; i++) {
+          var t = (maxT * i) / 100;
+          var p = 100 * Math.pow(0.5, t / 5730);
+          var cx = pL + (t / maxT) * pw, cy = pT + (1 - p / 100) * ph;
+          if (i === 0) ctx2.moveTo(cx, cy); else ctx2.lineTo(cx, cy);
+        }
+        ctx2.stroke();
+        var curX = pL + (Math.min(age, maxT) / maxT) * pw;
+        var curY = pT + (1 - pct / 100) * ph;
+        ctx2.fillStyle = '#dc2626'; ctx2.beginPath(); ctx2.arc(curX, curY, 6, 0, Math.PI * 2); ctx2.fill();
+        ctx2.fillStyle = '#334155'; ctx2.font = '11px sans-serif';
+        ctx2.fillText('100%', 10, pT + 6); ctx2.fillText('50%', 16, pT + ph / 2 + 4); ctx2.fillText('0%', 22, H2 - pB);
+        ctx2.fillText('0 năm', pL, H2 - 12); ctx2.fillText('26.000 năm', W2 - 80, H2 - 12);
+      }
+    }
+    drawLab20();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

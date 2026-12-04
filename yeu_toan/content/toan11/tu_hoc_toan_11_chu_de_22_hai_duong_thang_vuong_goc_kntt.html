@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>TỰ HỌC TOÁN 11 — CHỦ ĐỀ 22: HAI ĐƯỜNG THẲNG VUÔNG GÓC</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      padding: 12px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .no-js-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+    }
+    html.no-js .no-js-banner { display: block; }
+    html.no-js .page-content { display: block !important; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 800; margin-top: 8px; }
+    .hero-subtitle { font-size: 0.93rem; opacity: 0.92; margin-top: 4px; }
+
+    /* Topic Tabs Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #ffffff;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--gray-100); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .teacher-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #c4b5fd;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .teacher-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Student bar */
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.88rem;
+    }
+    .student-strip input {
+      padding: 7px 10px;
+      min-height: 38px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .student-strip input:focus { border-color: var(--primary); }
+
+    /* Pages */
+    .page-content {
+      padding: 20px 24px 28px;
+      display: none;
+    }
+    .page-content.active { display: block; }
+
+    .topic-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      background: var(--primary-light);
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0 12px;
+    }
+
+    /* Method card */
+    .method-card {
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .method-card p { margin-bottom: 6px; }
+
+    /* Example card */
+    .example-card {
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .example-header {
+      background: var(--primary-light);
+      padding: 9px 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .example-body { padding: 14px 16px; overflow-x: auto; }
+    details.example-details {
+      margin-top: 10px;
+      background: var(--success-light);
+      border-left: 3.5px solid var(--success);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #14532d;
+    }
+    details.example-details summary {
+      font-weight: 700;
+      color: var(--success);
+      cursor: pointer;
+      list-style: none;
+      min-height: 30px;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details[open] summary { margin-bottom: 6px; }
+
+    /* Practice toolbar */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Buttons */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; min-height: 38px; font-size: 0.84rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+    .btn-outline:hover { background: var(--gray-100); }
+
+    /* Exercise cards */
+    .q-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .q-card.correct { border-left: 5px solid var(--success); }
+    .q-card.incorrect { border-left: 5px solid var(--danger); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    .q-text { margin-bottom: 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+    .opt-label.selected { background: var(--primary-light); border-color: var(--primary); }
+    .opt-label.is-correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-label.is-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .short-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 7px;
+      font-size: 1rem;
+      width: 210px;
+      max-width: 100%;
+    }
+    .short-input.is-correct { border-color: var(--success); background: var(--success-light); }
+    .short-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Multi-short grid (mobile 2-col friendly for Statistics) */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .multi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .multi-field label { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); }
+    .multi-input { width: 100%; min-height: 40px; padding: 7px 10px; font-size: 0.96rem; }
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .freq-table th, .freq-table td {
+      border: 1px solid var(--gray-300);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .freq-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+
+    .q-check-row { margin-bottom: 8px; }
+
+    /* Feedback toast: Green background when right (khích lệ), Red background when wrong (động viên) */
+    .praise-toast {
+      display: none;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    .praise-toast.show-ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .praise-toast.show-err {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Native <details> drawers for 2 shortcuts: Gợi ý & Lời giải chi tiết */
+    .q-drawers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    details.q-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.q-drawer summary::-webkit-details-marker { display: none; }
+    details.q-drawer-hint summary { background: var(--warning-light); border: 1px solid #fcd34d; color: var(--warning); }
+    details.q-drawer-sol summary { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+    details.q-drawer .drawer-body {
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    details.q-drawer-hint .drawer-body { background: var(--warning-light); border-left: 3.5px solid #f59e0b; color: #78350f; }
+    details.q-drawer-sol .drawer-body { background: var(--success-light); border-left: 3.5px solid var(--success); color: #14532d; }
+
+    /* Completion Slogan Banner when all exercises on a page are completed */
+    .slogan-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: popIn 0.35s ease;
+    }
+    .slogan-banner.show { display: block; }
+    .slogan-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .slogan-text { font-size: 1.18rem; font-weight: 900; color: #92400e; }
+    .slogan-sub { font-size: 0.94rem; color: var(--gray-700); margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box.modal-wide { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--gray-600); padding: 2px 8px; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; min-height: 18px; font-weight: 600; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 12px; }
+    .data-table th, .data-table td { border: 1px solid var(--gray-200); padding: 8px; text-align: left; }
+    .data-table th { background: var(--gray-100); font-weight: 700; }
+    .file-btn-wrap { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+    .file-btn-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+    math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; font-size: 1.05em; }
+    math[display="block"] { display: block; overflow-x: auto; padding: 6px 0; text-align: center; }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: 0.82rem;
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      .hero-header, .page-content { padding: 14px; }
+      .nav-bar { padding: 8px 10px; }
+      .teacher-btn { width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phần 1: Lí thuyết trọng tâm */
+    .theory-goal-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .theory-goal-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 0.98rem; }
+    .theory-card {
+      background: #ffffff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .theory-card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .theory-note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .theory-table th, .theory-table td {
+      border: 1px solid var(--gray-300);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .theory-table th { background: #eff6ff; color: var(--primary-dark); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="no-js-banner">
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem tệp hiện đang tắt JavaScript, em vẫn xem được đầy đủ Cách giải, Ví dụ, Bài tập và Gợi ý / Lời giải chi tiết. Hãy mở bằng <strong>Chrome / Safari</strong> để dùng tính năng <em>Kiểm tra nhận lời động viên</em> và <em>Sinh bài tập tương tự</em>!
+  </div>
+
+  <header class="hero-header">
+    <div class="hero-top">
+      <span>Chương trình GDPT 2018 • Công văn 5512 • Kết nối tri thức</span>
+      <span class="hero-tag">Toán 11 • Tập 2</span>
+    </div>
+    <div class="hero-title">TỰ HỌC TOÁN 11 — CHỦ ĐỀ 22: HAI ĐƯỜNG THẲNG VUÔNG GÓC</div>
+    <div class="hero-subtitle">Chương VII: Quan hệ vuông góc trong không gian • Bộ sách Kết nối tri thức</div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-tabs"><button class="tab-btn active" id="tab-theory" onclick="switchTopic('theory')">📖 Phần 1: Lí thuyết</button>
+<button class="tab-btn " id="tab-t-0" onclick="switchTopic(0)">📘 Dạng 1: Tính góc bằng dời song song</button>
+<button class="tab-btn " id="tab-t-1" onclick="switchTopic(1)">📘 Dạng 2: Chứng minh vuông góc</button>
+<button class="tab-btn " id="tab-t-2" onclick="switchTopic(2)">📘 Dạng 3: Định lí côsin & Thực tế</button></div>
+    <button class="teacher-btn" onclick="openPasswordModal()">🔒 Giáo viên: Xem kết quả</button>
+  </nav>
+
+  <div class="student-strip">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%; align-items:center;">
+      <input type="text" id="stu-name" placeholder="Họ và tên học sinh..." style="flex:1; min-width:160px;">
+      <input type="text" id="stu-class" placeholder="Lớp (VD: 11A1)" style="width:125px;">
+      <button class="btn btn-outline btn-sm" onclick="downloadMyProgress()">📥 Tải bài làm</button>
+    </div>
+  </div>
+
+  <!-- CÁC TRANG DẠNG BÀI (MỖI TRANG = 1 DẠNG BÀI) -->
+  
+      <main id="page-theory" class="page-content active">
+        <div class="topic-banner">PHẦN 1. LÍ THUYẾT TRỌNG TÂM — HAI ĐƯỜNG THẲNG VUÔNG GÓC</div>
+        <div class="theory-goal-box"><div class="theory-goal-title">🎯 Mục tiêu tự học &amp; Yêu cầu cần đạt (Chuẩn CV 5512)</div><p style="margin:4px 0;">• Hiểu định nghĩa góc giữa hai đường thẳng trong không gian và nhận biết hai đường thẳng vuông góc.</p><p style="margin:4px 0;">• Thành thạo kĩ thuật dời song song để xác định và tính góc giữa hai đường thẳng cắt nhau hoặc chéo nhau.</p><p style="margin:4px 0;">• Chứng minh hai đường thẳng vuông góc nhờ quan hệ song song – vuông góc và các định lí hình học phẳng.</p></div>
+        <div class="theory-card"><div class="theory-card-title">1. Góc giữa hai đường thẳng trong không gian</div><p>Góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> trong không gian, kí hiệu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow></math>, là góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>'</mo></math> cùng đi qua một điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math> bất kì và lần lượt song song (hoặc trùng) với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>.</p><p><strong>Nhận xét:</strong></p><p>• Góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow></math> không phụ thuộc vào vị trí điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math>. Thường chọn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mo>∈</mo><mi>a</mi></math> để chỉ cần kẻ 1 đường thẳng song song với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>.</p><p>• Luôn có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup><mo>≤</mo><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow><mo>≤</mo><msup><mn>90</mn><mo>°</mo></msup></math>. Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>equiv</mo><mi>b</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>0</mn><mo>°</mo></msup></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Góc giữa hai đường thẳng không bao giờ vượt quá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math>. Nếu tính được góc trong tam giác là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>α</mi><mo>&gt;</mo><msup><mn>90</mn><mo>°</mo></msup></math> thì góc giữa hai đường thẳng là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><mi>α</mi></math>.</div></div>
+<div class="theory-card"><div class="theory-card-title">2. Hai đường thẳng vuông góc trong không gian</div><p>Hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> được gọi là <strong>vuông góc với nhau</strong>, kí hiệu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>⊥</mo><mi>b</mi></math>, nếu góc giữa chúng bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math>.</p><p><strong>Tính chất:</strong> Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>a</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>b</mi></math>.</p><p><strong>Chú ý:</strong> Trong không gian, hai đường thẳng vuông góc có thể <strong>cắt nhau</strong> hoặc <strong>chéo nhau</strong>.</p><div style="overflow-x:auto;"><table class="theory-table"><thead><tr><th>Quan hệ hình học</th><th>Kí hiệu / Điều kiện</th><th>Giá trị góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow></math></th></tr></thead><tbody><tr><td>Song song / trùng nhau</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> hoặc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>equiv</mo><mi>b</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math></td></tr><tr><td>Đường chéo hình vuông và cạnh</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> trong hình vuông <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></td></tr><tr><td>Hai đường chéo 2 mặt kề hình lập phương</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>'</mo></math> (tạo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mo>'</mo><mi>C</mi></math> đều)</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></td></tr><tr><td>Vuông góc</td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>⊥</mo><mi>b</mi></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></td></tr></tbody></table></div></div>
+<div class="theory-card"><div class="theory-card-title">3. Công thức định lí côsin hỗ trợ tính góc</div><p>Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>A</mi><mo>∥</mo><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>B</mi><mo>∥</mo><mi>b</mi></math> thì xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>O</mi><mi>A</mi><mi>B</mi></math>, ta có:</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>cos</mi><mo>∠</mo><mi>A</mi><mi>O</mi><mi>B</mi><mo>=</mo><mfrac><mrow><mi>O</mi><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><msup><mi>B</mi><mn>2</mn></msup><mo>-</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>·</mo><mi>O</mi><mi>A</mi><mo>·</mo><mi>O</mi><mi>B</mi></mrow></mfrac><mo>⇒</mo><mi>cos</mi><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mo>|</mo><mi>cos</mi><mo>∠</mo><mi>A</mi><mi>O</mi><mi>B</mi><mo>|</mo></math></p><p>Đặc biệt, nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><msup><mi>B</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup></math> (định lí Pitago đảo) thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>A</mi><mi>O</mi><mi>B</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup><mo>⇒</mo><mi>a</mi><mo>⊥</mo><mi>b</mi></math>.</p></div>
+        <div style="text-align:right; margin-top:18px;">
+          <button class="btn btn-primary" onclick="switchTopic(0)">Đã nắm vững lí thuyết → Sang Dạng 1: Tính góc bằng dời song song →</button>
+        </div>
+      </main>
+    
+
+      <main id="page-t-0" class="page-content ">
+        <div class="topic-banner">DẠNG 1. TÍNH GÓC GIỮA HAI ĐƯỜNG THẲNG BẰNG PHƯƠNG PHÁP DỜI SONG SONG</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p><strong>Bước 1:</strong> Chọn điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math> nằm trên đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> (ưu tiên đỉnh có sẵn trong hình).</p><p><strong>Bước 2:</strong> Tìm đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>'</mo></math> đi qua <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi></math> và song song với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>. Khi đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>'</mo><mo>)</mo></mrow></math>.</p><p><strong>Bước 3:</strong> Đưa góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>'</mo><mo>)</mo></mrow></math> vào một tam giác đặc biệt (vuông, đều, cân) hoặc áp dụng định lí côsin để tính.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1 (Hình lập phương)</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho hình lập phương <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>. Tính góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>D</mi><mo>'</mo></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> là hình lập phương nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>D</mi><mo>'</mo><mo>∥</mo><mi>A</mi><mi>D</mi></math>.</p><p>Do đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>C</mi><mo>,</mo><mi>A</mi><mo>'</mo><mi>D</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>A</mi><mi>C</mi><mo>,</mo><mi>A</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>C</mi><mi>A</mi><mi>D</mi></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình vuông nên đường chéo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math> là phân giác của góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>B</mi><mi>A</mi><mi>D</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math>, suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>C</mi><mi>A</mi><mi>D</mi><mo>=</mo><msup><mn>45</mn><mo>°</mo></msup></math>.</p><p>Vậy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>C</mi><mo>,</mo><mi>A</mi><mo>'</mo><mi>D</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><msup><mn>45</mn><mo>°</mo></msup></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2 (Hai đường chéo mặt kề nhau)</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho hình lập phương <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>. Tính góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>'</mo></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mi>D</mi><mo>'</mo><mi>A</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mi>C</mi><mo>'</mo><mi>B</mi><mo>'</mo></math> là các mặt đối song song nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>'</mo><mo>∥</mo><mi>A</mi><mi>D</mi><mo>'</mo></math>.</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>'</mo><mo>,</mo><mi>B</mi><mi>C</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>'</mo><mo>,</mo><mi>A</mi><mi>D</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>B</mi><mo>'</mo><mi>A</mi><mi>D</mi><mo>'</mo></math>.</p><p>Xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>'</mo><mo>=</mo><mi>A</mi><mi>D</mi><mo>'</mo><mo>=</mo><mi>B</mi><mo>'</mo><mi>D</mi><mo>'</mo><mo>=</mo><mi>a</mi><msqrt><mrow><mn>2</mn></mrow></msqrt></math> (đều là đường chéo các mặt hình vuông cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>).</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> là tam giác đều, nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>B</mi><mo>'</mo><mi>A</mi><mi>D</mi><mo>'</mo><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>. Vậy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>'</mo><mo>,</mo><mi>B</mi><mi>C</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-0">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-0" style="display:none;" onclick="restoreOriginal(0)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-0">
+    <div class="q-card" id="card-cd22_d1_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho hình lập phương <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math>. Góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></math> bằng bao nhiêu?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d1_q1-0">
+        <input type="radio" name="ans-cd22_d1_q1" value="0" onchange="setMC(0, 'cd22_d1_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q1-1">
+        <input type="radio" name="ans-cd22_d1_q1" value="1" onchange="setMC(0, 'cd22_d1_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q1-2">
+        <input type="radio" name="ans-cd22_d1_q1" value="2" onchange="setMC(0, 'cd22_d1_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q1-3">
+        <input type="radio" name="ans-cd22_d1_q1" value="3" onchange="setMC(0, 'cd22_d1_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d1_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tìm đường thẳng trong mặt phẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>)</mo></mrow></math> song song với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mo>∥</mo><mi>B</mi><mi>C</mi></math>, nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math>. Chọn D.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d1_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hình lập phương <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math>. Góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>D</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo></math> bằng bao nhiêu?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d1_q2-0">
+        <input type="radio" name="ans-cd22_d1_q2" value="0" onchange="setMC(0, 'cd22_d1_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q2-1">
+        <input type="radio" name="ans-cd22_d1_q2" value="1" onchange="setMC(0, 'cd22_d1_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q2-2">
+        <input type="radio" name="ans-cd22_d1_q2" value="2" onchange="setMC(0, 'cd22_d1_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q2-3">
+        <input type="radio" name="ans-cd22_d1_q2" value="3" onchange="setMC(0, 'cd22_d1_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d1_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo></math> song song với đường chéo nào của đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>?</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo><mo>∥</mo><mi>A</mi><mi>C</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>B</mi><mi>D</mi><mo>,</mo><mi>A</mi><mo>'</mo><mi>C</mi><mo>'</mo><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>B</mi><mi>D</mi><mo>,</mo><mi>A</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math> (hai đường chéo hình vuông <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> vuông góc nhau). Chọn A.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d1_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hình chóp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> là hình vuông cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>, các cạnh bên đều bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>. Góc giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d1_q3-0">
+        <input type="radio" name="ans-cd22_d1_q3" value="0" onchange="setMC(0, 'cd22_d1_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q3-1">
+        <input type="radio" name="ans-cd22_d1_q3" value="1" onchange="setMC(0, 'cd22_d1_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q3-2">
+        <input type="radio" name="ans-cd22_d1_q3" value="2" onchange="setMC(0, 'cd22_d1_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d1_q3-3">
+        <input type="radio" name="ans-cd22_d1_q3" value="3" onchange="setMC(0, 'cd22_d1_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d1_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>∥</mo><mi>A</mi><mi>D</mi></math>. Xét tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>∥</mo><mi>A</mi><mi>D</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>A</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>.</p><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mi>S</mi><mi>D</mi><mo>=</mo><mi>A</mi><mi>D</mi><mo>=</mo><mi>a</mi><mo>⇒</mo><mo>△</mo><mi>S</mi><mi>A</mi><mi>D</mi></math> đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>. Chọn C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d1_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho hình hộp chữ nhật <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>3</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>=</mo><mn>3</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>A</mi><mo>'</mo><mo>=</mo><mn>4</mn></math>. Tính số đo góc (theo đơn vị độ) giữa hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math>.</div>
+      
+      <div class="short-row">
+        <label for="inp-cd22_d1_q4"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd22_d1_q4" placeholder="Nhập số..." oninput="setShort(0, 'cd22_d1_q4', this.value)" onchange="setShort(0, 'cd22_d1_q4', this.value); checkOne(0, 'cd22_d1_q4', true)" onkeydown="if(event.key==='Enter') checkOne(0, 'cd22_d1_q4', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(0, 'cd22_d1_q4', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd22_d1_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mo>∥</mo><mi>A</mi><mi>B</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mo>,</mo><mi>A</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi></math>. Dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi></math> trong tam giác vuông <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mo>∥</mo><mi>A</mi><mi>B</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mo>,</mo><mi>A</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>A</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi></math>.</p><p>Trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math> vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>tan</mi><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mfrac><mrow><mi>B</mi><mi>C</mi></mrow><mrow><mi>A</mi><mi>B</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>⇒</mo><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>. Đáp số: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-0">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-0"></div>
+          <div class="slogan-sub" id="slogan-sub-0"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(1)">Sang Dạng 2: Chứng minh vuông góc →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-1" class="page-content ">
+        <div class="topic-banner">DẠNG 2. CHỨNG MINH HAI ĐƯỜNG THẲNG VUÔNG GÓC TRONG KHÔNG GIAN</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p><strong>Cách 1 (Dời song song):</strong> Tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>'</mo><mo>∥</mo><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>'</mo><mo>∥</mo><mi>b</mi></math> sao cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>'</mo><mo>⊥</mo><mi>b</mi><mo>'</mo></math> (thường dựa vào hình vuông, hình chữ nhật, đường trung tuyến tam giác cân/đều).</p><p><strong>Cách 2 (Tính chất bắc cầu):</strong> Chứng minh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>a</mi><mo>⇒</mo><mi>c</mi><mo>⊥</mo><mi>b</mi></math>.</p><p><strong>Cách 3 (Pitago đảo):</strong> Tính độ dài 3 cạnh của tam giác tạo bởi hai đường song song rồi kiểm tra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><msup><mi>B</mi><mn>2</mn></msup><mo>=</mo><mi>A</mi><msup><mi>B</mi><mn>2</mn></msup></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1 (Dùng Pitago đảo)</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho tứ diện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi><mo>=</mo><mi>A</mi><mi>D</mi><mo>=</mo><mi>a</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><mo>∠</mo><mi>B</mi><mi>A</mi><mi>D</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>C</mi><mi>A</mi><mi>D</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup></math>. Chứng minh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>⊥</mo><mi>B</mi><mi>D</mi></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>C</mi><mo>=</mo><mi>a</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>B</mi><mi>A</mi><mi>C</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math> đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo><mi>B</mi><mi>C</mi><mo>=</mo><mi>a</mi></math>.</p><p>Tương tự, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mi>D</mi></math> đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo><mi>B</mi><mi>D</mi><mo>=</mo><mi>a</mi></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>C</mi><mi>D</mi></math> vuông cân tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi><mo>=</mo><mi>a</mi><msqrt><mrow><mn>2</mn></mrow></msqrt></math>.</p><p>Xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>B</mi><mi>C</mi><mi>D</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><msup><mi>C</mi><mn>2</mn></msup><mo>+</mo><mi>B</mi><msup><mi>D</mi><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mi>C</mi><msup><mi>D</mi><mn>2</mn></msup><mo>⇒</mo><mo>△</mo><mi>B</mi><mi>C</mi><mi>D</mi></math> vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math>, vậy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>⊥</mo><mi>B</mi><mi>D</mi></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2 (Tứ diện đều)</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho tứ diện đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>. Chứng minh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>C</mi><mi>D</mi></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>,</mo><mi>J</mi><mo>,</mo><mi>K</mi></math> lần lượt là trung điểm của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>,</mo><mi>B</mi><mi>D</mi></math>.</p><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mi>J</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mi>J</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>J</mi><mi>K</mi><mo>∥</mo><mi>C</mi><mi>D</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>J</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>).</p><p>Xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>I</mi><mi>J</mi><mi>K</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mi>K</mi></math> là đoạn nối trung điểm hai cạnh đối diện của tứ diện đều nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mi>a</mi><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p><p>Ta thấy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><msup><mi>J</mi><mn>2</mn></msup><mo>+</mo><mi>J</mi><msup><mi>K</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mi>I</mi><msup><mi>K</mi><mn>2</mn></msup><mo>⇒</mo><mo>∠</mo><mi>I</mi><mi>J</mi><mi>K</mi><mo>=</mo><msup><mn>90</mn><mo>°</mo></msup><mo>⇒</mo><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>C</mi><mi>D</mi></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-1">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-1" style="display:none;" onclick="restoreOriginal(1)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-1">
+    <div class="q-card" id="card-cd22_d2_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Trong không gian, cho ba đường thẳng phân biệt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math>. Mệnh đề nào sau đây <strong>đúng</strong>?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d2_q1-0">
+        <input type="radio" name="ans-cd22_d2_q1" value="0" onchange="setMC(1, 'cd22_d2_q1', 0)">
+        <span><strong>A.</strong> Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>⊥</mo><mi>c</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>⊥</mo><mi>c</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math>.</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q1-1">
+        <input type="radio" name="ans-cd22_d2_q1" value="1" onchange="setMC(1, 'cd22_d2_q1', 1)">
+        <span><strong>B.</strong> Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>a</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>b</mi></math>.</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q1-2">
+        <input type="radio" name="ans-cd22_d2_q1" value="2" onchange="setMC(1, 'cd22_d2_q1', 2)">
+        <span><strong>C.</strong> Hai đường thẳng vuông góc thì phải cắt nhau.</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q1-3">
+        <input type="radio" name="ans-cd22_d2_q1" value="3" onchange="setMC(1, 'cd22_d2_q1', 3)">
+        <span><strong>D.</strong> Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>⊥</mo><mi>b</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>⊥</mo><mi>c</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>⊥</mo><mi>c</mi></math>.</span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d2_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Nhớ tính chất liên hệ giữa song song và vuông góc của đường thẳng trong không gian.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Trong không gian, nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>a</mi></math> thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>⊥</mo><mi>b</mi></math>. Các mệnh đề còn lại sai (ví dụ 3 cạnh xuất phát từ 1 đỉnh hình lập phương đôi một vuông góc). Chọn B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d2_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hình lập phương <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>.</mo><mi>A</mi><mo>'</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mi>D</mi><mo>'</mo></math>. Đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> vuông góc với đường thẳng nào sau đây?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d2_q2-0">
+        <input type="radio" name="ans-cd22_d2_q2" value="0" onchange="setMC(1, 'cd22_d2_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q2-1">
+        <input type="radio" name="ans-cd22_d2_q2" value="1" onchange="setMC(1, 'cd22_d2_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q2-2">
+        <input type="radio" name="ans-cd22_d2_q2" value="2" onchange="setMC(1, 'cd22_d2_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q2-3">
+        <input type="radio" name="ans-cd22_d2_q2" value="3" onchange="setMC(1, 'cd22_d2_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>D</mi><mo>'</mo></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d2_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tìm đường thẳng song song với một cạnh kề của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> trong hình vuông <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo><mo>∥</mo><mi>B</mi><mi>C</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>B</mi><mi>C</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>B</mi><mo>'</mo><mi>C</mi><mo>'</mo></math>. Các đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math>), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math>), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>'</mo><mi>D</mi><mo>'</mo></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math>) không vuông góc với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math>. Chọn C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d2_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho tứ diện đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>. Khẳng định nào sau đây <strong>đúng</strong>?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d2_q3-0">
+        <input type="radio" name="ans-cd22_d2_q3" value="0" onchange="setMC(1, 'cd22_d2_q3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>A</mi><mi>C</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q3-1">
+        <input type="radio" name="ans-cd22_d2_q3" value="1" onchange="setMC(1, 'cd22_d2_q3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>C</mi><mi>D</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q3-2">
+        <input type="radio" name="ans-cd22_d2_q3" value="2" onchange="setMC(1, 'cd22_d2_q3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>B</mi><mi>C</mi></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d2_q3-3">
+        <input type="radio" name="ans-cd22_d2_q3" value="3" onchange="setMC(1, 'cd22_d2_q3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d2_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Trong tứ diện đều, hai cạnh đối diện có vị trí đặc biệt gì?</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Trong tứ diện đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>, các cặp cạnh đối diện luôn vuông góc với nhau: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>C</mi><mi>D</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi><mo>⊥</mo><mi>B</mi><mi>D</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>⊥</mo><mi>B</mi><mi>C</mi></math>. Chọn B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d2_q4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho tứ diện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>6</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi><mo>=</mo><mn>8</mn></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>C</mi><mi>D</mi></math>. Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>P</mi></math> lần lượt là trung điểm của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>,</mo><mi>B</mi><mi>D</mi></math>. Tính độ dài đoạn thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>P</mi></math>.</div>
+      
+      <div class="short-row">
+        <label for="inp-cd22_d2_q4"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd22_d2_q4" placeholder="Nhập số..." oninput="setShort(1, 'cd22_d2_q4', this.value)" onchange="setShort(1, 'cd22_d2_q4', this.value); checkOne(1, 'cd22_d2_q4', true)" onkeydown="if(event.key==='Enter') checkOne(1, 'cd22_d2_q4', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(1, 'cd22_d2_q4', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd22_d2_q4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Chú ý <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>=</mo><mn>3</mn></math>), <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi><mi>P</mi><mo>∥</mo><mi>C</mi><mi>D</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi><mi>P</mi><mo>=</mo><mn>4</mn></math>) và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>⊥</mo><mi>N</mi><mi>P</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi></math> là đường trung bình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>A</mi><mi>B</mi><mi>C</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>B</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>3</mn></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi><mi>P</mi></math> là đường trung bình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>B</mi><mi>C</mi><mi>D</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi><mi>P</mi><mo>∥</mo><mi>C</mi><mi>D</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi><mi>P</mi><mo>=</mo><mfrac><mrow><mi>C</mi><mi>D</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math>.</p><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>⊥</mo><mi>C</mi><mi>D</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>⊥</mo><mi>N</mi><mi>P</mi></math>. Trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>M</mi><mi>N</mi><mi>P</mi></math> vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>N</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>P</mi><mo>=</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5</mn></math>. Đáp số: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-1">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-1"></div>
+          <div class="slogan-sub" id="slogan-sub-1"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(2)">Sang Dạng 3: Định lí côsin & Thực tế →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-2" class="page-content ">
+        <div class="topic-banner">DẠNG 3. TÍNH CÔSIN GÓC GIỮA HAI ĐƯỜNG THẲNG CHÉO NHAU & BÀI TOÁN THỰC TẾ</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p><strong>Phương pháp đường trung bình:</strong> Khi hai đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi></math> chéo nhau không có đường song song sẵn trên hình, lấy trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>,</mo><mi>N</mi><mo>,</mo><mi>P</mi></math> của các cạnh nối giữa chúng để tạo tam giác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>M</mi><mi>N</mi><mi>P</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>N</mi><mi>P</mi><mo>∥</mo><mi>C</mi><mi>D</mi></math>.</p><p><strong>Định lí côsin:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mo>|</mo><mi>cos</mi><mo>∠</mo><mi>M</mi><mi>N</mi><mi>P</mi><mo>|</mo><mo>=</mo><mfrac><mrow><mo>|</mo><mi>M</mi><msup><mi>N</mi><mn>2</mn></msup><mo>+</mo><mi>N</mi><msup><mi>P</mi><mn>2</mn></msup><mo>-</mo><mi>M</mi><msup><mi>P</mi><mn>2</mn></msup><mo>|</mo></mrow><mrow><mn>2</mn><mo>·</mo><mi>M</mi><mi>N</mi><mo>·</mo><mi>N</mi><mi>P</mi></mrow></mfrac></math>.</p><p><strong>Ứng dụng thực tế:</strong> Mô hình hóa công trình (Kim tự tháp, mái nhà, cầu vượt khác mức) thành hình chóp đều, hình hộp chữ nhật để tính góc.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1 (Hình chóp tứ giác đều)</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho hình chóp tứ giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có cạnh đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>2</mn><mi>a</mi></math> và cạnh bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mi>a</mi><msqrt><mrow><mn>5</mn></mrow></msqrt></math>. Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>∥</mo><mi>A</mi><mi>D</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>A</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>.</p><p>Xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>S</mi><mi>A</mi><mi>D</mi></math> cân tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mi>S</mi><mi>D</mi><mo>=</mo><mi>a</mi><msqrt><mrow><mn>5</mn></mrow></msqrt></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>=</mo><mn>2</mn><mi>a</mi></math>.</p><p>Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>⇒</mo><mi>S</mi><mi>M</mi><mo>⊥</mo><mi>A</mi><mi>D</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>M</mi><mo>=</mo><mi>a</mi></math>.</p><p>Trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>S</mi><mi>A</mi><mi>M</mi></math> vuông tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>M</mi></mrow><mrow><mi>S</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mi>a</mi><msqrt><mrow><mn>5</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>5</mn></mrow></msqrt></mrow><mrow><mn>5</mn></mrow></mfrac></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2 (Dùng đường trung bình)</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho tứ diện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mi>C</mi><mi>D</mi><mo>=</mo><mn>2</mn><mi>a</mi></math>. Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>,</mo><mi>N</mi></math> là trung điểm của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>,</mo><mi>B</mi><mi>C</mi></math> và biết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>=</mo><mi>a</mi><msqrt><mrow><mn>3</mn></mrow></msqrt></math>. Tính góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow></math>.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi></math> là trung điểm của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math>. Khi đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mi>M</mi><mo>∥</mo><mi>C</mi><mi>D</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mi>M</mi><mo>=</mo><mfrac><mrow><mi>C</mi><mi>D</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mi>a</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mi>N</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>B</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mi>a</mi></math>.</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>P</mi><mi>N</mi><mo>,</mo><mi>P</mi><mi>M</mi><mo>)</mo></mrow></math>.</p><p>Xét <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>P</mi><mi>M</mi><mi>N</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>∠</mo><mi>M</mi><mi>P</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mi>P</mi><msup><mi>M</mi><mn>2</mn></msup><mo>+</mo><mi>P</mi><msup><mi>N</mi><mn>2</mn></msup><mo>-</mo><mi>M</mi><msup><mi>N</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo>·</mo><mi>P</mi><mi>M</mi><mo>·</mo><mi>P</mi><mi>N</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mo>-</mo><mn>3</mn><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p><p>Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>∠</mo><mi>M</mi><mi>P</mi><mi>N</mi><mo>=</mo><msup><mn>120</mn><mo>°</mo></msup></math>, vậy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>180</mn><mo>°</mo></msup><mo>-</mo><msup><mn>120</mn><mo>°</mo></msup><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-2">Tiến độ: 0/3 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-2" style="display:none;" onclick="restoreOriginal(2)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-2">
+    <div class="q-card" id="card-cd22_d3_q1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho hình chóp tứ giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có cạnh đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>2</mn><mi>a</mi></math> và cạnh bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mn>2</mn><mi>a</mi></math>. Góc giữa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d3_q1-0">
+        <input type="radio" name="ans-cd22_d3_q1" value="0" onchange="setMC(2, 'cd22_d3_q1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d3_q1-1">
+        <input type="radio" name="ans-cd22_d3_q1" value="1" onchange="setMC(2, 'cd22_d3_q1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d3_q1-2">
+        <input type="radio" name="ans-cd22_d3_q1" value="2" onchange="setMC(2, 'cd22_d3_q1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d3_q1-3">
+        <input type="radio" name="ans-cd22_d3_q1" value="3" onchange="setMC(2, 'cd22_d3_q1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d3_q1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>A</mi><mi>B</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>B</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi><mo>∥</mo><mi>A</mi><mi>B</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>B</mi></math>. Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mi>S</mi><mi>B</mi><mo>=</mo><mi>A</mi><mi>B</mi><mo>=</mo><mn>2</mn><mi>a</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>S</mi><mi>A</mi><mi>B</mi></math> đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>⇒</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>B</mi><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>. Chọn C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d3_q2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho tứ diện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mi>C</mi><mi>D</mi><mo>=</mo><mn>4</mn></math>. Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>,</mo><mi>N</mi></math> lần lượt là trung điểm của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi></math>. Biết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mi>N</mi><mo>=</mo><mn>2</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></math>. Góc giữa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mi>D</mi></math> bằng:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd22_d3_q2-0">
+        <input type="radio" name="ans-cd22_d3_q2" value="0" onchange="setMC(2, 'cd22_d3_q2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d3_q2-1">
+        <input type="radio" name="ans-cd22_d3_q2" value="1" onchange="setMC(2, 'cd22_d3_q2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d3_q2-2">
+        <input type="radio" name="ans-cd22_d3_q2" value="2" onchange="setMC(2, 'cd22_d3_q2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd22_d3_q2-3">
+        <input type="radio" name="ans-cd22_d3_q2" value="3" onchange="setMC(2, 'cd22_d3_q2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd22_d3_q2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi></math>, tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>∠</mo><mi>M</mi><mi>P</mi><mi>N</mi></math> trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>P</mi><mi>M</mi><mi>N</mi></math> rồi lấy trị tuyệt đối.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>C</mi><mo>⇒</mo><mi>P</mi><mi>M</mi><mo>=</mo><mi>P</mi><mi>N</mi><mo>=</mo><mn>2</mn></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>∠</mo><mi>M</mi><mi>P</mi><mi>N</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mo>+</mo><mn>4</mn><mo>-</mo><mn>12</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mo>-</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⇒</mo><mo>∠</mo><mi>M</mi><mi>P</mi><mi>N</mi><mo>=</mo><msup><mn>120</mn><mo>°</mo></msup><mo>⇒</mo><mrow><mo>(</mo><mi>A</mi><mi>B</mi><mo>,</mo><mi>C</mi><mi>D</mi><mo>)</mo></mrow><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup></math>. Chọn C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd22_d3_q3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Một mô hình kim tự tháp dạng hình chóp tứ giác đều <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>.</mo><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math> có cạnh đáy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi><mo>=</mo><mn>12</mn><mtext> cm</mtext></math> và cạnh bên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mi>A</mi><mo>=</mo><mn>10</mn><mtext> cm</mtext></math>. Tính giá trị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow></math> (nhập số thập phân).</div>
+      
+      <div class="short-row">
+        <label for="inp-cd22_d3_q3"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd22_d3_q3" placeholder="Nhập số..." oninput="setShort(2, 'cd22_d3_q3', this.value)" onchange="setShort(2, 'cd22_d3_q3', this.value); checkOne(2, 'cd22_d3_q3', true)" onkeydown="if(event.key==='Enter') checkOne(2, 'cd22_d3_q3', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(2, 'cd22_d3_q3', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd22_d3_q3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mi>C</mi><mo>∥</mo><mi>A</mi><mi>D</mi></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>. Trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>△</mo><mi>S</mi><mi>A</mi><mi>D</mi></math> cân tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>D</mi><mo>/</mo><mn>2</mn></mrow><mrow><mi>S</mi><mi>A</mi></mrow></mfrac></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>S</mi><mi>A</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>)</mo></mrow><mo>=</mo><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi></math>.</p><p>Gọi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> là trung điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>D</mi><mo>⇒</mo><mi>A</mi><mi>M</mi><mo>=</mo><mn>6</mn><mtext> cm</mtext></math>.</p><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mo>∠</mo><mi>S</mi><mi>A</mi><mi>D</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi>M</mi></mrow><mrow><mi>S</mi><mi>A</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0,6</mn></math>. Đáp số: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,6</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-2">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-2"></div>
+          <div class="slogan-sub" id="slogan-sub-2"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Luyện thêm bộ bài tương tự</button>
+            
+          </div>
+        </div>
+      </main>
+    
+
+  <footer>
+    Phiếu Bài Tập Theo Từng Dạng Bài • Thiết kế bởi Skill tu_hoc (Lí thuyết & Dạng bài) (GDPT 2018 – Công văn 5512 – Kết Nối Tri Thức)
+  </footer>
+</div>
+
+<!-- MODAL MẬT KHẨU GIÁO VIÊN (008397) -->
+<div id="modal-pass" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔒 Xác thực Giáo viên</div>
+      <button class="close-btn" onclick="closeModal('modal-pass')">&times;</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:10px;">Nhập mật khẩu giáo viên để xem kết quả luyện tập của học sinh.</p>
+    <input type="password" id="teacher-pass-input" inputmode="numeric" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; min-height:44px; border:1.5px solid var(--gray-300); border-radius:7px; font-size:1rem;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+    <div id="pass-error" class="error-msg"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-pass')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="verifyTeacherPassword()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CỔNG GIÁO VIÊN -->
+<div id="modal-teacher" class="modal-backdrop">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">👩‍🏫 Bảng kết quả luyện tập theo Dạng bài</div>
+      <button class="close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-success btn-sm" onclick="exportCSV()">📊 Xuất bảng điểm Excel (.csv)</button>
+      <div class="btn btn-outline btn-sm file-btn-wrap">
+        <span>📂 Nhập / Gộp bài làm HS (.json)</span>
+        <input type="file" accept=".json" multiple onchange="importSubmissions(event)">
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑️ Xóa tất cả</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Dạng bài</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
+        <tbody id="teacher-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+
+/* === DATA START === */
+const TOPICS_DATA = {"title":"TỰ HỌC TOÁN 11 — CHỦ ĐỀ 22: HAI ĐƯỜNG THẲNG VUÔNG GÓC","subtitle":"Chương VII: Quan hệ vuông góc trong không gian • Bộ sách Kết nối tri thức","curriculum":"Chương trình GDPT 2018 • Công văn 5512 • Kết nối tri thức","grade":"Toán 11 • Tập 2","theory":{"tabTitle":"Phần 1: Lí thuyết","title":"PHẦN 1. LÍ THUYẾT TRỌNG TÂM — HAI ĐƯỜNG THẲNG VUÔNG GÓC","goals":["Hiểu định nghĩa góc giữa hai đường thẳng trong không gian và nhận biết hai đường thẳng vuông góc.","Thành thạo kĩ thuật dời song song để xác định và tính góc giữa hai đường thẳng cắt nhau hoặc chéo nhau.","Chứng minh hai đường thẳng vuông góc nhờ quan hệ song song – vuông góc và các định lí hình học phẳng."],"sections":[{"title":"1. Góc giữa hai đường thẳng trong không gian","items":["Góc giữa hai đường thẳng $a$ và $b$ trong không gian, kí hiệu $(a, b)$, là góc giữa hai đường thẳng $a'$ và $b'$ cùng đi qua một điểm $O$ bất kì và lần lượt song song (hoặc trùng) với $a$ và $b$.","<strong>Nhận xét:</strong>","• Góc $(a, b)$ không phụ thuộc vào vị trí điểm $O$. Thường chọn $O \\in a$ để chỉ cần kẻ 1 đường thẳng song song với $b$.","• Luôn có $0^\\circ \\le (a, b) \\le 90^\\circ$. Nếu $a ∥ b$ hoặc $a \\equiv b$ thì $(a, b) = 0^\\circ$."],"note":"Góc giữa hai đường thẳng không bao giờ vượt quá $90^\\circ$. Nếu tính được góc trong tam giác là $\\alpha > 90^\\circ$ thì góc giữa hai đường thẳng là $180^\\circ - \\alpha$."},{"title":"2. Hai đường thẳng vuông góc trong không gian","items":["Hai đường thẳng $a$ và $b$ được gọi là <strong>vuông góc với nhau</strong>, kí hiệu $a ⊥ b$, nếu góc giữa chúng bằng $90^\\circ$.","<strong>Tính chất:</strong> Nếu $a ∥ b$ và $c ⊥ a$ thì $c ⊥ b$.","<strong>Chú ý:</strong> Trong không gian, hai đường thẳng vuông góc có thể <strong>cắt nhau</strong> hoặc <strong>chéo nhau</strong>."],"table":{"headers":["Quan hệ hình học","Kí hiệu / Điều kiện","Giá trị góc $(a, b)$"],"rows":[["Song song / trùng nhau","$a ∥ b$ hoặc $a \\equiv b$","$0^\\circ$"],["Đường chéo hình vuông và cạnh","$AC$ và $AB$ trong hình vuông $ABCD$","$45^\\circ$"],["Hai đường chéo 2 mặt kề hình lập phương","$AB'$ và $BC'$ (tạo $△AB'C$ đều)","$60^\\circ$"],["Vuông góc","$a ⊥ b$","$90^\\circ$"]]}},{"title":"3. Công thức định lí côsin hỗ trợ tính góc","items":["Nếu $OA ∥ a$ và $OB ∥ b$ thì xét $△OAB$, ta có:","$$\\cos∠AOB = \\frac{OA^2 + OB^2 - AB^2}{2 \\cdot OA \\cdot OB} \\Rightarrow \\cos(a, b) = |\\cos∠AOB|$$","Đặc biệt, nếu $OA^2 + OB^2 = AB^2$ (định lí Pitago đảo) thì $∠AOB = 90^\\circ \\Rightarrow a ⊥ b$."]}]},"topics":[{"tabTitle":"Dạng 1: Tính góc bằng dời song song","title":"DẠNG 1. TÍNH GÓC GIỮA HAI ĐƯỜNG THẲNG BẰNG PHƯƠNG PHÁP DỜI SONG SONG","method":["<strong>Bước 1:</strong> Chọn điểm $O$ nằm trên đường thẳng $a$ (ưu tiên đỉnh có sẵn trong hình).","<strong>Bước 2:</strong> Tìm đường thẳng $b'$ đi qua $O$ và song song với $b$. Khi đó $(a, b) = (a, b')$.","<strong>Bước 3:</strong> Đưa góc $(a, b')$ vào một tam giác đặc biệt (vuông, đều, cân) hoặc áp dụng định lí côsin để tính."],"examples":[{"title":"Ví dụ 1 (Hình lập phương)","prompt":"Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính góc giữa hai đường thẳng $AC$ và $A'D'$.","solution":["Vì $ABCD.A'B'C'D'$ là hình lập phương nên $A'D' ∥ AD$.","Do đó $(AC, A'D') = (AC, AD) = ∠CAD$.","Vì $ABCD$ là hình vuông nên đường chéo $AC$ là phân giác của góc $∠BAD = 90^\\circ$, suy ra $∠CAD = 45^\\circ$.","Vậy $(AC, A'D') = 45^\\circ$."]},{"title":"Ví dụ 2 (Hai đường chéo mặt kề nhau)","prompt":"Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính góc giữa hai đường thẳng $AB'$ và $BC'$.","solution":["Vì $ADD'A'$ và $BCC'B'$ là các mặt đối song song nên $BC' ∥ AD'$.","Suy ra $(AB', BC') = (AB', AD') = ∠B'AD'$.","Xét $△AB'D'$ có $AB' = AD' = B'D' = a\\sqrt{2}$ (đều là đường chéo các mặt hình vuông cạnh $a$).","Suy ra $△AB'D'$ là tam giác đều, nên $∠B'AD' = 60^\\circ$. Vậy $(AB', BC') = 60^\\circ$."]}],"exercises":[{"id":"cd22_d1_q1","type":"mc","level":"Nhận biết","text":"Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai đường thẳng $AB$ và $B'C'$ bằng bao nhiêu?","options":["$30^\\circ$","$45^\\circ$","$60^\\circ$","$90^\\circ$"],"correctIndex":3,"hint":"Tìm đường thẳng trong mặt phẳng $(ABCD)$ song song với $B'C'$.","solution":["Ta có $B'C' ∥ BC$, nên $(AB, B'C') = (AB, BC) = ∠ABC = 90^\\circ$. Chọn D."]},{"id":"cd22_d1_q2","type":"mc","level":"Thông hiểu","text":"Cho hình lập phương $ABCD.A'B'C'D'$. Góc giữa hai đường thẳng $BD$ và $A'C'$ bằng bao nhiêu?","options":["$90^\\circ$","$60^\\circ$","$45^\\circ$","$30^\\circ$"],"correctIndex":0,"hint":"Đường thẳng $A'C'$ song song với đường chéo nào của đáy $ABCD$?","solution":["Vì $A'C' ∥ AC$ nên $(BD, A'C') = (BD, AC) = 90^\\circ$ (hai đường chéo hình vuông $ABCD$ vuông góc nhau). Chọn A."]},{"id":"cd22_d1_q3","type":"mc","level":"Thông hiểu","text":"Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, các cạnh bên đều bằng $a$. Góc giữa hai đường thẳng $SA$ và $BC$ bằng:","options":["$30^\\circ$","$45^\\circ$","$60^\\circ$","$90^\\circ$"],"correctIndex":2,"hint":"Ta có $BC ∥ AD$. Xét tam giác $△SAD$.","solution":["Vì $BC ∥ AD$ nên $(SA, BC) = (SA, AD) = ∠SAD$.","Ta có $SA = SD = AD = a \\Rightarrow △SAD$ đều $\\Rightarrow ∠SAD = 60^\\circ$. Chọn C."]},{"id":"cd22_d1_q4","type":"short","level":"Vận dụng","text":"Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = 3$, $AD = 3\\sqrt{3}$, $AA' = 4$. Tính số đo góc (theo đơn vị độ) giữa hai đường thẳng $A'B'$ và $AC$.","answer":"60","accepted":["60"],"hint":"Vì $A'B' ∥ AB$ nên $(A'B', AC) = ∠BAC$. Dùng $\\tan∠BAC$ trong tam giác vuông $△ABC$.","solution":["Vì $A'B' ∥ AB$ nên $(A'B', AC) = (AB, AC) = ∠BAC$.","Trong $△ABC$ vuông tại $B$: $\\tan∠BAC = \\frac{BC}{AB} = \\frac{3\\sqrt{3}}{3} = \\sqrt{3} \\Rightarrow ∠BAC = 60^\\circ$. Đáp số: $60$."]}],"generatorCode":"function(rInt, rPick, rShuffle) {\n        var k = rPick([2, 3, 4, 5]);\n        var cfg = rPick([\n          { ratio: '\\\\sqrt{3}', ans: '60', desc: '\\\\tan\\∠BAC = \\\\frac{BC}{AB} = \\\\sqrt{3} \\\\Rightarrow 60^\\\\circ' },\n          { ratio: '1', ans: '45', desc: '\\\\tan\\∠BAC = \\\\frac{BC}{AB} = 1 \\\\Rightarrow 45^\\\\circ' }\n        ]);\n        var bcStr = cfg.ratio === '1' ? String(k) : (k + cfg.ratio);\n        var opts1 = rShuffle(['$30^\\\\circ$', '$45^\\\\circ$', '$60^\\\\circ$', '$90^\\\\circ$']);\n        var opts2 = rShuffle(['$30^\\\\circ$', '$45^\\\\circ$', '$60^\\\\circ$', '$90^\\\\circ$']);\n        return [\n          {\n            type: 'mc', level: 'Tự sinh • Thông hiểu',\n            text: \"Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $\" + k + \"$. Góc giữa hai đường thẳng $B'D'$ và $AC$ bằng bao nhiêu?\",\n            options: opts1, correctIndex: opts1.indexOf('$90^\\\\circ$'),\n            hint: \"Chú ý $B'D' ∥ BD$ và $ABCD$ là hình vuông.\",\n            solution: [\"Vì $B'D' ∥ BD$ nên $(B'D', AC) = (BD, AC) = 90^\\\\circ$.\"]\n          },\n          {\n            type: 'mc', level: 'Tự sinh • Thông hiểu',\n            text: \"Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $\" + k + \"$. Góc giữa hai đường thẳng $A'B$ và $B'C$ bằng:\",\n            options: opts2, correctIndex: opts2.indexOf('$60^\\\\circ$'),\n            hint: \"Kẻ đường chéo mặt song song: $B'C ∥ A'D$. Xét $△A'BD$.\",\n            solution: [\"Vì $B'C ∥ A'D$ nên $(A'B, B'C) = (A'B, A'D) = ∠BA'D$. Vì $A'B = A'D = BD = \" + k + \"\\\\sqrt{2}$ nên $△A'BD$ đều, góc bằng $60^\\\\circ$.\"]\n          },\n          {\n            type: 'short', level: 'Tự sinh • Vận dụng',\n            text: \"Cho hình hộp chữ nhật $ABCD.A'B'C'D'$ có $AB = \" + k + \"$, $AD = \" + bcStr + \"$, $AA' = \" + (k + 1) + \"$. Tính số đo góc (độ) giữa $C'D'$ và $AC$.\",\n            answer: cfg.ans, accepted: [cfg.ans],\n            hint: \"Vì $C'D' ∥ AB$ nên $(C'D', AC) = ∠BAC$.\",\n            solution: [\"Vì $C'D' ∥ AB$ nên $(C'D', AC) = ∠BAC$. Trong $△ABC$ vuông tại $B$: $\" + cfg.desc + \"$. Đáp số: $\" + cfg.ans + \"$.\"]\n          }\n        ];\n      }"},{"tabTitle":"Dạng 2: Chứng minh vuông góc","title":"DẠNG 2. CHỨNG MINH HAI ĐƯỜNG THẲNG VUÔNG GÓC TRONG KHÔNG GIAN","method":["<strong>Cách 1 (Dời song song):</strong> Tìm $a' ∥ a$ và $b' ∥ b$ sao cho $a' ⊥ b'$ (thường dựa vào hình vuông, hình chữ nhật, đường trung tuyến tam giác cân/đều).","<strong>Cách 2 (Tính chất bắc cầu):</strong> Chứng minh $a ∥ b$ và $c ⊥ a \\Rightarrow c ⊥ b$.","<strong>Cách 3 (Pitago đảo):</strong> Tính độ dài 3 cạnh của tam giác tạo bởi hai đường song song rồi kiểm tra $OA^2 + OB^2 = AB^2$."],"examples":[{"title":"Ví dụ 1 (Dùng Pitago đảo)","prompt":"Cho tứ diện $ABCD$ có $AB = AC = AD = a$, $∠BAC = ∠BAD = 60^\\circ$, $∠CAD = 90^\\circ$. Chứng minh $BC ⊥ BD$.","solution":["Vì $AB = AC = a$ và $∠BAC = 60^\\circ$ nên $△ABC$ đều $\\Rightarrow BC = a$.","Tương tự, $△ABD$ đều $\\Rightarrow BD = a$.","Vì $△ACD$ vuông cân tại $A$ nên $CD = a\\sqrt{2}$.","Xét $△BCD$ có $BC^2 + BD^2 = a^2 + a^2 = 2a^2 = CD^2 \\Rightarrow △BCD$ vuông tại $B$, vậy $BC ⊥ BD$."]},{"title":"Ví dụ 2 (Tứ diện đều)","prompt":"Cho tứ diện đều $ABCD$ cạnh $a$. Chứng minh $AB ⊥ CD$.","solution":["Gọi $I, J, K$ lần lượt là trung điểm của $AC, BC, BD$.","Ta có $IJ ∥ AB$ ($IJ = \\frac{a}{2}$) và $JK ∥ CD$ ($JK = \\frac{a}{2}$).","Xét $△IJK$: $IK$ là đoạn nối trung điểm hai cạnh đối diện của tứ diện đều nên $IK = \\frac{a\\sqrt{2}}{2}$.","Ta thấy $IJ^2 + JK^2 = \\frac{a^2}{4} + \\frac{a^2}{4} = \\frac{a^2}{2} = IK^2 \\Rightarrow ∠IJK = 90^\\circ \\Rightarrow AB ⊥ CD$."]}],"exercises":[{"id":"cd22_d2_q1","type":"mc","level":"Nhận biết","text":"Trong không gian, cho ba đường thẳng phân biệt $a, b, c$. Mệnh đề nào sau đây <strong>đúng</strong>?","options":["Nếu $a ⊥ c$ và $b ⊥ c$ thì $a ∥ b$.","Nếu $a ∥ b$ và $c ⊥ a$ thì $c ⊥ b$.","Hai đường thẳng vuông góc thì phải cắt nhau.","Nếu $a ⊥ b$ và $b ⊥ c$ thì $a ⊥ c$."],"correctIndex":1,"hint":"Nhớ tính chất liên hệ giữa song song và vuông góc của đường thẳng trong không gian.","solution":["Trong không gian, nếu $a ∥ b$ và $c ⊥ a$ thì $c ⊥ b$. Các mệnh đề còn lại sai (ví dụ 3 cạnh xuất phát từ 1 đỉnh hình lập phương đôi một vuông góc). Chọn B."]},{"id":"cd22_d2_q2","type":"mc","level":"Thông hiểu","text":"Cho hình lập phương $ABCD.A'B'C'D'$. Đường thẳng $AB$ vuông góc với đường thẳng nào sau đây?","options":["$CD$","$AC$","$B'C'$","$B'D'$"],"correctIndex":2,"hint":"Tìm đường thẳng song song với một cạnh kề của $AB$ trong hình vuông $ABCD$.","solution":["Vì $B'C' ∥ BC$ và $AB ⊥ BC$ nên $AB ⊥ B'C'$. Các đường thẳng $CD$ ($0^\\circ$), $AC$ ($45^\\circ$), $B'D'$ ($45^\\circ$) không vuông góc với $AB$. Chọn C."]},{"id":"cd22_d2_q3","type":"mc","level":"Thông hiểu","text":"Cho tứ diện đều $ABCD$. Khẳng định nào sau đây <strong>đúng</strong>?","options":["$AB ⊥ AC$","$AB ⊥ CD$","$AB ⊥ BC$","$(AB, CD) = 60^\\circ$"],"correctIndex":1,"hint":"Trong tứ diện đều, hai cạnh đối diện có vị trí đặc biệt gì?","solution":["Trong tứ diện đều $ABCD$, các cặp cạnh đối diện luôn vuông góc với nhau: $AB ⊥ CD$, $AC ⊥ BD$, $AD ⊥ BC$. Chọn B."]},{"id":"cd22_d2_q4","type":"short","level":"Vận dụng","text":"Cho tứ diện $ABCD$ có $AB = 6$, $CD = 8$, $AB ⊥ CD$. Gọi $M, N, P$ lần lượt là trung điểm của $AC, BC, BD$. Tính độ dài đoạn thẳng $MP$.","answer":"5","accepted":["5"],"hint":"Chú ý $MN ∥ AB$ ($MN = 3$), $NP ∥ CD$ ($NP = 4$) và $MN ⊥ NP$.","solution":["Vì $MN$ là đường trung bình $△ABC$ nên $MN ∥ AB$ và $MN = \\frac{AB}{2} = 3$.","Vì $NP$ là đường trung bình $△BCD$ nên $NP ∥ CD$ và $NP = \\frac{CD}{2} = 4$.","Vì $AB ⊥ CD$ nên $MN ⊥ NP$. Trong $△MNP$ vuông tại $N$: $MP = \\sqrt{3^2 + 4^2} = 5$. Đáp số: $5$."]}],"generatorCode":"function(rInt, rPick, rShuffle) {\n        var pair = rPick([[6, 8, 5], [12, 16, 10], [10, 24, 13], [18, 24, 15]]);\n        var ab = pair[0], cd = pair[1], mp = pair[2];\n        var opts1 = rShuffle(['$AB ⊥ CD$', '$AB ⊥ AC$', '$AB ⊥ BC$', '$AD ⊥ BD$']);\n        return [\n          {\n            type: 'mc', level: 'Tự sinh • Nhận biết',\n            text: 'Cho tứ diện đều $ABCD$ cạnh $' + ab + '$. Cặp đường thẳng nào sau đây vuông góc với nhau?',\n            options: opts1, correctIndex: opts1.indexOf('$AB ⊥ CD$'),\n            hint: 'Trong tứ diện đều, mỗi cặp cạnh đối diện đều vuông góc nhau.',\n            solution: ['Hai cạnh đối diện $AB$ và $CD$ của tứ diện đều vuông góc với nhau.']\n          },\n          {\n            type: 'short', level: 'Tự sinh • Vận dụng',\n            text: 'Cho tứ diện $ABCD$ có $AB = ' + ab + '$, $CD = ' + cd + '$ và $AB ⊥ CD$. Gọi $M, N, P$ lần lượt là trung điểm của $AC, BC, BD$. Tính độ dài đoạn thẳng $MP$.',\n            answer: String(mp), accepted: [String(mp)],\n            hint: 'Dùng đường trung bình: $MN = AB/2$, $NP = CD/2$ và $△MNP$ vuông tại $N$.',\n            solution: ['Ta có $MN = ' + (ab/2) + '$, $NP = ' + (cd/2) + '$ và $MN ⊥ NP$. Do đó $MP = \\\\sqrt{' + (ab/2) + '^2 + ' + (cd/2) + '^2} = ' + mp + '$.']\n          }\n        ];\n      }"},{"tabTitle":"Dạng 3: Định lí côsin & Thực tế","title":"DẠNG 3. TÍNH CÔSIN GÓC GIỮA HAI ĐƯỜNG THẲNG CHÉO NHAU & BÀI TOÁN THỰC TẾ","method":["<strong>Phương pháp đường trung bình:</strong> Khi hai đường thẳng $AB, CD$ chéo nhau không có đường song song sẵn trên hình, lấy trung điểm $M, N, P$ của các cạnh nối giữa chúng để tạo tam giác $△MNP$ có $MN ∥ AB, NP ∥ CD$.","<strong>Định lí côsin:</strong> $\\cos(AB, CD) = |\\cos∠MNP| = \\frac{|MN^2 + NP^2 - MP^2|}{2 \\cdot MN \\cdot NP}$.","<strong>Ứng dụng thực tế:</strong> Mô hình hóa công trình (Kim tự tháp, mái nhà, cầu vượt khác mức) thành hình chóp đều, hình hộp chữ nhật để tính góc."],"examples":[{"title":"Ví dụ 1 (Hình chóp tứ giác đều)","prompt":"Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = 2a$ và cạnh bên $SA = a\\sqrt{5}$. Tính $\\cos(SA, BC)$.","solution":["Vì $BC ∥ AD$ nên $(SA, BC) = (SA, AD) = ∠SAD$.","Xét $△SAD$ cân tại $S$ có $SA = SD = a\\sqrt{5}$, $AD = 2a$.","Gọi $M$ là trung điểm $AD \\Rightarrow SM ⊥ AD$ và $AM = a$.","Trong $△SAM$ vuông tại $M$: $\\cos∠SAD = \\frac{AM}{SA} = \\frac{a}{a\\sqrt{5}} = \\frac{\\sqrt{5}}{5}$."]},{"title":"Ví dụ 2 (Dùng đường trung bình)","prompt":"Cho tứ diện $ABCD$ có $AB = CD = 2a$. Gọi $M, N$ là trung điểm của $AD, BC$ và biết $MN = a\\sqrt{3}$. Tính góc $(AB, CD)$.","solution":["Gọi $P$ là trung điểm của $AC$. Khi đó $PM ∥ CD$, $PM = \\frac{CD}{2} = a$; $PN ∥ AB$, $PN = \\frac{AB}{2} = a$.","Suy ra $(AB, CD) = (PN, PM)$.","Xét $△PMN$: $\\cos∠MPN = \\frac{PM^2 + PN^2 - MN^2}{2 \\cdot PM \\cdot PN} = \\frac{a^2 + a^2 - 3a^2}{2a^2} = -\\frac{1}{2}$.","Suy ra $∠MPN = 120^\\circ$, vậy $(AB, CD) = 180^\\circ - 120^\\circ = 60^\\circ$."]}],"exercises":[{"id":"cd22_d3_q1","type":"mc","level":"Thông hiểu","text":"Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = 2a$ và cạnh bên $SA = 2a$. Góc giữa $SA$ và $CD$ bằng:","options":["$30^\\circ$","$45^\\circ$","$60^\\circ$","$90^\\circ$"],"correctIndex":2,"hint":"Vì $CD ∥ AB$ nên $(SA, CD) = (SA, AB) = ∠SAB$.","solution":["Vì $CD ∥ AB$ nên $(SA, CD) = ∠SAB$. Vì $SA = SB = AB = 2a$ nên $△SAB$ đều $\\Rightarrow ∠SAB = 60^\\circ$. Chọn C."]},{"id":"cd22_d3_q2","type":"mc","level":"Vận dụng","text":"Cho tứ diện $ABCD$ có $AB = CD = 4$. Gọi $M, N$ lần lượt là trung điểm của $AD$ và $BC$. Biết $MN = 2\\sqrt{3}$. Góc giữa $AB$ và $CD$ bằng:","options":["$30^\\circ$","$45^\\circ$","$60^\\circ$","$90^\\circ$"],"correctIndex":2,"hint":"Gọi $P$ là trung điểm $AC$, tính $\\cos∠MPN$ trong $△PMN$ rồi lấy trị tuyệt đối.","solution":["Gọi $P$ là trung điểm $AC \\Rightarrow PM = PN = 2$.","$\\cos∠MPN = \\frac{4 + 4 - 12}{8} = -\\frac{1}{2} \\Rightarrow ∠MPN = 120^\\circ \\Rightarrow (AB, CD) = 60^\\circ$. Chọn C."]},{"id":"cd22_d3_q3","type":"short","level":"Vận dụng","text":"Một mô hình kim tự tháp dạng hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = 12\\text{ cm}$ và cạnh bên $SA = 10\\text{ cm}$. Tính giá trị $\\cos(SA, BC)$ (nhập số thập phân).","answer":"0.6","accepted":["0.6","0,6","3/5"],"hint":"Vì $BC ∥ AD$ nên $(SA, BC) = ∠SAD$. Trong $△SAD$ cân tại $S$, $\\cos∠SAD = \\frac{AD/2}{SA}$.","solution":["Ta có $(SA, BC) = ∠SAD$.","Gọi $M$ là trung điểm $AD \\Rightarrow AM = 6\\text{ cm}$.","$\\cos∠SAD = \\frac{AM}{SA} = \\frac{6}{10} = 0,6$. Đáp số: $0,6$."]}],"generatorCode":"function(rInt, rPick, rShuffle) {\n        var c = rPick([[6, 10, '0.3'], [8, 10, '0.4'], [12, 10, '0.6'], [16, 10, '0.8']]);\n        var a = c[0], s = c[1], ans = c[2];\n        var opts = rShuffle(['$30^\\\\circ$', '$45^\\\\circ$', '$60^\\\\circ$', '$90^\\\\circ$']);\n        return [\n          {\n            type: 'mc', level: 'Tự sinh • Thông hiểu',\n            text: 'Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = ' + a + '$ và cạnh bên $SA = ' + a + '$. Góc giữa $SB$ và $AD$ bằng:',\n            options: opts, correctIndex: opts.indexOf('$60^\\\\circ$'),\n            hint: 'Vì $AD ∥ BC$ nên $(SB, AD) = \\∠SBC$.',\n            solution: ['Vì $AD ∥ BC$ nên $(SB, AD) = \\∠SBC = 60^\\\\circ$ (do $△SBC$ đều).']\n          },\n          {\n            type: 'short', level: 'Tự sinh • Vận dụng',\n            text: 'Một mô hình kim tự tháp hình chóp tứ giác đều $S.ABCD$ có cạnh đáy $AB = ' + a + '\\\\text{ cm}$ và cạnh bên $SA = ' + s + '\\\\text{ cm}$. Tính $\\\\cos(SA, BC)$ (nhập số thập phân).',\n            answer: ans, accepted: [ans, ans.replace('.', ',')],\n            hint: 'Dùng công thức $\\\\cos\\∠SAD = \\\\frac{AD/2}{SA}$.',\n            solution: ['Ta có $(SA, BC) = \\∠SAD$, suy ra $\\\\cos(SA, BC) = \\\\frac{' + (a/2) + '}{' + s + '} = ' + ans + '$.']\n          }\n        ];\n      }"}]};
+/* === DATA END === */
+
+const TEACHER_PASS = "008397";
+const STORAGE_KEY = "tuhoc_subs_" + (TOPICS_DATA.id || "default");
+
+// Kho lời khích lệ khi học sinh làm ĐÚNG 1 câu (hiện trên nền màu XANH)
+const PRAISE_MESSAGES = [
+  "🎉 Xuất sắc! Em nắm rất chắc dạng bài này rồi đấy!",
+  "🌟 Chuẩn không cần chỉnh! Tiếp tục giữ vững phong độ nhé!",
+  "👏 Tuyệt vời! Tư duy giải toán của em rất sắc bén!",
+  "🔥 Quá đỉnh! Một bước tiến cực kỳ vững chắc!",
+  "💪 Chính xác 100%! Thầy Hưng rất tự hào về em!",
+  "✨ Quá hay! Cứ đà này em sẽ chinh phục mọi bài khó!",
+  "🎯 Trúng phóc! Làm toán chuẩn sách giáo khoa luôn!"
+];
+
+// Kho câu động viên khi học sinh làm SAI 1 câu (hiện trên nền màu ĐỎ)
+const ENCOURAGE_MESSAGES = [
+  "💪 Đừng nản nhé! Sai một chút là chuyện bình thường — em thử xem 💡 Gợi ý rồi chọn lại đáp án chuẩn nào!",
+  "❤️ Cố lên em! Mình kiểm tra lại phép tính hoặc bấm 💡 Gợi ý để tìm ra hướng giải đúng nhé!",
+  "🌱 Không sao cả, mỗi lần sai là một lần nhớ kỹ hơn! Thử chọn lại câu trả lời khác xem sao em nhé!",
+  "🔥 Suýt nữa thì đúng rồi! Em bấm 💡 Gợi ý để xem mẹo làm nhanh rồi thử lại ngay nhé!"
+];
+
+// Kho Slogan cổ vũ tinh thần khi hoàn thành HẾT bài tập của một trang (1 dạng bài)
+const COMPLETION_SLOGANS = [
+  "🚀 ĐỈNH CAO! Em đã chinh phục trọn vẹn dạng bài này — Không có bài toán nào khó với người kiên trì!",
+  "🏆 TUYỆT ĐỈNH TOÁN HỌC! Hoàn thành xuất sắc — Hôm nay em đã giỏi hơn chính mình ngày hôm qua!",
+  "✨ CHIẾN THẮNG RỰC RỠ! Chinh phục xong dạng này, tự tin bước sang thử thách tiếp theo nhé!",
+  "🌟 XUẤT SẮC VƯỢT BẬC! Kiến thức vững vàng, tương lai rộng mở — Cố lên chiến binh Toán học!"
+];
+
+// Active exercises per topic index (starts with original exercises, replaced when student clicks "Sinh bài tập tương tự")
+let activeExercises = (TOPICS_DATA.topics || []).map(function(t) { return (t.exercises || []).slice(); });
+let userAnswers = {};      // { [qId]: val }
+let checkedStatus = {};    // { [tIdx]: { [qId]: true/false } }
+let memorySubs = [];
+
+// =========================================================
+// MATHML CORE PARSER (Cho các bài tập tự sinh hiển thị chuẩn trên điện thoại)
+// =========================================================
+function parseTexInner(tex) {
+  var s = String(tex || '').trim();
+  s = s.replace(/\\left\s*([\(\[\|])/g, '$1').replace(/\\right\s*([\)\]\|])/g, '$1');
+  function findBrace(str, openIdx) {
+    if (str[openIdx] !== '{') return -1;
+    var depth = 0;
+    for (var i = openIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+  }
+  function tokenizePlain(chunk) {
+    var out = '', i = 0;
+    while (i < chunk.length) {
+      var ch = chunk[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/\d/.test(ch)) {
+        var j = i;
+        while (j < chunk.length && /[\d,.]/.test(chunk[j])) {
+          if ((chunk[j] === ',' || chunk[j] === '.') && !/\d/.test(chunk[j + 1] || '')) break;
+          j++;
+        }
+        out += '<mn>' + chunk.slice(i, j) + '</mn>'; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { out += '<mi>' + ch + '</mi>'; i++; continue; }
+      var esc = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      out += '<mo>' + esc + '</mo>'; i++;
+    }
+    return out;
+  }
+  function parseSeq(str) {
+    var items = [], i = 0, n = str.length;
+    var symMap = {
+      'infty': '<mi>∞</mi>', 'Leftrightarrow': '<mo>⇔</mo>', 'iff': '<mo>⇔</mo>',
+      'Rightarrow': '<mo>⇒</mo>', 'implies': '<mo>⇒</mo>', 'to': '<mo>→</mo>',
+      'rightarrow': '<mo>→</mo>', 'setminus': '<mo>\\</mo>', 'neq': '<mo>≠</mo>', 'ne': '<mo>≠</mo>', 'vdots': '<mo>⋮</mo>',
+      'ge': '<mo>≥</mo>', 'geq': '<mo>≥</mo>', 'le': '<mo>≤</mo>', 'leq': '<mo>≤</mo>',
+      'pm': '<mo>±</mo>', 'cdot': '<mo>·</mo>', 'times': '<mo>×</mo>',
+      'in': '<mo>∈</mo>', 'notin': '<mo>∉</mo>', 'subset': '<mo>⊂</mo>',
+      'cup': '<mo>∪</mo>', 'cap': '<mo>∩</mo>', 'Delta': '<mi>Δ</mi>', 'pi': '<mi>π</mi>',
+      'dots': '<mo>…</mo>', 'ldots': '<mo>…</mo>', 'approx': '<mo>≈</mo>',
+      'quad': '<mspace width="0.9em"/>', 'max': '<mtext>max</mtext>', 'min': '<mtext>min</mtext>',
+      'circ': '<mo>°</mo>', 'sum': '<mo>∑</mo>',
+      'int': '<mo>∫</mo>', 'longrightarrow': '<mo>⟶</mo>',
+      'sin': '<mi>sin</mi>', 'cos': '<mi>cos</mi>', 'tan': '<mi>tan</mi>',
+      'cot': '<mi>cot</mi>', 'ln': '<mi>ln</mi>', 'log': '<mi>log</mi>'
+    };
+    var bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+    function readArg() {
+      while (i < n && /\s/.test(str[i])) i++;
+      if (i >= n) return '<mrow></mrow>';
+      if (str[i] === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { var inner = str.slice(i + 1, end); i = end + 1; return '<mrow>' + parseSeq(inner).join('') + '</mrow>'; }
+      }
+      if (str[i] === '\\') {
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (m) { var cmd = m[0]; i += 1 + cmd.length; return symMap[cmd] || ('<mo>' + cmd + '</mo>'); }
+      }
+      return tokenizePlain(str[i++]);
+    }
+    while (i < n) {
+      var ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(' || ch === '[') {
+        var closeCh = ch === '(' ? ')' : ']';
+        var depth = 0, j = i;
+        for (; j < n; j++) { if (str[j] === ch) depth++; else if (str[j] === closeCh) { depth--; if (depth === 0) break; } }
+        if (j < n && str[j] === closeCh) { items.push('<mrow><mo>' + ch + '</mo>' + parseSeq(str.slice(i + 1, j)).join('') + '<mo>' + closeCh + '</mo></mrow>'); i = j + 1; continue; }
+      }
+      if (ch === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { items.push('<mrow>' + parseSeq(str.slice(i + 1, end)).join('') + '</mrow>'); i = end + 1; continue; }
+      }
+      if (ch === '^' || ch === '_') {
+        var isSup = ch === '^'; i++;
+        var arg = readArg();
+        var base = items.length ? items.pop() : '<mrow></mrow>';
+        items.push(isSup ? ('<msup>' + base + arg + '</msup>') : ('<msub>' + base + arg + '</msub>'));
+        continue;
+      }
+      if (ch === '\\') {
+        if (str[i + 1] === '{' || str[i + 1] === '}' || str[i + 1] === '%') { items.push('<mo>' + str[i + 1] + '</mo>'); i += 2; continue; }
+        if (str[i + 1] === ',' || str[i + 1] === ';' || str[i + 1] === ':' || str[i + 1] === ' ') { items.push('<mspace width="0.2em"/>'); i += 2; continue; }
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (!m) { i++; continue; }
+        var cmd = m[0]; i += 1 + cmd.length;
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'mathrm' || cmd === 'text') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var endRm = findBrace(str, i); var rmTxt = endRm !== -1 ? str.slice(i + 1, endRm) : ''; i = endRm !== -1 ? endRm + 1 : i;
+          items.push('<mtext>' + rmTxt + '</mtext>'); continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') { items.push('<mfrac>' + readArg() + readArg() + '</mfrac>'); continue; }
+        if (cmd === 'sqrt') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '[') { var ci = str.indexOf(']', i); var ri = str.slice(i + 1, ci); i = ci + 1; items.push('<mroot>' + readArg() + '<mrow>' + parseSeq(ri).join('') + '</mrow></mroot>'); }
+          else items.push('<msqrt>' + readArg() + '</msqrt>');
+          continue;
+        }
+        if (cmd === 'lim') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '_') { i++; items.push('<munder><mo>lim</mo>' + readArg() + '</munder>'); }
+          else items.push('<mo>lim</mo>');
+          continue;
+        }
+        if (cmd === 'vec' || cmd === 'overrightarrow') { items.push('<mover>' + readArg() + '<mo>→</mo></mover>'); continue; }
+        if (cmd === 'mathbb') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var eb = findBrace(str, i); var cs = eb !== -1 ? str.slice(i + 1, eb).trim() : ''; i = eb !== -1 ? eb + 1 : i;
+          items.push('<mi>' + (bbMap[cs] || cs) + '</mi>'); continue;
+        }
+        if (symMap[cmd]) { items.push(symMap[cmd]); continue; }
+        items.push('<mo>' + cmd + '</mo>'); continue;
+      }
+      if (/\d/.test(ch)) {
+        var j2 = i; while (j2 < n && /[\d,.]/.test(str[j2])) { if ((str[j2] === ',' || str[j2] === '.') && !/\d/.test(str[j2 + 1] || '')) break; j2++; }
+        items.push('<mn>' + str.slice(i, j2) + '</mn>'); i = j2; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { items.push('<mi>' + ch + '</mi>'); i++; continue; }
+      var esc2 = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      items.push('<mo>' + esc2 + '</mo>'); i++;
+    }
+    return items;
+  }
+  return parseSeq(s).join('');
+}
+
+function renderMathInHtml(text) {
+  if (!text) return '';
+  var res = String(text);
+  res = res.replace(/\$\$([\s\S]+?)\$\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' + parseTexInner(tex) + '</math>'; });
+  res = res.replace(/\$([^\$]+?)\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">' + parseTexInner(tex) + '</math>'; });
+  return res;
+}
+
+function renderParagraphs(val) {
+  if (Array.isArray(val)) return val.map(function(p) { return '<p>' + renderMathInHtml(p) + '</p>'; }).join('');
+  return '<p>' + renderMathInHtml(val) + '</p>';
+}
+
+// Clean sign helper passed into topic.generatorCode
+function fmtTerm(coeff, varName, isFirst) {
+  if (coeff === 0) return '';
+  var sign = coeff > 0 ? (isFirst ? '' : '+ ') : (isFirst ? '-' : '- ');
+  var abs = Math.abs(coeff);
+  var numStr = (abs === 1 && varName) ? '' : String(abs);
+  return sign + numStr + (varName || '');
+}
+
+// =========================================================
+// CHUYỂN TRANG DẠNG BÀI & LUYỆN TẬP
+// =========================================================
+function switchTopic(idx) {
+  var pTh = document.getElementById('page-theory');
+  var tbTh = document.getElementById('tab-theory');
+  if (pTh) pTh.classList.toggle('active', idx === 'theory');
+  if (tbTh) tbTh.classList.toggle('active', idx === 'theory');
+  (TOPICS_DATA.topics || []).forEach(function(_, i) {
+    var p = document.getElementById('page-t-' + i);
+    var tb = document.getElementById('tab-t-' + i);
+    if (p) p.classList.toggle('active', i === idx);
+    if (tb) tb.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMC(tIdx, qId, oIdx) {
+  userAnswers[qId] = oIdx;
+  document.querySelectorAll('[id^="lbl-' + qId + '-"]').forEach(function(el) { el.classList.remove('selected'); });
+  var el = document.getElementById('lbl-' + qId + '-' + oIdx);
+  if (el) el.classList.add('selected');
+  // Phản hồi ngay lập tức khi học sinh bấm chọn phương án (không cần bấm nút kiểm tra!)
+  checkOne(tIdx, qId, true);
+}
+
+function setShort(tIdx, qId, val) {
+  userAnswers[qId] = String(val || '').trim();
+}
+
+function setMultiShort(tIdx, qId, fIdx, val) {
+  if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') userAnswers[qId] = {};
+  userAnswers[qId][fIdx] = String(val || '').trim();
+}
+
+function checkMultiField(tIdx, qId, fIdx) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q || !q.fields || !q.fields[fIdx]) return;
+  var f = q.fields[fIdx];
+  var raw = (userAnswers[qId] && userAnswers[qId][fIdx]) ? userAnswers[qId][fIdx] : '';
+  if (!raw) return;
+  var uNum = parseMathNumber(raw), tNum = parseMathNumber(f.answer);
+  var tol = f.tol !== undefined ? f.tol : 0.015;
+  var ok = (!isNaN(uNum) && !isNaN(tNum)) ? (Math.abs(uNum - tNum) <= tol) : (raw.toLowerCase() === String(f.answer).trim().toLowerCase());
+  var inp = document.getElementById('inp-' + qId + '-' + fIdx);
+  if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(ok ? 'is-correct' : 'is-wrong'); }
+
+  // Check if all fields in this question have been filled -> trigger instant green/red banner!
+  var filledCount = 0;
+  q.fields.forEach(function(_, i) {
+    if (userAnswers[qId] && userAnswers[qId][i]) filledCount++;
+  });
+  if (filledCount === q.fields.length) {
+    checkOne(tIdx, qId, true);
+  }
+}
+
+function parseMathNumber(raw) {
+  if (raw === undefined || raw === null) return NaN;
+  var s = String(raw).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.indexOf('/') !== -1) {
+    var p = s.split('/');
+    if (p.length === 2) { var a = parseFloat(p[0]), b = parseFloat(p[1]); if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b; }
+    return NaN;
+  }
+  return parseFloat(s);
+}
+
+// Kiểm tra 1 câu -> nếu ĐÚNG thì hiện ngay LỜI ĐỘNG VIÊN!
+function checkOne(tIdx, qId, silent) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q) return false;
+
+  var isRight = false;
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.remove('correct', 'incorrect');
+
+  if (q.type === 'mc') {
+    var chosen = userAnswers[qId];
+    if (chosen === undefined) return false;
+    isRight = chosen === q.correctIndex;
+    (q.options || []).forEach(function(_, oIdx) {
+      var lbl = document.getElementById('lbl-' + qId + '-' + oIdx);
+      if (!lbl) return;
+      lbl.classList.remove('is-correct', 'is-wrong');
+      if (isRight && oIdx === q.correctIndex) lbl.classList.add('is-correct');
+      else if (!isRight && chosen === oIdx) lbl.classList.add('is-wrong');
+    });
+  } else if (q.type === 'multi_short') {
+    var ansMap = userAnswers[qId] || {};
+    var rightFields = 0;
+    var filledFields = 0;
+    (q.fields || []).forEach(function(f, fIdx) {
+      var rawF = ansMap[fIdx] || '';
+      if (rawF) filledFields++;
+      var uNumF = parseMathNumber(rawF), tNumF = parseMathNumber(f.answer);
+      var tolF = f.tol !== undefined ? f.tol : 0.015;
+      var fOk = rawF && ((!isNaN(uNumF) && !isNaN(tNumF)) ? (Math.abs(uNumF - tNumF) <= tolF) : (rawF.toLowerCase() === String(f.answer).trim().toLowerCase()));
+      if (fOk) rightFields++;
+      var inpF = document.getElementById('inp-' + qId + '-' + fIdx);
+      if (inpF) { inpF.classList.remove('is-correct', 'is-wrong'); if (rawF) inpF.classList.add(fOk ? 'is-correct' : 'is-wrong'); }
+    });
+    if (filledFields === 0) return false;
+    isRight = (rightFields === (q.fields || []).length);
+  } else {
+    var raw = userAnswers[qId] || '';
+    if (!raw) return false;
+    var uNum = parseMathNumber(raw), tNum = parseMathNumber(q.answer);
+    var tol = q.tol !== undefined ? q.tol : 1e-3;
+    if (!isNaN(uNum) && !isNaN(tNum)) isRight = Math.abs(uNum - tNum) <= tol;
+    else isRight = raw.toLowerCase() === String(q.answer).trim().toLowerCase();
+    var inp = document.getElementById('inp-' + qId);
+    if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(isRight ? 'is-correct' : 'is-wrong'); }
+  }
+
+  if (card) card.classList.add(isRight ? 'correct' : 'incorrect');
+
+  // Phản hồi tức thì: ĐÚNG -> nền XANH + câu khích lệ; SAI -> nền ĐỎ + câu động viên
+  var toast = document.getElementById('praise-' + qId);
+  if (toast) {
+    toast.classList.remove('show-ok', 'show-err');
+    if (isRight) {
+      var msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      toast.innerText = msg;
+      toast.classList.add('show-ok');
+    } else {
+      var enc = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+      toast.innerText = enc;
+      toast.classList.add('show-err');
+    }
+  }
+
+  if (!checkedStatus[tIdx]) checkedStatus[tIdx] = {};
+  checkedStatus[tIdx][qId] = isRight;
+  updateTopicProgress(tIdx);
+  return isRight;
+}
+
+function checkTopicAll(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  list.forEach(function(q) { checkOne(tIdx, q.id, true); });
+  saveStudentTopicRecord(tIdx);
+}
+
+// Cập nhật tiến độ & hiện SLOGAN CỔ VŨ TINH THẦN khi hoàn thành hết bài tập ở 1 trang
+function updateTopicProgress(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var doneCount = Object.keys(st).length;
+  var okCount = Object.keys(st).filter(function(k) { return st[k]; }).length;
+
+  var pill = document.getElementById('prog-t-' + tIdx);
+  if (pill) pill.innerText = 'Tiến độ: ' + doneCount + '/' + list.length + ' câu (Đúng ' + okCount + ')';
+
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox && list.length > 0 && doneCount >= list.length) {
+    var slogan = COMPLETION_SLOGANS[tIdx % COMPLETION_SLOGANS.length];
+    document.getElementById('slogan-text-' + tIdx).innerText = slogan;
+    document.getElementById('slogan-sub-' + tIdx).innerText =
+      'Em đã hoàn thành hết ' + list.length + '/' + list.length + ' bài tập vận dụng của trang này (Đúng ' + okCount + '/' + list.length + ' câu)!';
+    sloganBox.classList.add('show');
+    saveStudentTopicRecord(tIdx);
+  }
+}
+
+// =========================================================
+// PHÍM TỰ SINH BÀI TẬP TƯƠNG TỰ CHO TỪNG DẠNG BÀI
+// =========================================================
+function renderDynamicExercises(tIdx, list) {
+  var wrap = document.getElementById('ex-list-' + tIdx);
+  if (!wrap) return;
+  var letters = ['A', 'B', 'C', 'D'];
+  wrap.innerHTML = list.map(function(q, qIdx) {
+    var bodyInput = '';
+    if (q.type === 'mc') {
+      bodyInput = '<div class="options-grid">' + (q.options || []).map(function(opt, oIdx) {
+        return '<label class="opt-label" id="lbl-' + q.id + '-' + oIdx + '">' +
+          '<input type="radio" name="ans-' + q.id + '" value="' + oIdx + '" onchange="setMC(' + tIdx + ', \'' + q.id + '\', ' + oIdx + ')">' +
+          '<span><strong>' + letters[oIdx] + '.</strong> ' + renderMathInHtml(opt) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (q.type === 'multi_short') {
+      bodyInput = '<div class="multi-grid">' + (q.fields || []).map(function(f, fIdx) {
+        return '<div class="multi-field"><label for="inp-' + q.id + '-' + fIdx + '">' + renderMathInHtml(f.label) + '</label>' +
+          '<input type="text" inputmode="decimal" class="short-input multi-input" id="inp-' + q.id + '-' + fIdx + '" placeholder="..." oninput="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value)" onchange="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value); checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')" onkeydown="if(event.key===\'Enter\') checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')"></div>';
+      }).join('') + '</div><div style="margin-bottom:8px;"><button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Kiểm tra đáp số</button></div>';
+    } else {
+      bodyInput = '<div class="short-row"><label for="inp-' + q.id + '"><strong>Đáp số:</strong></label>' +
+        '<input type="text" class="short-input" id="inp-' + q.id + '" placeholder="Nhập số..." oninput="setShort(' + tIdx + ', \'' + q.id + '\', this.value)" onchange="setShort(' + tIdx + ', \'' + q.id + '\', this.value); checkOne(' + tIdx + ', \'' + q.id + '\', true)" onkeydown="if(event.key===\'Enter\') checkOne(' + tIdx + ', \'' + q.id + '\', true)">' +
+        '<button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Trả lời</button></div>';
+    }
+    return '<div class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-header"><span class="q-num">Bài ' + (qIdx + 1) + '</span><span class="q-tag">' + (q.level || 'Tự sinh luyện tập') + '</span></div>' +
+      '<div class="q-text">' + renderMathInHtml(q.text) + '</div>' +
+      bodyInput +
+      '<div class="praise-toast" id="praise-' + q.id + '"></div>' +
+      '<div class="q-drawers">' +
+        '<details class="q-drawer q-drawer-hint"><summary>💡 Gợi ý</summary><div class="drawer-body">' + renderParagraphs(q.hint) + '</div></details>' +
+        '<details class="q-drawer q-drawer-sol"><summary>📖 Lời giải chi tiết</summary><div class="drawer-body">' + renderParagraphs(q.solution) + '</div></details>' +
+      '</div></div>';
+  }).join('');
+}
+
+function generateSimilar(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic || !topic.generatorCode) return;
+
+  var rInt = function(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
+  var rPick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rShuffle = function(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  };
+
+  try {
+    var genFn = new Function('rInt', 'rPick', 'rShuffle', 'fmtTerm', 'return (' + topic.generatorCode + ')(rInt, rPick, rShuffle, fmtTerm);');
+    var generated = genFn(rInt, rPick, rShuffle, fmtTerm);
+    if (!Array.isArray(generated) || !generated.length) throw new Error('Bộ sinh không trả về bài tập.');
+    var stamp = Date.now().toString(36);
+    generated.forEach(function(q, i) { q.id = 'gen_' + tIdx + '_' + stamp + '_' + i; });
+
+    activeExercises[tIdx] = generated;
+    checkedStatus[tIdx] = {};
+    var sloganBox = document.getElementById('slogan-t-' + tIdx);
+    if (sloganBox) sloganBox.classList.remove('show');
+    var origBtn = document.getElementById('btn-orig-' + tIdx);
+    if (origBtn) origBtn.style.display = 'inline-flex';
+
+    renderDynamicExercises(tIdx, generated);
+    updateTopicProgress(tIdx);
+  } catch (e) {
+    alert('Lỗi khi sinh bài tập tương tự: ' + e.message);
+  }
+}
+
+function restoreOriginal(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic) return;
+  activeExercises[tIdx] = (topic.exercises || []).slice();
+  checkedStatus[tIdx] = {};
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox) sloganBox.classList.remove('show');
+  var origBtn = document.getElementById('btn-orig-' + tIdx);
+  if (origBtn) origBtn.style.display = 'none';
+  renderDynamicExercises(tIdx, activeExercises[tIdx]);
+  updateTopicProgress(tIdx);
+}
+
+// =========================================================
+// LƯU KẾT QUẢ & CỔNG GIÁO VIÊN (MẬT KHẨU: 008397)
+// =========================================================
+function loadSubmissions() {
+  try { var r = window.localStorage.getItem(STORAGE_KEY); if (r) { memorySubs = JSON.parse(r); return memorySubs; } } catch (e) {}
+  return memorySubs;
+}
+function saveSubmissions(list) {
+  memorySubs = list;
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function saveStudentTopicRecord(tIdx) {
+  var name = (document.getElementById('stu-name').value || '').trim() || 'Học sinh ẩn danh';
+  var cls = (document.getElementById('stu-class').value || '').trim() || 'Chưa ghi lớp';
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var ok = Object.keys(st).filter(function(k) { return st[k]; }).length;
+  var subs = loadSubmissions();
+  subs.push({
+    name: name, className: cls,
+    topicTitle: topic ? (topic.tabTitle || topic.title) : ('Dạng ' + (tIdx + 1)),
+    correct: ok, total: list.length,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  saveSubmissions(subs);
+}
+
+function downloadMyProgress() {
+  var subs = loadSubmissions();
+  var blob = new Blob([JSON.stringify(subs, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'BaiLam_' + (TOPICS_DATA.id || 'pbt') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openPasswordModal() {
+  document.getElementById('teacher-pass-input').value = '';
+  document.getElementById('pass-error').innerText = '';
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(function() { document.getElementById('teacher-pass-input').focus(); }, 80);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function verifyTeacherPassword() {
+  if (document.getElementById('teacher-pass-input').value.trim() === TEACHER_PASS) {
+    closeModal('modal-pass');
+    renderTeacherTable();
+    document.getElementById('modal-teacher').classList.add('show');
+  } else {
+    document.getElementById('pass-error').innerText = 'Mật khẩu không chính xác!';
+  }
+}
+function renderTeacherTable() {
+  var subs = loadSubmissions();
+  var tb = document.getElementById('teacher-table-body');
+  if (!subs.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:14px;">Chưa có dữ liệu học sinh.</td></tr>'; return; }
+  tb.innerHTML = subs.map(function(s, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong></td><td>' + s.className + '</td><td>' + s.topicTitle + '</td><td><strong>' + s.correct + '/' + s.total + '</strong></td><td>' + s.time + '</td></tr>';
+  }).join('');
+}
+function exportCSV() {
+  var subs = loadSubmissions();
+  if (!subs.length) { alert('Chưa có dữ liệu!'); return; }
+  var header = 'STT,Ho_va_ten,Lop,Dang_bai,Ket_qua,Thoi_gian';
+  var rows = subs.map(function(s, i) { return [i + 1, '"' + s.name + '"', '"' + s.className + '"', '"' + s.topicTitle + '"', '"' + s.correct + '/' + s.total + '"', '"' + s.time + '"'].join(','); });
+  var blob = new Blob(['\uFEFF' + [header].concat(rows).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'BangDiem_' + (TOPICS_DATA.id || 'pbt') + '.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function importSubmissions(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  var subs = loadSubmissions(), done = 0;
+  files.forEach(function(f) {
+    var r = new FileReader();
+    r.onload = function(e) {
+      try { var d = JSON.parse(e.target.result); if (Array.isArray(d)) subs = subs.concat(d); else if (d && d.name) subs.push(d); } catch (err) {}
+      if (++done === files.length) { saveSubmissions(subs); renderTeacherTable(); event.target.value = ''; }
+    };
+    r.readAsText(f, 'UTF-8');
+  });
+}
+function clearAllSubmissions() {
+  if (confirm('Xóa toàn bộ kết quả đã lưu?')) { saveSubmissions([]); renderTeacherTable(); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: DÂY DỌI XÂY DỰNG & THÁP NGHIÊNG PISA</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 KNTT • Chủ đề 23 • Khám phá & Mô phỏng</div>
+    <div class="hero-title">KHÁM PHÁ: DÂY DỌI XÂY DỰNG & THÁP NGHIÊNG PISA</div>
+    <div class="hero-sub">Vì sao bác thợ xây phải đặt thước vuông theo HAI phương cắt nhau khi dựng cột? Và Tháp nghiêng Pisa lệch tâm bao nhiêu mét?</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi lắp dựng một <strong>cột bóng rổ</strong> hay <strong>cột nhà bê tông</strong>, nếu ta chỉ kiểm tra cột vuông góc với <strong>một</strong> đường kẻ ngang <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi></math> trên mặt sân thì cột vẫn có thể bị đổ nghiêng theo hướng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>y</mi></math>!</p><p style="margin-bottom:8px;">Nhờ <strong>Định lí đường thẳng vuông góc với mặt phẳng</strong>, bác thợ xây chỉ cần kiểm tra cột vuông góc với <strong>hai đường thẳng cắt nhau</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi><mo>,</mo><mi>O</mi><mi>y</mi></math> trên sàn (hoặc dùng <strong>dây dọi</strong> buông theo phương trọng lực vuông góc mặt đất) là đủ bảo đảm cột thẳng đứng tuyệt đối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>⊥</mo><mo>(</mo><mi>P</mi><mo>)</mo></math>!</p><p style="margin-bottom:8px;">Ngược lại, <strong>Tháp nghiêng Pisa</strong> (Ý) nổi tiếng vì nền đất mềm bị lún không đều khiến thân tháp dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>≈</mo><mn>55,86</mn><mtext> m</mtext></math> nghiêng một góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>theta</mo><mo>≈</mo><msup><mn>3,97</mn><mo>°</mo></msup></math> so với phương thẳng đứng, làm đỉnh tháp lệch khỏi chân đế gần <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,87</mn><mtext> m</mtext></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="btn btn-primary" onclick="setMode23('pole')">🏀 Kiểm tra cột vuông góc sân</button>
+      <button class="btn btn-accent" onclick="setMode23('pisa')">🗼 Mô phỏng Tháp nghiêng Pisa</button>
+    </div>
+    <canvas id="cv23" width="760" height="330" style="width:100%; height:auto; background:#0f172a; border-radius:12px; display:block;"></canvas>
+    <div id="ctrlPole23" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px;">
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Góc với trục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>alpha</mo><mn>1</mn></msub></math>): <span id="vA1" style="color:#1d4ed8;">90</span>°</label>
+        <input id="slA1" type="range" min="65" max="115" step="1" value="90" style="width:100%;" oninput="draw23()">
+      </div>
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Góc với trục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>y</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mo>alpha</mo><mn>2</mn></msub></math>): <span id="vA2" style="color:#7c3aed;">75</span>°</label>
+        <input id="slA2" type="range" min="65" max="115" step="1" value="75" style="width:100%;" oninput="draw23()">
+      </div>
+      <div style="display:flex; align-items:center;">
+        <button class="btn btn-warm" style="width:100%; justify-content:center;" onclick="document.getElementById('slA1').value=90;document.getElementById('slA2').value=90;draw23();">✅ Căn chuẩn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math> & <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></button>
+      </div>
+    </div>
+    <div id="ctrlPisa23" style="display:none; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px;">
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Góc nghiêng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>theta</mo></math>: <span id="vTh" style="color:#dc2626;">3.97</span>°</label>
+        <input id="slTh" type="range" min="0" max="12" step="0.01" value="3.97" style="width:100%;" oninput="draw23()">
+      </div>
+      <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; font-size:0.88rem;">Chiều dài thân tháp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math>: <span id="vL" style="color:#1d4ed8;">55.86</span> m</label>
+        <input id="slL" type="range" min="30" max="80" step="0.02" value="55.86" style="width:100%;" oninput="draw23()">
+      </div>
+    </div>
+    <div id="info23" style="margin-top:12px; padding:12px; background:#eff6ff; border-radius:10px; border:1px solid #bfdbfe; font-size:0.93rem;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Để kiểm tra một cột bóng rổ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> có vuông góc với mặt sân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo></math> hay không, bác thợ chỉ cần kiểm tra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> vuông góc với:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> Một đường thẳng bất kì trên mặt sân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> Hai đường thẳng song song trên mặt sân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> Hai đường thẳng cắt nhau cùng nằm trên mặt sân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> Một đường thẳng không nằm trên mặt sân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Nếu một cột đèn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi></math> vuông góc với đường thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>subset</mo><mo>(</mo><mi>P</mi><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>subset</mo><mo>(</mo><mi>P</mi><mo>)</mo></math> nhưng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>∥</mo><mi>b</mi></math> thì có kết luận được <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>⊥</mo><mo>(</mo><mi>P</mi><mo>)</mo></math> không?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Chắc chắn kết luận được</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Chưa đủ điều kiện để kết luận</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>∥</mo><mo>(</mo><mi>P</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Suy ra <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>subset</mo><mo>(</mo><mi>P</mi><mo>)</mo></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Hai sợi dây dọi phân biệt thả tự do tại hai vị trí gần nhau trên một công trường phẳng (cùng vuông góc với mặt sàn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo></math>) có vị trí tương đối như thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Cắt nhau</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Chéo nhau</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Song song với nhau</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Vuông góc với nhau</button><div class="fb-box" id="eq-fb-2"></div></div>
+<div class="quiz-item" id="eq-3"><div style="font-weight:700;">Thử thách 4: Tháp nghiêng Pisa có chiều dài thân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mn>55,86</mn><mtext> m</mtext></math> nghiêng góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>theta</mo></math> so với phương dây dọi vuông góc mặt đất. Nếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mo>theta</mo><mo>≈</mo><mn>0,0692</mn></math> thì đỉnh tháp lệch khỏi phương thẳng đứng khoảng:</div><button class="opt-btn" onclick="checkExploreQuiz(3, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1,87</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(3, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2,87</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(3, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,87</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(3, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5,87</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-3"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Định lí đường thẳng vuông góc với mặt phẳng là cơ sở toán học của thước ê-ke xây dựng, dây dọi và máy cân bằng laser.</p><p style="margin-bottom:6px;">• Trong không gian, chỉ cần kiểm soát đúng 2 phương độc lập (2 đường cắt nhau) là đủ cố định phương vuông góc của cả một mặt phẳng.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":2,"explainHtml":"Theo định lí dấu hiệu nhận biết, nếu <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi></math> vuông góc với hai đường thẳng cắt nhau cùng nằm trong <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>P</mi><mo>)</mo></math> thì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi><mo>⊥</mo><mo>(</mo><mi>P</mi><mo>)</mo></math>."},{"correctIndex":1,"explainHtml":"Cột vẫn có thể nghiêng trong mặt phẳng vuông góc với <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>b</mi></math>. Điều kiện bắt buộc là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>b</mi></math> phải cắt nhau."},{"correctIndex":2,"explainHtml":"Hai đường thẳng phân biệt cùng vuông góc với một mặt phẳng thì song song với nhau."},{"correctIndex":2,"explainHtml":"Độ lệch đỉnh <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi><mo>=</mo><mi>L</mi><mo>·</mo><mi>sin</mi><mo>theta</mo><mo>≈</mo><mn>55,86</mn><mo>·</mo><mn>0,0692</mn><mo>≈</mo><mn>3,87</mn><mtext> m</mtext></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var mode23 = 'pole';
+    function setMode23(m) {
+      mode23 = m;
+      document.getElementById('ctrlPole23').style.display = m === 'pole' ? 'grid' : 'none';
+      document.getElementById('ctrlPisa23').style.display = m === 'pisa' ? 'grid' : 'none';
+      draw23();
+    }
+    function draw23() {
+      var cv = document.getElementById('cv23');
+      var ctx = cv.getContext('2d');
+      var W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+
+      if (mode23 === 'pole') {
+        var a1 = parseFloat(document.getElementById('slA1').value);
+        var a2 = parseFloat(document.getElementById('slA2').value);
+        document.getElementById('vA1').textContent = a1;
+        document.getElementById('vA2').textContent = a2;
+
+        // Draw floor parallelogram (P)
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(150, 265); ctx.lineTo(540, 265); ctx.lineTo(630, 185); ctx.lineTo(240, 185);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        var Ox = 385, Oy = 225;
+        // Axes Ox and Oy on plane (P)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(210, 225); ctx.lineTo(560, 225); ctx.stroke();
+        ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(315, 260); ctx.lineTo(455, 190); ctx.stroke();
+
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('Ox ⊂ (P)', 566, 229);
+        ctx.fillStyle = '#c084fc'; ctx.fillText('Oy ⊂ (P)', 462, 192);
+        ctx.fillStyle = '#94a3b8'; ctx.fillText('Mặt sân (P)', 168, 255);
+
+        // Ideal vertical plumb line
+        ctx.setLineDash([6, 5]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(Ox, Oy); ctx.lineTo(Ox, 45); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#4ade80'; ctx.fillText('Dây dọi chuẩn ⊥ (P)', Ox + 10, 56);
+
+        // Pole tilted by (a1 - 90) in x, (a2 - 90) in y
+        var tiltX = (a1 - 90) * Math.PI / 180;
+        var tiltY = (a2 - 90) * Math.PI / 180;
+        var L = 165;
+        var topX = Ox + L * Math.sin(tiltX) + L * Math.sin(tiltY) * 0.45;
+        var topY = Oy - L * Math.cos(tiltX) * Math.cos(tiltY) - L * Math.sin(tiltY) * 0.22;
+
+        var isPerp = (a1 === 90 && a2 === 90);
+        ctx.strokeStyle = isPerp ? '#22c55e' : '#f97316';
+        ctx.lineWidth = 7; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(Ox, Oy); ctx.lineTo(topX, topY); ctx.stroke();
+        ctx.lineCap = 'butt';
+
+        // Basketball backboard
+        ctx.fillStyle = isPerp ? '#dcfce7' : '#ffedd5';
+        ctx.fillRect(topX - 24, topY - 14, 48, 28);
+        ctx.strokeStyle = isPerp ? '#16a34a' : '#ea580c'; ctx.lineWidth = 2;
+        ctx.strokeRect(topX - 24, topY - 14, 48, 28);
+
+        ctx.fillStyle = isPerp ? '#4ade80' : '#fb923c';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(isPerp ? '✅ ĐẠT CHUẨN: d ⊥ Ox và d ⊥ Oy ⇒ d ⊥ (P)!' : '⚠️ CỘT ĐANG NGHIÊNG (chưa vuông góc đủ 2 trục cắt nhau)', 160, 308);
+
+        document.getElementById('info23').innerHTML = isPerp
+          ? '<strong style="color:#16a34a;">Chính xác tuyệt đối!</strong> Cột vuông góc đồng thời với 2 đường cắt nhau <strong>Ox</strong> và <strong>Oy</strong> nằm trên mặt sân <strong>(P)</strong>, nên theo Định lí 1 ta có <strong>d ⊥ (P)</strong>.'
+          : '<strong style="color:#c2410c;">Chưa vuông góc với mặt sân!</strong> Hiện tại góc với Ox là <strong>' + a1 + '°</strong> và với Oy là <strong>' + a2 + '°</strong>. Hãy đưa cả hai góc về <strong>90°</strong> để cột thẳng đứng.';
+      } else {
+        var th = parseFloat(document.getElementById('slTh').value);
+        var L = parseFloat(document.getElementById('slL').value);
+        document.getElementById('vTh').textContent = th.toFixed(2);
+        document.getElementById('vL').textContent = L.toFixed(2);
+
+        var rad = th * Math.PI / 180;
+        var offset = L * Math.sin(rad);
+        var height = L * Math.cos(rad);
+
+        // Ground
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(80, 280); ctx.lineTo(680, 280); ctx.stroke();
+
+        var bx = 350, by = 280;
+        var pxL = L * 3.2;
+        var tx = bx + pxL * Math.sin(rad);
+        var ty = by - pxL * Math.cos(rad);
+
+        // Plumb line
+        ctx.setLineDash([6, 5]); ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by - pxL - 15); ctx.stroke();
+        // Horizontal offset from top to plumb line
+        ctx.strokeStyle = '#facc15';
+        ctx.beginPath(); ctx.moveTo(bx, ty); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Tower body
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(rad);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(-18, -pxL, 36, pxL);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+        for (var k = 1; k <= 7; k++) {
+          ctx.beginPath(); ctx.moveTo(-18, -pxL * k / 8); ctx.lineTo(18, -pxL * k / 8); ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px sans-serif';
+        ctx.fillText('THÁP NGHIÊNG PISA', 120, 42);
+        ctx.fillStyle = '#facc15';
+        ctx.fillText('Độ lệch đỉnh d = ' + offset.toFixed(2) + ' m', tx + 24, ty + 5);
+        ctx.fillStyle = '#4ade80';
+        ctx.fillText('Phương dây dọi ⊥ mặt đất', bx - 175, 85);
+
+        document.getElementById('info23').innerHTML =
+          '<strong>Phân tích hình học Tháp Pisa:</strong> Với chiều dài thân tháp <strong>L = ' + L.toFixed(2) + ' m</strong> và góc nghiêng <strong>θ = ' + th.toFixed(2) + '°</strong> so với phương thẳng đứng (vuông góc mặt đất): ' +
+          'độ lệch đỉnh <strong>d = L·sin θ = ' + offset.toFixed(2) + ' m</strong> • chiều cao thẳng đứng <strong>h = L·cos θ = ' + height.toFixed(2) + ' m</strong>.';
+      }
+    }
+    draw23();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

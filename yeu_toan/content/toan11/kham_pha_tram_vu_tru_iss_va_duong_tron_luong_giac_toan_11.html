@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ QUỸ ĐẠO TRẠM VŨ TRỤ ISS & ĐƯỜNG TRÒN LƯỢNG GIÁC</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 1 • Ứng dụng Thiên văn & Vật lí</div>
+    <div class="hero-title">KHÁM PHÁ QUỸ ĐẠO TRẠM VŨ TRỤ ISS & ĐƯỜNG TRÒN LƯỢNG GIÁC</div>
+    <div class="hero-sub">Kéo thanh trượt để điều khiển Trạm Vũ trụ Quốc tế ISS bay quanh Trái Đất, quan sát đổi Độ ↔ Rađian, độ dài cung quỹ đạo và tọa độ lượng giác theo thời gian thực!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;"><strong>Trạm Vũ trụ Quốc tế (ISS)</strong> bay vòng quanh Trái Đất ở độ cao khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>400</mn><mtext> km</mtext></math> so với mực nước biển. Với bán kính Trái Đất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mrow><mtext>TĐ</mtext></mrow></msub><mo>≈</mo><mn>6371</mn><mtext> km</mtext></math>, bán kính quỹ đạo tròn của ISS là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>≈</mo><mn>6771</mn><mtext> km</mtext></math>.</p><p style="margin-bottom:8px;">Mỗi ngày, các phi hành gia trên ISS chứng kiến tới <strong>16 lần bình minh</strong> vì trạm hoàn thành 1 vòng quay (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>360</mn><mo>°</mo></msup><mo>=</mo><mn>2</mn><mi>π</mi><mtext> rad</mtext></math>) chỉ trong khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>90</mn><mtext> phút</mtext></math>!</p><p style="margin-bottom:8px;">Để tính chính xác quãng đường ISS bay được sau một góc quay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>α</mo></math>, các kĩ sư hàng không vũ trụ dùng đúng công thức Toán 11: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>l</mi><mo>=</mo><mi>R</mi><mo>α</mo></math> (với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>α</mo></math> tính bằng rađian) và xác định vị trí trên màn hình radar bằng tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>cos</mi><mo>α</mo><mo>;</mo><mi>sin</mi><mo>α</mo><mo>)</mo></math>.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:14px;">
+      <div style="display:flex; justify-content:center; margin-bottom:12px;">
+        <svg id="issSvg" viewBox="0 0 320 320" style="width:100%; max-width:320px; height:auto; background:#0f172a; border-radius:14px; box-shadow:0 4px 12px rgba(15,23,42,0.2);">
+          <defs>
+            <radialGradient id="earthGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="65%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#0c4a6e"/>
+            </radialGradient>
+          </defs>
+          <line x1="20" y1="160" x2="300" y2="160" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="160" y1="20" x2="160" y2="300" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="288" y="154" fill="#94a3b8" font-size="11" font-weight="700">cos</text>
+          <text x="166" y="32" fill="#94a3b8" font-size="11" font-weight="700">sin</text>
+          <circle cx="160" cy="160" r="110" fill="none" stroke="#475569" stroke-width="2"/>
+          <circle cx="160" cy="160" r="46" fill="url(#earthGrad)" stroke="#7dd3fc" stroke-width="1.5"/>
+          <text x="160" y="164" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="800">TRÁI ĐẤT</text>
+          <path id="issArc" d="" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+          <line id="projX" x1="270" y1="160" x2="270" y2="160" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3 3"/>
+          <line id="projY" x1="160" y1="160" x2="270" y2="160" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3 3"/>
+          <line id="issRay" x1="160" y1="160" x2="270" y2="160" stroke="#fbbf24" stroke-width="2.2"/>
+          <circle cx="270" cy="160" r="4" fill="#94a3b8"/>
+          <circle id="issDot" cx="270" cy="160" r="8" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+          <text id="issLabel" x="275" y="148" fill="#fef08a" font-size="11" font-weight="800">ISS</text>
+        </svg>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="font-weight:700; color:#1e293b; display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span>Góc quay α (độ):</span>
+          <span id="degVal" style="color:#1d4ed8; font-size:1.05rem;">60°</span>
+        </label>
+        <input id="degSlider" type="range" min="-360" max="720" step="5" value="60" style="width:100%; accent-color:#2563eb;">
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+        <button type="button" onclick="setIssAngle(30)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">30°</button>
+        <button type="button" onclick="setIssAngle(45)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">45°</button>
+        <button type="button" onclick="setIssAngle(90)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">90°</button>
+        <button type="button" onclick="setIssAngle(135)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">135°</button>
+        <button type="button" onclick="setIssAngle(210)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">210°</button>
+        <button type="button" onclick="setIssAngle(-60)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">-60°</button>
+        <button type="button" onclick="setIssAngle(420)" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer;">420°</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; font-size:0.9rem;">
+        <div style="background:#eff6ff; padding:10px; border-radius:10px; border:1px solid #bfdbfe;">
+          <div style="color:#475569; font-size:0.78rem;">Số đo Rađian</div>
+          <div id="radVal" style="font-weight:800; color:#1e40af; font-size:1rem;">π/3 ≈ 1,047 rad</div>
+        </div>
+        <div style="background:#fef3c7; padding:10px; border-radius:10px; border:1px solid #fde68a;">
+          <div style="color:#78350f; font-size:0.78rem;">Quãng đường ISS (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>l</mi><mo>=</mo><mi>R</mi><mo>|</mo><mo>α</mo><mo>|</mo></math>)</div>
+          <div id="arcVal" style="font-weight:800; color:#b45309; font-size:1rem;">7091 km</div>
+        </div>
+        <div style="background:#f0fdf4; padding:10px; border-radius:10px; border:1px solid #bbf7d0;">
+          <div style="color:#166534; font-size:0.78rem;">Tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>cos</mi><mo>α</mo><mo>;</mo><mi>sin</mi><mo>α</mo><mo>)</mo></math></div>
+          <div id="coordVal" style="font-weight:800; color:#15803d; font-size:0.95rem;">(0,500 ; 0,866)</div>
+        </div>
+        <div style="background:#fdf2f8; padding:10px; border-radius:10px; border:1px solid #fbcfe8;">
+          <div style="color:#9d174d; font-size:0.78rem;">Vị trí trên Đường tròn LG</div>
+          <div id="quadVal" style="font-weight:800; color:#be185d; font-size:0.95rem;">Góc phần tư I</div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Khi Trạm ISS quay được góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>420</mn><mo>°</mo></msup></math> so với điểm gốc, điểm biểu diễn của ISS trên đường tròn lượng giác trùng với góc nào sau đây?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>150</mn><mo>°</mo></msup></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Nếu Trạm ISS bay một góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math> trên quỹ đạo bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>=</mo><mn>6771</mn><mtext> km</mtext></math>, quãng đường ISS bay được gần nhất với giá trị nào (lấy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>π</mi><mo>≈</mo><mn>3,1416</mn></math>)?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5318</mn><mtext> km</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10636</mn><mtext> km</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>21272</mn><mtext> km</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6771</mn><mtext> km</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khi Trạm ISS ở vị trí góc quay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>210</mn><mo>°</mo></msup></math>, tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>cos</mi><msup><mn>210</mn><mo>°</mo></msup><mo>;</mo><mi>sin</mi><msup><mn>210</mn><mo>°</mo></msup><mo>)</mo></math> của trạm trên đường tròn lượng giác có dấu như thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>sin</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&gt;</mo><mn>0</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>sin</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&gt;</mo><mn>0</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>sin</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&lt;</mo><mn>0</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&gt;</mo><mn>0</mn><mo>,</mo><mi>sin</mi><msup><mn>210</mn><mo>°</mo></msup><mo>&lt;</mo><mn>0</mn></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• <strong>Định vị vệ tinh GPS & Hàng không:</strong> Tọa độ địa lí và quỹ đạo vệ tinh đều sử dụng góc lượng giác theo đơn vị rađian và tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>cos</mi><mo>α</mo><mo>;</mo><mi>sin</mi><mo>α</mo><mo>)</mo></math>.</p><p style="margin-bottom:6px;">• <strong>Cơ khí & Rô-bốt công nghiệp:</strong> Cánh tay rô-bốt tính toán độ dịch chuyển đầu kẹp thông qua cung tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>l</mi><mo>=</mo><mi>R</mi><mo>α</mo></math> và góc quay có hướng (dương ngược chiều kim đồng hồ, âm cùng chiều kim đồng hồ).</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>420</mn><mo>°</mo></msup><mo>=</mo><msup><mn>60</mn><mo>°</mo></msup><mo>+</mo><msup><mn>360</mn><mo>°</mo></msup></math> nên điểm biểu diễn của góc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>420</mn><mo>°</mo></msup></math> trùng hoàn toàn với góc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>60</mn><mo>°</mo></msup></math> (cùng thuộc góc phần tư I)."},{"correctIndex":1,"explainHtml":"Đổi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>90</mn><mo>°</mo></msup><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mtext> rad</mtext></math>. Quãng đường <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>l</mi><mo>=</mo><mi>R</mi><mo>α</mo><mo>=</mo><mn>6771</mn><mo>·</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>10636</mn><mtext> km</mtext></math>."},{"correctIndex":2,"explainHtml":"Góc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>210</mn><mo>°</mo></msup></math> nằm trong khoảng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><msup><mn>180</mn><mo>°</mo></msup><mo>;</mo><msup><mn>270</mn><mo>°</mo></msup><mo>)</mo></math> thuộc góc phần tư thứ III, nên cả <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>cos</mi><msup><mn>210</mn><mo>°</mo></msup></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>sin</mi><msup><mn>210</mn><mo>°</mo></msup></math> đều âm."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function gcdIss(a, b) { a = Math.abs(a); b = Math.abs(b); return b ? gcdIss(b, a % b) : a; }
+    function updateIss(deg) {
+      deg = Number(deg);
+      var rad = deg * Math.PI / 180;
+      var cx = 160, cy = 160, r = 110;
+      var x = cx + r * Math.cos(rad);
+      var y = cy - r * Math.sin(rad);
+      document.getElementById('degVal').textContent = deg + '°';
+      document.getElementById('issRay').setAttribute('x2', x.toFixed(1));
+      document.getElementById('issRay').setAttribute('y2', y.toFixed(1));
+      document.getElementById('issDot').setAttribute('cx', x.toFixed(1));
+      document.getElementById('issDot').setAttribute('cy', y.toFixed(1));
+      document.getElementById('issLabel').setAttribute('x', (x + 10 > 280 ? x - 28 : x + 10).toFixed(1));
+      document.getElementById('issLabel').setAttribute('y', (y - 10 < 24 ? y + 18 : y - 10).toFixed(1));
+      document.getElementById('projX').setAttribute('x1', x.toFixed(1));
+      document.getElementById('projX').setAttribute('y1', y.toFixed(1));
+      document.getElementById('projX').setAttribute('x2', x.toFixed(1));
+      document.getElementById('projX').setAttribute('y2', cy);
+      document.getElementById('projY').setAttribute('x1', x.toFixed(1));
+      document.getElementById('projY').setAttribute('y1', y.toFixed(1));
+      document.getElementById('projY').setAttribute('x2', cx);
+      document.getElementById('projY').setAttribute('y2', y.toFixed(1));
+
+      var normDeg = ((deg % 360) + 360) % 360;
+      var arcD = '';
+      if (Math.abs(deg) > 0) {
+        var sweep = deg >= 0 ? 0 : 1;
+        var absMod = Math.abs(deg) % 360;
+        if (absMod === 0) absMod = 359.9;
+        var largeArc = absMod > 180 ? 1 : 0;
+        var endRad = (deg >= 0 ? absMod : -absMod) * Math.PI / 180;
+        var ex = cx + r * Math.cos(endRad);
+        var ey = cy - r * Math.sin(endRad);
+        arcD = 'M ' + (cx + r) + ' ' + cy + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' ' + sweep + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+      }
+      document.getElementById('issArc').setAttribute('d', arcD);
+
+      var g = gcdIss(deg, 180);
+      var num = deg / g, den = 180 / g;
+      var fracTxt = deg === 0 ? '0' : (den === 1 ? (num === 1 ? 'π' : (num === -1 ? '-π' : num + 'π')) : (num === 1 ? 'π/' + den : (num === -1 ? '-π/' + den : num + 'π/' + den)));
+      document.getElementById('radVal').textContent = fracTxt + ' ≈ ' + rad.toFixed(3).replace('.', ',') + ' rad';
+
+      var dist = Math.round(6771 * Math.abs(rad));
+      document.getElementById('arcVal').textContent = dist.toLocaleString('vi-VN') + ' km';
+
+      var cV = Math.cos(rad), sV = Math.sin(rad);
+      document.getElementById('coordVal').textContent = '(' + cV.toFixed(3).replace('.', ',') + ' ; ' + sV.toFixed(3).replace('.', ',') + ')';
+
+      var qTxt = 'Trên trục tọa độ';
+      if (normDeg > 0 && normDeg < 90) qTxt = 'Góc phần tư I (cos > 0, sin > 0)';
+      else if (normDeg > 90 && normDeg < 180) qTxt = 'Góc phần tư II (cos < 0, sin > 0)';
+      else if (normDeg > 180 && normDeg < 270) qTxt = 'Góc phần tư III (cos < 0, sin < 0)';
+      else if (normDeg > 270 && normDeg < 360) qTxt = 'Góc phần tư IV (cos > 0, sin < 0)';
+      document.getElementById('quadVal').textContent = qTxt;
+    }
+    function setIssAngle(d) {
+      document.getElementById('degSlider').value = d;
+      updateIss(d);
+    }
+    document.getElementById('degSlider').addEventListener('input', function(e){ updateIss(e.target.value); });
+    updateIss(60);
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

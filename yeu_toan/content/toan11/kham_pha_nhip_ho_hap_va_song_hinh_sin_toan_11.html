@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ NHỊP HÔ HẤP & SÓNG HÌNH SIN</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 3: Hàm số lượng giác • Ứng dụng Sinh học & Vật lí</div>
+    <div class="hero-title">KHÁM PHÁ NHỊP HÔ HẤP & SÓNG HÌNH SIN</div>
+    <div class="hero-sub">Trải nghiệm mô phỏng đồ thị y = A·sin(ωx + φ) gắn với nhịp thở con người và sóng biển tự nhiên</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Mỗi phút khi nghỉ ngơi, một người trưởng thành hít vào rồi thở ra đều đặn khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>12</mn></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn></math> lần. Nếu dùng cảm biến đo lưu lượng khí qua phổi theo thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math> (giây), đường cong thu được có dạng **sóng hình sin** tuyệt đẹp: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>A</mi><mi>sin</mi><mo>(</mo><mo>omega</mo><mi>t</mi><mo>+</mo><mo>varphi</mo><mo>)</mo></math>.</p><p style="margin-bottom:8px;">Không chỉ trong y học, hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>A</mi><mi>sin</mi><mo>(</mo><mo>omega</mo><mi>x</mi><mo>+</mo><mo>varphi</mo><mo>)</mo></math> còn mô tả chính xác chuyển động của sóng biển, dòng điện xoay chiều, sóng âm thanh và cả vòng đu quay khổng lồ. Hãy kéo các thanh trượt bên dưới để trực tiếp thấy biên độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math>, tần số góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>omega</mo></math> và pha ban đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>varphi</mo></math> làm thay đổi hình dạng đồ thị như thế nào!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="margin-bottom:10px; font-weight:700; color:#1e3a8a;">🎛️ Chọn kịch bản thực tế hoặc tự kéo thanh trượt:</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="setWavePreset(0.5, 1.26, 0, 'Nhịp hô hấp nghỉ ngơi (12 nhịp/phút, T = 5s)')">🫁 Hô hấp nghỉ ngơi</button>
+      <button class="btn btn-accent" onclick="setWavePreset(1.4, 3.14, 0, 'Nhịp thở khi chạy bộ (30 nhịp/phút, T = 2s)')">🏃 Chạy bộ</button>
+      <button class="btn btn-warm" onclick="setWavePreset(1.8, 1.57, 1.05, 'Sóng biển đại dương (A = 1,8 m, T = 4s)')">🌊 Sóng biển</button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:10px; margin:12px 0; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e1;">
+      <div>
+        <label style="font-size:0.86rem; font-weight:700;">Biên độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math>: <span id="val-A" style="color:#1d4ed8;">1.0</span></label>
+        <input id="sl-A" type="range" min="0.4" max="2.2" step="0.1" value="1.0" style="width:100%;" oninput="drawSinWave()">
+      </div>
+      <div>
+        <label style="font-size:0.86rem; font-weight:700;">Tần số góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>omega</mo></math>: <span id="val-W" style="color:#7c3aed;">1.57</span></label>
+        <input id="sl-W" type="range" min="0.5" max="4.0" step="0.05" value="1.57" style="width:100%;" oninput="drawSinWave()">
+      </div>
+      <div>
+        <label style="font-size:0.86rem; font-weight:700;">Pha ban đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>varphi</mo></math>: <span id="val-P" style="color:#d97706;">0.00</span> rad</label>
+        <input id="sl-P" type="range" min="-3.14" max="3.14" step="0.1" value="0" style="width:100%;" oninput="drawSinWave()">
+      </div>
+    </div>
+    <div id="wave-preset-note" style="font-size:0.88rem; color:#475569; margin-bottom:8px; font-weight:600;">Trạng thái: Sóng hình sin chuẩn</div>
+    <div style="background:#0f172a; border-radius:12px; padding:10px; overflow:hidden;">
+      <svg id="wave-svg" viewBox="0 0 640 260" style="width:100%; height:auto; display:block;"></svg>
+    </div>
+    <div id="wave-stats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:8px; margin-top:10px;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Khi tăng tần số góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>omega</mo></math> (ví dụ lúc chạy bộ thở nhanh hơn) thì chu kì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mo>omega</mo></mrow></mfrac></math> của đồ thị sóng hình sin sẽ thay đổi như thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> Chu kì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math> giảm xuống, các đỉnh sóng xếp khít nhau hơn</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> Chu kì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math> tăng lên, đồ thị giãn rộng ra</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> Biên độ sóng tăng lên gấp đôi</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> Chu kì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math> không đổi</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một người có nhịp thở mô phỏng bởi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0,6</mn><mi>sin</mi><mo>(</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>t</mi><mo>)</mo></math> (lít/giây). Thời gian hoàn thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> chu kì hít vào – thở ra là bao nhiêu giây?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> giây</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> giây</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,6</mn></math> giây</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>π</mi></math> giây</button><div class="fb-box" id="eq-fb-1"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Biên độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>&gt;</mo><mn>0</mn></math> quyết định **tập giá trị** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mo>-</mo><mi>A</mi><mo>;</mo><mi>A</mi><mo>]</mo></math> (độ sâu nhịp thở hoặc chiều cao đỉnh sóng).</p><p style="margin-bottom:6px;">• Tần số góc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>omega</mo><mo>&gt;</mo><mn>0</mn></math> quyết định **chu kì tuần hoàn** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mo>omega</mo></mrow></mfrac></math> của hàm số lượng giác.</p><p style="margin-bottom:6px;">• Pha ban đầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>varphi</mo></math> chỉ làm **tịnh tiến** đồ thị sang trái hoặc phải theo trục hoành mà không làm đổi biên độ hay chu kì.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mo>omega</mo></mrow></mfrac></math> tỉ lệ nghịch với <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>omega</mo></math> nên khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>omega</mo></math> tăng, chu kì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>T</mi></math> giảm và các đỉnh sóng sát nhau hơn."},{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>omega</mo><mo>=</mo><mfrac><mrow><mi>π</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>⇒</mo><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>π</mi><mo>/</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mn>4</mn></math> giây."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function setWavePreset(A, W, P, label) {
+      document.getElementById('sl-A').value = A;
+      document.getElementById('sl-W').value = W;
+      document.getElementById('sl-P').value = P;
+      document.getElementById('wave-preset-note').innerText = 'Kịch bản: ' + label;
+      drawSinWave();
+    }
+    function drawSinWave() {
+      var A = parseFloat(document.getElementById('sl-A').value);
+      var W = parseFloat(document.getElementById('sl-W').value);
+      var P = parseFloat(document.getElementById('sl-P').value);
+      document.getElementById('val-A').innerText = A.toFixed(1);
+      document.getElementById('val-W').innerText = W.toFixed(2);
+      document.getElementById('val-P').innerText = P.toFixed(2);
+
+      var svg = document.getElementById('wave-svg');
+      var Wpx = 640, Hpx = 260, midY = 130, ox = 44, scaleX = 56, scaleY = 48;
+      var html = '';
+      // Grid lines
+      for (var gy = -2; gy <= 2; gy++) {
+        var yy = midY - gy * scaleY;
+        html += '<line x1="40" y1="' + yy + '" x2="625" y2="' + yy + '" stroke="#1e293b" stroke-width="1"/>';
+        html += '<text x="10" y="' + (yy + 4) + '" fill="#94a3b8" font-size="11">' + gy + '</text>';
+      }
+      for (var gx = 0; gx <= 10; gx++) {
+        var xx = ox + gx * scaleX;
+        html += '<line x1="' + xx + '" y1="18" x2="' + xx + '" y2="242" stroke="#1e293b" stroke-width="1"/>';
+        html += '<text x="' + (xx - 4) + '" y="254" fill="#94a3b8" font-size="11">' + gx + 's</text>';
+      }
+      // Axes
+      html += '<line x1="40" y1="' + midY + '" x2="628" y2="' + midY + '" stroke="#64748b" stroke-width="1.8"/>';
+      html += '<line x1="' + ox + '" y1="15" x2="' + ox + '" y2="242" stroke="#64748b" stroke-width="1.8"/>';
+      // Envelope dashed lines y = ±A
+      var yTop = midY - A * scaleY, yBot = midY + A * scaleY;
+      html += '<line x1="44" y1="' + yTop.toFixed(1) + '" x2="625" y2="' + yTop.toFixed(1) + '" stroke="#f59e0b" stroke-dasharray="5,5" stroke-width="1.2"/>';
+      html += '<line x1="44" y1="' + yBot.toFixed(1) + '" x2="625" y2="' + yBot.toFixed(1) + '" stroke="#f59e0b" stroke-dasharray="5,5" stroke-width="1.2"/>';
+      // Wave path
+      var d = '';
+      for (var px = 0; px <= 580; px += 2) {
+        var t = px / scaleX;
+        var y = A * Math.sin(W * t + P);
+        var sy = midY - y * scaleY;
+        d += (px === 0 ? 'M' : 'L') + (ox + px).toFixed(1) + ',' + sy.toFixed(1) + ' ';
+      }
+      html += '<path d="' + d + '" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linejoin="round"/>';
+      // Period bracket
+      var T = (2 * Math.PI) / W;
+      if (T * scaleX <= 560) {
+        var xEnd = ox + T * scaleX;
+        html += '<line x1="' + ox + '" y1="26" x2="' + xEnd.toFixed(1) + '" y2="26" stroke="#4ade80" stroke-width="2.2"/>';
+        html += '<circle cx="' + ox + '" cy="26" r="3.5" fill="#4ade80"/><circle cx="' + xEnd.toFixed(1) + '" cy="26" r="3.5" fill="#4ade80"/>';
+        html += '<text x="' + ((ox + xEnd) / 2 - 28).toFixed(1) + '" y="21" fill="#4ade80" font-size="12" font-weight="bold">T = ' + T.toFixed(2) + 's</text>';
+      }
+      svg.innerHTML = html;
+
+      var bpm = (60 / T).toFixed(1);
+      document.getElementById('wave-stats').innerHTML =
+        '<div style="background:#eff6ff;padding:8px 10px;border-radius:8px;border:1px solid #bfdbfe;"><div style="font-size:0.78rem;color:#475569;">Giá trị lớn nhất</div><div style="font-weight:800;color:#1d4ed8;">+' + A.toFixed(1) + '</div></div>' +
+        '<div style="background:#fef2f2;padding:8px 10px;border-radius:8px;border:1px solid #fecaca;"><div style="font-size:0.78rem;color:#475569;">Giá trị nhỏ nhất</div><div style="font-weight:800;color:#dc2626;">-' + A.toFixed(1) + '</div></div>' +
+        '<div style="background:#f0fdf4;padding:8px 10px;border-radius:8px;border:1px solid #bbf7d0;"><div style="font-size:0.78rem;color:#475569;">Chu kì T = 2π/ω</div><div style="font-weight:800;color:#15803d;">' + T.toFixed(2) + ' giây</div></div>' +
+        '<div style="background:#faf5ff;padding:8px 10px;border-radius:8px;border:1px solid #e9d5ff;"><div style="font-size:0.78rem;color:#475569;">Số chu kì / phút</div><div style="font-weight:800;color:#7c3aed;">' + bpm + ' nhịp</div></div>';
+    }
+    drawSinWave();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

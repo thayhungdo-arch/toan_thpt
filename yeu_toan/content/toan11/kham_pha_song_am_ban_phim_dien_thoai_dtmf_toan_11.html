@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ SÓNG ÂM BÀN PHÍM ĐIỆN THOẠI DTMF & CÔNG THỨC TỔNG THÀNH TÍCH</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chủ đề 2 • Ứng dụng Âm thanh & Viễn thông</div>
+    <div class="hero-title">KHÁM PHÁ SÓNG ÂM BÀN PHÍM ĐIỆN THOẠI DTMF & CÔNG THỨC TỔNG THÀNH TÍCH</div>
+    <div class="hero-sub">Bấm các phím số điện thoại để xem hai sóng hình sin cộng lại tạo thành sóng phách (beat) đúng theo công thức biến đổi Tổng thành Tích!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Mỗi khi em bấm một phím số trên điện thoại, tổng đài nhận diện được phím nào nhờ công nghệ <strong>DTMF (Dual-Tone Multi-Frequency)</strong>: mỗi phím phát ra đồng thời đúng <strong>2 sóng âm hình sin</strong> — một tần số thấp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>f</mi><mn>1</mn></msub></math> (theo hàng) và một tần số cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>f</mi><mn>2</mn></msub></math> (theo cột).</p><p style="margin-bottom:8px;">Khi hai sóng âm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mi>sin</mi><mo>(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub><mi>t</mi><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mi>sin</mi><mo>(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>2</mn></msub><mi>t</mi><mo>)</mo></math> truyền đi cùng lúc, sóng tổng hợp tuân theo đúng <strong>công thức biến đổi tổng thành tích</strong> trong Toán 11:</p><p style="margin-bottom:8px;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>y</mi><mo>=</mo><mi>sin</mi><mo>(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub><mi>t</mi><mo>)</mo><mo>+</mo><mi>sin</mi><mo>(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>2</mn></msub><mi>t</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>sin</mi><mo>(</mo><mi>π</mi><mo>(</mo><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo>)</mo><mi>t</mi><mo>)</mo><mi>cos</mi><mo>(</mo><mi>π</mi><mo>(</mo><msub><mi>f</mi><mn>1</mn></msub><mo>-</mo><msub><mi>f</mi><mn>2</mn></msub><mo>)</mo><mi>t</mi><mo>)</mo></math></p><p style="margin-bottom:8px;">Nhờ công thức này, các kĩ sư viễn thông dễ dàng phân tích biên độ biến thiên (hiện tượng phách) và giải mã chính xác phím bấm mà không bị nhiễu bởi giọng nói!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:14px;">
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:240px; margin:0 auto 14px;">
+        <button type="button" onclick="selectDtmf('1',697,1209)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">1</button>
+        <button type="button" onclick="selectDtmf('2',697,1336)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">2</button>
+        <button type="button" onclick="selectDtmf('3',697,1477)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">3</button>
+        <button type="button" onclick="selectDtmf('4',770,1209)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">4</button>
+        <button type="button" onclick="selectDtmf('5',770,1336)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">5</button>
+        <button type="button" onclick="selectDtmf('6',770,1477)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">6</button>
+        <button type="button" onclick="selectDtmf('7',852,1209)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">7</button>
+        <button type="button" onclick="selectDtmf('8',852,1336)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">8</button>
+        <button type="button" onclick="selectDtmf('9',852,1477)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">9</button>
+        <button type="button" onclick="selectDtmf('*',941,1209)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">*</button>
+        <button type="button" onclick="selectDtmf('0',941,1336)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">0</button>
+        <button type="button" onclick="selectDtmf('#',941,1477)" style="padding:10px; border-radius:10px; border:1px solid #94a3b8; background:#fff; font-weight:800; font-size:1.05rem; cursor:pointer;">#</button>
+      </div>
+      <div id="dtmfInfo" style="text-align:center; font-weight:700; color:#1e3a8a; margin-bottom:10px; font-size:0.92rem;">
+        Phím đang chọn: 5 • f₁ = 770 Hz (hàng) + f₂ = 1336 Hz (cột)
+      </div>
+      <svg id="dtmfSvg" viewBox="0 0 340 210" style="width:100%; height:auto; background:#0f172a; border-radius:12px;">
+        <line x1="10" y1="40" x2="330" y2="40" stroke="#334155" stroke-width="1"/>
+        <line x1="10" y1="95" x2="330" y2="95" stroke="#334155" stroke-width="1"/>
+        <line x1="10" y1="160" x2="330" y2="160" stroke="#334155" stroke-width="1"/>
+        <text x="14" y="16" fill="#38bdf8" font-size="10" font-weight="700">Sóng thấp y₁ = sin(2πf₁t)</text>
+        <text x="14" y="72" fill="#34d399" font-size="10" font-weight="700">Sóng cao y₂ = sin(2πf₂t)</text>
+        <text x="14" y="128" fill="#fbbf24" font-size="10" font-weight="700">Sóng tổng hợp y = y₁ + y₂ (Công thức tổng thành tích)</text>
+        <path id="w1Path" d="" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+        <path id="w2Path" d="" fill="none" stroke="#34d399" stroke-width="1.8"/>
+        <path id="wSumPath" d="" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+        <path id="wEnvTop" d="" fill="none" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="4 3"/>
+      </svg>
+      <div id="dtmfFormula" style="margin-top:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px; font-size:0.88rem; color:#1e3a8a; text-align:center;">
+        Tần số sóng mang trung bình: 1053 Hz • Tần số phách (nửa hiệu): 283 Hz
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Theo công thức biến đổi tổng thành tích, tổng hai sóng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mi>u</mi><mo>+</mo><mi>sin</mi><mi>v</mi></math> bằng biểu thức nào sau đây?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>cos</mi><mfrac><mrow><mi>u</mi><mo>-</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>cos</mi><mfrac><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>sin</mi><mfrac><mrow><mi>u</mi><mo>-</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>cos</mi><mfrac><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>cos</mi><mfrac><mrow><mi>u</mi><mo>-</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>sin</mi><mfrac><mrow><mi>u</mi><mo>-</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Phím số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> dùng hai tần số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mn>697</mn><mtext> Hz</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mn>1209</mn><mtext> Hz</mtext></math>. Tần số sóng mang trung bình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>953</mn><mtext> Hz</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>512</mn><mtext> Hz</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>256</mn><mtext> Hz</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1906</mn><mtext> Hz</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu hai sóng có phương trình <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mi>sin</mi><mo>(</mo><mn>500</mn><mi>π</mi><mi>t</mi><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><mi>sin</mi><mo>(</mo><mn>300</mn><mi>π</mi><mi>t</mi><mo>)</mo></math>, thì sóng tổng hợp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><msub><mi>y</mi><mn>2</mn></msub></math> có dạng:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>sin</mi><mo>(</mo><mn>400</mn><mi>π</mi><mi>t</mi><mo>)</mo><mi>cos</mi><mo>(</mo><mn>100</mn><mi>π</mi><mi>t</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>cos</mi><mo>(</mo><mn>400</mn><mi>π</mi><mi>t</mi><mo>)</mo><mi>sin</mi><mo>(</mo><mn>100</mn><mi>π</mi><mi>t</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mi>sin</mi><mo>(</mo><mn>800</mn><mi>π</mi><mi>t</mi><mo>)</mo><mi>cos</mi><mo>(</mo><mn>200</mn><mi>π</mi><mi>t</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>sin</mi><mo>(</mo><mn>800</mn><mi>π</mi><mi>t</mi><mo>)</mo></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• <strong>Chỉnh dây đàn Guitar & Piano:</strong> Khi gảy hai dây gần cùng cao độ, tai người nghe thấy tiếng ngân phập phồng (phách) chính là nhân tử <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>cos</mi><mfrac><mrow><mi>u</mi><mo>-</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> trong công thức tổng thành tích!</p><p style="margin-bottom:6px;">• <strong>Truyền thông vô tuyến (AM/FM):</strong> Điều biến tín hiệu radio thực chất là nhân hai sóng hình sin (công thức tích thành tổng) để gửi đi xa hàng nghìn km.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Công thức chuẩn: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>sin</mi><mi>u</mi><mo>+</mo><mi>sin</mi><mi>v</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mfrac><mrow><mi>u</mi><mo>+</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>cos</mi><mfrac><mrow><mi>u</mi><mo>-</mo><mi>v</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math> (“Sin cộng sin bằng 2 sin cos”)."},{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><msub><mi>f</mi><mn>1</mn></msub><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>697</mn><mo>+</mo><mn>1209</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>953</mn><mtext> Hz</mtext></math>."},{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><mn>500</mn><mi>π</mi><mi>t</mi><mo>+</mo><mn>300</mn><mi>π</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>400</mn><mi>π</mi><mi>t</mi></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><mn>500</mn><mi>π</mi><mi>t</mi><mo>-</mo><mn>300</mn><mi>π</mi><mi>t</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>100</mn><mi>π</mi><mi>t</mi></math>, nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>=</mo><mn>2</mn><mi>sin</mi><mo>(</mo><mn>400</mn><mi>π</mi><mi>t</mi><mo>)</mo><mi>cos</mi><mo>(</mo><mn>100</mn><mi>π</mi><mi>t</mi><mo>)</mo></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var audioCtx = null;
+    function playTone(f1, f2) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        var now = audioCtx.currentTime;
+        var g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        g.connect(audioCtx.destination);
+        [f1, f2].forEach(function(freq) {
+          var osc = audioCtx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.connect(g);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        });
+      } catch (e) {}
+    }
+    function drawDtmf(key, f1, f2) {
+      document.getElementById('dtmfInfo').textContent = 'Phím đang chọn: ' + key + ' • f₁ = ' + f1 + ' Hz + f₂ = ' + f2 + ' Hz';
+      var avg = ((f1 + f2) / 2).toFixed(1).replace('.', ',');
+      var halfDiff = ((f2 - f1) / 2).toFixed(1).replace('.', ',');
+      document.getElementById('dtmfFormula').textContent = 'Công thức Tổng → Tích: 2·sin(2π·' + avg + '·t)·cos(2π·' + halfDiff + '·t)';
+      var p1 = '', p2 = '', pS = '', pE = '';
+      var N = 220, T = 0.008;
+      for (var i = 0; i <= N; i++) {
+        var x = 10 + (320 * i) / N;
+        var t = (T * i) / N;
+        var y1 = Math.sin(2 * Math.PI * f1 * t);
+        var y2 = Math.sin(2 * Math.PI * f2 * t);
+        var yS = (y1 + y2) / 2;
+        var env = Math.abs(Math.cos(Math.PI * (f2 - f1) * t));
+        var cmd = i === 0 ? 'M ' : ' L ';
+        p1 += cmd + x.toFixed(1) + ' ' + (40 - 16 * y1).toFixed(1);
+        p2 += cmd + x.toFixed(1) + ' ' + (95 - 16 * y2).toFixed(1);
+        pS += cmd + x.toFixed(1) + ' ' + (160 - 28 * yS).toFixed(1);
+        pE += cmd + x.toFixed(1) + ' ' + (160 - 28 * env).toFixed(1);
+      }
+      document.getElementById('w1Path').setAttribute('d', p1);
+      document.getElementById('w2Path').setAttribute('d', p2);
+      document.getElementById('wSumPath').setAttribute('d', pS);
+      document.getElementById('wEnvTop').setAttribute('d', pE);
+    }
+    function selectDtmf(key, f1, f2) {
+      drawDtmf(key, f1, f2);
+      playTone(f1, f2);
+    }
+    drawDtmf('5', 770, 1336);
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

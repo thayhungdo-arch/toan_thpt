@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>PHÒNG THÍ NGHIỆM ƯỚC LƯỢNG TRUNG BÌNH, TRUNG VỊ, TỨ PHÂN VỊ & MỐT</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương III • Khám phá & Ứng dụng thực tế</div>
+    <div class="hero-title">PHÒNG THÍ NGHIỆM ƯỚC LƯỢNG TRUNG BÌNH, TRUNG VỊ, TỨ PHÂN VỊ & MỐT</div>
+    <div class="hero-sub">Kéo thanh trượt thay đổi tần số từng nhóm để thấy ngay vị trí số trung bình, trung vị, tứ phân vị và mốt dịch chuyển trên biểu đồ!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi đọc báo cáo thu nhập, điểm thi hoặc chiều cao của một tập thể lớn, người ta thường đưa ra nhiều con số cùng lúc: **Số trung bình**, **Trung vị**, **Tứ phân vị** và **Mốt**.</p><p style="margin-bottom:8px;">Nếu phân bố dữ liệu **đối xứng** (hình chuông), thì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>≈</mo><msub><mi>M</mi><mi>e</mi></msub><mo>≈</mo><msub><mi>M</mi><mi>o</mi></msub></math>. Nhưng nếu phân bố bị **lệch phải** hoặc **lệch trái** (ví dụ có vài người thu nhập cực cao kéo trung bình lên), các số đặc trưng sẽ tách nhau ra rất rõ!</p><p style="margin-bottom:8px;">Hãy thử kéo các thanh trượt tần số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo>,</mo><msub><mi>m</mi><mn>3</mn></msub><mo>,</mo><msub><mi>m</mi><mn>4</mn></msub><mo>,</mo><msub><mi>m</mi><mn>5</mn></msub></math> dưới đây (hoặc bấm các nút mẫu Đối xứng / Lệch phải / Lệch trái) để tận mắt kiểm chứng điều này!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <button onclick="applyPreset([4,10,16,10,4])" style="padding:7px 12px; border-radius:8px; border:1.5px solid #2563eb; background:#eff6ff; color:#1d4ed8; font-weight:700; cursor:pointer;">🔔 Phân bố đối xứng</button>
+      <button onclick="applyPreset([18,12,6,3,1])" style="padding:7px 12px; border-radius:8px; border:1.5px solid #0d9488; background:#f0fdfa; color:#0f766e; font-weight:700; cursor:pointer;">📈 Lệch phải</button>
+      <button onclick="applyPreset([2,4,8,14,18])" style="padding:7px 12px; border-radius:8px; border:1.5px solid #d97706; background:#fffbeb; color:#b45309; font-weight:700; cursor:pointer;">📉 Lệch trái</button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(155px, 1fr)); gap:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:12px;">
+      <div><label style="font-size:0.85rem; font-weight:700;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>20</mn><mo>)</mo></math>: <span id="v0" style="color:#2563eb;">4</span></label><input type="range" id="s0" min="1" max="25" value="4" oninput="calcLab()" style="width:100%;"></div>
+      <div><label style="font-size:0.85rem; font-weight:700;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>20</mn><mo>;</mo><mn>30</mn><mo>)</mo></math>: <span id="v1" style="color:#2563eb;">10</span></label><input type="range" id="s1" min="1" max="25" value="10" oninput="calcLab()" style="width:100%;"></div>
+      <div><label style="font-size:0.85rem; font-weight:700;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>30</mn><mo>;</mo><mn>40</mn><mo>)</mo></math>: <span id="v2" style="color:#2563eb;">16</span></label><input type="range" id="s2" min="1" max="25" value="16" oninput="calcLab()" style="width:100%;"></div>
+      <div><label style="font-size:0.85rem; font-weight:700;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>40</mn><mo>;</mo><mn>50</mn><mo>)</mo></math>: <span id="v3" style="color:#2563eb;">10</span></label><input type="range" id="s3" min="1" max="25" value="10" oninput="calcLab()" style="width:100%;"></div>
+      <div><label style="font-size:0.85rem; font-weight:700;"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>50</mn><mo>;</mo><mn>60</mn><mo>)</mo></math>: <span id="v4" style="color:#2563eb;">4</span></label><input type="range" id="s4" min="1" max="25" value="4" oninput="calcLab()" style="width:100%;"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(105px, 1fr)); gap:8px; margin-bottom:12px;">
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px; text-align:center;"><div style="font-size:0.78rem; color:#1e40af; font-weight:700;">Trung bình (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover></math>)</div><div id="out-mean" style="font-size:1.15rem; font-weight:800; color:#1d4ed8;">35</div></div>
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px; text-align:center;"><div style="font-size:0.78rem; color:#166534; font-weight:700;">Trung vị (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mi>e</mi></msub></math>)</div><div id="out-me" style="font-size:1.15rem; font-weight:800; color:#15803d;">35</div></div>
+      <div style="background:#fefce8; border:1px solid #fde047; border-radius:8px; padding:8px; text-align:center;"><div style="font-size:0.78rem; color:#854d0e; font-weight:700;">Tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Q</mi><mn>1</mn></msub></math></div><div id="out-q1" style="font-size:1.15rem; font-weight:800; color:#a16207;">27</div></div>
+      <div style="background:#fefce8; border:1px solid #fde047; border-radius:8px; padding:8px; text-align:center;"><div style="font-size:0.78rem; color:#854d0e; font-weight:700;">Tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Q</mi><mn>3</mn></msub></math></div><div id="out-q3" style="font-size:1.15rem; font-weight:800; color:#a16207;">43</div></div>
+      <div style="background:#fdf2f8; border:1px solid #fbcfe8; border-radius:8px; padding:8px; text-align:center;"><div style="font-size:0.78rem; color:#9d174d; font-weight:700;">Mốt (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mi>o</mi></msub></math>)</div><div id="out-mo" style="font-size:1.15rem; font-weight:800; color:#be185d;">35</div></div>
+    </div>
+    <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px;">
+      <svg id="stat-svg" viewBox="0 0 560 250" style="width:100%; height:auto; display:block;"></svg>
+      <div id="stat-note" style="font-size:0.86rem; color:#334155; margin-top:6px;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Bấm nút **Phân bố đối xứng** (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>16</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>4</mn></math>). Nhận xét nào sau đây đúng?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>=</mo><msub><mi>M</mi><mi>e</mi></msub><mo>=</mo><msub><mi>M</mi><mi>o</mi></msub><mo>=</mo><mn>35</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>&gt;</mo><msub><mi>M</mi><mi>e</mi></msub><mo>&gt;</mo><msub><mi>M</mi><mi>o</mi></msub></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>&lt;</mo><msub><mi>M</mi><mi>e</mi></msub><mo>&lt;</mo><msub><mi>M</mi><mi>o</mi></msub></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>35</mn></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi phân bố **Lệch phải** (tần số tập trung ở các nhóm đầu, kéo đuôi dài về bên phải), mối quan hệ thường gặp giữa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mi>e</mi></msub></math> là:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>&gt;</mo><msub><mi>M</mi><mi>e</mi></msub></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>&lt;</mo><msub><mi>M</mi><mi>e</mi></msub></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>=</mo><mn>0</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mi>e</mi></msub><mo>&gt;</mo><msub><mi>Q</mi><mn>3</mn></msub></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khoảng giữa hai tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Q</mi><mn>1</mn></msub></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Q</mi><mn>3</mn></msub></math> chứa khoảng bao nhiêu phần trăm số liệu của mẫu?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn><mo>%</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mo>%</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>75</mn><mo>%</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn><mo>%</mo></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong thực tế, khi thống kê thu nhập hộ gia đình hoặc giá nhà đất (thường lệch phải mạnh), người ta ưu tiên dùng **Trung vị (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mi>e</mi></msub></math>)** thay vì số trung bình.</p><p style="margin-bottom:6px;">• Các chỉ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Q</mi><mn>1</mn></msub><mo>,</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>,</mo><msub><mi>Q</mi><mn>3</mn></msub></math> cũng là nền tảng để vẽ biểu đồ hộp (Box Plot) và tính khoảng tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>-</mo><msub><mi>Q</mi><mn>1</mn></msub></math> ở lớp 12.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Khi phân bố đối xứng hoàn toàn quanh <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>35</mn></math>, cả ba số đo <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover><mo>,</mo><msub><mi>M</mi><mi>e</mi></msub><mo>,</mo><msub><mi>M</mi><mi>o</mi></msub></math> đều bằng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>35</mn></math>."},{"correctIndex":0,"explainHtml":"Các giá trị lớn ở đuôi bên phải kéo số trung bình <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mover><mrow><mi>x</mi></mrow><mo>¯</mo></mover></math> lớn hơn trung vị <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>M</mi><mi>e</mi></msub></math>."},{"correctIndex":1,"explainHtml":"Từ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>Q</mi><mn>1</mn></msub></math> (mốc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>25</mn><mo>%</mo></math>) đến <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>Q</mi><mn>3</mn></msub></math> (mốc <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>75</mn><mo>%</mo></math>) chứa khoảng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>50</mn><mo>%</mo></math> số liệu ở phần trung tâm của mẫu."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var BOUNDS = [10, 20, 30, 40, 50, 60];
+    function applyPreset(arr) {
+      for (var i = 0; i < 5; i++) document.getElementById('s' + i).value = arr[i];
+      calcLab();
+    }
+    function f2(v) { return Number(v.toFixed(2)).toString().replace('.', ','); }
+    function calcLab() {
+      var m = [];
+      var n = 0;
+      for (var i = 0; i < 5; i++) {
+        var val = parseInt(document.getElementById('s' + i).value, 10);
+        document.getElementById('v' + i).innerText = val;
+        m.push(val);
+        n += val;
+      }
+      var sum = 0;
+      for (var i = 0; i < 5; i++) sum += m[i] * ((BOUNDS[i] + BOUNDS[i + 1]) / 2);
+      var mean = sum / n;
+
+      function getQ(p) {
+        var t = p * n, cf = 0;
+        for (var i = 0; i < 5; i++) {
+          if (cf + m[i] >= t) return BOUNDS[i] + ((t - cf) / m[i]) * 10;
+          cf += m[i];
+        }
+        return 60;
+      }
+      var q1 = getQ(0.25), me = getQ(0.5), q3 = getQ(0.75);
+
+      var maxM = -1, idxM = 0;
+      for (var i = 0; i < 5; i++) { if (m[i] > maxM) { maxM = m[i]; idxM = i; } }
+      var mPrev = idxM > 0 ? m[idxM - 1] : 0;
+      var mNext = idxM < 4 ? m[idxM + 1] : 0;
+      var d1 = maxM - mPrev, d2 = maxM - mNext;
+      var mo = BOUNDS[idxM] + (d1 + d2 === 0 ? 5 : (d1 / (d1 + d2)) * 10);
+
+      document.getElementById('out-mean').innerText = f2(mean);
+      document.getElementById('out-me').innerText = f2(me);
+      document.getElementById('out-q1').innerText = f2(q1);
+      document.getElementById('out-q3').innerText = f2(q3);
+      document.getElementById('out-mo').innerText = f2(mo);
+
+      var W = 560, H = 250, padL = 40, padR = 20, padT = 28, padB = 52;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var barW = plotW / 5;
+      var maxVal = Math.max.apply(null, m.concat([10]));
+      var toX = function(val) { return padL + ((val - 10) / 50) * plotW; };
+
+      var out = '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (W - padR) + '" y2="' + (padT + plotH) + '" stroke="#475569" stroke-width="1.5"/>';
+      for (var i = 0; i < 5; i++) {
+        var bh = (m[i] / maxVal) * (plotH - 10);
+        var x = padL + i * barW + 3;
+        var y = padT + plotH - bh;
+        out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (barW - 6).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>';
+        out += '<text x="' + (x + (barW - 6)/2).toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">' + m[i] + '</text>';
+        out += '<text x="' + (x + (barW - 6)/2).toFixed(1) + '" y="' + (padT + plotH + 16) + '" text-anchor="middle" font-size="10.5" fill="#475569">[' + BOUNDS[i] + ';' + BOUNDS[i+1] + ')</text>';
+      }
+
+      // Draw markers for Mean, Me, Mo
+      var markers = [
+        { val: mean, col: '#2563eb', lbl: 'x̄=' + f2(mean), dy: 0 },
+        { val: me, col: '#16a34a', lbl: 'Me=' + f2(me), dy: 14 },
+        { val: mo, col: '#db2777', lbl: 'Mo=' + f2(mo), dy: 28 }
+      ];
+      markers.forEach(function(mk) {
+        var mx = toX(mk.val);
+        out += '<line x1="' + mx.toFixed(1) + '" y1="' + padT + '" x2="' + mx.toFixed(1) + '" y2="' + (padT + plotH) + '" stroke="' + mk.col + '" stroke-width="2.5" stroke-dasharray="4,3"/>';
+        out += '<circle cx="' + mx.toFixed(1) + '" cy="' + (padT + plotH) + '" r="4.5" fill="' + mk.col + '"/>';
+        out += '<text x="' + mx.toFixed(1) + '" y="' + (padT + plotH + 34 + (mk.dy > 14 ? 12 : 0)) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + mk.col + '">' + mk.lbl + '</text>';
+      });
+
+      document.getElementById('stat-svg').innerHTML = out;
+      var shape = Math.abs(mean - me) < 0.8 ? 'Phân bố khá đối xứng: x̄, Me và Mo gần như trùng nhau!' :
+                  (mean > me ? 'Phân bố lệch phải: Số trung bình x̄ bị kéo lớn hơn trung vị Me.' :
+                               'Phân bố lệch trái: Số trung bình x̄ bị kéo nhỏ hơn trung vị Me.');
+      document.getElementById('stat-note').innerHTML = '<strong>Cỡ mẫu n = ' + n + '</strong> • ' + shape;
+    }
+    calcLab();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

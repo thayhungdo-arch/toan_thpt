@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: CÁT TUYẾN THÀNH TIẾP TUYẾN & RƠI TỰ DO TỪ LANDMARK 81</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương IX • Khám phá Định nghĩa & Ý nghĩa Đạo hàm</div>
+    <div class="hero-title">KHÁM PHÁ: CÁT TUYẾN THÀNH TIẾP TUYẾN & RƠI TỰ DO TỪ LANDMARK 81</div>
+    <div class="hero-sub">Trực quan hóa quá trình cát tuyến tiến dần thành tiếp tuyến khi x tiến về x0 và đo vận tốc tức thời quả bóng thả từ đỉnh Landmark 81 (461,2 m)</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Thế kỉ XVII, Isaac Newton và Gottfried Wilhelm Leibniz đã độc lập phát minh ra **đạo hàm** từ hai bài toán kinh điển: bài toán vẽ **tiếp tuyến** của một đường cong (hình học) và bài toán xác định **vận tốc tức thời** của một vật chuyển động (vật lí).</p><p style="margin-bottom:8px;">Khi em thu nhỏ khoảng cách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mi>x</mi><mo>-</mo><msub><mi>x</mi><mn>0</mn></msub></math> về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>, đường thẳng cát tuyến nối hai điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi><mo>;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>h</mi><mo>)</mo><mo>)</mo></math> sẽ xoay dần và trùng khít với **tiếp tuyến** tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>0</mn></msub></math>. Tương tự, vận tốc trung bình trên khoảng thời gian cực ngắn chính là **vận tốc tức thời**!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+<div style="display:grid; gap:18px;">
+  <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:14px; padding:14px;">
+    <h3 style="margin:0 0 8px; color:#1e3a8a; font-size:1.05rem;">🔬 Thí nghiệm 1: Cát tuyến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>0</mn></msub><mi>M</mi></math> tiến dần thành tiếp tuyến của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mn>2</mn></msup></math></h3>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:10px;">
+      <label style="font-size:0.9rem;">Hoành độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>: <strong id="lbl-x0">1,0</strong>
+        <input id="sl-x0" type="range" min="-1.5" max="2.5" step="0.5" value="1" style="width:120px; vertical-align:middle;">
+      </label>
+      <label style="font-size:0.9rem;">Số gia <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mi>x</mi><mo>-</mo><msub><mi>x</mi><mn>0</mn></msub></math>: <strong id="lbl-h">2,00</strong>
+        <input id="sl-h" type="range" min="0.05" max="2.5" step="0.05" value="2" style="width:140px; vertical-align:middle;">
+      </label>
+      <button type="button" id="btn-anim-h" style="padding:7px 12px; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:700; cursor:pointer;">▶ Cho h tiến về 0</button>
+      <button type="button" id="btn-reset-h" style="padding:7px 12px; border:1px solid #94a3b8; border-radius:8px; background:#fff; color:#334155; font-weight:600; cursor:pointer;">↺ Đặt lại</button>
+    </div>
+    <svg id="svg-secant" viewBox="0 0 420 260" style="width:100%; max-width:520px; display:block; margin:0 auto; background:#fff; border:1px solid #e2e8f0; border-radius:10px;"></svg>
+    <div id="secant-readout" style="margin-top:10px; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; font-size:0.9rem;"></div>
+  </div>
+
+  <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:14px; padding:14px;">
+    <h3 style="margin:0 0 8px; color:#166534; font-size:1.05rem;">🏙️ Thí nghiệm 2: Thả rơi tự do từ đỉnh Landmark 81 (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi><mo>=</mo><mn>461,2</mn><mtext> m</mtext><mo>,</mo><mi>g</mi><mo>=</mo><mn>9,8</mn><msup><mtext> m/s</mtext><mn>2</mn></msup></math>)</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:10px;">
+      <label style="font-size:0.9rem;">Thời gian rơi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math>: <strong id="lbl-t">0,00 s</strong>
+        <input id="sl-t" type="range" min="0" max="9.7" step="0.05" value="3" style="width:160px; vertical-align:middle;">
+      </label>
+      <button type="button" id="btn-drop" style="padding:7px 12px; border:none; border-radius:8px; background:#16a34a; color:#fff; font-weight:700; cursor:pointer;">▶ Thả bóng</button>
+      <button type="button" id="btn-stop-drop" style="padding:7px 12px; border:1px solid #86efac; border-radius:8px; background:#fff; color:#166534; font-weight:600; cursor:pointer;">⏸ Dừng</button>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+      <svg id="svg-drop" viewBox="0 0 220 240" style="width:200px; flex-shrink:0; background:#fff; border:1px solid #bbf7d0; border-radius:10px;"></svg>
+      <div id="drop-readout" style="flex:1; min-width:210px; font-size:0.92rem; line-height:1.65;"></div>
+    </div>
+  </div>
+</div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với parabol <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>x</mi><mn>2</mn></msup></math>, khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi></math> tiến dần về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>, hệ số góc cát tuyến tiến dần về giá trị nào?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Quả bóng rơi tự do với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>s</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>4,9</mn><msup><mi>t</mi><mn>2</mn></msup></math> (m). Sau đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> giây, vận tốc tức thời của quả bóng là:</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>19,6</mn><mtext> m/s</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>39,2</mn><mtext> m/s</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>78,4</mn><mtext> m/s</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9,8</mn><mtext> m/s</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Đường tiếp tuyến của đồ thị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>M</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></math> có hệ số góc bằng đại lượng nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></mrow><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong kĩ thuật xây dựng và hàng không, đạo hàm giúp đo tốc độ biến thiên tức thời của tải trọng, vận tốc gió và độ nghiêng đường cong.</p><p style="margin-bottom:6px;">• Khi em nhìn đồng hồ công-tơ-mét trên xe máy hay ô tô, con số hiển thị chính là giá trị gần đúng của đạo hàm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>s</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo></math> tại ngay khoảnh khắc đó!</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>f</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi></math>, nên tại <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></math> hệ số góc tiếp tuyến là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>f</mi><mo>'</mo><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>."},{"correctIndex":1,"explainHtml":"Vận tốc tức thời <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>v</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mi>s</mi><mo>'</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>9,8</mn><mi>t</mi><mo>⇒</mo><mi>v</mi><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>9,8</mn><mo>·</mo><mn>4</mn><mo>=</mo><mn>39,2</mn><mtext> m/s</mtext></math>."},{"correctIndex":1,"explainHtml":"Theo ý nghĩa hình học của đạo hàm, hệ số góc tiếp tuyến tại <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>M</mi><mn>0</mn></msub><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></math> chính là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+(function() {
+  var svgS = document.getElementById('svg-secant');
+  var slX0 = document.getElementById('sl-x0');
+  var slH = document.getElementById('sl-h');
+  var lblX0 = document.getElementById('lbl-x0');
+  var lblH = document.getElementById('lbl-h');
+  var outS = document.getElementById('secant-readout');
+  var animH = null;
+
+  function f(x) { return 0.5 * x * x; }
+  function df(x) { return x; }
+  function sx(x) { return 160 + x * 52; }
+  function sy(y) { return 225 - y * 28; }
+
+  function drawSecant() {
+    var x0 = parseFloat(slX0.value);
+    var h = parseFloat(slH.value);
+    lblX0.textContent = x0.toFixed(1).replace('.', ',');
+    lblH.textContent = h.toFixed(2).replace('.', ',');
+    var x1 = x0 + h;
+    var y0 = f(x0), y1 = f(x1);
+    var kSec = (y1 - y0) / h;
+    var kTan = df(x0);
+
+    var pts = [];
+    for (var x = -2.8; x <= 4.5; x += 0.1) {
+      pts.push(sx(x).toFixed(1) + ',' + sy(f(x)).toFixed(1));
+    }
+    var txA = -2.5, txB = 4.5;
+    var tyA = kTan * (txA - x0) + y0, tyB = kTan * (txB - x0) + y0;
+    var syA = kSec * (txA - x0) + y0, syB = kSec * (txB - x0) + y0;
+
+    svgS.innerHTML =
+      '<line x1="20" y1="' + sy(0) + '" x2="405" y2="' + sy(0) + '" stroke="#94a3b8" stroke-width="1.2"/>' +
+      '<line x1="' + sx(0) + '" y1="12" x2="' + sx(0) + '" y2="245" stroke="#94a3b8" stroke-width="1.2"/>' +
+      '<text x="395" y="' + (sy(0) - 6) + '" font-size="11" fill="#475569">x</text>' +
+      '<text x="' + (sx(0) + 6) + '" y="22" font-size="11" fill="#475569">y</text>' +
+      '<polyline fill="none" stroke="#1e40af" stroke-width="2.5" points="' + pts.join(' ') + '"/>' +
+      '<line x1="' + sx(txA) + '" y1="' + sy(tyA) + '" x2="' + sx(txB) + '" y2="' + sy(tyB) + '" stroke="#16a34a" stroke-width="2" stroke-dasharray="6,4"/>' +
+      '<line x1="' + sx(txA) + '" y1="' + sy(syA) + '" x2="' + sx(txB) + '" y2="' + sy(syB) + '" stroke="#dc2626" stroke-width="2"/>' +
+      '<circle cx="' + sx(x0) + '" cy="' + sy(y0) + '" r="5" fill="#16a34a"/>' +
+      '<circle cx="' + sx(x1) + '" cy="' + sy(y1) + '" r="5" fill="#dc2626"/>' +
+      '<text x="' + (sx(x0) - 22) + '" y="' + (sy(y0) - 8) + '" font-size="11" font-weight="700" fill="#166534">M0</text>' +
+      '<text x="' + (sx(x1) + 7) + '" y="' + (sy(y1) - 6) + '" font-size="11" font-weight="700" fill="#b91c1c">M</text>';
+
+    outS.innerHTML =
+      '<div style="background:#fee2e2;padding:8px;border-radius:8px;color:#991b1b;"><strong>Hệ số góc cát tuyến (đỏ):</strong><br>k_cát = ' + kSec.toFixed(3).replace('.', ',') + '</div>' +
+      '<div style="background:#dcfce7;padding:8px;border-radius:8px;color:#166534;"><strong>Hệ số góc tiếp tuyến (xanh):</strong><br>k_tiếp = f&apos;(x0) = ' + kTan.toFixed(3).replace('.', ',') + '</div>' +
+      '<div style="background:#eff6ff;padding:8px;border-radius:8px;color:#1e40af;"><strong>Sai lệch |k_cát - k_tiếp|:</strong><br>' + Math.abs(kSec - kTan).toFixed(3).replace('.', ',') + '</div>';
+  }
+
+  slX0.addEventListener('input', drawSecant);
+  slH.addEventListener('input', drawSecant);
+  document.getElementById('btn-anim-h').addEventListener('click', function() {
+    if (animH) clearInterval(animH);
+    animH = setInterval(function() {
+      var cur = parseFloat(slH.value);
+      if (cur <= 0.06) { slH.value = 0.05; drawSecant(); clearInterval(animH); animH = null; return; }
+      slH.value = Math.max(0.05, cur - 0.05).toFixed(2);
+      drawSecant();
+    }, 55);
+  });
+  document.getElementById('btn-reset-h').addEventListener('click', function() {
+    if (animH) { clearInterval(animH); animH = null; }
+    slX0.value = 1; slH.value = 2; drawSecant();
+  });
+  drawSecant();
+
+  // Lab 2: Landmark 81 free fall
+  var H = 461.2, g = 9.8, tMax = Math.sqrt(2 * H / g);
+  var slT = document.getElementById('sl-t');
+  var lblT = document.getElementById('lbl-t');
+  var svgD = document.getElementById('svg-drop');
+  var outD = document.getElementById('drop-readout');
+  var dropTimer = null;
+
+  function drawDrop() {
+    var t = Math.min(tMax, parseFloat(slT.value));
+    lblT.textContent = t.toFixed(2).replace('.', ',') + ' s';
+    var s = 0.5 * g * t * t;
+    var rem = Math.max(0, H - s);
+    var v = g * t;
+    var vKmh = v * 3.6;
+    var topY = 26, groundY = 220;
+    var ballY = topY + (s / H) * (groundY - topY);
+
+    svgD.innerHTML =
+      '<rect x="0" y="0" width="220" height="240" fill="#f8fafc"/>' +
+      '<rect x="38" y="' + topY + '" width="44" height="' + (groundY - topY) + '" fill="#cbd5e1" stroke="#64748b"/>' +
+      '<polygon points="48,' + topY + ' 60,8 72,' + topY + '" fill="#64748b"/>' +
+      '<text x="20" y="20" font-size="10" font-weight="700" fill="#1e3a8a">Landmark 81</text>' +
+      '<line x1="10" y1="' + groundY + '" x2="210" y2="' + groundY + '" stroke="#166534" stroke-width="3"/>' +
+      '<line x1="135" y1="' + topY + '" x2="135" y2="' + ballY + '" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+      '<circle cx="135" cy="' + ballY.toFixed(1) + '" r="8" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>' +
+      '<text x="148" y="' + Math.min(212, ballY + 4).toFixed(1) + '" font-size="10" font-weight="700" fill="#991b1b">v=' + v.toFixed(1) + ' m/s</text>';
+
+    outD.innerHTML =
+      '<div>• Quãng đường rơi <em>s(t) = 4,9t<sup>2</sup></em>: <strong>' + s.toFixed(1).replace('.', ',') + ' m</strong></div>' +
+      '<div>• Độ cao còn lại so với mặt đất: <strong>' + rem.toFixed(1).replace('.', ',') + ' m</strong></div>' +
+      '<div>• Vận tốc tức thời <em>v(t) = s&apos;(t) = 9,8t</em>: <strong style="color:#dc2626;">' + v.toFixed(2).replace('.', ',') + ' m/s</strong> (' + vKmh.toFixed(1).replace('.', ',') + ' km/h)</div>' +
+      '<div>• Thời điểm chạm đất (bỏ qua lực cản): <strong>' + tMax.toFixed(2).replace('.', ',') + ' giây</strong></div>';
+  }
+  slT.addEventListener('input', drawDrop);
+  document.getElementById('btn-drop').addEventListener('click', function() {
+    if (dropTimer) clearInterval(dropTimer);
+    if (parseFloat(slT.value) >= tMax - 0.05) slT.value = 0;
+    dropTimer = setInterval(function() {
+      var cur = parseFloat(slT.value) + 0.08;
+      if (cur >= tMax) { slT.value = tMax.toFixed(2); drawDrop(); clearInterval(dropTimer); dropTimer = null; return; }
+      slT.value = cur.toFixed(2);
+      drawDrop();
+    }, 40);
+  });
+  document.getElementById('btn-stop-drop').addEventListener('click', function() {
+    if (dropTimer) { clearInterval(dropTimer); dropTimer = null; }
+  });
+  drawDrop();
+})();
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

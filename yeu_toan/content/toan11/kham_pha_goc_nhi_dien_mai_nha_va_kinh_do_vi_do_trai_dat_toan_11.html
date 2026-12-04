@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ GÓC NHỊ DIỆN: MÁI NHÀ, CÁNH CỬA & KINH ĐỘ TRÁI ĐẤT</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương VII • Ứng dụng Góc nhị diện</div>
+    <div class="hero-title">KHÁM PHÁ GÓC NHỊ DIỆN: MÁI NHÀ, CÁNH CỬA & KINH ĐỘ TRÁI ĐẤT</div>
+    <div class="hero-sub">Trực quan hóa góc phẳng nhị diện từ mái nhà dốc, góc mở cánh cửa đến hệ thống kinh độ – múi giờ toàn cầu</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Mỗi lần em mở một cánh cửa sổ, gập màn hình laptop hay ngước nhìn mái nhà chữ A dốc nghiêng, em đang quan sát trực tiếp một **góc nhị diện** trong không gian! Cạnh bản lề cửa (hay đòn nóc mái nhà) chính là **cạnh nhị diện**, còn hai cánh hoặc hai mặt mái là **hai mặt nhị diện**.</p><p style="margin-bottom:8px;">Không dừng lại ở kiến trúc, trên quy mô hành tinh, **kinh độ Địa lí** của mọi thành phố trên Trái Đất (như Hà Nội <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>105</mn><mo>°</mo></msup></math> Đông) thực chất chính là số đo **góc phẳng nhị diện** tạo bởi nửa mặt phẳng kinh tuyến gốc Greenwich và nửa mặt phẳng kinh tuyến đi qua thành phố đó!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="btn btn-primary" id="btn-mode-roof" onclick="setMode25('roof')">🏠 Mái nhà &amp; Cánh cửa</button>
+      <button type="button" class="btn btn-outline" id="btn-mode-earth" onclick="setMode25('earth')">🌍 Kinh độ &amp; Múi giờ Trái Đất</button>
+    </div>
+
+    <div id="panel-roof">
+      <div class="ctrl-row">
+        <div class="ctrl-item">
+          <label>Chiều cao nóc nhà <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi></math>: <strong id="val-h">3.0</strong> m</label>
+          <input type="range" id="sl-h" min="1" max="6" step="0.2" value="3.0" oninput="drawLab25()">
+        </div>
+        <div class="ctrl-item">
+          <label>Nửa bề rộng nhà <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>: <strong id="val-b">4.0</strong> m</label>
+          <input type="range" id="sl-b" min="2" max="7" step="0.2" value="4.0" oninput="drawLab25()">
+        </div>
+        <div class="ctrl-item">
+          <label>Góc mở cánh cửa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>alpha</mo></math>: <strong id="val-door">90</strong>°</label>
+          <input type="range" id="sl-door" min="15" max="175" step="5" value="90" oninput="drawLab25()">
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="cv-roof" width="680" height="320" style="width:100%;max-width:680px;height:auto;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;"></canvas>
+      </div>
+      <div class="stat-grid" style="margin-top:10px;">
+        <div class="stat-box"><div class="stat-label">Góc dốc mái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>theta</mo></math></div><div class="stat-val" id="out-slope">36.9°</div></div>
+        <div class="stat-box"><div class="stat-label">Góc nhị diện đỉnh nóc</div><div class="stat-val" id="out-apex">106.3°</div></div>
+        <div class="stat-box"><div class="stat-label">Chiều dài vì kèo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>l</mi></math></div><div class="stat-val" id="out-rafter">5.00 m</div></div>
+        <div class="stat-box"><div class="stat-label">Phân loại góc mở cửa</div><div class="stat-val" id="out-door-type">Góc vuông (90°)</div></div>
+      </div>
+    </div>
+
+    <div id="panel-earth" style="display:none;">
+      <div class="ctrl-row">
+        <div class="ctrl-item">
+          <label>Kinh độ (từ Greenwich <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>0</mn><mo>°</mo></msup></math>): <strong id="val-lon">105° Đông</strong></label>
+          <input type="range" id="sl-lon" min="-180" max="180" step="15" value="105" oninput="drawLab25()">
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <button type="button" class="btn btn-outline" style="font-size:0.82rem;padding:6px 10px;" onclick="setCityLon(0)">London (0°)</button>
+        <button type="button" class="btn btn-outline" style="font-size:0.82rem;padding:6px 10px;" onclick="setCityLon(105)">Hà Nội (105°Đ)</button>
+        <button type="button" class="btn btn-outline" style="font-size:0.82rem;padding:6px 10px;" onclick="setCityLon(135)">Tokyo (135°Đ)</button>
+        <button type="button" class="btn btn-outline" style="font-size:0.82rem;padding:6px 10px;" onclick="setCityLon(-75)">New York (75°T)</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="cv-earth" width="680" height="320" style="width:100%;max-width:680px;height:auto;border-radius:10px;background:#0f172a;border:1px solid #334155;"></canvas>
+      </div>
+      <div class="stat-grid" style="margin-top:10px;">
+        <div class="stat-box"><div class="stat-label">Số đo góc nhị diện</div><div class="stat-val" id="out-lon-ang">105°</div></div>
+        <div class="stat-box"><div class="stat-label">Múi giờ chuẩn (UTC)</div><div class="stat-val" id="out-utc">UTC +7</div></div>
+        <div class="stat-box"><div class="stat-label">Khi London là 12:00</div><div class="stat-val" id="out-local">19:00 cùng ngày</div></div>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một mái nhà chữ A có chiều cao nóc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>3</mn><mtext> m</mtext></math> và nửa bề rộng nhà <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>=</mo><mn>3</mn><msqrt><mrow><mn>3</mn></mrow></msqrt><mtext> m</mtext></math>. Góc dốc mái (góc phẳng nhị diện tạo bởi mái và sàn trần) bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>30</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>120</mn><mo>°</mo></msup></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Mỗi múi giờ trên Trái Đất tương ứng với một góc nhị diện có số đo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>15</mn><mo>°</mo></msup></math> (do <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>360</mn><mo>°</mo></msup><mo>/</mo><mn>24</mn><mo>=</mo><msup><mn>15</mn><mo>°</mo></msup></math>). Hà Nội nằm ở kinh độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>105</mn><mo>°</mo></msup></math> Đông thì thuộc múi giờ nào so với giờ quốc tế UTC?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> UTC <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>+</mo><mn>5</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> UTC <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>+</mo><mn>6</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> UTC <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>+</mo><mn>7</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> UTC <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>+</mo><mn>8</mn></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khi mở một cánh cửa sao cho mặt phẳng cánh cửa vuông góc với mặt phẳng tường chứa khung cửa, số đo góc nhị diện giữa chúng bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>45</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>60</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>90</mn><mo>°</mo></msup></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>180</mn><mo>°</mo></msup></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong xây dựng, góc nhị diện giữa mái và mặt sàn quyết định khả năng thoát nước mưa và tải trọng gió của công trình.</p><p style="margin-bottom:6px;">• Trong Địa lí và Hàng hải, trục Bắc – Nam của Trái Đất là cạnh chung của mọi góc nhị diện kinh tuyến, giúp xác định chính xác vị trí và múi giờ toàn cầu.</p><p style="margin-bottom:6px;">• Kỹ năng dựng 2 tia vuông góc với cạnh chung chính là chìa khóa cho mọi bài toán tính góc nhị diện trong đề thi Toán THPT.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>tan</mi><mo>theta</mo><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>b</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>3</mn><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow><mrow><mn>3</mn></mrow></mfrac><mo>⇒</mo><mo>theta</mo><mo>=</mo><msup><mn>30</mn><mo>°</mo></msup></math>."},{"correctIndex":2,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><msup><mn>105</mn><mo>°</mo></msup></mrow><mrow><msup><mn>15</mn><mo>°</mo></msup></mrow></mfrac><mo>=</mo><mn>7</mn></math>, vì nằm ở bán cầu Đông nên Hà Nội thuộc múi giờ UTC <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>+</mo><mn>7</mn></math>."},{"correctIndex":2,"explainHtml":"Hai mặt phẳng vuông góc khi và chỉ khi góc nhị diện tạo bởi chúng là góc nhị diện vuông (<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>90</mn><mo>°</mo></msup></math>)."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var curMode25 = 'roof';
+    function setMode25(m) {
+      curMode25 = m;
+      document.getElementById('panel-roof').style.display = m === 'roof' ? 'block' : 'none';
+      document.getElementById('panel-earth').style.display = m === 'earth' ? 'block' : 'none';
+      document.getElementById('btn-mode-roof').className = m === 'roof' ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btn-mode-earth').className = m === 'earth' ? 'btn btn-primary' : 'btn btn-outline';
+      drawLab25();
+    }
+    function setCityLon(deg) {
+      document.getElementById('sl-lon').value = deg;
+      drawLab25();
+    }
+    function drawLab25() {
+      if (curMode25 === 'roof') {
+        var h = parseFloat(document.getElementById('sl-h').value);
+        var b = parseFloat(document.getElementById('sl-b').value);
+        var doorDeg = parseFloat(document.getElementById('sl-door').value);
+        document.getElementById('val-h').innerText = h.toFixed(1);
+        document.getElementById('val-b').innerText = b.toFixed(1);
+        document.getElementById('val-door').innerText = doorDeg;
+
+        var slope = Math.atan2(h, b) * 180 / Math.PI;
+        var apex = 180 - 2 * slope;
+        var rafter = Math.sqrt(h * h + b * b);
+        document.getElementById('out-slope').innerText = slope.toFixed(1) + '°';
+        document.getElementById('out-apex').innerText = apex.toFixed(1) + '°';
+        document.getElementById('out-rafter').innerText = rafter.toFixed(2) + ' m';
+        var dType = doorDeg === 90 ? 'Vuông góc (90°)' : (doorDeg < 90 ? 'Nhị diện nhọn' : 'Nhị diện tù');
+        document.getElementById('out-door-type').innerText = dType;
+
+        var cv = document.getElementById('cv-roof');
+        var ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+
+        // Left half: Roof cross-section (dihedral angle)
+        var cx = 190, baseY = 250, scale = 22;
+        var bw = b * scale, hh = h * scale;
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.moveTo(cx - bw, baseY);
+        ctx.lineTo(cx, baseY - hh);
+        ctx.lineTo(cx + bw, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx - bw, baseY);
+        ctx.lineTo(cx, baseY - hh);
+        ctx.lineTo(cx + bw, baseY);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#64748b';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - bw - 15, baseY);
+        ctx.lineTo(cx + bw + 15, baseY);
+        ctx.moveTo(cx, baseY - hh);
+        ctx.lineTo(cx, baseY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Arc for slope angle
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx - bw, baseY, 28, -Math.atan2(hh, bw), 0);
+        ctx.stroke();
+
+        // Arc for apex dihedral angle
+        ctx.strokeStyle = '#0d9488';
+        ctx.beginPath();
+        ctx.arc(cx, baseY - hh, 24, Math.PI / 2 - Math.atan2(bw, hh), Math.PI / 2 + Math.atan2(bw, hh));
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('MẶT CẮT MÁI NHÀ (GÓC NHỊ DIỆN)', 65, 28);
+        ctx.fillStyle = '#dc2626';
+        ctx.fillText('θ=' + slope.toFixed(1) + '°', cx - bw + 32, baseY - 8);
+        ctx.fillStyle = '#0d9488';
+        ctx.fillText(apex.toFixed(0) + '°', cx - 14, baseY - hh + 40);
+        ctx.fillStyle = '#334155';
+        ctx.fillText('h=' + h.toFixed(1) + 'm', cx + 6, baseY - hh / 2);
+        ctx.fillText('b=' + b.toFixed(1) + 'm', cx + bw / 2 - 15, baseY + 18);
+
+        // Right half: Door opening (top-down view of dihedral angle)
+        var dx = 510, dy = 210, R = 105;
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('CÁNH CỬA MỞ (NHÌN TỪ TRÊN)', 415, 28);
+
+        // Wall (fixed half-plane)
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(dx - R, dy);
+        ctx.lineTo(dx + R, dy);
+        ctx.stroke();
+
+        // Door leaf (rotating half-plane)
+        var rad = doorDeg * Math.PI / 180;
+        var ex = dx + R * Math.cos(-rad);
+        var ey = dy + R * Math.sin(-rad);
+        ctx.strokeStyle = doorDeg === 90 ? '#16a34a' : '#2563eb';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(dx, dy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        // Angle arc
+        ctx.fillStyle = doorDeg === 90 ? 'rgba(22,163,74,0.18)' : 'rgba(37,99,235,0.15)';
+        ctx.beginPath();
+        ctx.moveTo(dx, dy);
+        ctx.arc(dx, dy, 52, -rad, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = doorDeg === 90 ? '#16a34a' : '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(dx, dy, 52, -rad, 0);
+        ctx.stroke();
+
+        // Hinge dot
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath();
+        ctx.arc(dx, dy, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('α = ' + doorDeg + '°', dx + 18, dy - 60);
+        ctx.font = '12px sans-serif';
+        ctx.fillText('Bản lề (cạnh nhị diện)', dx - 58, dy + 22);
+      } else {
+        var lon = parseInt(document.getElementById('sl-lon').value, 10);
+        var dir = lon === 0 ? '0° (Greenwich)' : (lon > 0 ? lon + '° Đông' : Math.abs(lon) + '° Tây');
+        document.getElementById('val-lon').innerText = dir;
+        document.getElementById('out-lon-ang').innerText = Math.abs(lon) + '°';
+        var tz = lon / 15;
+        document.getElementById('out-utc').innerText = 'UTC ' + (tz >= 0 ? '+' + tz : tz);
+        var localH = (12 + tz + 24) % 24;
+        var dayNote = (12 + tz) >= 24 ? ' (hôm sau)' : ((12 + tz) < 0 ? ' (hôm trước)' : ' cùng ngày');
+        document.getElementById('out-local').innerText = (localH < 10 ? '0' : '') + localH + ':00' + dayNote;
+
+        var cv2 = document.getElementById('cv-earth');
+        var ctx2 = cv2.getContext('2d');
+        ctx2.clearRect(0, 0, cv2.width, cv2.height);
+
+        // Top-down view from North Pole
+        var ox = 340, oy = 165, R2 = 120;
+        ctx2.fillStyle = '#1e293b';
+        ctx2.beginPath();
+        ctx2.arc(ox, oy, R2, 0, Math.PI * 2);
+        ctx2.fill();
+        ctx2.strokeStyle = '#38bdf8';
+        ctx2.lineWidth = 2.5;
+        ctx2.stroke();
+
+        // Greenwich meridian (0 deg at bottom -> +90 deg in canvas)
+        var baseAng = Math.PI / 2;
+        var targetAng = baseAng - (lon * Math.PI / 180);
+
+        // Sector
+        ctx2.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx2.beginPath();
+        ctx2.moveTo(ox, oy);
+        if (lon >= 0) ctx2.arc(ox, oy, R2, targetAng, baseAng);
+        else ctx2.arc(ox, oy, R2, baseAng, targetAng);
+        ctx2.closePath();
+        ctx2.fill();
+
+        // Greenwich line
+        ctx2.strokeStyle = '#facc15';
+        ctx2.lineWidth = 3;
+        ctx2.beginPath();
+        ctx2.moveTo(ox, oy);
+        ctx2.lineTo(ox + R2 * Math.cos(baseAng), oy + R2 * Math.sin(baseAng));
+        ctx2.stroke();
+
+        // Selected meridian
+        ctx2.strokeStyle = '#4ade80';
+        ctx2.lineWidth = 3;
+        ctx2.beginPath();
+        ctx2.moveTo(ox, oy);
+        ctx2.lineTo(ox + R2 * Math.cos(targetAng), oy + R2 * Math.sin(targetAng));
+        ctx2.stroke();
+
+        // North pole center
+        ctx2.fillStyle = '#f87171';
+        ctx2.beginPath();
+        ctx2.arc(ox, oy, 5, 0, Math.PI * 2);
+        ctx2.fill();
+
+        ctx2.fillStyle = '#f8fafc';
+        ctx2.font = 'bold 13px sans-serif';
+        ctx2.fillText('NHÌN TỪ CỰC BẮC (TRỤC TRÁI ĐẤT LÀ CẠNH NHỊ DIỆN)', 155, 24);
+        ctx2.fillStyle = '#facc15';
+        ctx2.fillText('Kinh tuyến gốc 0° (Greenwich)', ox - 92, oy + R2 + 22);
+        ctx2.fillStyle = '#4ade80';
+        ctx2.fillText('Kinh tuyến ' + dir, ox + R2 * Math.cos(targetAng) + (lon >= 0 ? 10 : -115), oy + R2 * Math.sin(targetAng));
+      }
+    }
+    window.addEventListener('load', drawLab25);
+    setTimeout(drawLab25, 100);
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

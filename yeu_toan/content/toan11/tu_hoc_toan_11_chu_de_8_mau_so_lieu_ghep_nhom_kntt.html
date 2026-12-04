@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>CHỦ ĐỀ 8: MẪU SỐ LIỆU GHÉP NHÓM</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --warning: #b45309;
+      --warning-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f1f5f9;
+      color: var(--gray-800);
+      line-height: 1.65;
+      padding: 12px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .no-js-banner {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #fcd34d;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+    }
+    html.no-js .no-js-banner { display: block; }
+    html.no-js .page-content { display: block !important; }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      opacity: 0.95;
+    }
+    .hero-tag {
+      background: rgba(255,255,255,0.18);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 800; margin-top: 8px; }
+    .hero-subtitle { font-size: 0.93rem; opacity: 0.92; margin-top: 4px; }
+
+    /* Topic Tabs Navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gray-50);
+      border-bottom: 1.5px solid var(--gray-200);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-300);
+      background: #ffffff;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: var(--gray-100); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .teacher-btn {
+      padding: 9px 14px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #c4b5fd;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .teacher-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Student bar */
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 0.88rem;
+    }
+    .student-strip input {
+      padding: 7px 10px;
+      min-height: 38px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .student-strip input:focus { border-color: var(--primary); }
+
+    /* Pages */
+    .page-content {
+      padding: 20px 24px 28px;
+      display: none;
+    }
+    .page-content.active { display: block; }
+
+    .topic-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f0fdfa 100%);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-left: 4px solid var(--primary);
+      padding: 5px 12px;
+      background: var(--primary-light);
+      border-radius: 0 8px 8px 0;
+      margin: 20px 0 12px;
+    }
+
+    /* Method card */
+    .method-card {
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .method-card p { margin-bottom: 6px; }
+
+    /* Example card */
+    .example-card {
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+    }
+    .example-header {
+      background: var(--primary-light);
+      padding: 9px 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .example-body { padding: 14px 16px; overflow-x: auto; }
+    details.example-details {
+      margin-top: 10px;
+      background: var(--success-light);
+      border-left: 3.5px solid var(--success);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: #14532d;
+    }
+    details.example-details summary {
+      font-weight: 700;
+      color: var(--success);
+      cursor: pointer;
+      list-style: none;
+      min-height: 30px;
+    }
+    details.example-details summary::-webkit-details-marker { display: none; }
+    details.example-details[open] summary { margin-bottom: 6px; }
+
+    /* Practice toolbar */
+    .practice-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Buttons */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-sm { padding: 7px 12px; min-height: 38px; font-size: 0.84rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #115e59; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--gray-300); color: var(--gray-700); }
+    .btn-outline:hover { background: var(--gray-100); }
+
+    /* Exercise cards */
+    .q-card {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    .q-card.correct { border-left: 5px solid var(--success); }
+    .q-card.incorrect { border-left: 5px solid var(--danger); }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .q-num { font-weight: 800; color: var(--primary); }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+    .q-text { margin-bottom: 10px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 7px;
+      background: var(--gray-50);
+      cursor: pointer;
+    }
+    .opt-label.selected { background: var(--primary-light); border-color: var(--primary); }
+    .opt-label.is-correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .opt-label.is-wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+    .short-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .short-input {
+      padding: 9px 12px;
+      min-height: 44px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 7px;
+      font-size: 1rem;
+      width: 210px;
+      max-width: 100%;
+    }
+    .short-input.is-correct { border-color: var(--success); background: var(--success-light); }
+    .short-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+
+    /* Multi-short grid (mobile 2-col friendly for Statistics) */
+    .multi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .multi-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .multi-field label { font-size: 0.88rem; font-weight: 700; color: var(--gray-700); }
+    .multi-input { width: 100%; min-height: 40px; padding: 7px 10px; font-size: 0.96rem; }
+    .freq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    .freq-table th, .freq-table td {
+      border: 1px solid var(--gray-300);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .freq-table th { background: var(--primary-light); color: var(--primary-dark); font-weight: 700; }
+
+    .q-check-row { margin-bottom: 8px; }
+
+    /* Feedback toast: Green background when right (khích lệ), Red background when wrong (động viên) */
+    .praise-toast {
+      display: none;
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      animation: popIn 0.25s ease;
+    }
+    .praise-toast.show-ok {
+      display: block;
+      background: #dcfce7;
+      border: 1.5px solid #22c55e;
+      color: #14532d;
+    }
+    .praise-toast.show-err {
+      display: block;
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Native <details> drawers for 2 shortcuts: Gợi ý & Lời giải chi tiết */
+    .q-drawers { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    details.q-drawer summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.q-drawer summary::-webkit-details-marker { display: none; }
+    details.q-drawer-hint summary { background: var(--warning-light); border: 1px solid #fcd34d; color: var(--warning); }
+    details.q-drawer-sol summary { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+    details.q-drawer .drawer-body {
+      margin-top: 6px;
+      padding: 11px 14px;
+      border-radius: 7px;
+      overflow-x: auto;
+    }
+    details.q-drawer-hint .drawer-body { background: var(--warning-light); border-left: 3.5px solid #f59e0b; color: #78350f; }
+    details.q-drawer-sol .drawer-body { background: var(--success-light); border-left: 3.5px solid var(--success); color: #14532d; }
+
+    /* Completion Slogan Banner when all exercises on a page are completed */
+    .slogan-banner {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.18);
+      animation: popIn 0.35s ease;
+    }
+    .slogan-banner.show { display: block; }
+    .slogan-icon { font-size: 2.2rem; margin-bottom: 6px; }
+    .slogan-text { font-size: 1.18rem; font-weight: 900; color: #92400e; }
+    .slogan-sub { font-size: 0.94rem; color: var(--gray-700); margin-top: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box.modal-wide { max-width: 920px; max-height: 90vh; overflow-y: auto; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); }
+    .close-btn { background: none; border: none; font-size: 1.5rem; color: var(--gray-600); padding: 2px 8px; }
+    .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; min-height: 18px; font-weight: 600; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 12px; }
+    .data-table th, .data-table td { border: 1px solid var(--gray-200); padding: 8px; text-align: left; }
+    .data-table th { background: var(--gray-100); font-weight: 700; }
+    .file-btn-wrap { position: relative; overflow: hidden; display: inline-flex; align-items: center; cursor: pointer; }
+    .file-btn-wrap input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+    math { font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif; font-size: 1.05em; }
+    math[display="block"] { display: block; overflow-x: auto; padding: 6px 0; text-align: center; }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      border-top: 1px solid var(--gray-200);
+      color: var(--gray-600);
+      font-size: 0.82rem;
+      background: var(--gray-50);
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 6px; }
+      .hero-header, .page-content { padding: 14px; }
+      .nav-bar { padding: 8px 10px; }
+      .teacher-btn { width: 100%; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Phần 1: Lí thuyết trọng tâm */
+    .theory-goal-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1.5px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .theory-goal-title { font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; font-size: 0.98rem; }
+    .theory-card {
+      background: #ffffff;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .theory-card-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--gray-200);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .theory-note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+    .theory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .theory-table th, .theory-table td {
+      border: 1px solid var(--gray-300);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .theory-table th { background: #eff6ff; color: var(--primary-dark); font-weight: 800; }
+
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <div class="no-js-banner">
+    <strong>📱 Chế độ xem nhanh:</strong> Trình xem tệp hiện đang tắt JavaScript, em vẫn xem được đầy đủ Cách giải, Ví dụ, Bài tập và Gợi ý / Lời giải chi tiết. Hãy mở bằng <strong>Chrome / Safari</strong> để dùng tính năng <em>Kiểm tra nhận lời động viên</em> và <em>Sinh bài tập tương tự</em>!
+  </div>
+
+  <header class="hero-header">
+    <div class="hero-top">
+      <span>Chương trình GDPT 2018 • Công văn 5512 • Kết nối tri thức</span>
+      <span class="hero-tag">Toán 11 • Tập 1</span>
+    </div>
+    <div class="hero-title">CHỦ ĐỀ 8: MẪU SỐ LIỆU GHÉP NHÓM</div>
+    <div class="hero-subtitle">Chương III – Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm</div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-tabs"><button class="tab-btn active" id="tab-theory" onclick="switchTopic('theory')">📖 Phần 1: Lí thuyết</button>
+<button class="tab-btn " id="tab-t-0" onclick="switchTopic(0)">📘 Dạng 1: Đọc bảng ghép nhóm</button>
+<button class="tab-btn " id="tab-t-1" onclick="switchTopic(1)">📘 Dạng 2: Ghép nhóm dữ liệu</button>
+<button class="tab-btn " id="tab-t-2" onclick="switchTopic(2)">📘 Dạng 3: Hiệu chỉnh & Tích lũy</button></div>
+    <button class="teacher-btn" onclick="openPasswordModal()">🔒 Giáo viên: Xem kết quả</button>
+  </nav>
+
+  <div class="student-strip">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; width:100%; align-items:center;">
+      <input type="text" id="stu-name" placeholder="Họ và tên học sinh..." style="flex:1; min-width:160px;">
+      <input type="text" id="stu-class" placeholder="Lớp (VD: 11A1)" style="width:125px;">
+      <button class="btn btn-outline btn-sm" onclick="downloadMyProgress()">📥 Tải bài làm</button>
+    </div>
+  </div>
+
+  <!-- CÁC TRANG DẠNG BÀI (MỖI TRANG = 1 DẠNG BÀI) -->
+  
+      <main id="page-theory" class="page-content active">
+        <div class="topic-banner">PHẦN 1. LÍ THUYẾT TRỌNG TÂM – MẪU SỐ LIỆU GHÉP NHÓM</div>
+        <div class="theory-goal-box"><div class="theory-goal-title">🎯 Mục tiêu tự học &amp; Yêu cầu cần đạt (Chuẩn CV 5512)</div><p style="margin:4px 0;">• Hiểu ý nghĩa của việc ghép nhóm mẫu số liệu trong thực tiễn (đặc biệt khi cỡ mẫu lớn hoặc dữ liệu đo liên tục).</p><p style="margin:4px 0;">• Xác định chính xác đầu mút trái, đầu mút phải, độ dài nhóm, giá trị đại diện, cỡ mẫu và tần số tích lũy.</p><p style="margin:4px 0;">• Biết ghép nhóm một mẫu số liệu không ghép nhóm theo quy tắc chia <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> nhóm có độ dài bằng nhau.</p><p style="margin:4px 0;">• Biết hiệu chỉnh bảng số liệu ghép nhóm dạng rời rạc (số nguyên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mi>b</mi></math>) về dạng liên tục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>-</mo><mn>0,5</mn><mo>;</mo><mi>b</mi><mo>+</mo><mn>0,5</mn><mo>)</mo></math>.</p></div>
+        <div class="theory-card"><div class="theory-card-title">1. Bảng tần số ghép nhóm và các yếu tố cơ bản</div><p>Mẫu số liệu ghép nhóm gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> nhóm dạng nửa khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>;</mo><msub><mi>a</mi><mn>2</mn></msub><mo>)</mo><mo>,</mo><mo>[</mo><msub><mi>a</mi><mn>2</mn></msub><mo>;</mo><msub><mi>a</mi><mn>3</mn></msub><mo>)</mo><mo>,</mo><mo>…</mo><mo>,</mo><mo>[</mo><msub><mi>a</mi><mi>k</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> với các tần số tương ứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>m</mi><mi>k</mi></msub></math>.</p><p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> gồm các số liệu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> thỏa mãn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi>x</mi><mo>&lt;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></math> (đầu mút trái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mi>i</mi></msub></math>, đầu mút phải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></math>).</p><p>Cỡ mẫu: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>m</mi><mi>k</mi></msub></math>.</p><p>Độ dài của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>-</mo><msub><mi>a</mi><mi>i</mi></msub></math>.</p><p>Giá trị đại diện của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Một số liệu đúng bằng đầu mút <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mi>i</mi></msub></math> sẽ thuộc nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math>, KHÔNG thuộc nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>-</mo><mn>1</mn></mrow></msub><mo>;</mo><msub><mi>a</mi><mi>i</mi></msub><mo>)</mo></math>.</div><div style="overflow-x:auto;"><table class="theory-table"><thead><tr><th>Nhóm</th><th>Độ dài nhóm</th><th>Giá trị đại diện</th><th>Tần số</th><th>Tần số tích lũy</th></tr></thead><tbody><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mn>1</mn></msub><mo>;</mo><msub><mi>a</mi><mn>2</mn></msub><mo>)</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mn>2</mn></msub><mo>-</mo><msub><mi>a</mi><mn>1</mn></msub></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mn>2</mn></msub><mo>;</mo><msub><mi>a</mi><mn>3</mn></msub><mo>)</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mn>3</mn></msub><mo>-</mo><msub><mi>a</mi><mn>2</mn></msub></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>+</mo><msub><mi>a</mi><mn>3</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>2</mn></msub></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>…</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>…</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>…</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>…</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>…</mo></math></td></tr><tr><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>k</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>-</mo><msub><mi>a</mi><mi>k</mi></msub></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>c</mi><mi>k</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mi>k</mi></msub></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><mi>n</mi></math></td></tr></tbody></table></div></div>
+<div class="theory-card"><div class="theory-card-title">2. Ghép nhóm mẫu số liệu & Hiệu chỉnh nhóm rời rạc</div><p>Để ghép nhóm mẫu số liệu thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>k</mi></math> nhóm có độ dài bằng nhau: tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mrow><mtext>min</mtext></mrow></msub><mo>,</mo><msub><mi>x</mi><mrow><mtext>max</mtext></mrow></msub></math>, chọn khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>u</mi><mn>1</mn></msub><mo>;</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> chứa toàn bộ mẫu sao cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>x</mi><mrow><mtext>min</mtext></mrow></msub></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>&gt;</mo><msub><mi>x</mi><mrow><mtext>max</mtext></mrow></msub></math>, độ dài mỗi nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>-</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mrow><mi>k</mi></mrow></mfrac></math> thuận tiện.</p><p>Không nên chia thành quá nhiều nhóm (nhiều nhóm có tần số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>) hoặc quá ít nhóm (làm mất thông tin phân bố).</p><p>Hiệu chỉnh nhóm số liệu nguyên rời rạc dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>]</mo></mrow></math> (ví dụ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn><mo>-</mo><mn>14</mn><mo>;</mo><mn>15</mn><mo>-</mo><mn>19</mn><mo>;</mo><mn>20</mn><mo>-</mo><mn>24</mn></math>): chuyển thành nửa khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>-</mo><mn>0,5</mn><mo>;</mo><mi>b</mi><mo>+</mo><mn>0,5</mn><mo>)</mo></math>, tức là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>9,5</mn><mo>;</mo><mn>14,5</mn><mo>)</mo><mo>;</mo><mo>[</mo><mn>14,5</mn><mo>;</mo><mn>19,5</mn><mo>)</mo><mo>;</mo><mo>[</mo><mn>19,5</mn><mo>;</mo><mn>24,5</mn><mo>)</mo></math>.</p><div class="theory-note-box"><strong>💡 Ghi nhớ:</strong> Sau khi hiệu chỉnh nhóm nguyên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mi>b</mi></math> thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>-</mo><mn>0,5</mn><mo>;</mo><mi>b</mi><mo>+</mo><mn>0,5</mn><mo>)</mo></math>, độ dài nhóm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>(</mo><mi>b</mi><mo>+</mo><mn>0,5</mn><mo>)</mo></mrow><mo>-</mo><mrow><mo>(</mo><mi>a</mi><mo>-</mo><mn>0,5</mn><mo>)</mo></mrow><mo>=</mo><mi>b</mi><mo>-</mo><mi>a</mi><mo>+</mo><mn>1</mn></math>, còn giá trị đại diện vẫn là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</div></div>
+        <div style="text-align:right; margin-top:18px;">
+          <button class="btn btn-primary" onclick="switchTopic(0)">Đã nắm vững lí thuyết → Sang Dạng 1: Đọc bảng ghép nhóm →</button>
+        </div>
+      </main>
+    
+
+      <main id="page-t-0" class="page-content ">
+        <div class="topic-banner">DẠNG 1. ĐỌC HIỂU BẢNG TẦN SỐ GHÉP NHÓM</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>Bước 1: Xác định cỡ mẫu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>m</mi><mi>k</mi></msub></math>.</p><p>Bước 2: Độ dài nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>-</mo><msub><mi>a</mi><mi>i</mi></msub></math>; giá trị đại diện là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>c</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p><p>Bước 3: Tần suất (tỉ lệ phần trăm) của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>i</mi></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mi>i</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac><mo>·</mo><mn>100</mn><mo>%</mo></math>. Số phần tử nhỏ hơn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mi>j</mi></msub></math> là tổng tần số các nhóm đứng trước <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mi>j</mi></msub></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 1</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Thời gian (phút) truy cập Internet mỗi tối của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math> học sinh lớp 11B được cho như sau: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>20</mn><mo>)</mo><mo>:</mo><mn>5</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>20</mn><mo>;</mo><mn>30</mn><mo>)</mo><mo>:</mo><mn>11</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>30</mn><mo>;</mo><mn>40</mn><mo>)</mo><mo>:</mo><mn>14</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>40</mn><mo>;</mo><mn>50</mn><mo>)</mo><mo>:</mo><mn>7</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>50</mn><mo>;</mo><mn>60</mn><mo>)</mo><mo>:</mo><mn>3</mn></math>. Tìm độ dài mỗi nhóm, giá trị đại diện của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>30</mn><mo>;</mo><mn>40</mn><mo>)</mo></math> và tỉ lệ học sinh dùng ít nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math> phút.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Độ dài mỗi nhóm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mn>20</mn><mo>-</mo><mn>10</mn><mo>=</mo><mn>10</mn></math> (phút).</p><p>Giá trị đại diện của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>30</mn><mo>;</mo><mn>40</mn><mo>)</mo></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><mfrac><mrow><mn>30</mn><mo>+</mo><mn>40</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>35</mn></math> (phút).</p><p>Số học sinh dùng ít nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math> phút thuộc hai nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>40</mn><mo>;</mo><mn>50</mn><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>50</mn><mo>;</mo><mn>60</mn><mo>)</mo></math>, gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>10</mn></math> học sinh.</p><p>Tỉ lệ tương ứng là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>10</mn></mrow><mrow><mn>40</mn></mrow></mfrac><mo>·</mo><mn>100</mn><mo>%</mo><mo>=</mo><mn>25</mn><mo>%</mo></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-0">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-0" style="display:none;" onclick="restoreOriginal(0)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-0">
+    <div class="q-card" id="card-cd8_d1_1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Giá trị đại diện của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>155</mn><mo>;</mo><mn>165</mn><mo>)</mo></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_d1_1-0">
+        <input type="radio" name="ans-cd8_d1_1" value="0" onchange="setMC(0, 'cd8_d1_1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>155</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d1_1-1">
+        <input type="radio" name="ans-cd8_d1_1" value="1" onchange="setMC(0, 'cd8_d1_1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>160</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d1_1-2">
+        <input type="radio" name="ans-cd8_d1_1" value="2" onchange="setMC(0, 'cd8_d1_1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>162,5</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d1_1-3">
+        <input type="radio" name="ans-cd8_d1_1" value="3" onchange="setMC(0, 'cd8_d1_1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>165</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_d1_1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Giá trị đại diện của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></math> bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><mo>=</mo><mfrac><mrow><mn>155</mn><mo>+</mo><mn>165</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>160</mn></math>. Chọn B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d1_2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Cho bảng tần số ghép nhóm chiều cao (cm): <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>150</mn><mo>;</mo><mn>156</mn><mo>)</mo><mo>:</mo><mn>4</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>156</mn><mo>;</mo><mn>162</mn><mo>)</mo><mo>:</mo><mn>10</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>162</mn><mo>;</mo><mn>168</mn><mo>)</mo><mo>:</mo><mn>12</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>168</mn><mo>;</mo><mn>174</mn><mo>)</mo><mo>:</mo><mn>6</mn></math>. Cỡ mẫu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> và độ dài nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math> lần lượt là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_d1_2-0">
+        <input type="radio" name="ans-cd8_d1_2" value="0" onchange="setMC(0, 'cd8_d1_2', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><mn>32</mn><mo>;</mo><mi>L</mi><mo>=</mo><mn>6</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d1_2-1">
+        <input type="radio" name="ans-cd8_d1_2" value="1" onchange="setMC(0, 'cd8_d1_2', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><mn>30</mn><mo>;</mo><mi>L</mi><mo>=</mo><mn>6</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d1_2-2">
+        <input type="radio" name="ans-cd8_d1_2" value="2" onchange="setMC(0, 'cd8_d1_2', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><mn>32</mn><mo>;</mo><mi>L</mi><mo>=</mo><mn>4</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d1_2-3">
+        <input type="radio" name="ans-cd8_d1_2" value="3" onchange="setMC(0, 'cd8_d1_2', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><mn>34</mn><mo>;</mo><mi>L</mi><mo>=</mo><mn>6</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_d1_2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Cộng tất cả các tần số để tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> và lấy đầu mút phải trừ đầu mút trái để tìm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Cỡ mẫu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><mn>4</mn><mo>+</mo><mn>10</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>32</mn></math>. Độ dài mỗi nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mn>156</mn><mo>-</mo><mn>150</mn><mo>=</mo><mn>6</mn></math>. Chọn A.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d1_3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Một mẫu số liệu về điểm thi của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn></math> học sinh có các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>)</mo><mo>:</mo><mn>3</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>)</mo><mo>:</mo><mn>7</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo><mo>:</mo><mn>14</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>7</mn><mo>;</mo><mn>8</mn><mo>)</mo><mo>:</mo><mn>16</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>8</mn><mo>;</mo><mn>9</mn><mo>)</mo><mo>:</mo><mn>7</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>9</mn><mo>;</mo><mn>10</mn><mo>)</mo><mo>:</mo><mn>3</mn></math>. Hỏi có bao nhiêu phần trăm học sinh đạt điểm dưới <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn></math>? (Chỉ nhập số, ví dụ 48)</div>
+      
+      <div class="short-row">
+        <label for="inp-cd8_d1_3"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd8_d1_3" placeholder="Nhập số..." oninput="setShort(0, 'cd8_d1_3', this.value)" onchange="setShort(0, 'cd8_d1_3', this.value); checkOne(0, 'cd8_d1_3', true)" onkeydown="if(event.key==='Enter') checkOne(0, 'cd8_d1_3', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(0, 'cd8_d1_3', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd8_d1_3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Cộng tần số các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo></math> rồi chia cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn></math> và nhân <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Số học sinh đạt dưới <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn></math> điểm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>14</mn><mo>=</mo><mn>24</mn></math>. Tỉ lệ phần trăm: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>24</mn></mrow><mrow><mn>50</mn></mrow></mfrac><mo>·</mo><mn>100</mn><mo>%</mo><mo>=</mo><mn>48</mn><mo>%</mo></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d1_4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho mẫu số liệu gồm các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>20</mn><mo>;</mo><mn>25</mn><mo>)</mo><mo>:</mo><mn>6</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>25</mn><mo>;</mo><mn>30</mn><mo>)</mo><mo>:</mo><mn>9</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>30</mn><mo>;</mo><mn>35</mn><mo>)</mo><mo>:</mo><mi>m</mi></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>35</mn><mo>;</mo><mn>40</mn><mo>)</mo><mo>:</mo><mn>5</mn></math> biết cỡ mẫu là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>=</mo><mn>32</mn></math>. Tìm giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>m</mi></math>.</div>
+      
+      <div class="short-row">
+        <label for="inp-cd8_d1_4"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd8_d1_4" placeholder="Nhập số..." oninput="setShort(0, 'cd8_d1_4', this.value)" onchange="setShort(0, 'cd8_d1_4', this.value); checkOne(0, 'cd8_d1_4', true)" onkeydown="if(event.key==='Enter') checkOne(0, 'cd8_d1_4', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(0, 'cd8_d1_4', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd8_d1_4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mo>+</mo><mn>9</mn><mo>+</mo><mi>m</mi><mo>+</mo><mn>5</mn><mo>=</mo><mn>32</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mo>+</mo><mn>9</mn><mo>+</mo><mi>m</mi><mo>+</mo><mn>5</mn><mo>=</mo><mn>32</mn><mo>⇒</mo><mi>m</mi><mo>=</mo><mn>32</mn><mo>-</mo><mn>20</mn><mo>=</mo><mn>12</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-0">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-0"></div>
+          <div class="slogan-sub" id="slogan-sub-0"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(0)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(1)">Sang Dạng 2: Ghép nhóm dữ liệu →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-1" class="page-content ">
+        <div class="topic-banner">DẠNG 2. GHÉP NHÓM MẪU SỐ LIỆU KHÔNG GHÉP NHÓM</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>Bước 1: Xác định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mrow><mtext>min</mtext></mrow></msub></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mrow><mtext>max</mtext></mrow></msub></math> của dãy số liệu.</p><p>Bước 2: Chọn đầu mút trái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mn>1</mn></msub><mo>≤</mo><msub><mi>x</mi><mrow><mtext>min</mtext></mrow></msub></math> và đầu mút phải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>&gt;</mo><msub><mi>x</mi><mrow><mtext>max</mtext></mrow></msub></math> sao cho độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>-</mo><msub><mi>u</mi><mn>1</mn></msub></mrow><mrow><mi>k</mi></mrow></mfrac></math> là số đẹp.</p><p>Bước 3: Đếm cẩn thận số giá trị nằm trong từng nửa khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>a</mi><mi>i</mi></msub><mo>;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></math> (nhớ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>a</mi><mi>i</mi></msub><mo>≤</mo><mi>x</mi><mo>&lt;</mo><msub><mi>a</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></math>) và kiểm tra tổng tần số phải đúng bằng cỡ mẫu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math>.</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 2</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Cho dãy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>12</mn></math> số liệu về số phút chạy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><mtext> m</mtext></math> của học sinh: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,2</mn><mo>;</mo><mn>4,5</mn><mo>;</mo><mn>4,8</mn><mo>;</mo><mn>5,0</mn><mo>;</mo><mn>5,1</mn><mo>;</mo><mn>5,4</mn><mo>;</mo><mn>5,5</mn><mo>;</mo><mn>5,8</mn><mo>;</mo><mn>6,0</mn><mo>;</mo><mn>6,2</mn><mo>;</mo><mn>6,5</mn><mo>;</mo><mn>6,8</mn></math>. Ghép thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo></math> và xác định tần số mỗi nhóm.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>)</mo></math> gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,2</mn><mo>;</mo><mn>4,5</mn><mo>;</mo><mn>4,8</mn><mo>⇒</mo><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn></math>.</p><p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>)</mo></math> gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5,0</mn><mo>;</mo><mn>5,1</mn><mo>;</mo><mn>5,4</mn><mo>;</mo><mn>5,5</mn><mo>;</mo><mn>5,8</mn><mo>⇒</mo><msub><mi>m</mi><mn>2</mn></msub><mo>=</mo><mn>5</mn></math> (lưu ý <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5,0</mn></math> thuộc nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>)</mo></math>).</p><p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo></math> gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6,0</mn><mo>;</mo><mn>6,2</mn><mo>;</mo><mn>6,5</mn><mo>;</mo><mn>6,8</mn><mo>⇒</mo><msub><mi>m</mi><mn>3</mn></msub><mo>=</mo><mn>4</mn></math> (lưu ý <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6,0</mn></math> thuộc nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo></math>).</p><p>Kiểm tra: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>12</mn></math> (đúng bằng cỡ mẫu).</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-1">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-1" style="display:none;" onclick="restoreOriginal(1)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-1">
+    <div class="q-card" id="card-cd8_d2_1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Trong mẫu số liệu ghép nhóm gồm các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>15</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>20</mn><mo>;</mo><mn>25</mn><mo>)</mo></math>, giá trị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>15</mn></math> được xếp vào nhóm nào?</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_d2_1-0">
+        <input type="radio" name="ans-cd8_d2_1" value="0" onchange="setMC(1, 'cd8_d2_1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>15</mn><mo>)</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d2_1-1">
+        <input type="radio" name="ans-cd8_d2_1" value="1" onchange="setMC(1, 'cd8_d2_1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d2_1-2">
+        <input type="radio" name="ans-cd8_d2_1" value="2" onchange="setMC(1, 'cd8_d2_1', 2)">
+        <span><strong>C.</strong> Cả hai nhóm</span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d2_1-3">
+        <input type="radio" name="ans-cd8_d2_1" value="3" onchange="setMC(1, 'cd8_d2_1', 3)">
+        <span><strong>D.</strong> Không thuộc nhóm nào</span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_d2_1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></math> lấy đầu mút trái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> và KHÔNG lấy đầu mút phải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn><mo>∈</mo><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn><mo>∉</mo><mo>[</mo><mn>10</mn><mo>;</mo><mn>15</mn><mo>)</mo></math> nên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>15</mn></math> thuộc nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo></math>. Chọn B.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d2_2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> số liệu: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>11</mn><mo>;</mo><mn>14</mn><mo>;</mo><mn>15</mn><mo>;</mo><mn>17</mn><mo>;</mo><mn>19</mn><mo>;</mo><mn>20</mn><mo>;</mo><mn>21</mn><mo>;</mo><mn>24</mn><mo>;</mo><mn>25</mn><mo>;</mo><mn>28</mn></math>. Khi ghép vào các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>15</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>20</mn><mo>;</mo><mn>25</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>25</mn><mo>;</mo><mn>30</mn><mo>)</mo></math>, tần số của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo></math> là bao nhiêu?</div>
+      
+      <div class="short-row">
+        <label for="inp-cd8_d2_2"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd8_d2_2" placeholder="Nhập số..." oninput="setShort(1, 'cd8_d2_2', this.value)" onchange="setShort(1, 'cd8_d2_2', this.value); checkOne(1, 'cd8_d2_2', true)" onkeydown="if(event.key==='Enter') checkOne(1, 'cd8_d2_2', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(1, 'cd8_d2_2', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd8_d2_2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Đếm các số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> thỏa mãn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>20</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Các giá trị thuộc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>15</mn><mo>;</mo><mn>20</mn><mo>)</mo></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn><mo>;</mo><mn>17</mn><mo>;</mo><mn>19</mn></math>. Vậy tần số là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d2_3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Một mẫu số liệu có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mrow><mtext>min</mtext></mrow></msub><mo>=</mo><mn>13</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mn>48</mn></math>. Nếu chia thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math> nhóm có độ dài bằng nhau trên khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>50</mn><mo>)</mo></math> thì độ dài mỗi nhóm là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_d2_3-0">
+        <input type="radio" name="ans-cd8_d2_3" value="0" onchange="setMC(1, 'cd8_d2_3', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d2_3-1">
+        <input type="radio" name="ans-cd8_d2_3" value="1" onchange="setMC(1, 'cd8_d2_3', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d2_3-2">
+        <input type="radio" name="ans-cd8_d2_3" value="2" onchange="setMC(1, 'cd8_d2_3', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d2_3-3">
+        <input type="radio" name="ans-cd8_d2_3" value="3" onchange="setMC(1, 'cd8_d2_3', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_d2_3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mfrac><mrow><mn>50</mn><mo>-</mo><mn>10</mn></mrow><mrow><mn>5</mn></mrow></mfrac></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Độ dài mỗi nhóm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mfrac><mrow><mn>50</mn><mo>-</mo><mn>10</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>8</mn></math>. Chọn C.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d2_4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn></math> điểm thi: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5,0</mn><mo>;</mo><mn>5,5</mn><mo>;</mo><mn>6,0</mn><mo>;</mo><mn>6,2</mn><mo>;</mo><mn>6,5</mn><mo>;</mo><mn>6,8</mn><mo>;</mo><mn>7,0</mn><mo>;</mo><mn>7,2</mn><mo>;</mo><mn>7,5</mn><mo>;</mo><mn>7,8</mn><mo>;</mo><mn>8,0</mn><mo>;</mo><mn>8,2</mn><mo>;</mo><mn>8,5</mn><mo>;</mo><mn>9,0</mn><mo>;</mo><mn>9,4</mn></math>. Khi ghép thành các nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>7</mn><mo>;</mo><mn>8</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>8</mn><mo>;</mo><mn>9</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>9</mn><mo>;</mo><mn>10</mn><mo>)</mo></math>, tần số của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo></math> là bao nhiêu?</div>
+      
+      <div class="short-row">
+        <label for="inp-cd8_d2_4"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd8_d2_4" placeholder="Nhập số..." oninput="setShort(1, 'cd8_d2_4', this.value)" onchange="setShort(1, 'cd8_d2_4', this.value); checkOne(1, 'cd8_d2_4', true)" onkeydown="if(event.key==='Enter') checkOne(1, 'cd8_d2_4', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(1, 'cd8_d2_4', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd8_d2_4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Liệt kê các điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> thỏa mãn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>7</mn></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Các điểm thuộc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>6</mn><mo>;</mo><mn>7</mn><mo>)</mo></math> là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6,0</mn><mo>;</mo><mn>6,2</mn><mo>;</mo><mn>6,5</mn><mo>;</mo><mn>6,8</mn></math>, có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> điểm.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-1">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-1"></div>
+          <div class="slogan-sub" id="slogan-sub-1"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(1)">🎲 Luyện thêm bộ bài tương tự</button>
+            <button class="btn btn-primary" onclick="switchTopic(2)">Sang Dạng 3: Hiệu chỉnh & Tích lũy →</button>
+          </div>
+        </div>
+      </main>
+    
+
+      <main id="page-t-2" class="page-content ">
+        <div class="topic-banner">DẠNG 3. HIỆU CHỈNH BẢNG RỜI RẠC VÀ TẦN SỐ TÍCH LŨY</div>
+
+        <div class="section-heading">I. Cách giải</div>
+        <div class="method-card"><p>Hiệu chỉnh nhóm số nguyên rời rạc dạng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mi>b</mi></math> thành nửa khoảng liên tục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>-</mo><mn>0,5</mn><mo>;</mo><mi>b</mi><mo>+</mo><mn>0,5</mn><mo>)</mo></math>.</p><p>Khi đó độ dài nhóm hiệu chỉnh là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mrow><mo>(</mo><mi>b</mi><mo>+</mo><mn>0,5</mn><mo>)</mo></mrow><mo>-</mo><mrow><mo>(</mo><mi>a</mi><mo>-</mo><mn>0,5</mn><mo>)</mo></mrow><mo>=</mo><mi>b</mi><mo>-</mo><mi>a</mi><mo>+</mo><mn>1</mn></math>.</p><p>Tần số tích lũy của nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>i</mi></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>m</mi><mi>i</mi></msub></math> (nhóm cuối luôn có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mi>k</mi></msub><mo>=</mo><mi>n</mi></math>).</p></div>
+
+        <div class="section-heading">II. Ví dụ minh họa</div>
+        
+      <div class="example-card">
+        <div class="example-header">Ví dụ 3</div>
+        <div class="example-body">
+          <div><strong>Đề bài:</strong> Số lỗi chính tả của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>30</mn></math> bài văn được thống kê: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>-</mo><mn>2</mn><mo>:</mo><mn>8</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mo>-</mo><mn>5</mn><mo>:</mo><mn>12</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mo>-</mo><mn>8</mn><mo>:</mo><mn>7</mn></math>; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn><mo>-</mo><mn>11</mn><mo>:</mo><mn>3</mn></math>. Hiệu chỉnh nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mo>-</mo><mn>5</mn></math> và tính tần số tích lũy của nhóm thứ ba.</div>
+          <details class="example-details" open>
+            <summary>📖 Lời giải chi tiết (bấm để ẩn / hiện)</summary>
+            <p>Nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mo>-</mo><mn>5</mn></math> sau khi hiệu chỉnh là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>2,5</mn><mo>;</mo><mn>5,5</mn><mo>)</mo></math>, độ dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5,5</mn><mo>-</mo><mn>2,5</mn><mo>=</mo><mn>3</mn></math>.</p><p>Tần số tích lũy của nhóm thứ ba (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>5,5</mn><mo>;</mo><mn>8,5</mn><mo>)</mo></math>) là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub><mo>=</mo><mn>8</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>27</mn></math>.</p>
+          </details>
+        </div>
+      </div>
+    
+
+        <div class="section-heading">III. Bài tập vận dụng</div>
+        <div class="practice-toolbar">
+          <span class="progress-pill" id="prog-t-2">Tiến độ: 0/4 câu</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Sinh bài tập tương tự</button>
+            <button class="btn btn-outline" id="btn-orig-2" style="display:none;" onclick="restoreOriginal(2)">↩️ Bài tập gốc</button>
+          </div>
+        </div>
+
+        <div id="ex-list-2">
+    <div class="q-card" id="card-cd8_d3_1">
+      <div class="q-header">
+        <span class="q-num">Bài 1</span>
+        <span class="q-tag">Nhận biết</span>
+      </div>
+      <div class="q-text">Hiệu chỉnh nhóm số liệu rời rạc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>11</mn><mo>-</mo><mn>20</mn></math> thành dạng nửa khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mi>a</mi><mo>;</mo><mi>b</mi><mo>)</mo></math> ta được:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_d3_1-0">
+        <input type="radio" name="ans-cd8_d3_1" value="0" onchange="setMC(2, 'cd8_d3_1', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10,5</mn><mo>;</mo><mn>20,5</mn><mo>)</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d3_1-1">
+        <input type="radio" name="ans-cd8_d3_1" value="1" onchange="setMC(2, 'cd8_d3_1', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>11</mn><mo>;</mo><mn>20</mn><mo>)</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d3_1-2">
+        <input type="radio" name="ans-cd8_d3_1" value="2" onchange="setMC(2, 'cd8_d3_1', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>10</mn><mo>;</mo><mn>21</mn><mo>)</mo></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d3_1-3">
+        <input type="radio" name="ans-cd8_d3_1" value="3" onchange="setMC(2, 'cd8_d3_1', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>11,5</mn><mo>;</mo><mn>20,5</mn><mo>)</mo></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_d3_1"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Trừ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn></math> ở đầu mút trái và cộng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn></math> ở đầu mút phải.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Hiệu chỉnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>11</mn><mo>-</mo><mn>20</mn></math> thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>11</mn><mo>-</mo><mn>0,5</mn><mo>;</mo><mn>20</mn><mo>+</mo><mn>0,5</mn><mo>)</mo><mo>=</mo><mo>[</mo><mn>10,5</mn><mo>;</mo><mn>20,5</mn><mo>)</mo></math>. Chọn A.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d3_2">
+      <div class="q-header">
+        <span class="q-num">Bài 2</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Nhóm số liệu rời rạc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>21</mn><mo>-</mo><mn>28</mn></math> sau khi hiệu chỉnh có độ dài bằng bao nhiêu?</div>
+      
+      <div class="short-row">
+        <label for="inp-cd8_d3_2"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd8_d3_2" placeholder="Nhập số..." oninput="setShort(2, 'cd8_d3_2', this.value)" onchange="setShort(2, 'cd8_d3_2', this.value); checkOne(2, 'cd8_d3_2', true)" onkeydown="if(event.key==='Enter') checkOne(2, 'cd8_d3_2', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(2, 'cd8_d3_2', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd8_d3_2"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Nhóm hiệu chỉnh là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>20,5</mn><mo>;</mo><mn>28,5</mn><mo>)</mo></math>, lấy đầu mút phải trừ đầu mút trái.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p>Độ dài nhóm là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>28,5</mn><mo>-</mo><mn>20,5</mn><mo>=</mo><mn>8</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d3_3">
+      <div class="q-header">
+        <span class="q-num">Bài 3</span>
+        <span class="q-tag">Thông hiểu</span>
+      </div>
+      <div class="q-text">Cho bảng tần số ghép nhóm với tần số các nhóm lần lượt là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><mn>5</mn><mo>,</mo><msub><mi>m</mi><mn>2</mn></msub><mo>=</mo><mn>9</mn><mo>,</mo><msub><mi>m</mi><mn>3</mn></msub><mo>=</mo><mn>14</mn><mo>,</mo><msub><mi>m</mi><mn>4</mn></msub><mo>=</mo><mn>8</mn><mo>,</mo><msub><mi>m</mi><mn>5</mn></msub><mo>=</mo><mn>4</mn></math>. Tìm tần số tích lũy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub></math> của nhóm thứ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math>.</div>
+      
+      <div class="short-row">
+        <label for="inp-cd8_d3_3"><strong>Đáp số:</strong></label>
+        <input type="text" class="short-input" id="inp-cd8_d3_3" placeholder="Nhập số..." oninput="setShort(2, 'cd8_d3_3', this.value)" onchange="setShort(2, 'cd8_d3_3', this.value); checkOne(2, 'cd8_d3_3', true)" onkeydown="if(event.key==='Enter') checkOne(2, 'cd8_d3_3', true)">
+        <button class="btn btn-primary btn-sm" onclick="checkOne(2, 'cd8_d3_3', true)">Trả lời</button>
+      </div>
+    
+      <div class="praise-toast" id="praise-cd8_d3_3"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Tính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub><mo>=</mo><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><mo>+</mo><msub><mi>m</mi><mn>3</mn></msub></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn><mo>+</mo><mn>9</mn><mo>+</mo><mn>14</mn><mo>=</mo><mn>28</mn></math>.</p></div>
+        </details>
+      </div>
+    </div>
+  
+
+    <div class="q-card" id="card-cd8_d3_4">
+      <div class="q-header">
+        <span class="q-num">Bài 4</span>
+        <span class="q-tag">Vận dụng</span>
+      </div>
+      <div class="q-text">Cho bảng tần số tích lũy của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> nhóm lần lượt là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mn>6</mn><mo>;</mo><mi>c</mi><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mn>15</mn><mo>;</mo><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub><mo>=</mo><mn>29</mn><mo>;</mo><mi>c</mi><msub><mi>f</mi><mn>4</mn></msub><mo>=</mo><mn>40</mn></math>. Tần số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>3</mn></msub></math> của nhóm thứ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> là:</div>
+      <div class="options-grid">
+      <label class="opt-label" id="lbl-cd8_d3_4-0">
+        <input type="radio" name="ans-cd8_d3_4" value="0" onchange="setMC(2, 'cd8_d3_4', 0)">
+        <span><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>14</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d3_4-1">
+        <input type="radio" name="ans-cd8_d3_4" value="1" onchange="setMC(2, 'cd8_d3_4', 1)">
+        <span><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d3_4-2">
+        <input type="radio" name="ans-cd8_d3_4" value="2" onchange="setMC(2, 'cd8_d3_4', 2)">
+        <span><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>29</mn></math></span>
+      </label>
+    
+      <label class="opt-label" id="lbl-cd8_d3_4-3">
+        <input type="radio" name="ans-cd8_d3_4" value="3" onchange="setMC(2, 'cd8_d3_4', 3)">
+        <span><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>11</mn></math></span>
+      </label>
+    </div>
+      <div class="praise-toast" id="praise-cd8_d3_4"></div>
+      <div class="q-drawers">
+        <details class="q-drawer q-drawer-hint">
+          <summary>💡 Gợi ý</summary>
+          <div class="drawer-body"><p>Ta có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>3</mn></msub><mo>=</mo><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub><mo>-</mo><mi>c</mi><msub><mi>f</mi><mn>2</mn></msub></math>.</p></div>
+        </details>
+        <details class="q-drawer q-drawer-sol">
+          <summary>📖 Lời giải chi tiết</summary>
+          <div class="drawer-body"><p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>m</mi><mn>3</mn></msub><mo>=</mo><mi>c</mi><msub><mi>f</mi><mn>3</mn></msub><mo>-</mo><mi>c</mi><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mn>29</mn><mo>-</mo><mn>15</mn><mo>=</mo><mn>14</mn></math>. Chọn A.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+        <!-- Slogan cổ vũ tinh thần khi hoàn thành hết bài tập của trang -->
+        <div class="slogan-banner" id="slogan-t-2">
+          <div class="slogan-icon">🏆</div>
+          <div class="slogan-text" id="slogan-text-2"></div>
+          <div class="slogan-sub" id="slogan-sub-2"></div>
+          <div style="margin-top:12px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="generateSimilar(2)">🎲 Luyện thêm bộ bài tương tự</button>
+            
+          </div>
+        </div>
+      </main>
+    
+
+  <footer>
+    Phiếu Bài Tập Theo Từng Dạng Bài • Thiết kế bởi Skill tu_hoc (Lí thuyết & Dạng bài) (GDPT 2018 – Công văn 5512 – Kết Nối Tri Thức)
+  </footer>
+</div>
+
+<!-- MODAL MẬT KHẨU GIÁO VIÊN (008397) -->
+<div id="modal-pass" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">🔒 Xác thực Giáo viên</div>
+      <button class="close-btn" onclick="closeModal('modal-pass')">&times;</button>
+    </div>
+    <p style="font-size:0.9rem; color:var(--gray-600); margin-bottom:10px;">Nhập mật khẩu giáo viên để xem kết quả luyện tập của học sinh.</p>
+    <input type="password" id="teacher-pass-input" inputmode="numeric" placeholder="Nhập mật khẩu..." style="width:100%; padding:10px 12px; min-height:44px; border:1.5px solid var(--gray-300); border-radius:7px; font-size:1rem;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+    <div id="pass-error" class="error-msg"></div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modal-pass')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="verifyTeacherPassword()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CỔNG GIÁO VIÊN -->
+<div id="modal-teacher" class="modal-backdrop">
+  <div class="modal-box modal-wide">
+    <div class="modal-header">
+      <div class="modal-title">👩‍🏫 Bảng kết quả luyện tập theo Dạng bài</div>
+      <button class="close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <button class="btn btn-success btn-sm" onclick="exportCSV()">📊 Xuất bảng điểm Excel (.csv)</button>
+      <div class="btn btn-outline btn-sm file-btn-wrap">
+        <span>📂 Nhập / Gộp bài làm HS (.json)</span>
+        <input type="file" accept=".json" multiple onchange="importSubmissions(event)">
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllSubmissions()">🗑️ Xóa tất cả</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>STT</th><th>Họ và tên</th><th>Lớp</th><th>Dạng bài</th><th>Kết quả</th><th>Thời gian</th></tr></thead>
+        <tbody id="teacher-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+document.documentElement.classList.remove('no-js');
+
+/* === DATA START === */
+const TOPICS_DATA = {"title":"CHỦ ĐỀ 8: MẪU SỐ LIỆU GHÉP NHÓM","curriculum":"Chương trình GDPT 2018 • Công văn 5512 • Kết nối tri thức","grade":"Toán 11 • Tập 1","subtitle":"Chương III – Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm","theory":{"tabTitle":"Phần 1: Lí thuyết","title":"PHẦN 1. LÍ THUYẾT TRỌNG TÂM – MẪU SỐ LIỆU GHÉP NHÓM","goals":["Hiểu ý nghĩa của việc ghép nhóm mẫu số liệu trong thực tiễn (đặc biệt khi cỡ mẫu lớn hoặc dữ liệu đo liên tục).","Xác định chính xác đầu mút trái, đầu mút phải, độ dài nhóm, giá trị đại diện, cỡ mẫu và tần số tích lũy.","Biết ghép nhóm một mẫu số liệu không ghép nhóm theo quy tắc chia $k$ nhóm có độ dài bằng nhau.","Biết hiệu chỉnh bảng số liệu ghép nhóm dạng rời rạc (số nguyên $a - b$) về dạng liên tục $[a - 0,5; b + 0,5)$."],"sections":[{"title":"1. Bảng tần số ghép nhóm và các yếu tố cơ bản","items":["Mẫu số liệu ghép nhóm gồm $k$ nhóm dạng nửa khoảng $[a_1; a_2), [a_2; a_3), \\dots, [a_k; a_{k+1})$ với các tần số tương ứng $m_1, m_2, \\dots, m_k$.","Nhóm $[a_i; a_{i+1})$ gồm các số liệu $x$ thỏa mãn $a_i \\le x < a_{i+1}$ (đầu mút trái $a_i$, đầu mút phải $a_{i+1}$).","Cỡ mẫu: $n = m_1 + m_2 + \\dots + m_k$.","Độ dài của nhóm $[a_i; a_{i+1})$ là $L_i = a_{i+1} - a_i$.","Giá trị đại diện của nhóm $[a_i; a_{i+1})$ là $c_i = \\dfrac{a_i + a_{i+1}}{2}$."],"note":"Một số liệu đúng bằng đầu mút $a_i$ sẽ thuộc nhóm $[a_i; a_{i+1})$, KHÔNG thuộc nhóm $[a_{i-1}; a_i)$.","table":{"headers":["Nhóm","Độ dài nhóm","Giá trị đại diện","Tần số","Tần số tích lũy"],"rows":[["$[a_1; a_2)$","$a_2 - a_1$","$c_1 = \\dfrac{a_1+a_2}{2}$","$m_1$","$cf_1 = m_1$"],["$[a_2; a_3)$","$a_3 - a_2$","$c_2 = \\dfrac{a_2+a_3}{2}$","$m_2$","$cf_2 = m_1 + m_2$"],["$\\dots$","$\\dots$","$\\dots$","$\\dots$","$\\dots$"],["$[a_k; a_{k+1})$","$a_{k+1} - a_k$","$c_k = \\dfrac{a_k+a_{k+1}}{2}$","$m_k$","$cf_k = n$"]]}},{"title":"2. Ghép nhóm mẫu số liệu & Hiệu chỉnh nhóm rời rạc","items":["Để ghép nhóm mẫu số liệu thành $k$ nhóm có độ dài bằng nhau: tìm $x_{\\min}, x_{\\max}$, chọn khoảng $[u_1; u_{k+1})$ chứa toàn bộ mẫu sao cho $u_1 \\le x_{\\min}$ và $u_{k+1} > x_{\\max}$, độ dài mỗi nhóm $L = \\dfrac{u_{k+1} - u_1}{k}$ thuận tiện.","Không nên chia thành quá nhiều nhóm (nhiều nhóm có tần số $0$) hoặc quá ít nhóm (làm mất thông tin phân bố).","Hiệu chỉnh nhóm số liệu nguyên rời rạc dạng $[a; b]$ (ví dụ $10-14; 15-19; 20-24$): chuyển thành nửa khoảng $[a - 0,5; b + 0,5)$, tức là $[9,5; 14,5); [14,5; 19,5); [19,5; 24,5)$."],"note":"Sau khi hiệu chỉnh nhóm nguyên $a - b$ thành $[a - 0,5; b + 0,5)$, độ dài nhóm là $(b + 0,5) - (a - 0,5) = b - a + 1$, còn giá trị đại diện vẫn là $\\dfrac{a+b}{2}$."}]},"topics":[{"tabTitle":"Dạng 1: Đọc bảng ghép nhóm","title":"DẠNG 1. ĐỌC HIỂU BẢNG TẦN SỐ GHÉP NHÓM","method":["Bước 1: Xác định cỡ mẫu $n = m_1 + m_2 + \\dots + m_k$.","Bước 2: Độ dài nhóm $[a_i; a_{i+1})$ là $L_i = a_{i+1} - a_i$; giá trị đại diện là $c_i = \\dfrac{a_i + a_{i+1}}{2}$.","Bước 3: Tần suất (tỉ lệ phần trăm) của nhóm $i$ là $f_i = \\dfrac{m_i}{n} \\cdot 100\\%$. Số phần tử nhỏ hơn $a_j$ là tổng tần số các nhóm đứng trước $a_j$."],"examples":[{"title":"Ví dụ 1","prompt":"Thời gian (phút) truy cập Internet mỗi tối của $40$ học sinh lớp 11B được cho như sau: $[10; 20): 5$; $[20; 30): 11$; $[30; 40): 14$; $[40; 50): 7$; $[50; 60): 3$. Tìm độ dài mỗi nhóm, giá trị đại diện của nhóm $[30; 40)$ và tỉ lệ học sinh dùng ít nhất $40$ phút.","solution":["Độ dài mỗi nhóm là $L = 20 - 10 = 10$ (phút).","Giá trị đại diện của nhóm $[30; 40)$ là $c_3 = \\dfrac{30 + 40}{2} = 35$ (phút).","Số học sinh dùng ít nhất $40$ phút thuộc hai nhóm $[40; 50)$ và $[50; 60)$, gồm $7 + 3 = 10$ học sinh.","Tỉ lệ tương ứng là $\\dfrac{10}{40} \\cdot 100\\% = 25\\%$."]}],"exercises":[{"id":"cd8_d1_1","type":"mc","level":"Nhận biết","text":"Giá trị đại diện của nhóm $[155; 165)$ là:","options":["$155$","$160$","$162,5$","$165$"],"correctIndex":1,"hint":["Giá trị đại diện của $[a; b)$ bằng $\\dfrac{a+b}{2}$."],"solution":["Ta có $c = \\dfrac{155 + 165}{2} = 160$. Chọn B."]},{"id":"cd8_d1_2","type":"mc","level":"Nhận biết","text":"Cho bảng tần số ghép nhóm chiều cao (cm): $[150; 156): 4$; $[156; 162): 10$; $[162; 168): 12$; $[168; 174): 6$. Cỡ mẫu $n$ và độ dài nhóm $L$ lần lượt là:","options":["$n = 32; L = 6$","$n = 30; L = 6$","$n = 32; L = 4$","$n = 34; L = 6$"],"correctIndex":0,"hint":["Cộng tất cả các tần số để tìm $n$ và lấy đầu mút phải trừ đầu mút trái để tìm $L$."],"solution":["Cỡ mẫu $n = 4 + 10 + 12 + 6 = 32$. Độ dài mỗi nhóm $L = 156 - 150 = 6$. Chọn A."]},{"id":"cd8_d1_3","type":"short","level":"Thông hiểu","text":"Một mẫu số liệu về điểm thi của $50$ học sinh có các nhóm $[4; 5): 3$; $[5; 6): 7$; $[6; 7): 14$; $[7; 8): 16$; $[8; 9): 7$; $[9; 10): 3$. Hỏi có bao nhiêu phần trăm học sinh đạt điểm dưới $7$? (Chỉ nhập số, ví dụ 48)","answer":"48","tol":0.01,"hint":["Cộng tần số các nhóm $[4; 5), [5; 6), [6; 7)$ rồi chia cho $50$ và nhân $100$."],"solution":["Số học sinh đạt dưới $7$ điểm là $3 + 7 + 14 = 24$. Tỉ lệ phần trăm: $\\dfrac{24}{50} \\cdot 100\\% = 48\\%$."]},{"id":"cd8_d1_4","type":"short","level":"Thông hiểu","text":"Cho mẫu số liệu gồm các nhóm $[20; 25): 6$; $[25; 30): 9$; $[30; 35): m$; $[35; 40): 5$ biết cỡ mẫu là $n = 32$. Tìm giá trị của $m$.","answer":"12","tol":0.01,"hint":["Ta có $6 + 9 + m + 5 = 32$."],"solution":["Từ $6 + 9 + m + 5 = 32 \\Rightarrow m = 32 - 20 = 12$."]}],"generatorCode":"function(rInt, rPick, rShuffle) {\n        var a = rInt(10, 40) * 5;\n        var L = rPick([4, 6, 8, 10]);\n        var c = a + L / 2;\n        var m1 = rInt(3, 8), m2 = rInt(6, 12), m3 = rInt(7, 15), m4 = rInt(3, 9);\n        var n = m1 + m2 + m3 + m4;\n        var opts1 = rShuffle([String(c), String(a), String(a + L), String(c + 1)]);\n        return [\n          {\n            type: 'mc', level: 'Tự sinh • Nhận biết',\n            text: 'Tìm giá trị đại diện của nhóm $[' + a + '; ' + (a + L) + ')$:',\n            options: opts1.map(function(x){ return '$' + x + '$'; }),\n            correctIndex: opts1.indexOf(String(c)),\n            hint: ['Lấy trung bình cộng hai đầu mút $\\\\dfrac{' + a + '+' + (a+L) + '}{2}$.'],\n            solution: ['Giá trị đại diện $c = \\\\dfrac{' + a + ' + ' + (a+L) + '}{2} = ' + c + '$.']\n          },\n          {\n            type: 'short', level: 'Tự sinh • Thông hiểu',\n            text: 'Cho bảng ghép nhóm: $[' + a + ';' + (a+L) + '): ' + m1 + '$, $[' + (a+L) + ';' + (a+2*L) + '): ' + m2 + '$, $[' + (a+2*L) + ';' + (a+3*L) + '): ' + m3 + '$, $[' + (a+3*L) + ';' + (a+4*L) + '): ' + m4 + '$. Tính cỡ mẫu $n$.',\n            answer: String(n), tol: 0.01,\n            hint: ['Cộng tất cả các tần số lại.'],\n            solution: ['$n = ' + m1 + ' + ' + m2 + ' + ' + m3 + ' + ' + m4 + ' = ' + n + '$.']\n          },\n          {\n            type: 'short', level: 'Tự sinh • Thông hiểu',\n            text: 'Với bảng số liệu trên, có bao nhiêu giá trị nhỏ hơn $' + (a + 2*L) + '$?',\n            answer: String(m1 + m2), tol: 0.01,\n            hint: ['Cộng tần số hai nhóm đầu tiên.'],\n            solution: ['Số giá trị nhỏ hơn $' + (a + 2*L) + '$ là $' + m1 + ' + ' + m2 + ' = ' + (m1 + m2) + '$.']\n          }\n        ];\n      }"},{"tabTitle":"Dạng 2: Ghép nhóm dữ liệu","title":"DẠNG 2. GHÉP NHÓM MẪU SỐ LIỆU KHÔNG GHÉP NHÓM","method":["Bước 1: Xác định $x_{\\min}$ và $x_{\\max}$ của dãy số liệu.","Bước 2: Chọn đầu mút trái $u_1 \\le x_{\\min}$ và đầu mút phải $u_{k+1} > x_{\\max}$ sao cho độ dài $L = \\dfrac{u_{k+1} - u_1}{k}$ là số đẹp.","Bước 3: Đếm cẩn thận số giá trị nằm trong từng nửa khoảng $[a_i; a_{i+1})$ (nhớ $a_i \\le x < a_{i+1}$) và kiểm tra tổng tần số phải đúng bằng cỡ mẫu $n$."],"examples":[{"title":"Ví dụ 2","prompt":"Cho dãy $12$ số liệu về số phút chạy $1000\\text{ m}$ của học sinh: $4,2; 4,5; 4,8; 5,0; 5,1; 5,4; 5,5; 5,8; 6,0; 6,2; 6,5; 6,8$. Ghép thành $3$ nhóm $[4; 5), [5; 6), [6; 7)$ và xác định tần số mỗi nhóm.","solution":["Nhóm $[4; 5)$ gồm $4,2; 4,5; 4,8 \\Rightarrow m_1 = 3$.","Nhóm $[5; 6)$ gồm $5,0; 5,1; 5,4; 5,5; 5,8 \\Rightarrow m_2 = 5$ (lưu ý $5,0$ thuộc nhóm $[5; 6)$).","Nhóm $[6; 7)$ gồm $6,0; 6,2; 6,5; 6,8 \\Rightarrow m_3 = 4$ (lưu ý $6,0$ thuộc nhóm $[6; 7)$).","Kiểm tra: $3 + 5 + 4 = 12$ (đúng bằng cỡ mẫu)."]}],"exercises":[{"id":"cd8_d2_1","type":"mc","level":"Nhận biết","text":"Trong mẫu số liệu ghép nhóm gồm các nhóm $[10; 15), [15; 20), [20; 25)$, giá trị $x = 15$ được xếp vào nhóm nào?","options":["$[10; 15)$","$[15; 20)$","Cả hai nhóm","Không thuộc nhóm nào"],"correctIndex":1,"hint":["Nhóm $[a; b)$ lấy đầu mút trái $a$ và KHÔNG lấy đầu mút phải $b$."],"solution":["Vì $15 \\in [15; 20)$ và $15 \\notin [10; 15)$ nên $x = 15$ thuộc nhóm $[15; 20)$. Chọn B."]},{"id":"cd8_d2_2","type":"short","level":"Thông hiểu","text":"Cho $10$ số liệu: $11; 14; 15; 17; 19; 20; 21; 24; 25; 28$. Khi ghép vào các nhóm $[10; 15), [15; 20), [20; 25), [25; 30)$, tần số của nhóm $[15; 20)$ là bao nhiêu?","answer":"3","tol":0.01,"hint":["Đếm các số $x$ thỏa mãn $15 \\le x < 20$."],"solution":["Các giá trị thuộc $[15; 20)$ là $15; 17; 19$. Vậy tần số là $3$."]},{"id":"cd8_d2_3","type":"mc","level":"Thông hiểu","text":"Một mẫu số liệu có $x_{\\min} = 13$ và $x_{\\max} = 48$. Nếu chia thành $5$ nhóm có độ dài bằng nhau trên khoảng $[10; 50)$ thì độ dài mỗi nhóm là:","options":["$6$","$7$","$8$","$10$"],"correctIndex":2,"hint":["Tính $L = \\dfrac{50 - 10}{5}$."],"solution":["Độ dài mỗi nhóm là $L = \\dfrac{50 - 10}{5} = 8$. Chọn C."]},{"id":"cd8_d2_4","type":"short","level":"Vận dụng","text":"Cho $15$ điểm thi: $5,0; 5,5; 6,0; 6,2; 6,5; 6,8; 7,0; 7,2; 7,5; 7,8; 8,0; 8,2; 8,5; 9,0; 9,4$. Khi ghép thành các nhóm $[5; 6), [6; 7), [7; 8), [8; 9), [9; 10)$, tần số của nhóm $[6; 7)$ là bao nhiêu?","answer":"4","tol":0.01,"hint":["Liệt kê các điểm $x$ thỏa mãn $6 \\le x < 7$."],"solution":["Các điểm thuộc $[6; 7)$ là $6,0; 6,2; 6,5; 6,8$, có $4$ điểm."]}],"generatorCode":"function(rInt, rPick, rShuffle) {\n        var u1 = rInt(1, 5) * 10;\n        var k = rPick([4, 5, 6]);\n        var L = rPick([4, 5, 6, 8, 10]);\n        var uEnd = u1 + k * L;\n        var vals = [];\n        for (var i = 0; i < 12; i++) vals.push(rInt(u1, uEnd - 1));\n        vals.sort(function(a, b){ return a - b; });\n        var cnt2 = vals.filter(function(v){ return v >= u1 + L && v < u1 + 2*L; }).length;\n        return [\n          {\n            type: 'short', level: 'Tự sinh • Thông hiểu',\n            text: 'Chia khoảng $[' + u1 + '; ' + uEnd + ')$ thành $' + k + '$ nhóm có độ dài bằng nhau. Tìm độ dài $L$ của mỗi nhóm.',\n            answer: String(L), tol: 0.01,\n            hint: ['Tính $L = \\\\dfrac{' + uEnd + ' - ' + u1 + '}{' + k + '}$.'],\n            solution: ['$L = \\\\dfrac{' + (uEnd - u1) + '}{' + k + '} = ' + L + '$.']\n          },\n          {\n            type: 'short', level: 'Tự sinh • Thông hiểu',\n            text: 'Cho dãy số liệu: $' + vals.join('; ') + '$. Khi ghép thành $' + k + '$ nhóm độ dài $' + L + '$ bắt đầu từ $' + u1 + '$, tìm tần số của nhóm thứ hai $[' + (u1+L) + '; ' + (u1+2*L) + ')$.',\n            answer: String(cnt2), tol: 0.01,\n            hint: ['Đếm các số thỏa mãn $' + (u1+L) + ' \\\\le x < ' + (u1+2*L) + '$.'],\n            solution: ['Đếm trực tiếp trong dãy số liệu, có $' + cnt2 + '$ giá trị thuộc $[' + (u1+L) + '; ' + (u1+2*L) + ')$.']\n          }\n        ];\n      }"},{"tabTitle":"Dạng 3: Hiệu chỉnh & Tích lũy","title":"DẠNG 3. HIỆU CHỈNH BẢNG RỜI RẠC VÀ TẦN SỐ TÍCH LŨY","method":["Hiệu chỉnh nhóm số nguyên rời rạc dạng $a - b$ thành nửa khoảng liên tục $[a - 0,5; b + 0,5)$.","Khi đó độ dài nhóm hiệu chỉnh là $L = (b + 0,5) - (a - 0,5) = b - a + 1$.","Tần số tích lũy của nhóm $i$: $cf_i = m_1 + m_2 + \\dots + m_i$ (nhóm cuối luôn có $cf_k = n$)."],"examples":[{"title":"Ví dụ 3","prompt":"Số lỗi chính tả của $30$ bài văn được thống kê: $0-2: 8$; $3-5: 12$; $6-8: 7$; $9-11: 3$. Hiệu chỉnh nhóm $3-5$ và tính tần số tích lũy của nhóm thứ ba.","solution":["Nhóm $3-5$ sau khi hiệu chỉnh là $[2,5; 5,5)$, độ dài $5,5 - 2,5 = 3$.","Tần số tích lũy của nhóm thứ ba ($[5,5; 8,5)$) là $cf_3 = 8 + 12 + 7 = 27$."]}],"exercises":[{"id":"cd8_d3_1","type":"mc","level":"Nhận biết","text":"Hiệu chỉnh nhóm số liệu rời rạc $11 - 20$ thành dạng nửa khoảng $[a; b)$ ta được:","options":["$[10,5; 20,5)$","$[11; 20)$","$[10; 21)$","$[11,5; 20,5)$"],"correctIndex":0,"hint":["Trừ $0,5$ ở đầu mút trái và cộng $0,5$ ở đầu mút phải."],"solution":["Hiệu chỉnh $11 - 20$ thành $[11 - 0,5; 20 + 0,5) = [10,5; 20,5)$. Chọn A."]},{"id":"cd8_d3_2","type":"short","level":"Thông hiểu","text":"Nhóm số liệu rời rạc $21 - 28$ sau khi hiệu chỉnh có độ dài bằng bao nhiêu?","answer":"8","tol":0.01,"hint":["Nhóm hiệu chỉnh là $[20,5; 28,5)$, lấy đầu mút phải trừ đầu mút trái."],"solution":["Độ dài nhóm là $28,5 - 20,5 = 8$."]},{"id":"cd8_d3_3","type":"short","level":"Thông hiểu","text":"Cho bảng tần số ghép nhóm với tần số các nhóm lần lượt là $m_1 = 5, m_2 = 9, m_3 = 14, m_4 = 8, m_5 = 4$. Tìm tần số tích lũy $cf_3$ của nhóm thứ $3$.","answer":"28","tol":0.01,"hint":["Tính $cf_3 = m_1 + m_2 + m_3$."],"solution":["$cf_3 = 5 + 9 + 14 = 28$."]},{"id":"cd8_d3_4","type":"mc","level":"Vận dụng","text":"Cho bảng tần số tích lũy của $4$ nhóm lần lượt là $cf_1 = 6; cf_2 = 15; cf_3 = 29; cf_4 = 40$. Tần số $m_3$ của nhóm thứ $3$ là:","options":["$14$","$15$","$29$","$11$"],"correctIndex":0,"hint":["Ta có $m_3 = cf_3 - cf_2$."],"solution":["$m_3 = cf_3 - cf_2 = 29 - 15 = 14$. Chọn A."]}],"generatorCode":"function(rInt, rPick, rShuffle) {\n        var a = rInt(5, 30);\n        var w = rPick([4, 5, 6, 8, 10]);\n        var b = a + w - 1;\n        var m1 = rInt(3, 8), m2 = rInt(5, 11), m3 = rInt(6, 14), m4 = rInt(3, 9);\n        var cf1 = m1, cf2 = m1 + m2, cf3 = cf2 + m3, cf4 = cf3 + m4;\n        return [\n          {\n            type: 'short', level: 'Tự sinh • Thông hiểu',\n            text: 'Nhóm số liệu nguyên rời rạc $' + a + ' - ' + b + '$ sau khi hiệu chỉnh về nửa khoảng liên tục có độ dài bằng bao nhiêu?',\n            answer: String(w), tol: 0.01,\n            hint: ['Hiệu chỉnh thành $[' + (a-0.5) + '; ' + (b+0.5) + ')$.'],\n            solution: ['Độ dài nhóm là $(' + b + ' + 0,5) - (' + a + ' - 0,5) = ' + w + '$.']\n          },\n          {\n            type: 'short', level: 'Tự sinh • Thông hiểu',\n            text: 'Biết tần số tích lũy $4$ nhóm lần lượt là $' + cf1 + '; ' + cf2 + '; ' + cf3 + '; ' + cf4 + '$. Tìm tần số $m_3$ của nhóm thứ $3$.',\n            answer: String(m3), tol: 0.01,\n            hint: ['Lấy $cf_3 - cf_2$.'],\n            solution: ['$m_3 = ' + cf3 + ' - ' + cf2 + ' = ' + m3 + '$.']\n          }\n        ];\n      }"}]};
+/* === DATA END === */
+
+const TEACHER_PASS = "008397";
+const STORAGE_KEY = "tuhoc_subs_" + (TOPICS_DATA.id || "default");
+
+// Kho lời khích lệ khi học sinh làm ĐÚNG 1 câu (hiện trên nền màu XANH)
+const PRAISE_MESSAGES = [
+  "🎉 Xuất sắc! Em nắm rất chắc dạng bài này rồi đấy!",
+  "🌟 Chuẩn không cần chỉnh! Tiếp tục giữ vững phong độ nhé!",
+  "👏 Tuyệt vời! Tư duy giải toán của em rất sắc bén!",
+  "🔥 Quá đỉnh! Một bước tiến cực kỳ vững chắc!",
+  "💪 Chính xác 100%! Thầy Hưng rất tự hào về em!",
+  "✨ Quá hay! Cứ đà này em sẽ chinh phục mọi bài khó!",
+  "🎯 Trúng phóc! Làm toán chuẩn sách giáo khoa luôn!"
+];
+
+// Kho câu động viên khi học sinh làm SAI 1 câu (hiện trên nền màu ĐỎ)
+const ENCOURAGE_MESSAGES = [
+  "💪 Đừng nản nhé! Sai một chút là chuyện bình thường — em thử xem 💡 Gợi ý rồi chọn lại đáp án chuẩn nào!",
+  "❤️ Cố lên em! Mình kiểm tra lại phép tính hoặc bấm 💡 Gợi ý để tìm ra hướng giải đúng nhé!",
+  "🌱 Không sao cả, mỗi lần sai là một lần nhớ kỹ hơn! Thử chọn lại câu trả lời khác xem sao em nhé!",
+  "🔥 Suýt nữa thì đúng rồi! Em bấm 💡 Gợi ý để xem mẹo làm nhanh rồi thử lại ngay nhé!"
+];
+
+// Kho Slogan cổ vũ tinh thần khi hoàn thành HẾT bài tập của một trang (1 dạng bài)
+const COMPLETION_SLOGANS = [
+  "🚀 ĐỈNH CAO! Em đã chinh phục trọn vẹn dạng bài này — Không có bài toán nào khó với người kiên trì!",
+  "🏆 TUYỆT ĐỈNH TOÁN HỌC! Hoàn thành xuất sắc — Hôm nay em đã giỏi hơn chính mình ngày hôm qua!",
+  "✨ CHIẾN THẮNG RỰC RỠ! Chinh phục xong dạng này, tự tin bước sang thử thách tiếp theo nhé!",
+  "🌟 XUẤT SẮC VƯỢT BẬC! Kiến thức vững vàng, tương lai rộng mở — Cố lên chiến binh Toán học!"
+];
+
+// Active exercises per topic index (starts with original exercises, replaced when student clicks "Sinh bài tập tương tự")
+let activeExercises = (TOPICS_DATA.topics || []).map(function(t) { return (t.exercises || []).slice(); });
+let userAnswers = {};      // { [qId]: val }
+let checkedStatus = {};    // { [tIdx]: { [qId]: true/false } }
+let memorySubs = [];
+
+// =========================================================
+// MATHML CORE PARSER (Cho các bài tập tự sinh hiển thị chuẩn trên điện thoại)
+// =========================================================
+function parseTexInner(tex) {
+  var s = String(tex || '').trim();
+  s = s.replace(/\\left\s*([\(\[\|])/g, '$1').replace(/\\right\s*([\)\]\|])/g, '$1');
+  function findBrace(str, openIdx) {
+    if (str[openIdx] !== '{') return -1;
+    var depth = 0;
+    for (var i = openIdx; i < str.length; i++) {
+      if (str[i] === '{') depth++;
+      else if (str[i] === '}') { depth--; if (depth === 0) return i; }
+    }
+    return -1;
+  }
+  function tokenizePlain(chunk) {
+    var out = '', i = 0;
+    while (i < chunk.length) {
+      var ch = chunk[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (/\d/.test(ch)) {
+        var j = i;
+        while (j < chunk.length && /[\d,.]/.test(chunk[j])) {
+          if ((chunk[j] === ',' || chunk[j] === '.') && !/\d/.test(chunk[j + 1] || '')) break;
+          j++;
+        }
+        out += '<mn>' + chunk.slice(i, j) + '</mn>'; i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { out += '<mi>' + ch + '</mi>'; i++; continue; }
+      var esc = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      out += '<mo>' + esc + '</mo>'; i++;
+    }
+    return out;
+  }
+  function parseSeq(str) {
+    var items = [], i = 0, n = str.length;
+    var symMap = {
+      'infty': '<mi>∞</mi>', 'Leftrightarrow': '<mo>⇔</mo>', 'iff': '<mo>⇔</mo>',
+      'Rightarrow': '<mo>⇒</mo>', 'implies': '<mo>⇒</mo>', 'to': '<mo>→</mo>',
+      'rightarrow': '<mo>→</mo>', 'setminus': '<mo>\\</mo>', 'neq': '<mo>≠</mo>', 'ne': '<mo>≠</mo>', 'vdots': '<mo>⋮</mo>',
+      'ge': '<mo>≥</mo>', 'geq': '<mo>≥</mo>', 'le': '<mo>≤</mo>', 'leq': '<mo>≤</mo>',
+      'pm': '<mo>±</mo>', 'cdot': '<mo>·</mo>', 'times': '<mo>×</mo>',
+      'in': '<mo>∈</mo>', 'notin': '<mo>∉</mo>', 'subset': '<mo>⊂</mo>',
+      'cup': '<mo>∪</mo>', 'cap': '<mo>∩</mo>', 'Delta': '<mi>Δ</mi>', 'pi': '<mi>π</mi>',
+      'dots': '<mo>…</mo>', 'ldots': '<mo>…</mo>', 'approx': '<mo>≈</mo>',
+      'quad': '<mspace width="0.9em"/>', 'max': '<mtext>max</mtext>', 'min': '<mtext>min</mtext>',
+      'circ': '<mo>°</mo>', 'sum': '<mo>∑</mo>',
+      'int': '<mo>∫</mo>', 'longrightarrow': '<mo>⟶</mo>',
+      'sin': '<mi>sin</mi>', 'cos': '<mi>cos</mi>', 'tan': '<mi>tan</mi>',
+      'cot': '<mi>cot</mi>', 'ln': '<mi>ln</mi>', 'log': '<mi>log</mi>'
+    };
+    var bbMap = { R: 'ℝ', N: 'ℕ', Z: 'ℤ', Q: 'ℚ', C: 'ℂ' };
+    function readArg() {
+      while (i < n && /\s/.test(str[i])) i++;
+      if (i >= n) return '<mrow></mrow>';
+      if (str[i] === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { var inner = str.slice(i + 1, end); i = end + 1; return '<mrow>' + parseSeq(inner).join('') + '</mrow>'; }
+      }
+      if (str[i] === '\\') {
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (m) { var cmd = m[0]; i += 1 + cmd.length; return symMap[cmd] || ('<mo>' + cmd + '</mo>'); }
+      }
+      return tokenizePlain(str[i++]);
+    }
+    while (i < n) {
+      var ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === '(' || ch === '[') {
+        var closeCh = ch === '(' ? ')' : ']';
+        var depth = 0, j = i;
+        for (; j < n; j++) { if (str[j] === ch) depth++; else if (str[j] === closeCh) { depth--; if (depth === 0) break; } }
+        if (j < n && str[j] === closeCh) { items.push('<mrow><mo>' + ch + '</mo>' + parseSeq(str.slice(i + 1, j)).join('') + '<mo>' + closeCh + '</mo></mrow>'); i = j + 1; continue; }
+      }
+      if (ch === '{') {
+        var end = findBrace(str, i);
+        if (end !== -1) { items.push('<mrow>' + parseSeq(str.slice(i + 1, end)).join('') + '</mrow>'); i = end + 1; continue; }
+      }
+      if (ch === '^' || ch === '_') {
+        var isSup = ch === '^'; i++;
+        var arg = readArg();
+        var base = items.length ? items.pop() : '<mrow></mrow>';
+        items.push(isSup ? ('<msup>' + base + arg + '</msup>') : ('<msub>' + base + arg + '</msub>'));
+        continue;
+      }
+      if (ch === '\\') {
+        if (str[i + 1] === '{' || str[i + 1] === '}' || str[i + 1] === '%') { items.push('<mo>' + str[i + 1] + '</mo>'); i += 2; continue; }
+        if (str[i + 1] === ',' || str[i + 1] === ';' || str[i + 1] === ':' || str[i + 1] === ' ') { items.push('<mspace width="0.2em"/>'); i += 2; continue; }
+        var m = str.slice(i + 1).match(/^[a-zA-Z]+/);
+        if (!m) { i++; continue; }
+        var cmd = m[0]; i += 1 + cmd.length;
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'mathrm' || cmd === 'text') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var endRm = findBrace(str, i); var rmTxt = endRm !== -1 ? str.slice(i + 1, endRm) : ''; i = endRm !== -1 ? endRm + 1 : i;
+          items.push('<mtext>' + rmTxt + '</mtext>'); continue;
+        }
+        if (cmd === 'overline' || cmd === 'bar') { items.push('<mover>' + readArg() + '<mo>¯</mo></mover>'); continue; }
+        if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') { items.push('<mfrac>' + readArg() + readArg() + '</mfrac>'); continue; }
+        if (cmd === 'sqrt') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '[') { var ci = str.indexOf(']', i); var ri = str.slice(i + 1, ci); i = ci + 1; items.push('<mroot>' + readArg() + '<mrow>' + parseSeq(ri).join('') + '</mrow></mroot>'); }
+          else items.push('<msqrt>' + readArg() + '</msqrt>');
+          continue;
+        }
+        if (cmd === 'lim') {
+          while (i < n && /\s/.test(str[i])) i++;
+          if (str[i] === '_') { i++; items.push('<munder><mo>lim</mo>' + readArg() + '</munder>'); }
+          else items.push('<mo>lim</mo>');
+          continue;
+        }
+        if (cmd === 'vec' || cmd === 'overrightarrow') { items.push('<mover>' + readArg() + '<mo>→</mo></mover>'); continue; }
+        if (cmd === 'mathbb') {
+          while (i < n && /\s/.test(str[i])) i++;
+          var eb = findBrace(str, i); var cs = eb !== -1 ? str.slice(i + 1, eb).trim() : ''; i = eb !== -1 ? eb + 1 : i;
+          items.push('<mi>' + (bbMap[cs] || cs) + '</mi>'); continue;
+        }
+        if (symMap[cmd]) { items.push(symMap[cmd]); continue; }
+        items.push('<mo>' + cmd + '</mo>'); continue;
+      }
+      if (/\d/.test(ch)) {
+        var j2 = i; while (j2 < n && /[\d,.]/.test(str[j2])) { if ((str[j2] === ',' || str[j2] === '.') && !/\d/.test(str[j2 + 1] || '')) break; j2++; }
+        items.push('<mn>' + str.slice(i, j2) + '</mn>'); i = j2; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) { items.push('<mi>' + ch + '</mi>'); i++; continue; }
+      var esc2 = ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : (ch === '&' ? '&amp;' : ch));
+      items.push('<mo>' + esc2 + '</mo>'); i++;
+    }
+    return items;
+  }
+  return parseSeq(s).join('');
+}
+
+function renderMathInHtml(text) {
+  if (!text) return '';
+  var res = String(text);
+  res = res.replace(/\$\$([\s\S]+?)\$\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="block">' + parseTexInner(tex) + '</math>'; });
+  res = res.replace(/\$([^\$]+?)\$/g, function(_, tex) { return '<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">' + parseTexInner(tex) + '</math>'; });
+  return res;
+}
+
+function renderParagraphs(val) {
+  if (Array.isArray(val)) return val.map(function(p) { return '<p>' + renderMathInHtml(p) + '</p>'; }).join('');
+  return '<p>' + renderMathInHtml(val) + '</p>';
+}
+
+// Clean sign helper passed into topic.generatorCode
+function fmtTerm(coeff, varName, isFirst) {
+  if (coeff === 0) return '';
+  var sign = coeff > 0 ? (isFirst ? '' : '+ ') : (isFirst ? '-' : '- ');
+  var abs = Math.abs(coeff);
+  var numStr = (abs === 1 && varName) ? '' : String(abs);
+  return sign + numStr + (varName || '');
+}
+
+// =========================================================
+// CHUYỂN TRANG DẠNG BÀI & LUYỆN TẬP
+// =========================================================
+function switchTopic(idx) {
+  var pTh = document.getElementById('page-theory');
+  var tbTh = document.getElementById('tab-theory');
+  if (pTh) pTh.classList.toggle('active', idx === 'theory');
+  if (tbTh) tbTh.classList.toggle('active', idx === 'theory');
+  (TOPICS_DATA.topics || []).forEach(function(_, i) {
+    var p = document.getElementById('page-t-' + i);
+    var tb = document.getElementById('tab-t-' + i);
+    if (p) p.classList.toggle('active', i === idx);
+    if (tb) tb.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setMC(tIdx, qId, oIdx) {
+  userAnswers[qId] = oIdx;
+  document.querySelectorAll('[id^="lbl-' + qId + '-"]').forEach(function(el) { el.classList.remove('selected'); });
+  var el = document.getElementById('lbl-' + qId + '-' + oIdx);
+  if (el) el.classList.add('selected');
+  // Phản hồi ngay lập tức khi học sinh bấm chọn phương án (không cần bấm nút kiểm tra!)
+  checkOne(tIdx, qId, true);
+}
+
+function setShort(tIdx, qId, val) {
+  userAnswers[qId] = String(val || '').trim();
+}
+
+function setMultiShort(tIdx, qId, fIdx, val) {
+  if (!userAnswers[qId] || typeof userAnswers[qId] !== 'object') userAnswers[qId] = {};
+  userAnswers[qId][fIdx] = String(val || '').trim();
+}
+
+function checkMultiField(tIdx, qId, fIdx) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q || !q.fields || !q.fields[fIdx]) return;
+  var f = q.fields[fIdx];
+  var raw = (userAnswers[qId] && userAnswers[qId][fIdx]) ? userAnswers[qId][fIdx] : '';
+  if (!raw) return;
+  var uNum = parseMathNumber(raw), tNum = parseMathNumber(f.answer);
+  var tol = f.tol !== undefined ? f.tol : 0.015;
+  var ok = (!isNaN(uNum) && !isNaN(tNum)) ? (Math.abs(uNum - tNum) <= tol) : (raw.toLowerCase() === String(f.answer).trim().toLowerCase());
+  var inp = document.getElementById('inp-' + qId + '-' + fIdx);
+  if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(ok ? 'is-correct' : 'is-wrong'); }
+
+  // Check if all fields in this question have been filled -> trigger instant green/red banner!
+  var filledCount = 0;
+  q.fields.forEach(function(_, i) {
+    if (userAnswers[qId] && userAnswers[qId][i]) filledCount++;
+  });
+  if (filledCount === q.fields.length) {
+    checkOne(tIdx, qId, true);
+  }
+}
+
+function parseMathNumber(raw) {
+  if (raw === undefined || raw === null) return NaN;
+  var s = String(raw).trim().replace(/,/g, '.').replace(/\s+/g, '');
+  if (!s) return NaN;
+  if (s.indexOf('/') !== -1) {
+    var p = s.split('/');
+    if (p.length === 2) { var a = parseFloat(p[0]), b = parseFloat(p[1]); if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b; }
+    return NaN;
+  }
+  return parseFloat(s);
+}
+
+// Kiểm tra 1 câu -> nếu ĐÚNG thì hiện ngay LỜI ĐỘNG VIÊN!
+function checkOne(tIdx, qId, silent) {
+  var list = activeExercises[tIdx] || [];
+  var q = list.find(function(x) { return x.id === qId; });
+  if (!q) return false;
+
+  var isRight = false;
+  var card = document.getElementById('card-' + qId);
+  if (card) card.classList.remove('correct', 'incorrect');
+
+  if (q.type === 'mc') {
+    var chosen = userAnswers[qId];
+    if (chosen === undefined) return false;
+    isRight = chosen === q.correctIndex;
+    (q.options || []).forEach(function(_, oIdx) {
+      var lbl = document.getElementById('lbl-' + qId + '-' + oIdx);
+      if (!lbl) return;
+      lbl.classList.remove('is-correct', 'is-wrong');
+      if (isRight && oIdx === q.correctIndex) lbl.classList.add('is-correct');
+      else if (!isRight && chosen === oIdx) lbl.classList.add('is-wrong');
+    });
+  } else if (q.type === 'multi_short') {
+    var ansMap = userAnswers[qId] || {};
+    var rightFields = 0;
+    var filledFields = 0;
+    (q.fields || []).forEach(function(f, fIdx) {
+      var rawF = ansMap[fIdx] || '';
+      if (rawF) filledFields++;
+      var uNumF = parseMathNumber(rawF), tNumF = parseMathNumber(f.answer);
+      var tolF = f.tol !== undefined ? f.tol : 0.015;
+      var fOk = rawF && ((!isNaN(uNumF) && !isNaN(tNumF)) ? (Math.abs(uNumF - tNumF) <= tolF) : (rawF.toLowerCase() === String(f.answer).trim().toLowerCase()));
+      if (fOk) rightFields++;
+      var inpF = document.getElementById('inp-' + qId + '-' + fIdx);
+      if (inpF) { inpF.classList.remove('is-correct', 'is-wrong'); if (rawF) inpF.classList.add(fOk ? 'is-correct' : 'is-wrong'); }
+    });
+    if (filledFields === 0) return false;
+    isRight = (rightFields === (q.fields || []).length);
+  } else {
+    var raw = userAnswers[qId] || '';
+    if (!raw) return false;
+    var uNum = parseMathNumber(raw), tNum = parseMathNumber(q.answer);
+    var tol = q.tol !== undefined ? q.tol : 1e-3;
+    if (!isNaN(uNum) && !isNaN(tNum)) isRight = Math.abs(uNum - tNum) <= tol;
+    else isRight = raw.toLowerCase() === String(q.answer).trim().toLowerCase();
+    var inp = document.getElementById('inp-' + qId);
+    if (inp) { inp.classList.remove('is-correct', 'is-wrong'); inp.classList.add(isRight ? 'is-correct' : 'is-wrong'); }
+  }
+
+  if (card) card.classList.add(isRight ? 'correct' : 'incorrect');
+
+  // Phản hồi tức thì: ĐÚNG -> nền XANH + câu khích lệ; SAI -> nền ĐỎ + câu động viên
+  var toast = document.getElementById('praise-' + qId);
+  if (toast) {
+    toast.classList.remove('show-ok', 'show-err');
+    if (isRight) {
+      var msg = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+      toast.innerText = msg;
+      toast.classList.add('show-ok');
+    } else {
+      var enc = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+      toast.innerText = enc;
+      toast.classList.add('show-err');
+    }
+  }
+
+  if (!checkedStatus[tIdx]) checkedStatus[tIdx] = {};
+  checkedStatus[tIdx][qId] = isRight;
+  updateTopicProgress(tIdx);
+  return isRight;
+}
+
+function checkTopicAll(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  list.forEach(function(q) { checkOne(tIdx, q.id, true); });
+  saveStudentTopicRecord(tIdx);
+}
+
+// Cập nhật tiến độ & hiện SLOGAN CỔ VŨ TINH THẦN khi hoàn thành hết bài tập ở 1 trang
+function updateTopicProgress(tIdx) {
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var doneCount = Object.keys(st).length;
+  var okCount = Object.keys(st).filter(function(k) { return st[k]; }).length;
+
+  var pill = document.getElementById('prog-t-' + tIdx);
+  if (pill) pill.innerText = 'Tiến độ: ' + doneCount + '/' + list.length + ' câu (Đúng ' + okCount + ')';
+
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox && list.length > 0 && doneCount >= list.length) {
+    var slogan = COMPLETION_SLOGANS[tIdx % COMPLETION_SLOGANS.length];
+    document.getElementById('slogan-text-' + tIdx).innerText = slogan;
+    document.getElementById('slogan-sub-' + tIdx).innerText =
+      'Em đã hoàn thành hết ' + list.length + '/' + list.length + ' bài tập vận dụng của trang này (Đúng ' + okCount + '/' + list.length + ' câu)!';
+    sloganBox.classList.add('show');
+    saveStudentTopicRecord(tIdx);
+  }
+}
+
+// =========================================================
+// PHÍM TỰ SINH BÀI TẬP TƯƠNG TỰ CHO TỪNG DẠNG BÀI
+// =========================================================
+function renderDynamicExercises(tIdx, list) {
+  var wrap = document.getElementById('ex-list-' + tIdx);
+  if (!wrap) return;
+  var letters = ['A', 'B', 'C', 'D'];
+  wrap.innerHTML = list.map(function(q, qIdx) {
+    var bodyInput = '';
+    if (q.type === 'mc') {
+      bodyInput = '<div class="options-grid">' + (q.options || []).map(function(opt, oIdx) {
+        return '<label class="opt-label" id="lbl-' + q.id + '-' + oIdx + '">' +
+          '<input type="radio" name="ans-' + q.id + '" value="' + oIdx + '" onchange="setMC(' + tIdx + ', \'' + q.id + '\', ' + oIdx + ')">' +
+          '<span><strong>' + letters[oIdx] + '.</strong> ' + renderMathInHtml(opt) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (q.type === 'multi_short') {
+      bodyInput = '<div class="multi-grid">' + (q.fields || []).map(function(f, fIdx) {
+        return '<div class="multi-field"><label for="inp-' + q.id + '-' + fIdx + '">' + renderMathInHtml(f.label) + '</label>' +
+          '<input type="text" inputmode="decimal" class="short-input multi-input" id="inp-' + q.id + '-' + fIdx + '" placeholder="..." oninput="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value)" onchange="setMultiShort(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ', this.value); checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')" onkeydown="if(event.key===\'Enter\') checkMultiField(' + tIdx + ', \'' + q.id + '\', ' + fIdx + ')"></div>';
+      }).join('') + '</div><div style="margin-bottom:8px;"><button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Kiểm tra đáp số</button></div>';
+    } else {
+      bodyInput = '<div class="short-row"><label for="inp-' + q.id + '"><strong>Đáp số:</strong></label>' +
+        '<input type="text" class="short-input" id="inp-' + q.id + '" placeholder="Nhập số..." oninput="setShort(' + tIdx + ', \'' + q.id + '\', this.value)" onchange="setShort(' + tIdx + ', \'' + q.id + '\', this.value); checkOne(' + tIdx + ', \'' + q.id + '\', true)" onkeydown="if(event.key===\'Enter\') checkOne(' + tIdx + ', \'' + q.id + '\', true)">' +
+        '<button class="btn btn-primary btn-sm" onclick="checkOne(' + tIdx + ', \'' + q.id + '\', true)">Trả lời</button></div>';
+    }
+    return '<div class="q-card" id="card-' + q.id + '">' +
+      '<div class="q-header"><span class="q-num">Bài ' + (qIdx + 1) + '</span><span class="q-tag">' + (q.level || 'Tự sinh luyện tập') + '</span></div>' +
+      '<div class="q-text">' + renderMathInHtml(q.text) + '</div>' +
+      bodyInput +
+      '<div class="praise-toast" id="praise-' + q.id + '"></div>' +
+      '<div class="q-drawers">' +
+        '<details class="q-drawer q-drawer-hint"><summary>💡 Gợi ý</summary><div class="drawer-body">' + renderParagraphs(q.hint) + '</div></details>' +
+        '<details class="q-drawer q-drawer-sol"><summary>📖 Lời giải chi tiết</summary><div class="drawer-body">' + renderParagraphs(q.solution) + '</div></details>' +
+      '</div></div>';
+  }).join('');
+}
+
+function generateSimilar(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic || !topic.generatorCode) return;
+
+  var rInt = function(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; };
+  var rPick = function(arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+  var rShuffle = function(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  };
+
+  try {
+    var genFn = new Function('rInt', 'rPick', 'rShuffle', 'fmtTerm', 'return (' + topic.generatorCode + ')(rInt, rPick, rShuffle, fmtTerm);');
+    var generated = genFn(rInt, rPick, rShuffle, fmtTerm);
+    if (!Array.isArray(generated) || !generated.length) throw new Error('Bộ sinh không trả về bài tập.');
+    var stamp = Date.now().toString(36);
+    generated.forEach(function(q, i) { q.id = 'gen_' + tIdx + '_' + stamp + '_' + i; });
+
+    activeExercises[tIdx] = generated;
+    checkedStatus[tIdx] = {};
+    var sloganBox = document.getElementById('slogan-t-' + tIdx);
+    if (sloganBox) sloganBox.classList.remove('show');
+    var origBtn = document.getElementById('btn-orig-' + tIdx);
+    if (origBtn) origBtn.style.display = 'inline-flex';
+
+    renderDynamicExercises(tIdx, generated);
+    updateTopicProgress(tIdx);
+  } catch (e) {
+    alert('Lỗi khi sinh bài tập tương tự: ' + e.message);
+  }
+}
+
+function restoreOriginal(tIdx) {
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  if (!topic) return;
+  activeExercises[tIdx] = (topic.exercises || []).slice();
+  checkedStatus[tIdx] = {};
+  var sloganBox = document.getElementById('slogan-t-' + tIdx);
+  if (sloganBox) sloganBox.classList.remove('show');
+  var origBtn = document.getElementById('btn-orig-' + tIdx);
+  if (origBtn) origBtn.style.display = 'none';
+  renderDynamicExercises(tIdx, activeExercises[tIdx]);
+  updateTopicProgress(tIdx);
+}
+
+// =========================================================
+// LƯU KẾT QUẢ & CỔNG GIÁO VIÊN (MẬT KHẨU: 008397)
+// =========================================================
+function loadSubmissions() {
+  try { var r = window.localStorage.getItem(STORAGE_KEY); if (r) { memorySubs = JSON.parse(r); return memorySubs; } } catch (e) {}
+  return memorySubs;
+}
+function saveSubmissions(list) {
+  memorySubs = list;
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function saveStudentTopicRecord(tIdx) {
+  var name = (document.getElementById('stu-name').value || '').trim() || 'Học sinh ẩn danh';
+  var cls = (document.getElementById('stu-class').value || '').trim() || 'Chưa ghi lớp';
+  var topic = (TOPICS_DATA.topics || [])[tIdx];
+  var list = activeExercises[tIdx] || [];
+  var st = checkedStatus[tIdx] || {};
+  var ok = Object.keys(st).filter(function(k) { return st[k]; }).length;
+  var subs = loadSubmissions();
+  subs.push({
+    name: name, className: cls,
+    topicTitle: topic ? (topic.tabTitle || topic.title) : ('Dạng ' + (tIdx + 1)),
+    correct: ok, total: list.length,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  saveSubmissions(subs);
+}
+
+function downloadMyProgress() {
+  var subs = loadSubmissions();
+  var blob = new Blob([JSON.stringify(subs, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'BaiLam_' + (TOPICS_DATA.id || 'pbt') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openPasswordModal() {
+  document.getElementById('teacher-pass-input').value = '';
+  document.getElementById('pass-error').innerText = '';
+  document.getElementById('modal-pass').classList.add('show');
+  setTimeout(function() { document.getElementById('teacher-pass-input').focus(); }, 80);
+}
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function verifyTeacherPassword() {
+  if (document.getElementById('teacher-pass-input').value.trim() === TEACHER_PASS) {
+    closeModal('modal-pass');
+    renderTeacherTable();
+    document.getElementById('modal-teacher').classList.add('show');
+  } else {
+    document.getElementById('pass-error').innerText = 'Mật khẩu không chính xác!';
+  }
+}
+function renderTeacherTable() {
+  var subs = loadSubmissions();
+  var tb = document.getElementById('teacher-table-body');
+  if (!subs.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:14px;">Chưa có dữ liệu học sinh.</td></tr>'; return; }
+  tb.innerHTML = subs.map(function(s, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><strong>' + s.name + '</strong></td><td>' + s.className + '</td><td>' + s.topicTitle + '</td><td><strong>' + s.correct + '/' + s.total + '</strong></td><td>' + s.time + '</td></tr>';
+  }).join('');
+}
+function exportCSV() {
+  var subs = loadSubmissions();
+  if (!subs.length) { alert('Chưa có dữ liệu!'); return; }
+  var header = 'STT,Ho_va_ten,Lop,Dang_bai,Ket_qua,Thoi_gian';
+  var rows = subs.map(function(s, i) { return [i + 1, '"' + s.name + '"', '"' + s.className + '"', '"' + s.topicTitle + '"', '"' + s.correct + '/' + s.total + '"', '"' + s.time + '"'].join(','); });
+  var blob = new Blob(['\uFEFF' + [header].concat(rows).join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = 'BangDiem_' + (TOPICS_DATA.id || 'pbt') + '.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function importSubmissions(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  var subs = loadSubmissions(), done = 0;
+  files.forEach(function(f) {
+    var r = new FileReader();
+    r.onload = function(e) {
+      try { var d = JSON.parse(e.target.result); if (Array.isArray(d)) subs = subs.concat(d); else if (d && d.name) subs.push(d); } catch (err) {}
+      if (++done === files.length) { saveSubmissions(subs); renderTeacherTable(); event.target.value = ''; }
+    };
+    r.readAsText(f, 'UTF-8');
+  });
+}
+function clearAllSubmissions() {
+  if (confirm('Xóa toàn bộ kết quả đã lưu?')) { saveSubmissions([]); renderTeacherTable(); }
+}
+</script>
+</body>
+</html>

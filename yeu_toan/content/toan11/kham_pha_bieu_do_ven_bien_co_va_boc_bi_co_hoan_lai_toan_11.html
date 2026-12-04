@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: BIỂU ĐỒ VEN & THÍ NGHIỆM BỐC BI ĐỘC LẬP</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 11 • Chương VIII • Khám phá tương tác</div>
+    <div class="hero-title">KHÁM PHÁ: BIỂU ĐỒ VEN & THÍ NGHIỆM BỐC BI ĐỘC LẬP</div>
+    <div class="hero-sub">Trực quan hóa biến cố hợp A ∪ B, biến cố giao AB và kiểm chứng tính độc lập bằng mô phỏng bốc bi có hoàn lại vs không hoàn lại!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Trong các trò chơi rút thăm trúng thưởng, nếu ban tổ chức <strong>bỏ lại phiếu đã rút</strong> vào thùng thì cơ hội của người rút sau có thay đổi không? Còn nếu <strong>không bỏ lại</strong> thì sao?</p><p style="margin-bottom:8px;">Trong Toán học, sự khác biệt đó chính là ranh giới giữa <strong>hai biến cố độc lập</strong> và <strong>hai biến cố phụ thuộc</strong>. Hãy cùng khám phá bằng Biểu đồ Ven tương tác và Phòng thí nghiệm bốc bi ảo ngay bên dưới!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="margin-bottom:14px;">
+      <div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">🔬 Phần 1: Biểu đồ Ven tương tác (Gieo 1 con xúc xắc: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mo>{</mo><mn>2</mn><mo>;</mo><mn>4</mn><mo>;</mo><mn>6</mn><mo>}</mo></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>=</mo><mo>{</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>}</mo></math>)</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="showVen('union')">Biến cố hợp A ∪ B</button>
+        <button class="btn btn-accent" onclick="showVen('inter')">Biến cố giao AB</button>
+        <button class="btn btn-warm" onclick="showVen('onlyA')">Chỉ A (A ∩ B̄)</button>
+        <button class="btn btn-outline" onclick="showVen('none')">Không A, không B (Ā ∩ B̄)</button>
+      </div>
+      <div style="text-align:center; background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:10px;">
+        <svg id="svg-ven" viewBox="0 0 420 190" style="width:100%; max-width:420px; height:auto;"></svg>
+        <div id="ven-info" style="font-size:0.92rem; margin-top:6px; color:#0f172a;"></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">🎱 Phần 2: Thí nghiệm bốc 2 viên bi — Có hoàn lại vs Không hoàn lại</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-bottom:10px;">
+        <label style="font-size:0.88rem; font-weight:700;">Số bi Đỏ: <span id="lbl-red">5</span>
+          <input type="range" id="sl-red" min="2" max="10" value="5" style="width:100%;" oninput="updateUrn()">
+        </label>
+        <label style="font-size:0.88rem; font-weight:700;">Số bi Xanh: <span id="lbl-blue">3</span>
+          <input type="range" id="sl-blue" min="2" max="10" value="3" style="width:100%;" oninput="updateUrn()">
+        </label>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-rep" onclick="setMode(true)">✅ Có hoàn lại (Độc lập)</button>
+        <button class="btn btn-outline" id="btn-norep" onclick="setMode(false)">⚠️ Không hoàn lại (Phụ thuộc)</button>
+        <button class="btn btn-accent" onclick="simUrn(1000)">🎲 Chạy 1000 lượt bốc</button>
+      </div>
+      <div id="urn-readout" style="background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:12px; font-size:0.92rem; line-height:1.6;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Gieo một con xúc xắc cân đối. Với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>=</mo><mo>{</mo><mn>2</mn><mo>;</mo><mn>4</mn><mo>;</mo><mn>6</mn><mo>}</mo></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi><mo>=</mo><mo>{</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>}</mo></math>, số phần tử của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>∪</mo><mi>B</mi></math> bằng:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Trong thí nghiệm bốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> viên bi từ hộp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math> đỏ, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> xanh theo kiểu <strong>có hoàn lại</strong>, hai biến cố "Lần 1 bốc bi đỏ" và "Lần 2 bốc bi xanh" có tính chất gì?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Độc lập</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Xung khắc</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Đối nhau</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Phụ thuộc</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu bốc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> bi <strong>không hoàn lại</strong> từ hộp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math> đỏ, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> xanh, khi lần 1 đã bốc được bi đỏ thì xác suất lần 2 bốc được bi xanh là:</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>2</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><mn>5</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong <strong>kiểm định chất lượng công nghiệp</strong>, lấy mẫu có hoàn lại và không hoàn lại giúp kĩ sư đánh giá chính xác tỉ lệ sản phẩm lỗi trong dây chuyền.</p><p style="margin-bottom:6px;">• Trong <strong>khoa học dữ liệu và AI</strong>, giả thiết các đặc trưng độc lập (Naive Bayes) là nền tảng cho bộ lọc thư rác email và phân loại văn bản!</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":2,"explainHtml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mo>∪</mo><mi>B</mi><mo>=</mo><mo>{</mo><mn>2</mn><mo>;</mo><mn>4</mn><mo>;</mo><mn>5</mn><mo>;</mo><mn>6</mn><mo>}</mo></math> gồm đúng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn></math> phần tử."},{"correctIndex":0,"explainHtml":"Vì bỏ lại viên bi sau lần 1 nên xác suất ở lần 2 luôn là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac></math>, không phụ thuộc kết quả lần 1."},{"correctIndex":1,"explainHtml":"Sau khi lấy ra <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>1</mn></math> bi đỏ, hộp còn <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn></math> đỏ và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>3</mn></math> xanh (tổng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>7</mn></math> bi), nên xác suất lấy bi xanh là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>7</mn></mrow></mfrac></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var venMode = 'union';
+    function showVen(mode) {
+      venMode = mode;
+      var fillA = '#e2e8f0', fillB = '#e2e8f0', fillMid = '#e2e8f0', bg = '#f8fafc';
+      var desc = '';
+      if (mode === 'union') {
+        fillA = '#93c5fd'; fillB = '#c4b5fd'; fillMid = '#60a5fa';
+        desc = '<strong>Biến cố hợp A ∪ B = {2; 4; 5; 6}</strong> (4 kết quả) — Ít nhất một trong hai biến cố A hoặc B xảy ra.';
+      } else if (mode === 'inter') {
+        fillA = '#f1f5f9'; fillB = '#f1f5f9'; fillMid = '#2563eb';
+        desc = '<strong>Biến cố giao AB = {4; 6}</strong> (2 kết quả) — Cả A (chẵn) và B (> 3) cùng xảy ra.';
+      } else if (mode === 'onlyA') {
+        fillA = '#f59e0b'; fillB = '#f1f5f9'; fillMid = '#f1f5f9';
+        desc = '<strong>Chỉ A xảy ra (A ∩ B̄) = {2}</strong> (1 kết quả) — Số chấm chẵn nhưng không lớn hơn 3.';
+      } else {
+        bg = '#bbf7d0'; fillA = '#ffffff'; fillB = '#ffffff'; fillMid = '#ffffff';
+        desc = '<strong>Cả hai đều không xảy ra (Ā ∩ B̄) = {1; 3}</strong> (2 kết quả) — Nằm ngoài cả hai vòng tròn A và B.';
+      }
+      var svg = document.getElementById('svg-ven');
+      svg.innerHTML =
+        '<rect x="10" y="10" width="400" height="170" rx="12" fill="' + bg + '" stroke="#64748b" stroke-width="2"/>' +
+        '<text x="24" y="30" font-size="12" font-weight="bold" fill="#334155">Ω = {1; 2; 3; 4; 5; 6}</text>' +
+        '<text x="35" y="160" font-size="14" font-weight="bold" fill="#15803d">1, 3</text>' +
+        '<defs><clipPath id="clipA"><circle cx="165" cy="98" r="65"/></clipPath></defs>' +
+        '<circle cx="165" cy="98" r="65" fill="' + fillA + '" stroke="#1d4ed8" stroke-width="2.5"/>' +
+        '<circle cx="255" cy="98" r="65" fill="' + fillB + '" stroke="#7c3aed" stroke-width="2.5"/>' +
+        '<circle cx="255" cy="98" r="65" fill="' + fillMid + '" clip-path="url(#clipA)"/>' +
+        '<circle cx="165" cy="98" r="65" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>' +
+        '<circle cx="255" cy="98" r="65" fill="none" stroke="#7c3aed" stroke-width="2.5"/>' +
+        '<text x="125" y="55" font-size="13" font-weight="bold" fill="#1e3a8a">A (Chẵn)</text>' +
+        '<text x="268" y="55" font-size="13" font-weight="bold" fill="#5b21b6">B (&gt; 3)</text>' +
+        '<text x="135" y="103" font-size="16" font-weight="bold" fill="#0f172a">2</text>' +
+        '<text x="210" y="103" text-anchor="middle" font-size="16" font-weight="bold" fill="' + (mode === 'inter' ? '#ffffff' : '#0f172a') + '">4, 6</text>' +
+        '<text x="282" y="103" font-size="16" font-weight="bold" fill="#0f172a">5</text>';
+      document.getElementById('ven-info').innerHTML = desc;
+    }
+
+    var withReplacement = true;
+    function setMode(rep) {
+      withReplacement = rep;
+      document.getElementById('btn-rep').className = rep ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btn-norep').className = !rep ? 'btn btn-warm' : 'btn btn-outline';
+      updateUrn();
+    }
+    function updateUrn() {
+      var r = Number(document.getElementById('sl-red').value);
+      var b = Number(document.getElementById('sl-blue').value);
+      document.getElementById('lbl-red').textContent = r;
+      document.getElementById('lbl-blue').textContent = b;
+      var tot = r + b;
+      var pB_given_A = withReplacement ? (b / tot) : (b / (tot - 1));
+      var pB_given_notA = withReplacement ? (b / tot) : ((b - 1) / (tot - 1));
+      var badge = withReplacement
+        ? '<span style="color:#16a34a; font-weight:800;">✅ ĐỘC LẬP (Xác suất lần 2 KHÔNG ĐỔI!)</span>'
+        : '<span style="color:#dc2626; font-weight:800;">⚠️ KHÔNG ĐỘC LẬP (Xác suất lần 2 BỊ THAY ĐỔI!)</span>';
+      document.getElementById('urn-readout').innerHTML =
+        '<strong>Hộp hiện tại:</strong> ' + r + ' bi Đỏ + ' + b + ' bi Xanh = ' + tot + ' bi.<br>' +
+        '• Xét <strong>A</strong>: "Lần 1 bốc bi Đỏ" và <strong>B</strong>: "Lần 2 bốc bi Xanh".<br>' +
+        '• Nếu lần 1 ra Đỏ (A xảy ra), xác suất lần 2 ra Xanh là: <strong>' + (pB_given_A * 100).toFixed(1) + '%</strong> (' + (withReplacement ? (b + '/' + tot) : (b + '/' + (tot - 1))) + ')<br>' +
+        '• Nếu lần 1 ra Xanh (Ā xảy ra), xác suất lần 2 ra Xanh là: <strong>' + (pB_given_notA * 100).toFixed(1) + '%</strong> (' + (withReplacement ? (b + '/' + tot) : ((b - 1) + '/' + (tot - 1))) + ')<br>' +
+        '• Kết luận: ' + badge;
+    }
+    function simUrn(trials) {
+      var r = Number(document.getElementById('sl-red').value);
+      var b = Number(document.getElementById('sl-blue').value);
+      var tot = r + b;
+      var cntA = 0, cntB_A = 0, cntNotA = 0, cntB_NotA = 0;
+      for (var i = 0; i < trials; i++) {
+        var firstRed = Math.random() < (r / tot);
+        var secondBlue;
+        if (withReplacement) {
+          secondBlue = Math.random() < (b / tot);
+        } else {
+          secondBlue = firstRed ? (Math.random() < (b / (tot - 1))) : (Math.random() < ((b - 1) / (tot - 1)));
+        }
+        if (firstRed) { cntA++; if (secondBlue) cntB_A++; }
+        else { cntNotA++; if (secondBlue) cntB_NotA++; }
+      }
+      updateUrn();
+      var f1 = cntA ? (cntB_A / cntA * 100).toFixed(1) : '0';
+      var f2 = cntNotA ? (cntB_NotA / cntNotA * 100).toFixed(1) : '0';
+      document.getElementById('urn-readout').innerHTML +=
+        '<div style="margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1; color:#1e40af;">' +
+        '🎲 <strong>Kết quả mô phỏng ' + trials + ' lượt:</strong> Tần suất lần 2 ra Xanh khi lần 1 ra Đỏ = <strong>' + f1 + '%</strong>; khi lần 1 ra Xanh = <strong>' + f2 + '%</strong>.</div>';
+    }
+    showVen('union');
+    updateUrn();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>
