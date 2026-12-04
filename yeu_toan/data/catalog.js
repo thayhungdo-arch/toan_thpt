@@ -1,7 +1,7 @@
 window.YEU_TOAN_CATALOG = {
   "appName": "Yeu Toan",
-  "version": "1.2.0",
-  "updatedAt": "2026-12-03",
+  "version": "1.3.0",
+  "updatedAt": "2026-12-04",
   "teacher": {
     "name": "Thầy Hưng",
     "passcode": "008397",
@@ -27,11 +27,11 @@ window.YEU_TOAN_CATALOG = {
       "badge": "Bài thầy giao"
     },
     "12": {
-      "title": "Nguyên hàm – Bài giảng & Luyện tập",
-      "subtitle": "Lí thuyết & Phân dạng • Chương IV: Nguyên hàm và tích phân",
-      "url": "../nguyenham.html",
+      "title": "Chủ đề 1: Tính đơn điệu và cực trị của hàm số – Tự học & Phân dạng",
+      "subtitle": "Toán 12 (Tập 1 & Tập 2) • Đầy đủ 19 Chủ đề chuẩn KNTT",
+      "url": "./content/toan12/tu_hoc_toan_12_chu_de_1_tinh_don_dieu_va_cuc_tri_kntt.html",
       "category": "theory",
-      "badge": "Trọng tâm"
+      "badge": "19 Chủ đề"
     }
   },
   "weeklyChallenge": {
@@ -51,9 +51,9 @@ window.YEU_TOAN_CATALOG = {
     },
     "12": {
       "week": "Tuần 1",
-      "title": "Weekly Maths Challenge – Lớp 12",
-      "desc": "Thử thách vận dụng cao & mô hình hóa thực tiễn chuẩn thi TNTHPT dành cho khối 12 (+50 XP)!",
-      "url": "../hk1_12_vietduc.html",
+      "title": "Weekly Maths Challenge – Lớp 12: Nghịch lí Monty Hall & Công thức Bayes",
+      "desc": "Thử thách xác suất có điều kiện siêu thú vị dành cho khối 12 (+50 XP)!",
+      "url": "./content/toan12/kham_pha_bai_toan_monty_hall_va_xac_suat_co_dieu_kien_chu_de_18_toan_12_kntt.html",
       "xp": 50
     }
   },
@@ -693,78 +693,612 @@ window.YEU_TOAN_CATALOG = {
       "book": "SGK Toán 12 – Kết nối tri thức với cuộc sống",
       "chapters": [
         {
-          "id": "12-c1",
+          "id": "12-cd1",
           "term": 1,
-          "code": "Chương I",
-          "title": "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+          "chapterGroup": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+          "code": "Chủ đề 1",
+          "title": "Tính đơn điệu và cực trị của hàm số",
           "icon": "📈",
-          "theory": [],
-          "stem": [],
+          "theory": [
+            {
+              "id": "12-cd1-theory",
+              "title": "Chủ đề 1: Tính đơn điệu và cực trị của hàm số – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_1_tinh_don_dieu_va_cuc_tri_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd1-stem",
+              "title": "KHÁM PHÁ: ĐỈNH CAO VÀ THUNG LŨNG CỦA ĐỒ THỊ",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 1",
+              "url": "./content/toan12/kham_pha_dinh_cao_va_thung_lung_cua_do_thi_chu_de_1_toan_12_kntt.html"
+            }
+          ],
           "exam": [
             {
-              "id": "12-c1-e1",
-              "title": "Đề ôn tập Học kì I – Toán 12 (Việt Đức)",
-              "meta": "Đề thi thử chuẩn TNTHPT • 90 phút",
-              "url": "../hk1_12_vietduc.html"
+              "id": "12-cd1-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 1",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_1_tinh_don_dieu_va_cuc_tri_toan_12_kntt.html"
             }
           ]
         },
         {
-          "id": "12-c2",
+          "id": "12-cd2",
           "term": 1,
-          "code": "Chương II",
-          "title": "Vectơ và hệ trục tọa độ trong không gian",
-          "icon": "🧭",
-          "theory": [],
-          "stem": [],
-          "exam": []
-        },
-        {
-          "id": "12-c3",
-          "term": 1,
-          "code": "Chương III",
-          "title": "Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
-          "icon": "📊",
-          "theory": [],
-          "stem": [],
-          "exam": []
-        },
-        {
-          "id": "12-c4",
-          "term": 2,
-          "code": "Chương IV",
-          "title": "Nguyên hàm và tích phân",
-          "icon": "🌀",
+          "chapterGroup": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+          "code": "Chủ đề 2",
+          "title": "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
+          "icon": "🏔️",
           "theory": [
             {
-              "id": "12-c4-t1",
-              "title": "Bài giảng & Luyện tập: Nguyên hàm",
-              "meta": "Lí thuyết + Ví dụ minh họa + Luyện tập",
-              "url": "../nguyenham.html"
+              "id": "12-cd2-theory",
+              "title": "Chủ đề 2: Giá trị lớn nhất và giá trị nhỏ nhất của hàm số – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_2_gtln_va_gtnn_kntt.html"
             }
           ],
-          "stem": [],
-          "exam": []
+          "stem": [
+            {
+              "id": "12-cd2-stem",
+              "title": "KHÁM PHÁ: THIẾT KẾ HỘP THỂ TÍCH LỚN NHẤT",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 2",
+              "url": "./content/toan12/kham_pha_thiet_ke_hop_the_tich_lon_nhat_chu_de_2_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd2-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 2",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_2_gtln_va_gtnn_toan_12_kntt.html"
+            }
+          ]
         },
         {
-          "id": "12-c5",
-          "term": 2,
-          "code": "Chương V",
-          "title": "Phương pháp tọa độ trong không gian",
-          "icon": "🧊",
-          "theory": [],
-          "stem": [],
-          "exam": []
+          "id": "12-cd3",
+          "term": 1,
+          "chapterGroup": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+          "code": "Chủ đề 3",
+          "title": "Đường tiệm cận của đồ thị hàm số",
+          "icon": "🧲",
+          "theory": [
+            {
+              "id": "12-cd3-theory",
+              "title": "Chủ đề 3: Đường tiệm cận của đồ thị hàm số – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_3_duong_tiem_can_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd3-stem",
+              "title": "KHÁM PHÁ: GIỚI HẠN NỒNG ĐỘ THUỐC & ĐƯỜNG TIỆM CẬN",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 3",
+              "url": "./content/toan12/kham_pha_gioi_han_nong_do_thuoc_va_tiem_can_chu_de_3_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd3-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 3",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_3_duong_tiem_can_toan_12_kntt.html"
+            }
+          ]
         },
         {
-          "id": "12-c6",
+          "id": "12-cd4",
+          "term": 1,
+          "chapterGroup": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+          "code": "Chủ đề 4",
+          "title": "Khảo sát sự biến thiên và vẽ đồ thị của hàm số",
+          "icon": "🎨",
+          "theory": [
+            {
+              "id": "12-cd4-theory",
+              "title": "Chủ đề 4: Khảo sát sự biến thiên và vẽ đồ thị của hàm số – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_4_khao_sat_va_ve_do_thi_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd4-stem",
+              "title": "KHÁM PHÁ: VẼ ĐỒ THỊ TƯƠNG TÁC BẬC BA & PHÂN THỨC",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 4",
+              "url": "./content/toan12/kham_pha_ve_do_thi_tuong_tac_bac_ba_phan_thuc_chu_de_4_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd4-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 4",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_4_khao_sat_va_ve_do_thi_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd5",
+          "term": 1,
+          "chapterGroup": "Chương I. Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số",
+          "code": "Chủ đề 5",
+          "title": "Ứng dụng đạo hàm để giải quyết một số vấn đề thực tiễn",
+          "icon": "💼",
+          "theory": [
+            {
+              "id": "12-cd5-theory",
+              "title": "Chủ đề 5: Ứng dụng đạo hàm để giải quyết một số vấn đề thực tiễn – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_5_ung_dung_dao_ham_thuc_tien_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd5-stem",
+              "title": "KHÁM PHÁ: TỐI ƯU DOANH THU & LỢI NHUẬN DOANH NGHIỆP",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 5",
+              "url": "./content/toan12/kham_pha_toi_uu_doanh_thu_va_chi_phi_chu_de_5_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd5-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 5",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_5_ung_dung_dao_ham_thuc_tien_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd6",
+          "term": 1,
+          "chapterGroup": "Chương II. Vectơ và hệ trục tọa độ trong không gian",
+          "code": "Chủ đề 6",
+          "title": "Vectơ trong không gian",
+          "icon": "🧭",
+          "theory": [
+            {
+              "id": "12-cd6-theory",
+              "title": "Chủ đề 6: Vectơ trong không gian – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_6_vecto_trong_khong_gian_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd6-stem",
+              "title": "KHÁM PHÁ: CÂN BẰNG LỰC TRONG KHÔNG GIAN 3D",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 6",
+              "url": "./content/toan12/kham_pha_can_bang_luc_trong_khong_gian_3d_chu_de_6_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd6-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 6",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_6_vecto_trong_khong_gian_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd7",
+          "term": 1,
+          "chapterGroup": "Chương II. Vectơ và hệ trục tọa độ trong không gian",
+          "code": "Chủ đề 7",
+          "title": "Hệ trục tọa độ trong không gian",
+          "icon": "🛸",
+          "theory": [
+            {
+              "id": "12-cd7-theory",
+              "title": "Chủ đề 7: Hệ trục tọa độ trong không gian – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_7_he_truc_toa_do_oxyz_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd7-stem",
+              "title": "KHÁM PHÁ: ĐỊNH VỊ DRONE TRONG KHÔNG GIAN Oxyz",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 7",
+              "url": "./content/toan12/kham_pha_dinh_vi_drone_trong_khong_gian_oxyz_chu_de_7_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd7-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 7",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_7_he_truc_toa_do_oxyz_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd8",
+          "term": 1,
+          "chapterGroup": "Chương II. Vectơ và hệ trục tọa độ trong không gian",
+          "code": "Chủ đề 8",
+          "title": "Biểu thức tọa độ của các phép toán vectơ",
+          "icon": "📡",
+          "theory": [
+            {
+              "id": "12-cd8-theory",
+              "title": "Chủ đề 8: Biểu thức tọa độ của các phép toán vectơ – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_8_bieu_thuc_toa_do_vecto_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd8-stem",
+              "title": "KHÁM PHÁ: GÓC CHIẾU & KHOẢNG CÁCH RADAR 3D",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 8",
+              "url": "./content/toan12/kham_pha_goc_chieu_va_khoang_cach_radar_3d_chu_de_8_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd8-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 8",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_8_bieu_thuc_toa_do_vecto_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd9",
+          "term": 1,
+          "chapterGroup": "Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+          "code": "Chủ đề 9",
+          "title": "Khoảng biến thiên và khoảng tứ phân vị",
+          "icon": "📊",
+          "theory": [
+            {
+              "id": "12-cd9-theory",
+              "title": "Chủ đề 9: Khoảng biến thiên và khoảng tứ phân vị – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_9_khoang_bien_thien_tu_phan_vi_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd9-stem",
+              "title": "KHÁM PHÁ: PHÂN TÍCH ĐIỂM THI GHÉP NHÓM & GIÁ TRỊ NGOẠI LỆ",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 9",
+              "url": "./content/toan12/kham_pha_phan_tich_diem_thi_ghep_nhom_chu_de_9_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd9-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 9",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_9_khoang_bien_thien_tu_phan_vi_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd10",
+          "term": 1,
+          "chapterGroup": "Chương III. Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm",
+          "code": "Chủ đề 10",
+          "title": "Phương sai và độ lệch chuẩn",
+          "icon": "📉",
+          "theory": [
+            {
+              "id": "12-cd10-theory",
+              "title": "Chủ đề 10: Phương sai và độ lệch chuẩn – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_10_phuong_sai_do_lech_chuan_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd10-stem",
+              "title": "KHÁM PHÁ: ĐO RỦI RO ĐẦU TƯ TÀI CHÍNH BẰNG ĐỘ LỆCH CHUẨN",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 10",
+              "url": "./content/toan12/kham_pha_do_rui_ro_dau_tu_va_do_lech_chuan_chu_de_10_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd10-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 10",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_10_phuong_sai_do_lech_chuan_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd11",
           "term": 2,
-          "code": "Chương VI",
+          "chapterGroup": "Chương IV. Nguyên hàm và tích phân",
+          "code": "Chủ đề 11",
+          "title": "Nguyên hàm",
+          "icon": "🔄",
+          "theory": [
+            {
+              "id": "12-cd11-theory",
+              "title": "Chủ đề 11: Nguyên hàm – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_11_nguyen_ham_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd11-stem",
+              "title": "KHÁM PHÁ: TÌM QUÃNG ĐƯỜNG TỪ VẬN TỐC BẰNG NGUYÊN HÀM",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 11",
+              "url": "./content/toan12/kham_pha_quang_duong_tu_van_toc_nguyen_ham_chu_de_11_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd11-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 11",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_11_nguyen_ham_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd12",
+          "term": 2,
+          "chapterGroup": "Chương IV. Nguyên hàm và tích phân",
+          "code": "Chủ đề 12",
+          "title": "Tích phân",
+          "icon": "∫",
+          "theory": [
+            {
+              "id": "12-cd12-theory",
+              "title": "Chủ đề 12: Tích phân – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_12_tich_phan_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd12-stem",
+              "title": "KHÁM PHÁ: TỔNG RIEMANN & TÍCH PHÂN XÁC ĐỊNH",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 12",
+              "url": "./content/toan12/kham_pha_tong_riemann_va_tich_phan_xac_dinh_chu_de_12_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd12-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 12",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_12_tich_phan_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd13",
+          "term": 2,
+          "chapterGroup": "Chương IV. Nguyên hàm và tích phân",
+          "code": "Chủ đề 13",
+          "title": "Ứng dụng hình học của tích phân",
+          "icon": "🏺",
+          "theory": [
+            {
+              "id": "12-cd13-theory",
+              "title": "Chủ đề 13: Ứng dụng hình học của tích phân – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_13_ung_dung_hinh_hoc_tich_phan_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd13-stem",
+              "title": "KHÁM PHÁ: THỂ TÍCH KHỐI TRÒN XOAY & CỔNG VÒM PARABOL",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 13",
+              "url": "./content/toan12/kham_pha_the_tich_khoi_tron_xoay_va_cong_vong_chu_de_13_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd13-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 13",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_13_ung_dung_hinh_hoc_tich_phan_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd14",
+          "term": 2,
+          "chapterGroup": "Chương V. Phương pháp tọa độ trong không gian",
+          "code": "Chủ đề 14",
+          "title": "Phương trình mặt phẳng",
+          "icon": "📐",
+          "theory": [
+            {
+              "id": "12-cd14-theory",
+              "title": "Chủ đề 14: Phương trình mặt phẳng – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_14_phuong_trinh_mat_phang_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd14-stem",
+              "title": "KHÁM PHÁ: MẶT PHẲNG KIẾN TRÚC & KHOẢNG CÁCH 3D",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 14",
+              "url": "./content/toan12/kham_pha_mat_phang_kien_truc_va_khoang_cach_3d_chu_de_14_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd14-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 14",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_14_phuong_trinh_mat_phang_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd15",
+          "term": 2,
+          "chapterGroup": "Chương V. Phương pháp tọa độ trong không gian",
+          "code": "Chủ đề 15",
+          "title": "Phương trình đường thẳng trong không gian",
+          "icon": "✈️",
+          "theory": [
+            {
+              "id": "12-cd15-theory",
+              "title": "Chủ đề 15: Phương trình đường thẳng trong không gian – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_15_phuong_trinh_duong_thang_oxyz_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd15-stem",
+              "title": "KHÁM PHÁ: ĐƯỜNG BAY KHÔNG LƯU 3D TRONG Oxyz",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 15",
+              "url": "./content/toan12/kham_pha_duong_bay_khong_luu_3d_chu_de_15_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd15-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 15",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_15_phuong_trinh_duong_thang_oxyz_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd16",
+          "term": 2,
+          "chapterGroup": "Chương V. Phương pháp tọa độ trong không gian",
+          "code": "Chủ đề 16",
+          "title": "Công thức tính góc trong không gian",
+          "icon": "☀️",
+          "theory": [
+            {
+              "id": "12-cd16-theory",
+              "title": "Chủ đề 16: Công thức tính góc trong không gian – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_16_cong_thuc_tinh_goc_oxyz_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd16-stem",
+              "title": "KHÁM PHÁ: GÓC CHIẾU NẮNG & TẤM PIN MẶT TRỜI 3D",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 16",
+              "url": "./content/toan12/kham_pha_goc_chieu_nang_pin_mat_troi_3d_chu_de_16_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd16-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 16",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_16_cong_thuc_tinh_goc_oxyz_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd17",
+          "term": 2,
+          "chapterGroup": "Chương V. Phương pháp tọa độ trong không gian",
+          "code": "Chủ đề 17",
+          "title": "Phương trình mặt cầu",
+          "icon": "🌐",
+          "theory": [
+            {
+              "id": "12-cd17-theory",
+              "title": "Chủ đề 17: Phương trình mặt cầu – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_17_phuong_trinh_mat_cau_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd17-stem",
+              "title": "KHÁM PHÁ: ĐỊNH VỊ VỆ TINH GPS & GIAO ĐIỂM CÁC MẶT CẦU",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 17",
+              "url": "./content/toan12/kham_pha_dinh_vi_ve_tinh_gps_va_mat_cau_chu_de_17_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd17-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 17",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_17_phuong_trinh_mat_cau_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd18",
+          "term": 2,
+          "chapterGroup": "Chương VI. Xác suất có điều kiện",
+          "code": "Chủ đề 18",
           "title": "Xác suất có điều kiện",
           "icon": "🎲",
-          "theory": [],
-          "stem": [],
-          "exam": []
+          "theory": [
+            {
+              "id": "12-cd18-theory",
+              "title": "Chủ đề 18: Xác suất có điều kiện – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_18_xac_suat_co_dieu_kien_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd18-stem",
+              "title": "KHÁM PHÁ: BÀI TOÁN MONTY HALL & XÁC SUẤT CÓ ĐIỀU KIỆN",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 18",
+              "url": "./content/toan12/kham_pha_bai_toan_monty_hall_va_xac_suat_co_dieu_kien_chu_de_18_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd18-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 18",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_18_xac_suat_co_dieu_kien_toan_12_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "12-cd19",
+          "term": 2,
+          "chapterGroup": "Chương VI. Xác suất có điều kiện",
+          "code": "Chủ đề 19",
+          "title": "Công thức xác suất toàn phần và công thức Bayes",
+          "icon": "🧬",
+          "theory": [
+            {
+              "id": "12-cd19-theory",
+              "title": "Chủ đề 19: Công thức xác suất toàn phần và công thức Bayes – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan12/tu_hoc_toan_12_chu_de_19_xac_suat_toan_phan_va_bayes_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "12-cd19-stem",
+              "title": "KHÁM PHÁ: XÉT NGHIỆM Y KHOA & NGHỊCH LÍ DƯƠNG TÍNH GIẢ (BAYES)",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 19",
+              "url": "./content/toan12/kham_pha_xet_nghiem_y_khoa_va_cong_thuc_bayes_chu_de_19_toan_12_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "12-cd19-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 19",
+              "meta": "Luyện thi 30 phút • Chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "url": "./content/toan12/de_luyen_20_cau_trac_nghiem_chu_de_19_xac_suat_toan_phan_va_bayes_toan_12_kntt.html"
+            }
+          ]
         }
       ]
     }

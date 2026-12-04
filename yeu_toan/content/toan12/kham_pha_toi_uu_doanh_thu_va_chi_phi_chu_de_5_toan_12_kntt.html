@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: TỐI ƯU DOANH THU & LỢI NHUẬN DOANH NGHIỆP</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 5 • Ứng dụng Kinh tế</div>
+    <div class="hero-title">KHÁM PHÁ: TỐI ƯU DOANH THU & LỢI NHUẬN DOANH NGHIỆP</div>
+    <div class="hero-sub">Trực quan hóa nguyên lí vàng P'(x) = 0 ⇔ R'(x) = C'(x) (Doanh thu cận biên = Chi phí cận biên)</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Một xưởng khởi nghiệp sản xuất tai nghe không dây bán với giá thị trường <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math> (nghìn đồng/chiếc). Tổng chi phí để sản xuất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> chiếc mỗi ngày được mô hình hóa bởi hàm bậc hai <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi><mo>+</mo><mi>F</mi></math>, trong đó <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math> là chi phí cố định (thuê mặt bằng, điện nước).</p><p style="margin-bottom:8px;">Khi đó tổng doanh thu là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>p</mi><mo>·</mo><mi>x</mi></math> và tổng lợi nhuận là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>R</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>-</mo><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>-</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>p</mi><mo>-</mo><mn>20</mn><mo>)</mo><mi>x</mi><mo>-</mo><mi>F</mi></math>.</p><p style="margin-bottom:8px;">Hãy kéo thanh trượt sản lượng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> và giá bán <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math> bên dưới để quan sát điểm cực đại của đường cong lợi nhuận — đúng tại nơi đạo hàm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math> (tức doanh thu cận biên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>p</mi></math> bằng chi phí cận biên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>20</mn></math>)!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Giá bán <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math>: <span id="v-p">100</span> nghìn đ</div>
+        <input id="sl-p" type="range" min="60" max="140" step="10" value="100" style="width:100%;" oninput="updLab5()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#0f766e;">Sản lượng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math>: <span id="v-x">40</span> chiếc</div>
+        <input id="sl-x" type="range" min="5" max="80" step="1" value="40" style="width:100%;" oninput="updLab5()">
+      </label>
+      <label style="background:#fef3c7;padding:10px;border-radius:10px;border:1px solid #f59e0b;">
+        <div style="font-weight:700;color:#92400e;">Chi phí cố định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math>: <span id="v-f">400</span> nghìn đ</div>
+        <input id="sl-f" type="range" min="100" max="800" step="100" value="400" style="width:100%;" oninput="updLab5()">
+      </label>
+    </div>
+    <svg id="svg5" viewBox="0 0 420 210" style="width:100%;max-height:225px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res5" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với giá bán <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>=</mo><mn>100</mn></math> nghìn đồng và chi phí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>20</mn><mi>x</mi><mo>+</mo><mn>400</mn></math>, lợi nhuận <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> đạt cực đại khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math> chiếc.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn></math> chiếc.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>30</mn></math> chiếc.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn></math> chiếc.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi thay đổi chi phí cố định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math> (từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>400</mn></math> lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>700</mn></math> nghìn đồng), sản lượng tối ưu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mo>*</mo></msup></math> có thay đổi không?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Không thay đổi, vì đạo hàm của hằng số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math> bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Tăng lên để bù chi phí cố định.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Giảm xuống để tiết kiệm.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Tăng gấp đôi.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu tại sản lượng hiện tại có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mi>C</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo></math> thì doanh nghiệp nên làm gì để tăng lợi nhuận?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Tăng sản lượng vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>P</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Giảm sản lượng.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Giữ nguyên sản lượng.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Ngừng sản xuất.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Nguyên lí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>C</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo></math> là một trong những định lí nền tảng của Kinh tế vi mô, giải thích vì sao doanh nghiệp không nên sản xuất càng nhiều càng tốt.</p><p style="margin-bottom:6px;">• Nhờ đạo hàm, mọi bài toán tối ưu trong sản xuất, vận tải và tài chính đều có thể giải chính xác thay vì dò thủ công.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>P</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>100</mn><mo>-</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>20</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>⇔</mo><mn>2</mn><mi>x</mi><mo>=</mo><mn>80</mn><mo>⇔</mo><mi>x</mi><mo>=</mo><mn>40</mn></math> chiếc."},{"correctIndex":0,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>F</mi><mo>'</mo><mo>=</mo><mn>0</mn></math> nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>P</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>-</mo><mn>2</mn><mi>x</mi><mo>+</mo><mo>(</mo><mi>p</mi><mo>-</mo><mn>20</mn><mo>)</mo></math> không phụ thuộc vào <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>F</mi></math>; sản lượng tối ưu <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mi>x</mi><mo>*</mo></msup></math> giữ nguyên, chỉ có mức lợi nhuận tối đa giảm đi."},{"correctIndex":0,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>P</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>R</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>-</mo><mi>C</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math> nên hàm lợi nhuận đang đồng biến; tăng sản lượng sẽ làm lợi nhuận tăng thêm."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updLab5() {
+      var p = parseFloat(document.getElementById('sl-p').value);
+      var x = parseFloat(document.getElementById('sl-x').value);
+      var F = parseFloat(document.getElementById('sl-f').value);
+      document.getElementById('v-p').innerText = p;
+      document.getElementById('v-x').innerText = x;
+      document.getElementById('v-f').innerText = F;
+
+      var R = p * x;
+      var C = x * x + 20 * x + F;
+      var P = R - C;
+      var xOpt = (p - 20) / 2;
+      var pMax = xOpt * xOpt - F;
+      var MR = p;
+      var MC = 2 * x + 20;
+
+      // Vẽ đồ thị P(t) trên t ∈ [0; 80]
+      var pts = [];
+      var maxY = Math.max(pMax, 1000);
+      var minY = -1000;
+      function mapX(t) { return 40 + (t / 80) * 360; }
+      function mapY(val) {
+        var clamped = Math.max(minY, Math.min(maxY + 200, val));
+        return 185 - ((clamped - minY) / (maxY + 200 - minY)) * 165;
+      }
+      for (var t = 0; t <= 80; t += 2) {
+        var pv = -t * t + (p - 20) * t - F;
+        pts.push(mapX(t).toFixed(1) + ',' + mapY(pv).toFixed(1));
+      }
+      var y0 = mapY(0);
+      var cx = mapX(x), cy = mapY(P);
+      var ox = mapX(xOpt), oy = mapY(pMax);
+
+      document.getElementById('svg5').innerHTML =
+        '<line x1="40" y1="' + y0 + '" x2="405" y2="' + y0 + '" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<line x1="40" y1="15" x2="40" y2="195" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<text x="385" y="' + (y0 - 6) + '" font-size="11" fill="#475569">x</text>' +
+        '<text x="45" y="24" font-size="11" fill="#475569">Lợi nhuận P(x)</text>' +
+        '<polyline fill="none" stroke="#2563eb" stroke-width="3" points="' + pts.join(' ') + '"/>' +
+        '<line x1="' + ox + '" y1="' + oy + '" x2="' + ox + '" y2="' + y0 + '" stroke="#16a34a" stroke-dasharray="4 4" stroke-width="1.5"/>' +
+        '<circle cx="' + ox + '" cy="' + oy + '" r="6" fill="#16a34a"/>' +
+        '<text x="' + Math.min(ox + 8, 300) + '" y="' + Math.max(oy - 6, 26) + '" font-size="11" font-weight="700" fill="#15803d">Max (x=' + xOpt + ')</text>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#dc2626"/>';
+
+      var advice = Math.abs(x - xOpt) < 0.5
+        ? '<span style="color:#15803d;font-weight:700;">Tuyệt vời! Bạn đang ở đúng điểm tối ưu P′(x) = 0 (MR = MC).</span>'
+        : (x < xOpt
+          ? '<span style="color:#b45309;font-weight:700;">Nên tăng sản lượng!</span> Vì doanh thu cận biên MR = ' + MR + ' > chi phí cận biên MC = ' + MC + '.'
+          : '<span style="color:#b91c1c;font-weight:700;">Đang sản xuất quá mức!</span> Vì doanh thu cận biên MR = ' + MR + ' < chi phí cận biên MC = ' + MC + '.');
+
+      document.getElementById('res5').innerHTML =
+        '<div><strong>Tại x = ' + x + ' chiếc:</strong> Doanh thu R = <strong>' + R + '</strong> nghìn đ | Chi phí C = <strong>' + C + '</strong> nghìn đ | Lợi nhuận P = <strong style="color:' + (P >= 0 ? '#15803d' : '#dc2626') + ';">' + P + '</strong> nghìn đ.</div>' +
+        '<div style="margin-top:5px;"><strong>Đạo hàm cận biên:</strong> R′(x) = ' + MR + ', C′(x) = ' + MC + ' ⇒ P′(x) = ' + (MR - MC) + '.</div>' +
+        '<div style="margin-top:5px;">' + advice + ' (Sản lượng tối ưu: x* = ' + xOpt + ', P_max = ' + pMax + ' nghìn đ).</div>';
+    }
+    updLab5();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: TỔNG RIEMANN & TÍCH PHÂN XÁC ĐỊNH</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 12 • Hình học & Giải tích</div>
+    <div class="hero-title">KHÁM PHÁ: TỔNG RIEMANN & TÍCH PHÂN XÁC ĐỊNH</div>
+    <div class="hero-sub">Trực quan hóa cách chia hình thang cong y = x² trên [0; b] thành n hình chữ nhật để hội tụ về tích phân chính xác b³/3</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Trước khi công thức Newton–Leibniz ra đời, làm thế nào để tính diện tích hình thang cong giới hạn bởi đường cong parabol <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>, trục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi></math> trên đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mi>b</mi><mo>]</mo></math>?</p><p style="margin-bottom:8px;">Ý tưởng thiên tài của **tổng Riemann** là chia đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mi>b</mi><mo>]</mo></math> thành <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> đoạn con bằng nhau, dựng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> hình chữ nhật xấp xỉ rồi cộng diện tích chúng lại. Khi số hình chữ nhật <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> tăng càng lớn, tổng diện tích các hình chữ nhật tiến càng sát đến giá trị chính xác <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msup><mi>b</mi><mn>3</mn></msup></mrow><mrow><mn>3</mn></mrow></mfrac></math>!</p><p style="margin-bottom:8px;">Hãy kéo thanh trượt số hình chữ nhật <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> và cận trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> bên dưới để tận mắt chứng kiến sự hội tụ kỳ diệu của tích phân!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#eff6ff;padding:10px;border-radius:10px;border:1px solid #93c5fd;">
+        <div style="font-weight:700;color:#1e40af;">Số hình chữ nhật <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math>: <span id="v-n">6</span></div>
+        <input id="s-n" type="range" min="2" max="40" step="1" value="6" style="width:100%;" oninput="updateLab12()">
+      </label>
+      <label style="background:#f0fdf4;padding:10px;border-radius:10px;border:1px solid #86efac;">
+        <div style="font-weight:700;color:#166534;">Cận trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math> (trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mi>b</mi><mo>]</mo></math>): <span id="v-b">3</span></div>
+        <input id="s-b" type="range" min="1" max="4" step="1" value="3" style="width:100%;" oninput="updateLab12()">
+      </label>
+    </div>
+    <svg id="svg12" viewBox="0 0 420 200" style="width:100%;max-height:220px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res12" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Giá trị chính xác của diện tích hình thang cong giới hạn bởi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>, trục <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi></math> trên đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo>]</mo></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>27</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi tăng số hình chữ nhật <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math>, sai số giữa tổng Riemann điểm giữa và giá trị tích phân chính xác thay đổi như thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Giảm nhanh tiến dần về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Tăng lên vô hạn.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Không thay đổi.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Bằng hằng số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Với hàm số đồng biến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math> trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mi>b</mi><mo>]</mo></math>, mối quan hệ giữa Tổng trái, Tích phân đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi></math> và Tổng phải là</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Tổng trái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>&lt;</mo><mi>I</mi><mo>&lt;</mo></math> Tổng phải.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Tổng phải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>&lt;</mo><mi>I</mi><mo>&lt;</mo></math> Tổng trái.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Tổng trái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>=</mo><mi>I</mi><mo>=</mo></math> Tổng phải.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>&gt;</mo></math> Tổng phải.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong khoa học máy tính và kỹ thuật, khi một hàm số quá phức tạp không có nguyên hàm sơ cấp, máy tính dùng chính phương pháp chia nhỏ hình chữ nhật / hình thang (tích phân số) để tính xấp xỉ cực nhanh.</p><p style="margin-bottom:6px;">• Tích phân xác định là nền tảng để tính diện tích, thể tích vật thể tròn xoay, công cơ học và xác suất của biến ngẫu nhiên liên tục.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Diện tích bằng <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><msup><mn>3</mn><mn>3</mn></msup></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>9</mn></math>."},{"correctIndex":0,"explainHtml":"Theo định nghĩa tích phân, khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>n</mi><mo>→</mo><mi>∞</mi></math> thì tổng Riemann hội tụ về giá trị đúng của tích phân xác định."},{"correctIndex":0,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math> đồng biến trên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><mn>0</mn><mo>;</mo><mi>b</mi><mo>]</mo></math>, các hình chữ nhật lấy chiều cao đầu mút trái luôn nằm dưới đường cong, còn đầu mút phải luôn trùm lên trên đường cong."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updateLab12() {
+      var n = parseInt(document.getElementById('s-n').value, 10);
+      var b = parseInt(document.getElementById('s-b').value, 10);
+      document.getElementById('v-n').innerText = n;
+      document.getElementById('v-b').innerText = b;
+
+      var dx = b / n;
+      var leftSum = 0, rightSum = 0, midSum = 0;
+      for (var i = 0; i < n; i++) {
+        var xl = i * dx, xr = (i + 1) * dx, xm = (xl + xr) / 2;
+        leftSum += xl * xl * dx;
+        rightSum += xr * xr * dx;
+        midSum += xm * xm * dx;
+      }
+      var exact = (b * b * b) / 3;
+      var errMid = Math.abs(midSum - exact);
+
+      var ox = 45, oy = 165, w = 340, h = 135;
+      var maxY = b * b;
+      var svg = '<line x1="' + ox + '" y1="20" x2="' + ox + '" y2="' + oy + '" stroke="#475569" stroke-width="2"/>';
+      svg += '<line x1="' + ox + '" y1="' + oy + '" x2="400" y2="' + oy + '" stroke="#475569" stroke-width="2"/>';
+
+      for (var j = 0; j < n; j++) {
+        var x0 = j * dx, x1 = (j + 1) * dx, xm2 = (x0 + x1) / 2;
+        var ym = xm2 * xm2;
+        var rx = ox + (x0 / b) * w;
+        var rw = (dx / b) * w;
+        var rh = (ym / maxY) * h;
+        svg += '<rect x="' + rx + '" y="' + (oy - rh) + '" width="' + Math.max(1, rw - 0.5) + '" height="' + rh + '" fill="#38bdf8" opacity="0.45" stroke="#0284c7" stroke-width="0.8"/>';
+      }
+      var pts = [];
+      for (var k = 0; k <= 60; k++) {
+        var xv = (k / 60) * b;
+        var yv = xv * xv;
+        pts.push((ox + (xv / b) * w).toFixed(1) + ',' + (oy - (yv / maxY) * h).toFixed(1));
+      }
+      svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#dc2626" stroke-width="2.5"/>';
+      svg += '<text x="' + (ox + w) + '" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">b = ' + b + '</text>';
+      svg += '<text x="14" y="28" font-size="11" fill="#dc2626">y = x²</text>';
+      document.getElementById('svg12').innerHTML = svg;
+
+      document.getElementById('res12').innerHTML =
+        '<div><strong>Tích phân chính xác (Newton–Leibniz):</strong> ∫₀^' + b + ' x²dx = ' + b + '³/3 = <strong style="color:#15803d;">' + exact.toFixed(4) + '</strong></div>' +
+        '<div>Tổng hình chữ nhật điểm giữa (n = ' + n + '): <strong>' + midSum.toFixed(4) + '</strong> | Sai số: <strong style="color:#dc2626;">' + errMid.toFixed(4) + '</strong></div>' +
+        '<div style="font-size:0.9rem;color:#475569;margin-top:4px;">Tổng trái: ' + leftSum.toFixed(3) + ' &lt; Chính xác (' + exact.toFixed(3) + ') &lt; Tổng phải: ' + rightSum.toFixed(3) + '</div>';
+    }
+    updateLab12();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

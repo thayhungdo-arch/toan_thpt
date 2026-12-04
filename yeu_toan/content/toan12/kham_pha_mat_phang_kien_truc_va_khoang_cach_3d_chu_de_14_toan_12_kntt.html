@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: MẶT PHẲNG KIẾN TRÚC & KHOẢNG CÁCH 3D</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 14 • Hình học Oxyz</div>
+    <div class="hero-title">KHÁM PHÁ: MẶT PHẲNG KIẾN TRÚC & KHOẢNG CÁCH 3D</div>
+    <div class="hero-sub">Mô phỏng mặt phẳng mái nhà nghiêng trong Oxyz và kiểm tra khoảng cách an toàn từ đèn trần đến mái</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Khi thiết kế mái nhà dốc hoặc trần sảnh hội trường trong phần mềm CAD 3D, kiến trúc sư mô tả mặt phẳng mái bằng phương trình tổng quát <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>y</mi><mo>+</mo><mi>C</mi><mi>z</mi><mo>+</mo><mi>D</mi><mo>=</mo><mn>0</mn></math>.</p><p style="margin-bottom:8px;">Để lắp đặt hệ thống đèn chùm hoặc cảm biến phòng cháy tại vị trí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>;</mo><msub><mi>z</mi><mn>0</mn></msub><mo>)</mo></math>, kĩ sư cần tính chính xác khoảng cách vuông góc từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> đến mặt phẳng mái theo công thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>d</mi><mo>(</mo><mi>M</mi><mo>,</mo><mo>(</mo><mi>P</mi><mo>)</mo><mo>)</mo><mo>=</mo><mfrac><mrow><mo>|</mo><mi>A</mi><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>B</mi><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>C</mi><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>D</mi><mo>|</mo></mrow><mrow><msqrt><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>+</mo><msup><mi>B</mi><mn>2</mn></msup><mo>+</mo><msup><mi>C</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></math>.</p><p style="margin-bottom:8px;">Hãy kéo các thanh trượt bên dưới để điều chỉnh độ dốc mái (hệ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math>) và vị trí lắp đèn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><msub><mi>z</mi><mn>0</mn></msub><mo>)</mo></math> trên mặt cắt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi><mi>z</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mn>0</mn></math>), xem khoảng cách vuông góc thay đổi ngay lập tức!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Độ dốc mái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math>: <span id="v-a">1</span></div>
+        <input id="sl-a" type="range" min="-2" max="2" step="0.5" value="1" style="width:100%;" oninput="updLab14()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#0f766e;">Hoành độ đèn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>: <span id="v-x0">2</span> m</div>
+        <input id="sl-x0" type="range" min="0" max="6" step="0.5" value="2" style="width:100%;" oninput="updLab14()">
+      </label>
+      <label style="background:#fef3c7;padding:10px;border-radius:10px;border:1px solid #f59e0b;">
+        <div style="font-weight:700;color:#92400e;">Độ cao đèn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>0</mn></msub></math>: <span id="v-z0">3</span> m</div>
+        <input id="sl-z0" type="range" min="1" max="5" step="0.5" value="3" style="width:100%;" oninput="updLab14()">
+      </label>
+    </div>
+    <svg id="svg14" viewBox="0 0 420 205" style="width:100%;max-height:220px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res14" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với mặt phẳng mái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo><mo>:</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>z</mi><mo>-</mo><mn>12</mn><mo>=</mo><mn>0</mn></math>, một vectơ pháp tuyến của mặt phẳng là</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>n</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>n</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>;</mo><mo>-</mo><mn>12</mn><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>n</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>n</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khoảng cách từ điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo>)</mo></math> đến mặt phẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>P</mi><mo>)</mo><mo>:</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>z</mi><mo>-</mo><mn>28</mn><mo>=</mo><mn>0</mn></math> bằng</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn><mtext> m</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mtext> m</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mtext> m</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mtext> m</mtext></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khi nào điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>;</mo><msub><mi>z</mi><mn>0</mn></msub><mo>)</mo></math> nằm đúng trên mặt phẳng mái <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>y</mi><mo>+</mo><mi>C</mi><mi>z</mi><mo>+</mo><mi>D</mi><mo>=</mo><mn>0</mn></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub><mo>=</mo><msub><mi>y</mi><mn>0</mn></msub><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mi>B</mi><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><mi>C</mi><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><mi>D</mi><mo>=</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>D</mi><mo>=</mo><mn>0</mn></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Phương trình mặt phẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>x</mi><mo>+</mo><mi>B</mi><mi>y</mi><mo>+</mo><mi>C</mi><mi>z</mi><mo>+</mo><mi>D</mi><mo>=</mo><mn>0</mn></math> là nền tảng của đồ họa máy tính 3D (xác định hướng ánh sáng phản xạ nhờ vectơ pháp tuyến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>n</mi></mrow><mo>→</mo></mover></math>).</p><p style="margin-bottom:6px;">• Công thức khoảng cách từ điểm đến mặt phẳng giúp robot tự hành và phần mềm BIM phát hiện va chạm trong không gian ba chiều.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Hệ số của <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></math> lần lượt là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn></math> nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mover><mrow><mi>n</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><mn>1</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>."},{"correctIndex":1,"explainHtml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi><mo>=</mo><mfrac><mrow><mo>|</mo><mn>3</mn><mo>·</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>·</mo><mn>3</mn><mo>-</mo><mn>28</mn><mo>|</mo></mrow><mrow><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>|</mo><mo>-</mo><mn>10</mn><mo>|</mo></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mtext> m</mtext></math>."},{"correctIndex":2,"explainHtml":"Điểm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>M</mi></math> thuộc mặt phẳng khi và chỉ khi tọa độ của nó thỏa mãn phương trình mặt phẳng, tức <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>d</mi><mo>(</mo><mi>M</mi><mo>,</mo><mo>(</mo><mi>P</mi><mo>)</mo><mo>)</mo><mo>=</mo><mn>0</mn></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updLab14() {
+      var A = parseFloat(document.getElementById('sl-a').value);
+      var C = 2, D = -12; // Mặt phẳng Ax + 2z - 12 = 0 (mặt cắt y = 0)
+      var x0 = parseFloat(document.getElementById('sl-x0').value);
+      var z0 = parseFloat(document.getElementById('sl-z0').value);
+      document.getElementById('v-a').innerText = A;
+      document.getElementById('v-x0').innerText = x0;
+      document.getElementById('v-z0').innerText = z0;
+
+      var norm = Math.sqrt(A * A + C * C);
+      var val = A * x0 + C * z0 + D;
+      var dist = Math.abs(val) / norm;
+
+      // Hình chiếu vuông góc H trên Ax + 2z - 12 = 0
+      var t = -val / (A * A + C * C);
+      var hx = x0 + A * t;
+      var hz = z0 + C * t;
+
+      function mx(x) { return 55 + x * 48; }
+      function mz(z) { return 180 - z * 22; }
+
+      var x1 = -0.5, z1 = (12 - A * x1) / 2;
+      var x2 = 7.0, z2 = (12 - A * x2) / 2;
+
+      document.getElementById('svg14').innerHTML =
+        '<line x1="35" y1="180" x2="405" y2="180" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<line x1="55" y1="15" x2="55" y2="190" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<text x="392" y="175" font-size="11" fill="#475569">x</text>' +
+        '<text x="60" y="24" font-size="11" fill="#475569">z (m)</text>' +
+        '<line x1="' + mx(x1) + '" y1="' + mz(z1) + '" x2="' + mx(x2) + '" y2="' + mz(z2) + '" stroke="#2563eb" stroke-width="3.5"/>' +
+        '<line x1="' + mx(x0) + '" y1="' + mz(z0) + '" x2="' + mx(hx) + '" y2="' + mz(hz) + '" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<circle cx="' + mx(hx) + '" cy="' + mz(hz) + '" r="4.5" fill="#16a34a"/>' +
+        '<circle cx="' + mx(x0) + '" cy="' + mz(z0) + '" r="6" fill="#dc2626"/>' +
+        '<text x="' + (mx(x0) + 8) + '" y="' + (mz(z0) + 4) + '" font-size="11" font-weight="700" fill="#dc2626">Đèn M(' + x0 + '; 0; ' + z0 + ')</text>' +
+        '<text x="' + Math.min(mx(hx) + 6, 330) + '" y="' + Math.max(mz(hz) - 6, 22) + '" font-size="11" font-weight="700" fill="#15803d">Hình chiếu H</text>';
+
+      var status = dist >= 1.2
+        ? '<span style="color:#15803d;font-weight:700;">An toàn phòng cháy!</span> Khoảng cách ≥ 1,2 m.'
+        : '<span style="color:#dc2626;font-weight:700;">Cảnh báo quá sát mái!</span> Cần hạ đèn xuống thấp hơn (d < 1,2 m).';
+
+      document.getElementById('res14').innerHTML =
+        '<div><strong>Phương trình mặt phẳng mái:</strong> (' + A + ')x + 0y + 2z − 12 = 0 (VTPT n = (' + A + '; 0; 2), |n| = ' + norm.toFixed(2) + ').</div>' +
+        '<div style="margin-top:5px;"><strong>Khoảng cách vuông góc d(M, (P)):</strong> |' + val.toFixed(1) + '| / ' + norm.toFixed(2) + ' = <strong>' + dist.toFixed(2) + ' m</strong>. ' + status + '</div>';
+    }
+    updLab14();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

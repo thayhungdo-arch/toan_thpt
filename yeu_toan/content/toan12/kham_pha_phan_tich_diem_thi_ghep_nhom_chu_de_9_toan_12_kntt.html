@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: PHÂN TÍCH ĐIỂM THI GHÉP NHÓM & GIÁ TRỊ NGOẠI LỆ</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 9 • Thống kê ứng dụng</div>
+    <div class="hero-title">KHÁM PHÁ: PHÂN TÍCH ĐIỂM THI GHÉP NHÓM & GIÁ TRỊ NGOẠI LỆ</div>
+    <div class="hero-sub">Trực quan hóa biểu đồ tần số ghép nhóm, so sánh Khoảng biến thiên R và Khoảng tứ phân vị ΔQ khi có ngoại lệ</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Sau kỳ thi thử THPT môn Toán của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math> học sinh, giáo viên lập bảng tần số ghép nhóm các điểm số để đánh giá mức độ đồng đều của lớp.</p><p style="margin-bottom:8px;">Nếu chỉ nhìn vào khoảng biến thiên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>=</mo><msub><mi>u</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>-</mo><msub><mi>u</mi><mn>1</mn></msub></math>, chỉ cần <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> học sinh bị điểm rất thấp (ngoại lệ) cũng khiến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math> tăng vọt và làm sai lệch đánh giá chung về cả lớp.</p><p style="margin-bottom:8px;">Hãy kéo các thanh trượt tần số bên dưới (đặc biệt là nhóm ngoại lệ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>)</mo></math>) để quan sát sự khác biệt kịch tính giữa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math> và khoảng tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>-</mo><msub><mi>Q</mi><mn>1</mn></msub></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#fef2f2;padding:10px;border-radius:10px;border:1px solid #fca5a5;">
+        <div style="font-weight:700;color:#b91c1c;">Nhóm ngoại lệ [0; 2): <span id="v-f0">0</span> HS</div>
+        <input id="s-f0" type="range" min="0" max="4" step="1" value="0" style="width:100%;" oninput="updateLab9()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Nhóm [4; 6): <span id="v-f1">6</span> HS</div>
+        <input id="s-f1" type="range" min="2" max="14" step="1" value="6" style="width:100%;" oninput="updateLab9()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Nhóm [6; 8): <span id="v-f2">18</span> HS</div>
+        <input id="s-f2" type="range" min="6" max="24" step="1" value="18" style="width:100%;" oninput="updateLab9()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Nhóm [8; 10): <span id="v-f3">12</span> HS</div>
+        <input id="s-f3" type="range" min="2" max="18" step="1" value="12" style="width:100%;" oninput="updateLab9()">
+      </label>
+    </div>
+    <svg id="svg9" viewBox="0 0 440 200" style="width:100%;max-height:220px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res9" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Khi nhóm ngoại lệ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>)</mo></math> tăng từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> học sinh lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> học sinh (các nhóm còn lại giữ nguyên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>4</mn><mo>;</mo><mn>6</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>6</mn><mo>;</mo><mn>8</mn><mo>)</mo><mo>,</mo><mo>[</mo><mn>8</mn><mo>;</mo><mn>10</mn><mo>)</mo></math>), khoảng biến thiên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math> thay đổi như thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> Tăng đột ngột từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math> lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> Không đổi, vẫn bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> Giảm từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> xuống <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> Tăng thêm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> đơn vị.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Trong phòng thí nghiệm trên, thanh màu cam biểu thị đại lượng nào?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Khoảng tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>-</mo><msub><mi>Q</mi><mn>1</mn></msub></math> chứa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mo>%</mo></math> số liệu ở giữa.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Khoảng biến thiên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Số trung bình cộng.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Tổng tần số mẫu.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Vì sao khi so sánh độ đồng đều điểm thi giữa hai lớp có xuất hiện vài học sinh nghỉ thi (điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>), giáo viên nên dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub></math> thay vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub></math> không bị ảnh hưởng bởi các giá trị ngoại lệ.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub></math> dễ tính hơn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub></math> luôn lớn hơn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi></math> không tính được cho mẫu ghép nhóm.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Khoảng tứ phân vị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>Δ</mi><mi>Q</mi></msub></math> là cơ sở của biểu đồ hộp (Box Plot) rất phổ biến trong Khoa học dữ liệu, Kinh tế và Y sinh.</p><p style="margin-bottom:6px;">• Trong phân tích thống kê hiện đại, quy tắc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1,5</mn><mo>·</mo><msub><mi>Δ</mi><mi>Q</mi></msub></math> thường được dùng để phát hiện tự động các giá trị ngoại lệ.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Khi nhóm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>)</mo></math> có tần số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>1</mn><mo>&gt;</mo><mn>0</mn></math>, đầu mút trái <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>u</mi><mn>1</mn></msub></math> đổi từ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn></math> thành <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0</mn></math>, làm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>R</mi></math> tăng từ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>10</mn><mo>-</mo><mn>4</mn><mo>=</mo><mn>6</mn></math> lên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>10</mn><mo>-</mo><mn>0</mn><mo>=</mo><mn>10</mn></math>."},{"correctIndex":0,"explainHtml":"Thanh màu cam trải từ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>Q</mi><mn>1</mn></msub></math> đến <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>Q</mi><mn>3</mn></msub></math> nên có độ dài bằng khoảng tứ phân vị <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>Δ</mi><mi>Q</mi></msub></math>."},{"correctIndex":0,"explainHtml":"Giá trị ngoại lệ ở hai đầu làm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>R</mi></math> tăng đột biến nhưng không làm sai lệch bản chất của <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>Δ</mi><mi>Q</mi></msub></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function calcQuartile(groups, p) {
+      var n = groups.reduce(function(s, g){ return s + g.f; }, 0);
+      var target = p * n;
+      var cum = 0;
+      for (var i = 0; i < groups.length; i++) {
+        var g = groups[i];
+        if (cum + g.f >= target && g.f > 0) {
+          return g.l + ((target - cum) / g.f) * (g.r - g.l);
+        }
+        cum += g.f;
+      }
+      return 10;
+    }
+    function updateLab9() {
+      var f0 = parseInt(document.getElementById('s-f0').value, 10);
+      var f1 = parseInt(document.getElementById('s-f1').value, 10);
+      var f2 = parseInt(document.getElementById('s-f2').value, 10);
+      var f3 = parseInt(document.getElementById('s-f3').value, 10);
+      document.getElementById('v-f0').innerText = f0;
+      document.getElementById('v-f1').innerText = f1;
+      document.getElementById('v-f2').innerText = f2;
+      document.getElementById('v-f3').innerText = f3;
+
+      var groups = [
+        { l: 0, r: 2, f: f0, color: '#ef4444' },
+        { l: 2, r: 4, f: 0,  color: '#cbd5e1' },
+        { l: 4, r: 6, f: f1, color: '#3b82f6' },
+        { l: 6, r: 8, f: f2, color: '#0ea5e9' },
+        { l: 8, r: 10, f: f3, color: '#10b981' }
+      ];
+      var n = f0 + f1 + f2 + f3;
+      var nonEmpty = groups.filter(function(g){ return g.f > 0; });
+      var R = nonEmpty[nonEmpty.length - 1].r - nonEmpty[0].l;
+      var Q1 = calcQuartile(groups, 0.25);
+      var Q3 = calcQuartile(groups, 0.75);
+      var dQ = Q3 - Q1;
+
+      var maxF = Math.max(24, f1, f2, f3);
+      var svg = '<line x1="40" y1="165" x2="420" y2="165" stroke="#475569" stroke-width="2"/>';
+      var barW = 70;
+      groups.forEach(function(g, idx) {
+        var x = 50 + idx * barW;
+        var h = (g.f / maxF) * 125;
+        var y = 165 - h;
+        svg += '<rect x="' + (x + 4) + '" y="' + y + '" width="' + (barW - 8) + '" height="' + h + '" rx="4" fill="' + g.color + '" opacity="0.85"/>';
+        svg += '<text x="' + (x + barW/2) + '" y="182" text-anchor="middle" font-size="11" fill="#334155">[' + g.l + '; ' + g.r + ')</text>';
+        if (g.f > 0) svg += '<text x="' + (x + barW/2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">' + g.f + '</text>';
+      });
+      var xQ1 = 50 + (Q1 / 10) * (5 * barW);
+      var xQ3 = 50 + (Q3 / 10) * (5 * barW);
+      svg += '<rect x="' + xQ1 + '" y="15" width="' + Math.max(2, xQ3 - xQ1) + '" height="14" rx="3" fill="#f59e0b" opacity="0.85"/>';
+      svg += '<text x="' + ((xQ1 + xQ3)/2) + '" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">ΔQ = ' + dQ.toFixed(2) + '</text>';
+      document.getElementById('svg9').innerHTML = svg;
+
+      document.getElementById('res9').innerHTML =
+        '<div><strong>Cỡ mẫu n = ' + n + ' học sinh</strong> | Khoảng biến thiên <strong style="color:#dc2626;">R = ' + R.toFixed(1) + '</strong></div>' +
+        '<div>Tứ phân vị: <strong>Q₁ = ' + Q1.toFixed(2) + '</strong>, <strong>Q₃ = ' + Q3.toFixed(2) + '</strong> ⇒ Khoảng tứ phân vị <strong style="color:#0f766e;">ΔQ = ' + dQ.toFixed(2) + '</strong>.</div>' +
+        '<div style="margin-top:4px;color:#475569;font-size:0.9rem;">' + (f0 > 0 ? '⚠️ Chú ý: Chỉ cần thêm ' + f0 + ' HS ở nhóm ngoại lệ [0; 2), khoảng biến thiên R nhảy vọt từ 6 lên 10, trong khi ΔQ thay đổi rất ít!' : '✅ Hiện chưa có ngoại lệ ở [0; 2), thử kéo thanh trượt nhóm [0; 2) lên 1 hoặc 2 HS để thấy R biến động mạnh thế nào!') + '</div>';
+    }
+    updateLab9();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

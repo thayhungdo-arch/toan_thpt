@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: ĐỊNH VỊ VỆ TINH GPS & GIAO ĐIỂM CÁC MẶT CẦU</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 17 • Ứng dụng thực tế</div>
+    <div class="hero-title">KHÁM PHÁ: ĐỊNH VỊ VỆ TINH GPS & GIAO ĐIỂM CÁC MẶT CẦU</div>
+    <div class="hero-sub">Trực quan hóa nguyên lý định vị vệ tinh bằng phương trình mặt cầu (x - a)² + (y - b)² + (z - c)² = R²</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Mỗi khi em mở bản đồ trên điện thoại, hệ thống **GPS (Global Positioning System)** xác định chính xác vị trí của em bằng cách đo thời gian truyền tín hiệu sóng vô tuyến từ các vệ tinh bay trên quỹ đạo.</p><p style="margin-bottom:8px;">Nếu vệ tinh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mn>1</mn></msub><mo>(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>;</mo><msub><mi>b</mi><mn>1</mn></msub><mo>;</mo><msub><mi>c</mi><mn>1</mn></msub><mo>)</mo></math> truyền tín hiệu mất thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>t</mi><mn>1</mn></msub></math> thì khoảng cách từ điện thoại đến vệ tinh là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mi>c</mi><mo>·</mo><msub><mi>t</mi><mn>1</mn></msub></math>. Khi đó, vị trí người dùng phải nằm trên **mặt cầu** tâm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mn>1</mn></msub></math>, bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mn>1</mn></msub></math>: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>x</mi><mo>-</mo><msub><mi>a</mi><mn>1</mn></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>y</mi><mo>-</mo><msub><mi>b</mi><mn>1</mn></msub><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>z</mi><mo>-</mo><msub><mi>c</mi><mn>1</mn></msub><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><msup><msub><mi>R</mi><mn>1</mn></msub><mn>2</mn></msup></math>.</p><p style="margin-bottom:8px;">Trong không gian 3 chiều, giao của **3 mặt cầu** từ 3 vệ tinh xác định vị trí duy nhất trên bề mặt Trái Đất (vệ tinh thứ 4 giúp hiệu chỉnh sai số đồng hồ). Hãy kéo thanh trượt bên dưới để xem 3 mặt cầu (biểu diễn trên mặt cắt 2D) khóa chặt vị trí mục tiêu như thế nào!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#eff6ff;padding:10px;border-radius:10px;border:1px solid #93c5fd;">
+        <div style="font-weight:700;color:#1d4ed8;">Bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mn>1</mn></msub></math> (Vệ tinh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mn>1</mn></msub></math>): <span id="v-r1">5.0</span></div>
+        <input id="sl-r1" type="range" min="2" max="9" step="0.2" value="5" style="width:100%;" oninput="updateGpsLab()">
+      </label>
+      <label style="background:#f0fdf4;padding:10px;border-radius:10px;border:1px solid #86efac;">
+        <div style="font-weight:700;color:#15803d;">Bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mn>2</mn></msub></math> (Vệ tinh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mn>2</mn></msub></math>): <span id="v-r2">5.0</span></div>
+        <input id="sl-r2" type="range" min="2" max="9" step="0.2" value="5" style="width:100%;" oninput="updateGpsLab()">
+      </label>
+      <label style="background:#fef3c7;padding:10px;border-radius:10px;border:1px solid #fcd34d;">
+        <div style="font-weight:700;color:#b45309;">Bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>R</mi><mn>3</mn></msub></math> (Vệ tinh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>S</mi><mn>3</mn></msub></math>): <span id="v-r3">5.0</span></div>
+        <input id="sl-r3" type="range" min="2" max="9" step="0.2" value="5" style="width:100%;" oninput="updateGpsLab()">
+      </label>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" onclick="lockGpsTarget()" style="background:#1e40af;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;">🎯 Khóa đúng vị trí M(4; 3)</button>
+      <button type="button" onclick="addClockError()" style="background:#dc2626;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;">⏱️ Mô phỏng sai số đồng hồ (+0.8)</button>
+    </div>
+    <svg id="svgGps" viewBox="0 0 420 260" style="width:100%;max-height:270px;background:#0f172a;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="resGps" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một vệ tinh GPS ở tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>S</mi><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>20</mn><mo>)</mo></math> phát tín hiệu đến điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>;</mo><mi>z</mi><mo>)</mo></math> cách vệ tinh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn></math> đơn vị. Tập hợp các điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> nằm trên mặt cầu có phương trình là</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>z</mi><mo>-</mo><mn>20</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>625</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>z</mi><mo>-</mo><mn>20</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>25</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>z</mi><mo>+</mo><mn>20</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>625</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>x</mi><mo>-</mo><mn>20</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup><mo>=</mo><mn>625</mn></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Trong thực tế, vì sao hệ thống GPS cần ít nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> vệ tinh (thay vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math>) để định vị chính xác trong không gian 3 chiều?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Vì ngoài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> ẩn tọa độ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>;</mo><mi>z</mi><mo>)</mo></math>, còn có ẩn thứ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> là sai số đồng hồ của máy thu.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Vì phương trình mặt cầu có bậc <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> mặt cầu không bao giờ cắt nhau.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Vì Trái Đất có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> bán cầu.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu một trạm phát sóng đặt tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>3</mn><mo>)</mo></math> phủ sóng theo mặt cầu bán kính <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>R</mi><mo>=</mo><mn>5</mn><mtext> km</mtext></math>, thì vùng phủ sóng trên mặt đất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>O</mi><mi>x</mi><mi>y</mi><mo>)</mo></math> là hình tròn có diện tích bằng</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>16</mn><mi>π</mi><msup><mtext> km</mtext><mn>2</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>25</mn><mi>π</mi><msup><mtext> km</mtext><mn>2</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn><mi>π</mi><msup><mtext> km</mtext><mn>2</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mi>π</mi><msup><mtext> km</mtext><mn>2</mn></msup></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Phương trình mặt cầu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>x</mi><mo>-</mo><mi>a</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>y</mi><mo>-</mo><mi>b</mi><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>z</mi><mo>-</mo><mi>c</mi><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>R</mi><mn>2</mn></msup></math> là nền tảng toán học của công nghệ định vị toàn cầu GPS, radar hàng không và phủ sóng viễn thông.</p><p style="margin-bottom:6px;">• Việc giải hệ phương trình nhiều mặt cầu giúp biến thời gian truyền tín hiệu thành tọa độ chính xác đến từng mét.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Mặt cầu tâm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>20</mn><mo>)</mo></math>, bán kính <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>R</mi><mo>=</mo><mn>25</mn></math> có phương trình <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mo>(</mo><mi>z</mi><mo>-</mo><mn>20</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><msup><mn>25</mn><mn>2</mn></msup><mo>=</mo><mn>625</mn></math>."},{"correctIndex":0,"explainHtml":"Đồng hồ trên điện thoại không chính xác bằng đồng hồ nguyên tử trên vệ tinh, nên cần phương trình mặt cầu thứ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn></math> để khử sai số thời gian <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>Δ</mi><mi>t</mi></math>."},{"correctIndex":0,"explainHtml":"Bán kính đường tròn giao tuyến trên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mi>O</mi><mi>x</mi><mi>y</mi><mo>)</mo></math> là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>r</mi><mo>=</mo><msqrt><mrow><msup><mn>5</mn><mn>2</mn></msup><mo>-</mo><msup><mn>3</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>4</mn><mtext> km</mtext></math>, suy ra diện tích <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>S</mi><mo>=</mo><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup><mo>=</mo><mn>16</mn><mi>π</mi><msup><mtext> km</mtext><mn>2</mn></msup></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var sat1 = { x: 0, y: 0, name: 'S1(0;0)' };
+    var sat2 = { x: 8, y: 0, name: 'S2(8;0)' };
+    var sat3 = { x: 4, y: 8, name: 'S3(4;8)' };
+    var target = { x: 4, y: 3 };
+
+    function toSvgX(x) { return 70 + x * 34; }
+    function toSvgY(y) { return 230 - y * 24; }
+
+    function lockGpsTarget() {
+      document.getElementById('sl-r1').value = 5.0;
+      document.getElementById('sl-r2').value = 5.0;
+      document.getElementById('sl-r3').value = 5.0;
+      updateGpsLab();
+    }
+    function addClockError() {
+      document.getElementById('sl-r1').value = 5.8;
+      document.getElementById('sl-r2').value = 5.8;
+      document.getElementById('sl-r3').value = 5.8;
+      updateGpsLab();
+    }
+    function updateGpsLab() {
+      var r1 = parseFloat(document.getElementById('sl-r1').value);
+      var r2 = parseFloat(document.getElementById('sl-r2').value);
+      var r3 = parseFloat(document.getElementById('sl-r3').value);
+      document.getElementById('v-r1').innerText = r1.toFixed(1);
+      document.getElementById('v-r2').innerText = r2.toFixed(1);
+      document.getElementById('v-r3').innerText = r3.toFixed(1);
+
+      var d1 = Math.hypot(target.x - sat1.x, target.y - sat1.y);
+      var d2 = Math.hypot(target.x - sat2.x, target.y - sat2.y);
+      var d3 = Math.hypot(target.x - sat3.x, target.y - sat3.y);
+      var err = Math.abs(r1 - d1) + Math.abs(r2 - d2) + Math.abs(r3 - d3);
+
+      var rxScale = 34, ryScale = 24;
+      var svg = '';
+      svg += '<ellipse cx="' + toSvgX(sat1.x) + '" cy="' + toSvgY(sat1.y) + '" rx="' + (r1*rxScale) + '" ry="' + (r1*ryScale) + '" fill="rgba(59,130,246,0.12)" stroke="#60a5fa" stroke-width="2"/>';
+      svg += '<ellipse cx="' + toSvgX(sat2.x) + '" cy="' + toSvgY(sat2.y) + '" rx="' + (r2*rxScale) + '" ry="' + (r2*ryScale) + '" fill="rgba(34,197,94,0.12)" stroke="#4ade80" stroke-width="2"/>';
+      svg += '<ellipse cx="' + toSvgX(sat3.x) + '" cy="' + toSvgY(sat3.y) + '" rx="' + (r3*rxScale) + '" ry="' + (r3*ryScale) + '" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="2"/>';
+
+      svg += '<circle cx="' + toSvgX(sat1.x) + '" cy="' + toSvgY(sat1.y) + '" r="5" fill="#60a5fa"/><text x="' + (toSvgX(sat1.x)-24) + '" y="' + (toSvgY(sat1.y)+16) + '" fill="#93c5fd" font-size="11" font-weight="700">S1(0;0)</text>';
+      svg += '<circle cx="' + toSvgX(sat2.x) + '" cy="' + toSvgY(sat2.y) + '" r="5" fill="#4ade80"/><text x="' + (toSvgX(sat2.x)-14) + '" y="' + (toSvgY(sat2.y)+16) + '" fill="#86efac" font-size="11" font-weight="700">S2(8;0)</text>';
+      svg += '<circle cx="' + toSvgX(sat3.x) + '" cy="' + toSvgY(sat3.y) + '" r="5" fill="#fbbf24"/><text x="' + (toSvgX(sat3.x)+8) + '" y="' + (toSvgY(sat3.y)+4) + '" fill="#fde68a" font-size="11" font-weight="700">S3(4;8)</text>';
+
+      var hitColor = err < 0.25 ? '#22c55e' : '#f43f5e';
+      svg += '<circle cx="' + toSvgX(target.x) + '" cy="' + toSvgY(target.y) + '" r="6" fill="' + hitColor + '" stroke="#fff" stroke-width="2"/>';
+      svg += '<text x="' + (toSvgX(target.x)+10) + '" y="' + (toSvgY(target.y)+4) + '" fill="#fff" font-size="12" font-weight="700">M(4;3)</text>';
+      document.getElementById('svgGps').innerHTML = svg;
+
+      var status = err < 0.25
+        ? '<span style="color:#15803d;font-weight:700;">✅ ĐỊNH VỊ CHÍNH XÁC!</span> Ba mặt cầu đồng quy tại đúng vị trí mục tiêu M(4; 3).'
+        : '<span style="color:#b91c1c;font-weight:700;">⚠️ CHƯA KHÓA ĐƯỢC VỊ TRÍ!</span> Tổng độ lệch bán kính = ' + err.toFixed(2) + '. Các mặt cầu tạo vùng giao rộng thay vì một điểm duy nhất.';
+
+      document.getElementById('resGps').innerHTML =
+        '<div><strong>Khoảng cách thực từ M(4; 3) đến các vệ tinh:</strong> MS₁ = ' + d1.toFixed(1) + ', MS₂ = ' + d2.toFixed(1) + ', MS₃ = ' + d3.toFixed(1) + '.</div>' +
+        '<div style="margin-top:6px;">' + status + '</div>';
+    }
+    updateGpsLab();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

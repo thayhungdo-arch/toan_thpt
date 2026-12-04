@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: ĐƯỜNG BAY KHÔNG LƯU 3D TRONG Oxyz</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 15 • Mô phỏng Không lưu 3D</div>
+    <div class="hero-title">KHÁM PHÁ: ĐƯỜNG BAY KHÔNG LƯU 3D TRONG Oxyz</div>
+    <div class="hero-sub">Kiểm soát không lưu dùng phương trình tham số đường thẳng để dự báo quỹ đạo và kiểm tra an toàn hai chuyến bay</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Tại đài kiểm soát không lưu, mỗi máy bay đang bay thẳng đều được biểu diễn bằng một **phương trình tham số đường thẳng** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mi>x</mi></msub><mi>t</mi><mo>;</mo><msub><mi>y</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mi>y</mi></msub><mi>t</mi><mo>;</mo><msub><mi>z</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mi>z</mi></msub><mi>t</mi><mo>)</mo></math>, trong đó tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math> là thời gian (phút) và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mo>=</mo><mo>(</mo><msub><mi>v</mi><mi>x</mi></msub><mo>;</mo><msub><mi>v</mi><mi>y</mi></msub><mo>;</mo><msub><mi>v</mi><mi>z</mi></msub><mo>)</mo></math> là vectơ chỉ phương (vectơ vận tốc).</p><p style="margin-bottom:8px;">Hai đường bay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>d</mi><mn>1</mn></msub></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>d</mi><mn>2</mn></msub></math> trên màn hình radar 2D (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi><mi>y</mi></math>) có thể nhìn như **cắt nhau**, nhưng nhờ lệch độ cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi></math> (mực bay an toàn tối thiểu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>300</mn><mtext> m</mtext><mo>=</mo><mn>0,3</mn><mtext> km</mtext></math>), trong không gian 3D chúng là **hai đường thẳng chéo nhau** hoàn toàn an toàn!</p><p style="margin-bottom:8px;">Hãy kéo thanh trượt thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math> và độ cao máy bay 2 (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>2</mn></msub></math>) bên dưới để quan sát khoảng cách giữa hai máy bay trên mặt phẳng radar <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>O</mi><mi>x</mi><mi>y</mi></math> và trong không gian 3D.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math>: <span id="v-t">2.0</span> phút</div>
+        <input id="sl-t" type="range" min="0" max="5" step="0.2" value="2" style="width:100%;" oninput="updLab15()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#0f766e;">Độ cao Máy bay 2 (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>2</mn></msub></math>): <span id="v-z2">10.5</span> km</div>
+        <input id="sl-z2" type="range" min="9.5" max="11.0" step="0.1" value="10.5" style="width:100%;" oninput="updLab15()">
+      </label>
+    </div>
+    <svg id="svg15" viewBox="0 0 420 200" style="width:100%;max-height:220px;background:#0f172a;border:1px solid #334155;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res15" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Trong mô phỏng trên, máy bay VN1 có phương trình đường bay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>2</mn><mi>t</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mn>2</mn><mi>t</mi></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>z</mi><mo>=</mo><mn>10</mn></math>. Vectơ vận tốc (VTCP) của VN1 là</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>10</mn><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>0</mn><mo>;</mo><mn>0</mn><mo>;</mo><mn>10</mn><mo>)</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>;</mo><mn>1</mn><mo>;</mo><mn>10</mn><mo>)</mo></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mn>10,5</mn><mtext> km</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mn>10,0</mn><mtext> km</mtext></math>, tại thời điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>=</mo><mn>2</mn></math> phút hai máy bay có cùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mi>x</mi><mo>;</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>4</mn><mo>;</mo><mn>4</mn><mo>)</mo></math> nhưng khác độ cao. Khi đó hai đường bay có vị trí tương đối là</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Cắt nhau.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Chéo nhau.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Song song.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Trùng nhau.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khoảng cách thực trong không gian 3D giữa hai máy bay tại thời điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi><mo>=</mo><mn>2</mn></math> phút khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>1</mn></msub><mo>=</mo><mn>10,0</mn><mtext> km</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>z</mi><mn>2</mn></msub><mo>=</mo><mn>10,5</mn><mtext> km</mtext></math> là</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1,0</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0,5</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2,0</mn><mtext> km</mtext></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong hàng không dân dụng, quy tắc phân cách mực bay RVSM giữ các máy bay đi ngược hoặc cắt hướng lệch nhau tối thiểu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn><mtext> ft</mtext></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>≈</mo><mn>305</mn><mtext> m</mtext></math>) để hai quỹ đạo luôn chéo nhau an toàn.</p><p style="margin-bottom:6px;">• Hệ thống cảnh báo va chạm TCAS trên máy bay liên tục giải bài toán khoảng cách giữa hai đường thẳng tham số theo thời gian <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>t</mi></math>.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Hệ số của tham số <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>t</mi></math> trong <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></math> lần lượt là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn></math> nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>)</mo></math>."},{"correctIndex":1,"explainHtml":"Hai VTCP <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>1</mn></msub><mo>=</mo><mo>(</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>)</mo></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mover><mrow><mi>v</mi></mrow><mo>→</mo></mover><mn>2</mn></msub><mo>=</mo><mo>(</mo><mo>-</mo><mn>2</mn><mo>;</mo><mn>2</mn><mo>;</mo><mn>0</mn><mo>)</mo></math> không cùng phương và không có điểm chung trong 3D (vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>10,0</mn><mo>≠</mo><mn>10,5</mn></math>), nên hai đường bay chéo nhau."},{"correctIndex":2,"explainHtml":"Hai máy bay ở <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mn>4</mn><mo>;</mo><mn>4</mn><mo>;</mo><mn>10,0</mn><mo>)</mo></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mn>4</mn><mo>;</mo><mn>4</mn><mo>;</mo><mn>10,5</mn><mo>)</mo></math> nên khoảng cách là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>|</mo><mn>10,5</mn><mo>-</mo><mn>10,0</mn><mo>|</mo><mo>=</mo><mn>0,5</mn><mtext> km</mtext></math> (<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>500</mn><mtext> m</mtext></math>)."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updLab15() {
+      var t = parseFloat(document.getElementById('sl-t').value);
+      var z2 = parseFloat(document.getElementById('sl-z2').value);
+      document.getElementById('v-t').innerText = t.toFixed(1);
+      document.getElementById('v-z2').innerText = z2.toFixed(1);
+
+      // Máy bay 1: d1(t) = (2t; 2t; 10.0)
+      var x1 = 2 * t, y1 = 2 * t, z1 = 10.0;
+      // Máy bay 2: d2(t) = (8 - 2t; 2t; z2) -> tại t = 2: cùng (x,y) = (4, 4)
+      var x2 = 8 - 2 * t, y2 = 2 * t;
+
+      var dx = x1 - x2, dy = y1 - y2, dz = z1 - z2;
+      var d2d = Math.sqrt(dx * dx + dy * dy);
+      var d3d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+      function mx(x) { return 40 + (x / 10) * 340; }
+      function my(y) { return 180 - (y / 10) * 155; }
+
+      document.getElementById('svg15').innerHTML =
+        '<line x1="40" y1="180" x2="380" y2="25" stroke="#38bdf8" stroke-dasharray="4 4" stroke-width="1.5"/>' +
+        '<line x1="' + mx(8) + '" y1="180" x2="' + mx(-2) + '" y2="25" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5"/>' +
+        '<circle cx="' + mx(4) + '" cy="' + my(4) + '" r="8" fill="none" stroke="#94a3b8" stroke-dasharray="2 2"/>' +
+        '<text x="' + (mx(4) + 12) + '" y="' + (my(4) + 4) + '" font-size="10" fill="#cbd5e1">Điểm giao radar (4; 4)</text>' +
+        '<circle cx="' + mx(x1) + '" cy="' + my(y1) + '" r="6" fill="#38bdf8"/>' +
+        '<text x="' + (mx(x1) + 8) + '" y="' + (my(y1) - 6) + '" font-size="11" font-weight="700" fill="#7dd3fc">VN1 (z=10.0km)</text>' +
+        '<circle cx="' + mx(x2) + '" cy="' + my(y2) + '" r="6" fill="#f59e0b"/>' +
+        '<text x="' + (mx(x2) - 92) + '" y="' + (my(y2) - 6) + '" font-size="11" font-weight="700" fill="#fcd34d">VN2 (z=' + z2.toFixed(1) + 'km)</text>' +
+        '<text x="14" y="20" font-size="11" fill="#94a3b8">Màn hình Radar Oxy (km)</text>';
+
+      var rel = Math.abs(z1 - z2) < 0.05 ? 'CẮT NHAU (Cùng độ cao — NGUY HIỂM!)' : 'CHÉO NHAU (Lệch độ cao ' + Math.abs(dz).toFixed(1) + ' km — AN TOÀN)';
+      var color = Math.abs(z1 - z2) < 0.3 && d2d < 0.5 ? '#dc2626' : '#15803d';
+
+      document.getElementById('res15').innerHTML =
+        '<div><strong>Tọa độ tại t = ' + t.toFixed(1) + ' phút:</strong> VN1(' + x1.toFixed(1) + '; ' + y1.toFixed(1) + '; 10.0) | VN2(' + x2.toFixed(1) + '; ' + y2.toFixed(1) + '; ' + z2.toFixed(1) + ').</div>' +
+        '<div style="margin-top:5px;"><strong>Khoảng cách 2D (radar):</strong> ' + d2d.toFixed(2) + ' km | <strong>Khoảng cách thực 3D:</strong> <strong>' + d3d.toFixed(2) + ' km</strong>.</div>' +
+        '<div style="margin-top:5px;"><strong>Vị trí tương đối 2 đường bay:</strong> <span style="color:' + color + ';font-weight:700;">' + rel + '</span></div>';
+    }
+    updLab15();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

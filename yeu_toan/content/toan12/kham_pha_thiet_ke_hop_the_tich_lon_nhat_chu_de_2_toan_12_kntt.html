@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: THIẾT KẾ HỘP THỂ TÍCH LỚN NHẤT</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 2 • Tối ưu hóa thực tế</div>
+    <div class="hero-title">KHÁM PHÁ: THIẾT KẾ HỘP THỂ TÍCH LỚN NHẤT</div>
+    <div class="hero-sub">Cắt 4 góc tấm bìa hình vuông cạnh a để tạo chiếc hộp không nắp có thể tích V(x) = x(a − 2x)² lớn nhất</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Một xưởng bao bì có tấm bìa các-tông hình vuông cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mtext> (cm)</mtext></math>. Để tiết kiệm nguyên liệu và đựng được nhiều hàng nhất, kỹ sư cắt ở bốn góc bốn hình vuông bằng nhau cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mtext> (cm)</mtext></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>) rồi gập bốn cạnh lên thành chiếc hộp không nắp.</p><p style="margin-bottom:8px;">Khi đó, đáy hộp là hình vuông cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>-</mo><mn>2</mn><mi>x</mi></math>, chiều cao hộp là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math>, nên thể tích chiếc hộp là hàm số bậc ba <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>(</mo><mi>a</mi><mo>-</mo><mn>2</mn><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup></math>.</p><p style="margin-bottom:8px;">Hãy kéo thanh trượt cạnh cắt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> bên dưới để xem kích thước tấm bìa thay đổi ra sao và tìm điểm vàng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math> nơi thể tích đạt **cực đại**!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Cạnh tấm bìa <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>: <span id="val-a">18</span> cm</div>
+        <input id="sl-a" type="range" min="12" max="36" step="6" value="18" style="width:100%;" oninput="updateLab2()">
+      </label>
+      <label style="background:#fef3c7;padding:10px;border-radius:10px;border:1px solid #f59e0b;">
+        <div style="font-weight:700;color:#92400e;">Cạnh hình vuông cắt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math>: <span id="val-x">3.0</span> cm</div>
+        <input id="sl-x" type="range" min="0.5" max="8.5" step="0.5" value="3" style="width:100%;" oninput="updateLab2()">
+      </label>
+    </div>
+    <svg id="svg2" viewBox="0 0 420 220" style="width:100%;max-height:230px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res2" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với tấm bìa hình vuông cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>, cắt bốn góc cạnh <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> rồi gập thành hộp không nắp, thể tích <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> đạt giá trị lớn nhất khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></mfrac></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>8</mn></mrow></mfrac></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Nếu cạnh tấm bìa là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>24</mn><mtext> cm</mtext></math> thì thể tích lớn nhất của chiếc hộp không nắp bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1024</mn><msup><mtext> cm</mtext><mn>3</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>512</mn><msup><mtext> cm</mtext><mn>3</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2048</mn><msup><mtext> cm</mtext><mn>3</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>768</mn><msup><mtext> cm</mtext><mn>3</mn></msup></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Miền xác định thực tế của cạnh cắt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> khi cạnh tấm bìa bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> là khoảng nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>a</mi></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Bài toán thiết kế hộp tối ưu là ứng dụng kinh điển của GTLN — GTNN trong kỹ thuật sản xuất bao bì và tiết kiệm vật liệu.</p><p style="margin-bottom:6px;">• Luôn nhớ đặt điều kiện thực tế cho ẩn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> trước khi lấy đạo hàm để chọn đúng nghiệm tối ưu.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>(</mo><mi>a</mi><mo>-</mo><mn>2</mn><mi>x</mi><msup><mo>)</mo><mn>2</mn></msup><mo>⇒</mo><mi>V</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>a</mi><mo>-</mo><mn>2</mn><mi>x</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>-</mo><mn>6</mn><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>. Trên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><mn>0</mn><mo>;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo></math> có nghiệm duy nhất <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>."},{"correctIndex":0,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>=</mo><mn>24</mn></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mfrac><mrow><mn>24</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mtext> cm</mtext></math>. Khi đó <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msub><mi>V</mi><mrow><mo>max</mo></mrow></msub><mo>=</mo><mn>4</mn><mo>·</mo><mo>(</mo><mn>24</mn><mo>-</mo><mn>8</mn><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mn>4</mn><mo>·</mo><mn>256</mn><mo>=</mo><mn>1024</mn><msup><mtext> cm</mtext><mn>3</mn></msup></math>."},{"correctIndex":0,"explainHtml":"Cạnh đáy hộp là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>-</mo><mn>2</mn><mi>x</mi><mo>&gt;</mo><mn>0</mn></math> và chiều cao <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>&gt;</mo><mn>0</mn></math>, suy ra <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mfrac><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></mfrac></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updateLab2() {
+      var a = parseFloat(document.getElementById('sl-a').value);
+      var slX = document.getElementById('sl-x');
+      slX.max = (a / 2 - 0.5).toFixed(1);
+      var x = Math.min(parseFloat(slX.value), a / 2 - 0.5);
+      slX.value = x;
+
+      document.getElementById('val-a').innerText = a;
+      document.getElementById('val-x').innerText = x.toFixed(1);
+
+      var V = x * (a - 2 * x) * (a - 2 * x);
+      var xOpt = a / 6;
+      var Vmax = (2 * a * a * a) / 27;
+
+      // Left: Tấm bìa (x: 20..180, y: 30..190)
+      var sq = 150, ox = 20, oy = 35;
+      var cutPx = (x / a) * sq;
+      var basePx = sq - 2 * cutPx;
+
+      // Right: Đồ thị V(x) (x: 215..400, y: 30..190)
+      var gx0 = 220, gy0 = 185, gw = 175, gh = 145;
+      var pts = [];
+      for (var t = 0; t <= a / 2; t += a / 100) {
+        var vt = t * (a - 2 * t) * (a - 2 * t);
+        var px = gx0 + (t / (a / 2)) * gw;
+        var py = gy0 - (vt / Vmax) * (gh - 15);
+        pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+      }
+      var curPx = gx0 + (x / (a / 2)) * gw;
+      var curPy = gy0 - (V / Vmax) * (gh - 15);
+      var optPx = gx0 + (xOpt / (a / 2)) * gw;
+      var optPy = gy0 - (gh - 15);
+
+      document.getElementById('svg2').innerHTML =
+        '<rect x="' + ox + '" y="' + oy + '" width="' + sq + '" height="' + sq + '" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>' +
+        '<rect x="' + (ox + cutPx).toFixed(1) + '" y="' + (oy + cutPx).toFixed(1) + '" width="' + basePx.toFixed(1) + '" height="' + basePx.toFixed(1) + '" fill="#93c5fd" stroke="#1e40af" stroke-dasharray="4,2"/>' +
+        '<rect x="' + ox + '" y="' + oy + '" width="' + cutPx.toFixed(1) + '" height="' + cutPx.toFixed(1) + '" fill="#fecaca" stroke="#dc2626"/>' +
+        '<rect x="' + (ox + sq - cutPx).toFixed(1) + '" y="' + oy + '" width="' + cutPx.toFixed(1) + '" height="' + cutPx.toFixed(1) + '" fill="#fecaca" stroke="#dc2626"/>' +
+        '<rect x="' + ox + '" y="' + (oy + sq - cutPx).toFixed(1) + '" width="' + cutPx.toFixed(1) + '" height="' + cutPx.toFixed(1) + '" fill="#fecaca" stroke="#dc2626"/>' +
+        '<rect x="' + (ox + sq - cutPx).toFixed(1) + '" y="' + (oy + sq - cutPx).toFixed(1) + '" width="' + cutPx.toFixed(1) + '" height="' + cutPx.toFixed(1) + '" fill="#fecaca" stroke="#dc2626"/>' +
+        '<text x="' + (ox + 30) + '" y="22" font-size="11" font-weight="700" fill="#1e3a8a">Tấm bìa ' + a + '×' + a + ' cm</text>' +
+        '<line x1="' + gx0 + '" y1="' + gy0 + '" x2="' + (gx0 + gw + 8) + '" y2="' + gy0 + '" stroke="#64748b" stroke-width="1.4"/>' +
+        '<line x1="' + gx0 + '" y1="' + (gy0 - gh) + '" x2="' + gx0 + '" y2="' + gy0 + '" stroke="#64748b" stroke-width="1.4"/>' +
+        '<text x="' + (gx0 + 5) + '" y="32" font-size="11" font-weight="700" fill="#0f766e">Đồ thị thể tích V(x)</text>' +
+        '<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="' + pts.join(' ') + '"/>' +
+        '<circle cx="' + optPx.toFixed(1) + '" cy="' + optPy.toFixed(1) + '" r="4.5" fill="#7c3aed"/>' +
+        '<text x="' + (optPx + 6).toFixed(1) + '" y="' + (optPy - 4).toFixed(1) + '" font-size="10" font-weight="700" fill="#7c3aed">Max tại x=' + xOpt.toFixed(1) + '</text>' +
+        '<circle cx="' + curPx.toFixed(1) + '" cy="' + curPy.toFixed(1) + '" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>';
+
+      var isOpt = Math.abs(x - xOpt) < 0.05;
+      document.getElementById('res2').innerHTML =
+        '<div><strong>Kích thước hộp hiện tại:</strong> Đáy vuông ' + (a - 2*x).toFixed(1) + ' × ' + (a - 2*x).toFixed(1) + ' cm, chiều cao ' + x.toFixed(1) + ' cm.</div>' +
+        '<div><strong>Thể tích hiện tại:</strong> V(' + x.toFixed(1) + ') = <strong>' + V.toFixed(1) + ' cm³</strong> ' +
+        (isOpt ? '<span style="color:#15803d;font-weight:700;">— ĐẠT GIÁ TRỊ LỚN NHẤT!</span>' : '(Kém tối đa ' + (Vmax - V).toFixed(1) + ' cm³)') + '</div>' +
+        '<div style="margin-top:4px;color:#475569;"><strong>Điểm tối ưu lí thuyết:</strong> x = a/6 = <strong>' + xOpt.toFixed(1) + ' cm</strong> ⇒ V_max = <strong>' + Vmax.toFixed(1) + ' cm³</strong>.</div>';
+    }
+    updateLab2();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: ĐỈNH CAO VÀ THUNG LŨNG CỦA ĐỒ THỊ</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 12 • Chủ đề 1 • Mô phỏng trực quan</div>
+    <div class="hero-title">KHÁM PHÁ: ĐỈNH CAO VÀ THUNG LŨNG CỦA ĐỒ THỊ</div>
+    <div class="hero-sub">Quan sát tiếp tuyến trượt trên đồ thị y = x³ − 3ax + b để thấy sự đổi dấu của đạo hàm tạo ra cực đại và cực tiểu</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Hãy tưởng tượng đồ thị hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>3</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></math> là một cung đường tàu lượn siêu tốc. Tại mỗi vị trí <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>, độ dốc của đường ray chính là đạo hàm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>3</mn><msup><msub><mi>x</mi><mn>0</mn></msub><mn>2</mn></msup><mo>-</mo><mn>3</mn><mi>a</mi></math>.</p><p style="margin-bottom:8px;">Khi tàu leo dốc (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>), tiếp tuyến hướng lên; khi tàu đổ dốc (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>&lt;</mo><mn>0</mn></math>), tiếp tuyến hướng xuống. Đúng tại **đỉnh cao** (cực đại) và **thung lũng** (cực tiểu), tiếp tuyến nằm ngang (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>'</mo><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>=</mo><mn>0</mn></math>) và đạo hàm đổi dấu!</p><p style="margin-bottom:8px;">Hãy kéo thanh trượt bên dưới để di chuyển điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>;</mo><mi>f</mi><mo>(</mo><msub><mi>x</mi><mn>0</mn></msub><mo>)</mo><mo>)</mo></math> dọc theo đường cong và thay đổi tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> để thấy điều gì xảy ra khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>≤</mo><mn>0</mn></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>: <span id="val-a">1.0</span></div>
+        <input id="sl-a" type="range" min="-1" max="2.5" step="0.25" value="1" style="width:100%;" oninput="updateLab1()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>: <span id="val-b">0.0</span></div>
+        <input id="sl-b" type="range" min="-2" max="2" step="0.5" value="0" style="width:100%;" oninput="updateLab1()">
+      </label>
+      <label style="background:#fef3c7;padding:10px;border-radius:10px;border:1px solid #f59e0b;">
+        <div style="font-weight:700;color:#92400e;">Vị trí tàu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>x</mi><mn>0</mn></msub></math>: <span id="val-x0">0.0</span></div>
+        <input id="sl-x0" type="range" min="-2.2" max="2.2" step="0.1" value="0" style="width:100%;" oninput="updateLab1()">
+      </label>
+    </div>
+    <svg id="svg1" viewBox="0 0 420 260" style="width:100%;max-height:270px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res1" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>3</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></math>, điều kiện của tham số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> để đồ thị có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> đỉnh cực đại và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> thung lũng cực tiểu là gì?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>&gt;</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>&lt;</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>≥</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>≠</mo><mn>0</mn></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>0</mn></math>, tiếp tuyến của đồ thị <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>3</mn><mi>x</mi></math> tại điểm cực tiểu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>1</mn><mo>;</mo><mo>-</mo><mn>2</mn><mo>)</mo></math> có hệ số góc bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>3</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khi kéo thanh trượt về <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mn>0</mn></math>, hàm số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>b</mi></math> có đặc điểm nào sau đây?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Đồng biến trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math> và không có cực trị.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> điểm cực tiểu tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Nghịch biến trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>ℝ</mi></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> điểm cực trị.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Đạo hàm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>f</mi><mo>'</mo><mo>(</mo><mi>x</mi><mo>)</mo></math> cho biết tốc độ thay đổi tức thời: dương là tăng, âm là giảm, bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> và đổi dấu là điểm quay đầu (cực trị).</p><p style="margin-bottom:6px;">• Mô hình cực trị xuất hiện khắp nơi trong thực tế: tìm thời điểm vật đạt độ cao cực đại, sản lượng cho lợi nhuận cực đại, hay chi phí cực tiểu.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Đạo hàm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>'</mo><mo>=</mo><mn>3</mn><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mi>a</mi><mo>)</mo></math>. Phương trình <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>'</mo><mo>=</mo><mn>0</mn></math> có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn></math> nghiệm phân biệt khi và chỉ khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>&gt;</mo><mn>0</mn></math>."},{"correctIndex":0,"explainHtml":"Tại điểm cực trị của hàm số có đạo hàm, tiếp tuyến luôn nằm ngang nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>f</mi><mo>'</mo><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>."},{"correctIndex":0,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>=</mo><mn>0</mn></math>, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>'</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math> với mọi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>∈</mo><mi>ℝ</mi></math> và không đổi dấu qua <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mn>0</mn></math>, nên hàm số đồng biến trên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>ℝ</mi></math> và không có cực trị."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updateLab1() {
+      var a = parseFloat(document.getElementById('sl-a').value);
+      var b = parseFloat(document.getElementById('sl-b').value);
+      var x0 = parseFloat(document.getElementById('sl-x0').value);
+      document.getElementById('val-a').innerText = a.toFixed(2);
+      document.getElementById('val-b').innerText = b.toFixed(1);
+      document.getElementById('val-x0').innerText = x0.toFixed(1);
+
+      var W = 420, H = 260, cx = 210, cy = 130, sx = 65, sy = 22;
+      function tx(x) { return cx + x * sx; }
+      function ty(y) { return cy - y * sy; }
+      function f(x) { return x*x*x - 3*a*x + b; }
+      function df(x) { return 3*x*x - 3*a; }
+
+      var pts = [];
+      for (var x = -2.6; x <= 2.61; x += 0.05) {
+        var y = f(x);
+        if (Math.abs(y) <= 6.5) pts.push(tx(x).toFixed(1) + ',' + ty(y).toFixed(1));
+      }
+      var y0 = f(x0), k = df(x0);
+      var dx = 0.85;
+      var x1 = x0 - dx, y1 = y0 - k * dx;
+      var x2 = x0 + dx, y2 = y0 + k * dx;
+      var tangColor = k > 0.05 ? '#16a34a' : (k < -0.05 ? '#dc2626' : '#d97706');
+
+      var extHtml = '';
+      if (a > 0) {
+        var r = Math.sqrt(a);
+        extHtml += '<circle cx="' + tx(-r).toFixed(1) + '" cy="' + ty(f(-r)).toFixed(1) + '" r="5" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>' +
+          '<text x="' + (tx(-r) - 22).toFixed(1) + '" y="' + (ty(f(-r)) - 10).toFixed(1) + '" font-size="11" font-weight="700" fill="#7c3aed">CĐ</text>' +
+          '<circle cx="' + tx(r).toFixed(1) + '" cy="' + ty(f(r)).toFixed(1) + '" r="5" fill="#0284c7" stroke="#fff" stroke-width="1.5"/>' +
+          '<text x="' + (tx(r) + 7).toFixed(1) + '" y="' + (ty(f(r)) + 15).toFixed(1) + '" font-size="11" font-weight="700" fill="#0284c7">CT</text>';
+      }
+
+      document.getElementById('svg1').innerHTML =
+        '<line x1="15" y1="' + cy + '" x2="405" y2="' + cy + '" stroke="#94a3b8" stroke-width="1.2"/>' +
+        '<line x1="' + cx + '" y1="10" x2="' + cx + '" y2="250" stroke="#94a3b8" stroke-width="1.2"/>' +
+        '<text x="395" y="' + (cy - 6) + '" font-size="11" fill="#64748b">x</text>' +
+        '<text x="' + (cx + 6) + '" y="22" font-size="11" fill="#64748b">y</text>' +
+        '<polyline fill="none" stroke="#1d4ed8" stroke-width="2.6" points="' + pts.join(' ') + '"/>' +
+        extHtml +
+        '<line x1="' + tx(x1).toFixed(1) + '" y1="' + ty(y1).toFixed(1) + '" x2="' + tx(x2).toFixed(1) + '" y2="' + ty(y2).toFixed(1) + '" stroke="' + tangColor + '" stroke-width="2.5" stroke-dasharray="5,3"/>' +
+        '<circle cx="' + tx(x0).toFixed(1) + '" cy="' + ty(y0).toFixed(1) + '" r="6" fill="' + tangColor + '" stroke="#fff" stroke-width="2"/>';
+
+      var stateText = k > 0.05
+        ? '<span style="color:#15803d;font-weight:700;">Đang ĐỒNG BIẾN (leo dốc)</span> vì f′(x₀) > 0'
+        : (k < -0.05 ? '<span style="color:#b91c1c;font-weight:700;">Đang NGHỊCH BIẾN (đổ dốc)</span> vì f′(x₀) < 0'
+        : '<span style="color:#b45309;font-weight:700;">Tiếp tuyến NẰM NGANG (f′(x₀) ≈ 0)</span>');
+
+      var extInfo = a > 0
+        ? 'Vì a = ' + a.toFixed(2) + ' > 0 nên đồ thị có <strong>2 cực trị</strong>: Cực đại tại x = −' + Math.sqrt(a).toFixed(2) + ' (y = ' + f(-Math.sqrt(a)).toFixed(2) + ') và Cực tiểu tại x = ' + Math.sqrt(a).toFixed(2) + ' (y = ' + f(Math.sqrt(a)).toFixed(2) + ').'
+        : 'Vì a = ' + a.toFixed(2) + ' ≤ 0 nên f′(x) = 3x² − 3a ≥ 0 với mọi x ∈ ℝ ⇒ Hàm số <strong>đồng biến trên ℝ và KHÔNG có cực trị</strong>!';
+
+      document.getElementById('res1').innerHTML =
+        '<div><strong>Hàm số:</strong> y = x³ ' + (a >= 0 ? '− ' + (3*a).toFixed(2) : '+ ' + (-3*a).toFixed(2)) + 'x ' + (b >= 0 ? '+ ' + b.toFixed(1) : '− ' + (-b).toFixed(1)) + '</div>' +
+        '<div><strong>Tại x₀ = ' + x0.toFixed(1) + ':</strong> y₀ = ' + y0.toFixed(2) + ', hệ số góc tiếp tuyến f′(x₀) = <strong>' + k.toFixed(2) + '</strong> ⇒ ' + stateText + '.</div>' +
+        '<div style="margin-top:6px;">' + extInfo + '</div>';
+    }
+    updateLab1();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>
