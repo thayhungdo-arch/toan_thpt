@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ SỨC MẠNH MẬT KHẨU & ĐẾM BIỂN SỐ XE BẰNG QUY TẮC ĐẾM</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 KNTT • Chủ đề 23 • An ninh mạng & Biển số xe</div>
+    <div class="hero-title">KHÁM PHÁ SỨC MẠNH MẬT KHẨU & ĐẾM BIỂN SỐ XE BẰNG QUY TẮC ĐẾM</div>
+    <div class="hero-sub">Thử thiết kế độ dài mật khẩu / cấu trúc biển số xe để thấy Quy tắc nhân làm bùng nổ số khả năng như thế nào!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Tại sao các trang web luôn khuyên bạn đặt mật khẩu dài ít nhất <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn></math> kí tự và kết hợp cả chữ cái lẫn chữ số? Và vì sao biển số xe máy Việt Nam (ví dụ `29-B1 123.45`) lại đủ cấp cho hàng chục triệu phương tiện mà không bị trùng?</p><p style="margin-bottom:8px;">Tất cả đều nhờ **Quy tắc cộng** (mở rộng bảng kí tự ở mỗi vị trí) và **Quy tắc nhân** (nhân số lựa chọn của các vị trí liên tiếp)!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div class="lab-box">
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="setPassMode('pin')">🔐 Mật khẩu bảo mật</button>
+        <button class="btn btn-accent" onclick="setPassMode('plate')">🏍️ Biển số xe (VD: 29-B1 123.45)</button>
+      </div>
+      <div id="ctrl-pin" style="background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:10px;">
+        <label>Độ dài mật khẩu k = <strong id="v-len">4</strong> kí tự<br>
+          <input type="range" id="sl-len" min="3" max="8" step="1" value="4" style="width:100%" oninput="calcCount()">
+        </label>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:8px;">
+          <label><input type="checkbox" id="chk-dig" checked onchange="calcCount()"> Chữ số (10)</label>
+          <label><input type="checkbox" id="chk-low" onchange="calcCount()"> Chữ thường (26)</label>
+          <label><input type="checkbox" id="chk-up" onchange="calcCount()"> Chữ hoa (26)</label>
+          <label><input type="checkbox" id="chk-uniq" onchange="calcCount()"> Kí tự đôi một khác nhau</label>
+        </div>
+      </div>
+      <div id="ctrl-plate" style="display:none; background:#fff; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:10px;">
+        <div>Cấu trúc biển số trong 1 tỉnh cố định (VD: <strong>29</strong>): <strong>[Chữ cái A-Z] [Số 1-9] - [5 chữ số 0-9]</strong></div>
+        <label style="display:block; margin-top:8px;">Số chữ cái được dùng cho sê-ri (mặc định 20 chữ cái chuẩn): <strong id="v-let">20</strong><br>
+          <input type="range" id="sl-let" min="5" max="26" step="1" value="20" style="width:100%" oninput="calcCount()">
+        </label>
+      </div>
+      <div id="out-count" style="padding:14px; border-radius:10px; background:#0f172a; color:#f8fafc; font-size:0.95rem;"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-warm" onclick="genSampleCode()">🎲 Sinh ngẫu nhiên 1 mẫu</button>
+        <span id="sample-code" style="font-family:monospace; font-size:1.15rem; font-weight:800; color:#1d4ed8; align-self:center;"></span>
+      </div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Một mã khóa điện thoại gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn></math> chữ số từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn></math> (được lặp lại). Nếu tăng độ dài mã khóa lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math> chữ số thì số mật khẩu có thể tạo ra tăng gấp bao nhiêu lần?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>100</mn></math> lần.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn></math> lần.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> lần.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1000</mn></math> lần.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một mã xác thực gồm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> chữ cái in hoa (trong <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>26</mn></math> chữ cái tiếng Anh) đứng đầu, theo sau là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> chữ số khác nhau (từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn></math>). Có bao nhiêu mã xác thực như vậy?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2600</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2340</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>45</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>234</mn></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Một người muốn chọn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> mật khẩu dài đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1</mn></math> kí tự là chữ số (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>0</mn></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn></math>) HOẶC chữ cái thường (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>26</mn></math> chữ cái). Có bao nhiêu cách chọn?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>260</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>16</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>36</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Trong khoa học máy tính, độ an toàn của mật khẩu (entropy) được tính trực tiếp từ Quy tắc cộng và Quy tắc nhân.</p><p style="margin-bottom:6px;">• Việc quy hoạch đầu số điện thoại, mã định danh cá nhân (CCCD 12 số) và biển số xe đều sử dụng Quy tắc nhân để đảm bảo đủ dung lượng cho dân số cả nước.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Số mật khẩu <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>4</mn></math> chữ số là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>10</mn><mn>4</mn></msup></math>, số mật khẩu <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>6</mn></math> chữ số là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mn>10</mn><mn>6</mn></msup></math>. Tỉ số là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mfrac><mrow><msup><mn>10</mn><mn>6</mn></msup></mrow><mrow><msup><mn>10</mn><mn>4</mn></msup></mrow></mfrac><mo>=</mo><msup><mn>10</mn><mn>2</mn></msup><mo>=</mo><mn>100</mn></math> lần."},{"correctIndex":1,"explainHtml":"Theo quy tắc nhân: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>26</mn><mo>·</mo><mn>10</mn><mo>·</mo><mn>9</mn><mo>=</mo><mn>2340</mn></math> mã."},{"correctIndex":2,"explainHtml":"Chỉ chọn <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>1</mn></math> kí tự (chữ số hoặc chữ thường) nên áp dụng quy tắc cộng: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>10</mn><mo>+</mo><mn>26</mn><mo>=</mo><mn>36</mn></math> cách."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var curMode = 'pin';
+    function setPassMode(m){
+      curMode = m;
+      document.getElementById('ctrl-pin').style.display = (m==='pin')?'block':'none';
+      document.getElementById('ctrl-plate').style.display = (m==='plate')?'block':'none';
+      calcCount();
+      genSampleCode();
+    }
+    function calcCount(){
+      var out = document.getElementById('out-count');
+      if(curMode === 'pin'){
+        var k = +document.getElementById('sl-len').value;
+        document.getElementById('v-len').textContent = k;
+        var n = 0, parts = [];
+        if(document.getElementById('chk-dig').checked){ n += 10; parts.push('10 số'); }
+        if(document.getElementById('chk-low').checked){ n += 26; parts.push('26 chữ thường'); }
+        if(document.getElementById('chk-up').checked){ n += 26; parts.push('26 chữ hoa'); }
+        if(n === 0){ document.getElementById('chk-dig').checked = true; n = 10; parts.push('10 số'); }
+        var uniq = document.getElementById('chk-uniq').checked;
+        var total = 1, expr = [];
+        for(var i=0;i<k;i++){
+          var f = uniq ? Math.max(0, n - i) : n;
+          total *= f;
+          expr.push(f);
+        }
+        var secs = total / 1000000;
+        var timeStr = secs < 1 ? (secs*1000).toFixed(1)+' mili giây (Rất yếu!)' : (secs < 3600 ? secs.toFixed(1)+' giây' : (secs < 86400*365 ? (secs/3600).toFixed(1)+' giờ' : (secs/(86400*365)).toFixed(1)+' năm (Siêu an toàn!)'));
+        out.innerHTML = '<div>➕ <strong>Quy tắc cộng</strong> (số kí tự mỗi vị trí): ' + parts.join(' + ') + ' = <span style="color:#38bdf8;font-weight:800;">' + n + '</span> kí tự</div>'
+          + '<div style="margin-top:6px;">✖️ <strong>Quy tắc nhân</strong> (' + k + ' vị trí): ' + expr.join(' × ') + ' = <span style="color:#4ade80;font-size:1.15rem;font-weight:900;">' + total.toLocaleString('vi-VN') + '</span> mật khẩu</div>'
+          + '<div style="margin-top:6px;color:#fde047;">⏱️ Thời gian máy tính thử hết (1 triệu thử/giây): <strong>' + timeStr + '</strong></div>';
+      } else {
+        var L = +document.getElementById('sl-let').value;
+        document.getElementById('v-let').textContent = L;
+        var totalP = L * 9 * 100000;
+        out.innerHTML = '<div>✖️ <strong>Quy tắc nhân cho biển số 1 tỉnh:</strong></div>'
+          + '<div style="margin-top:6px;">' + L + ' (chữ cái) × 9 (số 1..9) × 10⁵ (5 số cuối) = <span style="color:#4ade80;font-size:1.2rem;font-weight:900;">' + totalP.toLocaleString('vi-VN') + '</span> biển số khác nhau!</div>';
+      }
+    }
+    function genSampleCode(){
+      var s = '';
+      if(curMode === 'pin'){
+        var pool = '';
+        if(document.getElementById('chk-dig').checked) pool += '0123456789';
+        if(document.getElementById('chk-low').checked) pool += 'abcdefghijklmnopqrstuvwxyz';
+        if(document.getElementById('chk-up').checked) pool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        var k = +document.getElementById('sl-len').value;
+        var uniq = document.getElementById('chk-uniq').checked;
+        var arr = pool.split('');
+        for(var i=0;i<k;i++){
+          var idx = Math.floor(Math.random()*arr.length);
+          s += arr[idx];
+          if(uniq) arr.splice(idx,1);
+        }
+      } else {
+        var lets = 'ABCDEFGHKLMNPSTUVXYZ';
+        var ch = lets[Math.floor(Math.random()*lets.length)];
+        var d1 = 1 + Math.floor(Math.random()*9);
+        var num = String(Math.floor(Math.random()*100000)).padStart(5,'0');
+        s = '29-' + ch + d1 + ' ' + num.slice(0,3) + '.' + num.slice(3);
+      }
+      document.getElementById('sample-code').textContent = s;
+    }
+    setPassMode('pin');
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

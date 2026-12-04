@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ XẾP LỊCH THI ĐẤU, BẦU BAN CÁN SỰ & XỔ SỐ VIETLOTT</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 KNTT • Chủ đề 24 • Phân biệt nhanh Pₙ, Aₙᵏ, Cₙᵏ</div>
+    <div class="hero-title">KHÁM PHÁ XẾP LỊCH THI ĐẤU, BẦU BAN CÁN SỰ & XỔ SỐ VIETLOTT</div>
+    <div class="hero-sub">Kéo thanh trượt n và k để so sánh trực quan tốc độ bùng nổ của Hoán vị, Chỉnh hợp và Tổ hợp!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Cùng từ một nhóm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi></math> người, chỉ cần thay đổi yêu cầu một chút là số cách chọn đã chênh lệch nhau hàng trăm, hàng nghìn lần: **Xếp hàng** dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo>!</mo></math>; **Bầu Ban cán sự có chức vụ** dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>A</mi><mi>n</mi></msub><mi>k</mi></msup></math>; còn **Chọn đội tuyển** hay **Mua vé số Vietlott 6/45** lại dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>C</mi><mi>n</mi></msub><mi>k</mi></msup></math>!</p><p style="margin-bottom:8px;">Hãy thử kéo thanh trượt bên dưới để quan sát đẳng thức vàng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>A</mi><mi>n</mi></msub><mi>k</mi></msup><mo>=</mo><mi>k</mi><mo>!</mo><mo>·</mo><msup><msub><mi>C</mi><mi>n</mi></msub><mi>k</mi></msup></math> và tự tính xem cơ hội trúng độc đắc Vietlott 6/45 khó cỡ nào nhé!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div class="lab-box">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-bottom:12px;">
+        <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+          <label>Tổng số phần tử n = <strong id="v-n">8</strong><br>
+            <input type="range" id="sl-n" min="3" max="12" step="1" value="8" style="width:100%" oninput="calcPAC()">
+          </label>
+        </div>
+        <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+          <label>Số phần tử chọn ra k = <strong id="v-k">3</strong><br>
+            <input type="range" id="sl-k" min="1" max="8" step="1" value="3" style="width:100%" oninput="calcPAC()">
+          </label>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:12px;">
+        <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:0.85rem; color:#1e40af; font-weight:700;">1. Xếp cả n người (Hoán vị)</div>
+          <div id="res-p" style="font-size:1.35rem; font-weight:900; color:#1d4ed8; margin:4px 0;"></div>
+          <div style="font-size:0.8rem; color:#475569;">Lấy hết • Có thứ tự</div>
+        </div>
+        <div style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:0.85rem; color:#5b21b6; font-weight:700;">2. Bầu k chức vụ (Chỉnh hợp)</div>
+          <div id="res-a" style="font-size:1.35rem; font-weight:900; color:#7c3aed; margin:4px 0;"></div>
+          <div style="font-size:0.8rem; color:#475569;">Lấy k • Có thứ tự</div>
+        </div>
+        <div style="background:#ecfdf5; border:1.5px solid #86efac; border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:0.85rem; color:#166534; font-weight:700;">3. Chọn đội k người (Tổ hợp)</div>
+          <div id="res-c" style="font-size:1.35rem; font-weight:900; color:#16a34a; margin:4px 0;"></div>
+          <div style="font-size:0.8rem; color:#475569;">Lấy k • Không thứ tự</div>
+        </div>
+      </div>
+      <div id="res-rel" style="padding:10px 12px; border-radius:10px; background:#fffbeb; border:1px solid #fcd34d; font-weight:600;"></div>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-primary" onclick="showVietlott()">🎟️ Tính số bộ vé Vietlott Mega 6/45</button>
+        <button class="btn btn-warm" onclick="showLeague()">⚽ Số trận vòng tròn giải Ngoại hạng Anh (20 đội)</button>
+      </div>
+      <div id="fun-box" style="margin-top:8px; padding:10px 12px; border-radius:10px; background:#0f172a; color:#f8fafc; display:none;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Giải Ngoại hạng Anh có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn></math> đội bóng thi đấu vòng tròn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn></math> lượt (lượt đi sân nhà, lượt về sân khách). Tổng số trận đấu của cả mùa giải là</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>C</mi><mrow><mn>20</mn></mrow></msub><mn>2</mn></msup><mo>=</mo><mn>190</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>A</mi><mrow><mn>20</mn></mrow></msub><mn>2</mn></msup><mo>=</mo><mn>380</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>P</mi><mrow><mn>20</mn></mrow></msub><mo>=</mo><mn>20</mn><mo>!</mo></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>20</mn><mn>2</mn></msup><mo>=</mo><mn>400</mn></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một nhóm có <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>12</mn></math> bạn. Chọn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn></math> bạn làm Ban đại diện (không phân biệt chức vụ) dùng công thức nào?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>P</mi><mrow><mn>12</mn></mrow></msub></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>A</mi><mrow><mn>12</mn></mrow></msub><mn>3</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>C</mi><mrow><mn>12</mn></mrow></msub><mn>3</mn></msup></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mn>12</mn><mn>3</mn></msup></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu biết <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>C</mi><mi>n</mi></msub><mn>3</mn></msup><mo>=</mo><mn>20</mn></math> thì giá trị của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><msub><mi>A</mi><mi>n</mi></msub><mn>3</mn></msup></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>60</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>40</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>120</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Tổ hợp và chỉnh hợp là nền tảng trực tiếp để tính xác suất cổ điển ở Chương IX (Toán 10) và xác suất có điều kiện ở Toán 12.</p><p style="margin-bottom:6px;">• Trong tin học, phân tích độ phức tạp thuật toán sắp xếp và tìm kiếm tổ hợp đều dựa trên tốc độ tăng của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>n</mi><mo>!</mo><mo>,</mo><msup><msub><mi>A</mi><mi>n</mi></msub><mi>k</mi></msup><mo>,</mo><msup><msub><mi>C</mi><mi>n</mi></msub><mi>k</mi></msup></math>.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":1,"explainHtml":"Vì có phân biệt sân nhà – sân khách (có thứ tự) nên mỗi cặp <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn></math> đội tạo ra <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn></math> trận đấu: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><msub><mi>A</mi><mrow><mn>20</mn></mrow></msub><mn>2</mn></msup><mo>=</mo><mn>20</mn><mo>·</mo><mn>19</mn><mo>=</mo><mn>380</mn></math> trận."},{"correctIndex":2,"explainHtml":"Không phân biệt chức vụ (không có thứ tự) nên dùng tổ hợp <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><msub><mi>C</mi><mrow><mn>12</mn></mrow></msub><mn>3</mn></msup><mo>=</mo><mn>220</mn></math>."},{"correctIndex":2,"explainHtml":"Áp dụng công thức <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><msub><mi>A</mi><mi>n</mi></msub><mn>3</mn></msup><mo>=</mo><mn>3</mn><mo>!</mo><mo>·</mo><msup><msub><mi>C</mi><mi>n</mi></msub><mn>3</mn></msup><mo>=</mo><mn>6</mn><mo>·</mo><mn>20</mn><mo>=</mo><mn>120</mn></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function fact(x){ var r=1; for(var i=2;i<=x;i++) r*=i; return r; }
+    function calcPAC(){
+      var n = +document.getElementById('sl-n').value;
+      var slk = document.getElementById('sl-k');
+      slk.max = n;
+      var k = Math.min(+slk.value, n);
+      slk.value = k;
+      document.getElementById('v-n').textContent = n;
+      document.getElementById('v-k').textContent = k;
+      var P = fact(n);
+      var A = Math.round(P / fact(n - k));
+      var C = Math.round(A / fact(k));
+      document.getElementById('res-p').textContent = 'P(' + n + ') = ' + P.toLocaleString('vi-VN');
+      document.getElementById('res-a').textContent = 'A(' + n + ',' + k + ') = ' + A.toLocaleString('vi-VN');
+      document.getElementById('res-c').textContent = 'C(' + n + ',' + k + ') = ' + C.toLocaleString('vi-VN');
+      document.getElementById('res-rel').innerHTML = '💡 Liên hệ vàng: <strong>A(' + n + ',' + k + ') = ' + k + '! × C(' + n + ',' + k + ')</strong> = ' + fact(k).toLocaleString('vi-VN') + ' × ' + C.toLocaleString('vi-VN') + ' = <strong>' + A.toLocaleString('vi-VN') + '</strong> (Mỗi đội ' + k + ' người có ' + fact(k) + ' cách phân công thứ tự!).';
+    }
+    function showVietlott(){
+      var box = document.getElementById('fun-box');
+      box.style.display = 'block';
+      box.innerHTML = '🎟️ <strong>Vietlott Mega 6/45:</strong> Chọn 6 số từ 1 đến 45 (không phân biệt thứ tự) ⇒ Dùng Tổ hợp <strong>C(45, 6) = 8.145.060</strong> bộ số!<br>Tức là mua 1 vé thì cơ hội trúng độc đắc chỉ là <strong>1 / 8.145.060</strong> (~0,000012%).';
+    }
+    function showLeague(){
+      var box = document.getElementById('fun-box');
+      box.style.display = 'block';
+      box.innerHTML = '⚽ <strong>Ngoại hạng Anh (20 đội):</strong> Thi đấu vòng tròn 2 lượt (sân nhà – sân khách, có thứ tự) ⇒ Dùng Chỉnh hợp <strong>A(20, 2) = 20 × 19 = 380 trận</strong> mỗi mùa giải!';
+    }
+    calcPAC();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

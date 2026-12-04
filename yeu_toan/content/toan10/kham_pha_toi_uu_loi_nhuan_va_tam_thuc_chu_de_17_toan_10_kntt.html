@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: TỐI ƯU LỢI NHUẬN KINH DOANH BẰNG XÉT DẤU TAM THỨC BẬC HAI</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 17: Dấu của tam thức bậc hai • Ứng dụng Kinh tế</div>
+    <div class="hero-title">KHÁM PHÁ: TỐI ƯU LỢI NHUẬN KINH DOANH BẰNG XÉT DẤU TAM THỨC BẬC HAI</div>
+    <div class="hero-sub">Nếu bán quá rẻ sẽ lỗ vốn, bán quá đắt sẽ mất khách! Dùng quy tắc "Trong trái, ngoài cùng" để tìm ngay khoảng giá bán sinh lời!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Một quán trà sữa khởi nghiệp tính toán: nếu bán giá <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math> (nghìn đồng/ly), số ly bán mỗi ngày giảm dần theo giá: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>Q</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><mn>120</mn><mo>-</mo><mn>2</mn><mi>p</mi></math>, chi phí nguyên liệu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>15</mn></math> nghìn đồng/ly và chi phí cố định (thuê mặt bằng, nhân viên) là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1250</mn></math> nghìn đồng/ngày.</p><p style="margin-bottom:8px;">Lợi nhuận mỗi ngày là một **tam thức bậc hai**: <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>p</mi><mo>-</mo><mn>15</mn><mo>)</mo><mo>(</mo><mn>120</mn><mo>-</mo><mn>2</mn><mi>p</mi><mo>)</mo><mo>-</mo><mn>1250</mn><mo>=</mo><mo>-</mo><mn>2</mn><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mn>150</mn><mi>p</mi><mo>-</mo><mn>3050</mn></math>. Hãy kéo thanh trượt giá bán <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math> và chi phí cố định để quan sát vùng có lãi (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>) và hai điểm hòa vốn!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; color:#1e3a8a; font-size:0.9rem;">🏷️ Giá bán p: <span id="pVal" style="color:#2563eb; font-size:1.05rem;">35</span> nghìn đ/ly</label>
+        <input type="range" id="slP" min="15" max="60" step="1" value="35" style="width:100%; accent-color:#2563eb;" oninput="updateProfit()">
+      </div>
+      <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; color:#1e3a8a; font-size:0.9rem;">🏪 Chi phí cố định C: <span id="cVal" style="color:#dc2626; font-size:1.05rem;">800</span> nghìn đ/ngày</label>
+        <input type="range" id="slC" min="400" max="1200" step="50" value="800" style="width:100%; accent-color:#dc2626;" oninput="updateProfit()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" onclick="setSim(20, 800)">📉 Bán quá rẻ (20k)</button>
+      <button class="btn btn-primary" onclick="setSim(37, 800)">🏆 Giá đỉnh lợi nhuận (37–38k)</button>
+      <button class="btn btn-warm" onclick="setSim(55, 800)">💸 Bán quá đắt (55k)</button>
+      <button class="btn btn-accent" onclick="setSim(37, 1150)">⚠️ Mặt bằng quá đắt (C=1150k)</button>
+    </div>
+    <div id="signBarWrap" style="background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px; margin-bottom:10px;"></div>
+    <div id="profitCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với chi phí cố định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>=</mo><mn>800</mn></math> nghìn đồng, tam thức lợi nhuận là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><mo>-</mo><mn>2</mn><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mn>150</mn><mi>p</mi><mo>-</mo><mn>2600</mn></math>. Hai điểm hòa vốn (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>=</mo><mn>0</mn></math>) là:</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>25</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>50</mn></math> (nghìn đồng)</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>55</mn></math> (nghìn đồng)</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>15</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>60</mn></math> (nghìn đồng)</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mn>30</mn></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>45</mn></math> (nghìn đồng)</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Theo định lí dấu tam thức bậc hai, với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>=</mo><mo>-</mo><mn>2</mn><mo>&lt;</mo><mn>0</mn></math>, để quán có lãi (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>&gt;</mo><mn>0</mn></math>) thì giá bán <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi></math> phải nằm ở đâu so với hai nghiệm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>p</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>p</mi><mn>2</mn></msub></math>?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Trong khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>;</mo><msub><mi>p</mi><mn>2</mn></msub><mo>)</mo></math> (trái dấu với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>)</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Ngoài đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><msub><mi>p</mi><mn>1</mn></msub><mo>;</mo><msub><mi>p</mi><mn>2</mn></msub><mo>]</mo></math> (cùng dấu với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>)</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Chỉ cần <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>&gt;</mo><msub><mi>p</mi><mn>2</mn></msub></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Chỉ cần <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>&lt;</mo><msub><mi>p</mi><mn>1</mn></msub></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu chi phí cố định <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi></math> tăng lên quá cao sao cho <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math> (ví dụ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>C</mi><mo>=</mo><mn>1150</mn></math> nghìn đồng), điều gì xảy ra với quán?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Lỗ ở mọi mức giá bán vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn><mo>,</mo><mo>∀</mo><mi>p</mi><mo>∈</mo><mi>ℝ</mi></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Có lãi ở mọi mức giá bán</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Vẫn có lãi nếu bán <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>=</mo><mn>37,5</mn></math> nghìn đồng</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Chỉ hòa vốn tại <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>p</mi><mo>=</mo><mn>50</mn></math> nghìn đồng</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Quy tắc **"Trong trái, ngoài cùng"** giải thích trọn vẹn bài toán định giá trong kinh tế học: giá quá thấp không bù nổi vốn, giá quá cao không ai mua, chỉ khoảng giữa hai điểm hòa vốn mới sinh lời.</p><p style="margin-bottom:6px;">• Điều kiện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>&lt;</mo><mn>0</mn><mo>,</mo><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math> cảnh báo mô hình kinh doanh luôn thua lỗ bất kể giá bán khi chi phí cố định vượt quá ngưỡng chịu đựng.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Giải <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>-</mo><mn>2</mn><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mn>150</mn><mi>p</mi><mo>-</mo><mn>2600</mn><mo>=</mo><mn>0</mn><mo>⇔</mo><msup><mi>p</mi><mn>2</mn></msup><mo>-</mo><mn>75</mn><mi>p</mi><mo>+</mo><mn>1300</mn><mo>=</mo><mn>0</mn><mo>⇔</mo><mo>(</mo><mi>p</mi><mo>-</mo><mn>25</mn><mo>)</mo><mo>(</mo><mi>p</mi><mo>-</mo><mn>50</mn><mo>)</mo><mo>=</mo><mn>0</mn></math>. Vậy hai điểm hòa vốn là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>25</mn></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>50</mn></math> nghìn đồng."},{"correctIndex":0,"explainHtml":"Theo quy tắc \"Trong trái, ngoài cùng\": vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>=</mo><mo>-</mo><mn>2</mn><mo>&lt;</mo><mn>0</mn></math>, tam thức dương (trái dấu <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi></math>) trên khoảng giữa hai nghiệm <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>(</mo><msub><mi>p</mi><mn>1</mn></msub><mo>;</mo><msub><mi>p</mi><mn>2</mn></msub><mo>)</mo></math>."},{"correctIndex":0,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>a</mi><mo>=</mo><mo>-</mo><mn>2</mn><mo>&lt;</mo><mn>0</mn></math> và <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>Δ</mi><mo>&lt;</mo><mn>0</mn></math>, tam thức <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>L</mi><mo>(</mo><mi>p</mi><mo>)</mo></math> luôn âm với mọi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>p</mi><mo>∈</mo><mi>ℝ</mi></math>, nghĩa là không có mức giá nào sinh lời."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function setSim(p, c) {
+      document.getElementById('slP').value = p;
+      document.getElementById('slC').value = c;
+      updateProfit();
+    }
+    function updateProfit() {
+      const p = Number(document.getElementById('slP').value);
+      const C = Number(document.getElementById('slC').value);
+      document.getElementById('pVal').textContent = p;
+      document.getElementById('cVal').textContent = C;
+
+      // L(p) = (p - 15)(120 - 2p) - C = -2p^2 + 150p - (1800 + C)
+      const a = -2, b = 150, c = -(1800 + C);
+      const Q = Math.max(0, 120 - 2 * p);
+      const L = a * p * p + b * p + c;
+      const delta = b * b - 4 * a * c;
+      const pMax = -b / (2 * a); // 37.5
+      const Lmax = a * pMax * pMax + b * pMax + c;
+
+      let barHtml = '<div style="font-weight:800; color:#1e3a8a; margin-bottom:6px;">📊 Bảng xét dấu tam thức L(p) = -2p² + 150p - ' + (1800 + C) + ' (a = -2 &lt; 0)</div>';
+      if (delta > 0) {
+        const r1 = (-b + Math.sqrt(delta)) / (2 * a);
+        const r2 = (-b - Math.sqrt(delta)) / (2 * a);
+        const lo = Math.min(r1, r2), hi = Math.max(r1, r2);
+        const pctLo = Math.max(0, Math.min(100, ((lo - 15) / 45) * 100));
+        const pctHi = Math.max(0, Math.min(100, ((hi - 15) / 45) * 100));
+        const pctP = Math.max(0, Math.min(100, ((p - 15) / 45) * 100));
+        barHtml +=
+          '<div style="position:relative; height:28px; border-radius:99px; overflow:hidden; background:#fee2e2; border:1.5px solid #fca5a5; margin:10px 0;">' +
+            '<div style="position:absolute; left:' + pctLo + '%; width:' + (pctHi - pctLo) + '%; top:0; bottom:0; background:#86efac;"></div>' +
+            '<div style="position:absolute; left:' + pctP + '%; top:0; bottom:0; width:4px; background:#1d4ed8;"></div>' +
+          '</div>' +
+          '<div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700;">' +
+            '<span style="color:#dc2626;">Lỗ (p &lt; ' + lo.toFixed(1) + 'k)</span>' +
+            '<span style="color:#15803d;">✅ CÓ LÃI: (' + lo.toFixed(1) + 'k ; ' + hi.toFixed(1) + 'k)</span>' +
+            '<span style="color:#dc2626;">Lỗ (p &gt; ' + hi.toFixed(1) + 'k)</span>' +
+          '</div>';
+      } else {
+        barHtml += '<div style="padding:10px; border-radius:8px; background:#fee2e2; color:#991b1b; font-weight:700;">⚠️ Δ = ' + delta.toFixed(0) + ' &lt; 0 và a = -2 &lt; 0 ⇒ L(p) &lt; 0 với mọi giá bán p! Không thể có lãi với chi phí cố định này!</div>';
+      }
+      document.getElementById('signBarWrap').innerHTML = barHtml;
+
+      const isProfit = L > 0;
+      document.getElementById('profitCards').innerHTML =
+        '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:9px;"><div style="font-size:0.78rem; color:#475569;">Sản lượng bán / ngày</div><div style="font-weight:800; color:#1d4ed8;">' + Q + ' ly</div></div>' +
+        '<div style="background:' + (isProfit ? '#f0fdf4' : '#fef2f2') + '; border:1px solid ' + (isProfit ? '#86efac' : '#fecaca') + '; border-radius:9px; padding:9px;"><div style="font-size:0.78rem; color:#475569;">Lợi nhuận hiện tại L(' + p + ')</div><div style="font-weight:900; color:' + (isProfit ? '#15803d' : '#dc2626') + ';">' + (L >= 0 ? '+' : '') + L.toLocaleString('vi-VN') + ' nghìn đ</div></div>' +
+        '<div style="background:#faf5ff; border:1px solid #d8b4fe; border-radius:9px; padding:9px;"><div style="font-size:0.78rem; color:#475569;">Lợi nhuận tối đa (p = 37,5k)</div><div style="font-weight:800; color:#7c3aed;">' + (Lmax >= 0 ? '+' : '') + Lmax.toFixed(1) + ' nghìn đ</div></div>';
+    }
+    updateProfit();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

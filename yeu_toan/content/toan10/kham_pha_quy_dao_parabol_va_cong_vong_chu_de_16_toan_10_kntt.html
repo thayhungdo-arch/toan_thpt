@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: QUỸ ĐẠO PARABOL & THIẾT KẾ CỔNG VÒM</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 16: Hàm số bậc hai • Mô phỏng tương tác</div>
+    <div class="hero-title">KHÁM PHÁ: QUỸ ĐẠO PARABOL & THIẾT KẾ CỔNG VÒM</div>
+    <div class="hero-sub">Điều chỉnh hệ số a, b, c của hàm số y = ax² + bx + c để quan sát Parabol, đỉnh cực đại và kiểm tra chiều cao cổng vòm!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Từ cú sút phạt cầu vồng trên sân bóng, vòi phun nước nghệ thuật cho đến chiếc cổng vòm Parabol nổi tiếng của Đại học Bách khoa Hà Nội — tất cả đều tuân theo đồ thị hàm số bậc hai <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>&lt;</mo><mn>0</mn></math>).</p><p style="margin-bottom:8px;">Hãy kéo các thanh trượt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></math> bên dưới để trực tiếp điều khiển hình dáng Parabol và thử thách xem chiếc xe tải cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,2</mn><mtext> m</mtext></math>, rộng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2,4</mn><mtext> m</mtext></math> có đi lọt qua cổng vòm em thiết kế không nhé!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; color:#1e3a8a; font-size:0.9rem;">Hệ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math>: <span id="valA" style="color:#dc2626;">-0.5</span></label>
+        <input type="range" id="slA" min="-2" max="-0.1" step="0.1" value="-0.5" style="width:100%; accent-color:#dc2626;" oninput="drawPara()">
+      </div>
+      <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; color:#1e3a8a; font-size:0.9rem;">Hệ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi></math>: <span id="valB" style="color:#2563eb;">0.0</span></label>
+        <input type="range" id="slB" min="-3" max="3" step="0.5" value="0" style="width:100%; accent-color:#2563eb;" oninput="drawPara()">
+      </div>
+      <div style="background:#fff; padding:10px; border-radius:10px; border:1px solid #cbd5e1;">
+        <label style="font-weight:700; color:#1e3a8a; font-size:0.9rem;">Hệ số <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>c</mi></math>: <span id="valC" style="color:#16a34a;">4.5</span></label>
+        <input type="range" id="slC" min="1" max="8" step="0.5" value="4.5" style="width:100%; accent-color:#16a34a;" oninput="drawPara()">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="presetPara(-0.5, 0, 4.5)">🏛️ Cổng vòm chuẩn</button>
+      <button class="btn btn-accent" onclick="presetPara(-0.3, 1.5, 2)">⚽ Cú sút bóng</button>
+      <button class="btn btn-warm" onclick="presetPara(-1.0, 0, 4)">🌉 Cổng hẹp cao</button>
+    </div>
+    <div style="background:#fff; border:1.5px solid #cbd5e1; border-radius:12px; padding:8px; margin-bottom:10px;">
+      <svg id="paraSvg" viewBox="0 0 600 320" style="width:100%; height:auto; display:block;"></svg>
+    </div>
+    <div id="paraStats" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với cổng vòm chuẩn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mo>-</mo><mn>0,5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4,5</mn></math>, chiều rộng chân cổng (khoảng cách giữa hai giao điểm với trục hoành) là bao nhiêu mét?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,5</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>9</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Với cổng vòm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>y</mi><mo>=</mo><mo>-</mo><mn>0,5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4,5</mn></math>, tại vị trí cách trục đối xứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1,2</mn><mtext> m</mtext></math> (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mn>1,2</mn></math>), chiều cao cổng là bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,78</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,20</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,10</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3,06</mn><mtext> m</mtext></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Khi giữ nguyên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>b</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>c</mi><mo>=</mo><mn>4,5</mn></math> và tăng độ lớn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mi>a</mi><mo>|</mo></math> (kéo <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>a</mi></math> từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>0,5</mn></math> xuống <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>-</mo><mn>1,5</mn></math>), hình dáng cổng Parabol thay đổi thế nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Cổng hẹp lại nhưng đỉnh vẫn cao <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,5</mn><mtext> m</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Cổng rộng ra và đỉnh cao hơn</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Đỉnh dịch sang phải</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Bề lõm quay lên trên</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Đỉnh Parabol <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>I</mi><mo>(</mo><mo>-</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac><mo>;</mo><msub><mi>y</mi><mi>I</mi></msub><mo>)</mo></math> chính là điểm cao nhất của quỹ đạo vật ném hoặc đỉnh vòm cổng kiến trúc.</p><p style="margin-bottom:6px;">• Trục đối xứng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mo>-</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math> giúp các kỹ sư kiểm tra tải trọng và độ lọt lòng hai bên cổng một cách chính xác.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Giải <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>-</mo><mn>0,5</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4,5</mn><mo>=</mo><mn>0</mn><mo>⇔</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn><mo>⇔</mo><mi>x</mi><mo>=</mo><mo>±</mo><mn>3</mn></math>. Bề rộng chân cổng là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>3</mn><mo>-</mo><mo>(</mo><mo>-</mo><mn>3</mn><mo>)</mo><mo>=</mo><mn>6</mn><mtext> m</mtext></math>."},{"correctIndex":0,"explainHtml":"Thay <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mn>1,2</mn></math>: <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>y</mi><mo>=</mo><mo>-</mo><mn>0,5</mn><mo>(</mo><mn>1,2</mn><msup><mo>)</mo><mn>2</mn></msup><mo>+</mo><mn>4,5</mn><mo>=</mo><mo>-</mo><mn>0,72</mn><mo>+</mo><mn>4,5</mn><mo>=</mo><mn>3,78</mn><mtext> m</mtext><mo>&gt;</mo><mn>3,2</mn><mtext> m</mtext></math> nên xe tải đi lọt qua."},{"correctIndex":0,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>|</mo><mi>a</mi><mo>|</mo></math> tăng, parabol co hẹp theo phương ngang; vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>b</mi><mo>=</mo><mn>0</mn></math> nên đỉnh vẫn là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>I</mi><mo>(</mo><mn>0</mn><mo>;</mo><mn>4,5</mn><mo>)</mo></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function presetPara(a, b, c) {
+      document.getElementById('slA').value = a;
+      document.getElementById('slB').value = b;
+      document.getElementById('slC').value = c;
+      drawPara();
+    }
+    function drawPara() {
+      const a = Number(document.getElementById('slA').value);
+      const b = Number(document.getElementById('slB').value);
+      const c = Number(document.getElementById('slC').value);
+      document.getElementById('valA').textContent = a.toFixed(1);
+      document.getElementById('valB').textContent = b.toFixed(1);
+      document.getElementById('valC').textContent = c.toFixed(1);
+
+      const xI = -b / (2 * a);
+      const yI = a * xI * xI + b * xI + c;
+      const delta = b * b - 4 * a * c;
+      const span = delta > 0 ? Math.sqrt(delta) / Math.abs(a) : 0;
+
+      // Map world x in [-6, 6], y in [-1, 9] to SVG 600x320
+      const toX = x => 300 + x * 45;
+      const toY = y => 280 - y * 28;
+
+      let pts = [];
+      for (let x = -6; x <= 6.01; x += 0.1) {
+        const y = a * x * x + b * x + c;
+        if (y >= -1 && y <= 9.5) pts.push(toX(x).toFixed(1) + ',' + toY(y).toFixed(1));
+      }
+
+      // Kiểm tra xe tải rộng 2.4m (từ xI-1.2 đến xI+1.2) cao 3.2m
+      const yEdge = a * Math.pow(xI + 1.2, 2) + b * (xI + 1.2) + c;
+      const truckPass = yEdge >= 3.2;
+
+      const svg = document.getElementById('paraSvg');
+      svg.innerHTML =
+        '<line x1="20" y1="' + toY(0) + '" x2="580" y2="' + toY(0) + '" stroke="#64748b" stroke-width="2"/>' +
+        '<line x1="' + toX(0) + '" y1="15" x2="' + toX(0) + '" y2="305" stroke="#64748b" stroke-width="1.5"/>' +
+        '<line x1="' + toX(xI) + '" y1="15" x2="' + toX(xI) + '" y2="' + toY(0) + '" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,5"/>' +
+        '<rect x="' + toX(xI - 1.2) + '" y="' + toY(3.2) + '" width="' + (2.4 * 45) + '" height="' + (3.2 * 28) + '" fill="' + (truckPass ? 'rgba(34,197,94,0.22)' : 'rgba(239,68,68,0.22)') + '" stroke="' + (truckPass ? '#16a34a' : '#dc2626') + '" stroke-width="2" rx="4"/>' +
+        '<text x="' + toX(xI) + '" y="' + toY(1.6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (truckPass ? '#15803d' : '#b91c1c') + '">Xe 2,4m × 3,2m</text>' +
+        '<polyline fill="none" stroke="#1d4ed8" stroke-width="3.5" points="' + pts.join(' ') + '"/>' +
+        '<circle cx="' + toX(xI) + '" cy="' + toY(yI) + '" r="6" fill="#dc2626"/>' +
+        '<text x="' + (toX(xI) + 8) + '" y="' + Math.max(22, toY(yI) - 8) + '" font-size="13" font-weight="800" fill="#dc2626">I(' + xI.toFixed(2) + '; ' + yI.toFixed(2) + ')</text>';
+
+      document.getElementById('paraStats').innerHTML =
+        '<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:9px; padding:9px;"><div style="font-size:0.78rem; color:#475569;">Đỉnh Parabol &amp; Trục ĐX</div><div style="font-weight:800; color:#1d4ed8;">I(' + xI.toFixed(2) + '; ' + yI.toFixed(2) + ') • x = ' + xI.toFixed(2) + '</div></div>' +
+        '<div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:9px; padding:9px;"><div style="font-size:0.78rem; color:#475569;">Bề rộng chân cổng (y = 0)</div><div style="font-weight:800; color:#6d28d9;">' + span.toFixed(2) + ' m</div></div>' +
+        '<div style="background:' + (truckPass ? '#f0fdf4' : '#fef2f2') + '; border:1px solid ' + (truckPass ? '#86efac' : '#fecaca') + '; border-radius:9px; padding:9px;"><div style="font-size:0.78rem; color:#475569;">Kiểm tra xe tải qua cổng</div><div style="font-weight:800; color:' + (truckPass ? '#15803d' : '#dc2626') + ';">' + (truckPass ? '✅ LỌT QUA (mép cao ' + yEdge.toFixed(2) + 'm)' : '❌ BỊ VƯỚNG (mép cao ' + yEdge.toFixed(2) + 'm)') + '</div></div>';
+    }
+    drawPara();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

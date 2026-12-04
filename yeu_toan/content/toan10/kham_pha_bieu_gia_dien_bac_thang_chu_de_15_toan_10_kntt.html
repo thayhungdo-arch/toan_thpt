@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: BIỂU GIÁ ĐIỆN BẬC THANG & HÀM SỐ CHO BỞI NHIỀU CÔNG THỨC</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 15: Hàm số • Ứng dụng thực tế</div>
+    <div class="hero-title">KHÁM PHÁ: BIỂU GIÁ ĐIỆN BẬC THANG & HÀM SỐ CHO BỞI NHIỀU CÔNG THỨC</div>
+    <div class="hero-sub">Giải mã hóa đơn tiền điện mỗi tháng bằng hàm số đồng biến cho bởi 6 công thức tuyến tính từng khúc!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Mỗi tháng, gia đình em đều nhận được hóa đơn tiền điện sinh hoạt từ EVN. Vì sao dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>250</mn><mtext> kWh</mtext></math> không đơn giản là lấy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>250</mn></math> nhân với một mức giá cố định?</p><p style="margin-bottom:8px;">Đó là vì biểu giá điện sinh hoạt được thiết kế như một **hàm số cho bởi nhiều công thức** <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> theo lượng điện tiêu thụ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math> (kWh). Dùng càng nhiều, phần vượt mức rơi vào bậc giá cao hơn — đây là ứng dụng điển hình của **hàm số đồng biến** nhằm khuyến khích tiết kiệm năng lượng!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="margin-bottom:12px;">
+      <label for="kwhSlider" style="font-weight:800; color:#1e3a8a; display:block; margin-bottom:6px;">
+        ⚡ Kéo chọn lượng điện tiêu thụ trong tháng: <span id="kwhVal" style="color:#dc2626; font-size:1.15rem;">180</span> kWh
+      </label>
+      <input type="range" id="kwhSlider" min="0" max="550" step="5" value="180" style="width:100%; accent-color:#2563eb; height:8px;" oninput="updateBill()">
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="setKwh(45)">🏠 Phòng trọ (45 kWh)</button>
+        <button class="btn btn-primary" onclick="setKwh(180)">👨‍👩‍👧 Gia đình nhỏ (180 kWh)</button>
+        <button class="btn btn-accent" onclick="setKwh(320)">❄️ Mùa hè điều hòa (320 kWh)</button>
+        <button class="btn btn-warm" onclick="setKwh(480)">🏢 Nhà đông người (480 kWh)</button>
+      </div>
+    </div>
+    <div id="billSummary" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:12px;"></div>
+    <div id="tierTableWrap" style="overflow-x:auto;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Theo biểu giá mô phỏng trên, nếu một hộ dùng đúng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mtext> kWh</mtext></math> thì tiền điện trước thuế là bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>90</mn><mo>,</mo><mn>300</mn></math> đồng</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>93</mn><mo>,</mo><mn>300</mn></math> đồng</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>108</mn><mo>,</mo><mn>350</mn></math> đồng</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>97</mn><mo>,</mo><mn>524</mn></math> đồng</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Hàm số tiền điện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mo>+</mo><mi>∞</mi><mo>)</mo></math> có tính chất biến thiên nào sau đây?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Đồng biến trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mo>+</mo><mi>∞</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Nghịch biến trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>[</mo><mn>0</mn><mo>;</mo><mo>+</mo><mi>∞</mi><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Không đổi trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>0</mn><mo>;</mo><mn>100</mn><mo>)</mo></math></button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Đồng biến trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>0</mn><mo>;</mo><mn>200</mn><mo>)</mo></math> và nghịch biến trên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>200</mn><mo>;</mo><mo>+</mo><mi>∞</mi><mo>)</mo></math></button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Nếu một hộ dùng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>120</mn><mtext> kWh</mtext></math> thì số kWh bị tính theo đơn giá Bậc 3 (<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2167</mn></math> đồng/kWh) là bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn><mtext> kWh</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>120</mn><mtext> kWh</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>70</mn><mtext> kWh</mtext></math></button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>50</mn><mtext> kWh</mtext></math></button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Hàm số tiền điện <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> là hàm số cho bởi nhiều công thức bậc nhất nối tiếp nhau trên các nửa khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>0</mn><mo>;</mo><mn>50</mn><mo>]</mo></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>50</mn><mo>;</mo><mn>100</mn><mo>]</mo></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>(</mo><mn>100</mn><mo>;</mo><mn>200</mn><mo>]</mo></math>, ...</p><p style="margin-bottom:6px;">• Hệ số góc (đơn giá) của các nhánh tăng dần từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>1806</mn></math> lên <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3151</mn></math> nên đồ thị ngày càng dốc lên, phản ánh cơ chế khuyến khích tiết kiệm điện.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Vì <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mn>50</mn></math> thuộc Bậc 1 nên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>T</mi><mo>(</mo><mn>50</mn><mo>)</mo><mo>=</mo><mn>50</mn><mo>×</mo><mn>1806</mn><mo>=</mo><mn>90</mn><mo>,</mo><mn>300</mn></math> đồng."},{"correctIndex":0,"explainHtml":"Vì đơn giá ở mọi bậc đều dương nên khi số kWh <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi></math> tăng thì tổng tiền <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>T</mi><mo>(</mo><mi>x</mi><mo>)</mo></math> luôn tăng; hàm số đồng biến trên <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>[</mo><mn>0</mn><mo>;</mo><mo>+</mo><mi>∞</mi><mo>)</mo></math>."},{"correctIndex":0,"explainHtml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>50</mn></math> kWh đầu tính Bậc 1, <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>50</mn></math> kWh tiếp theo tính Bậc 2, còn lại <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>120</mn><mo>-</mo><mn>100</mn><mo>=</mo><mn>20</mn></math> kWh tính Bậc 3."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    const TIERS = [
+      { name: 'Bậc 1 (0–50 kWh)', cap: 50, price: 1806, color: '#22c55e' },
+      { name: 'Bậc 2 (51–100 kWh)', cap: 50, price: 1866, color: '#84cc16' },
+      { name: 'Bậc 3 (101–200 kWh)', cap: 100, price: 2167, color: '#eab308' },
+      { name: 'Bậc 4 (201–300 kWh)', cap: 100, price: 2729, color: '#f97316' },
+      { name: 'Bậc 5 (301–400 kWh)', cap: 100, price: 3050, color: '#ef4444' },
+      { name: 'Bậc 6 (Trên 400 kWh)', cap: Infinity, price: 3151, color: '#991b1b' }
+    ];
+    function fmtVnd(n) { return Math.round(n).toLocaleString('vi-VN') + ' đ'; }
+    function setKwh(v) {
+      document.getElementById('kwhSlider').value = v;
+      updateBill();
+    }
+    function updateBill() {
+      const x = Number(document.getElementById('kwhSlider').value);
+      document.getElementById('kwhVal').textContent = x;
+      let rem = x, total = 0, highestTier = 1;
+      let rows = '';
+      TIERS.forEach((t, idx) => {
+        const used = Math.max(0, Math.min(rem, t.cap));
+        rem -= used;
+        const cost = used * t.price;
+        total += cost;
+        if (used > 0) highestTier = idx + 1;
+        const pct = x > 0 ? Math.round((used / x) * 100) : 0;
+        rows += '<tr style="border-bottom:1px solid #e2e8f0;">' +
+          '<td style="padding:7px 8px; font-weight:700;">' + t.name + '</td>' +
+          '<td style="padding:7px 8px; text-align:right;">' + t.price.toLocaleString('vi-VN') + ' đ</td>' +
+          '<td style="padding:7px 8px; text-align:right; font-weight:700; color:' + (used > 0 ? t.color : '#94a3b8') + ';">' + used + ' kWh</td>' +
+          '<td style="padding:7px 8px; text-align:right; font-weight:700;">' + fmtVnd(cost) + '</td>' +
+          '<td style="padding:7px 8px; width:110px;"><div style="background:#e2e8f0; border-radius:99px; height:9px; overflow:hidden;"><div style="width:' + pct + '%; background:' + t.color + '; height:100%;"></div></div></td>' +
+          '</tr>';
+      });
+      const vat = total * 0.08;
+      const grand = total + vat;
+      const avg = x > 0 ? total / x : 0;
+      document.getElementById('billSummary').innerHTML =
+        '<div style="background:#eff6ff; border:1.5px solid #bfdbfe; border-radius:10px; padding:10px;"><div style="font-size:0.8rem; color:#475569;">Tiền điện trước thuế</div><div style="font-size:1.15rem; font-weight:900; color:#1d4ed8;">' + fmtVnd(total) + '</div></div>' +
+        '<div style="background:#fef2f2; border:1.5px solid #fecaca; border-radius:10px; padding:10px;"><div style="font-size:0.8rem; color:#475569;">Tổng thanh toán (gồm VAT 8%)</div><div style="font-size:1.15rem; font-weight:900; color:#dc2626;">' + fmtVnd(grand) + '</div></div>' +
+        '<div style="background:#f0fdf4; border:1.5px solid #bbf7d0; border-radius:10px; padding:10px;"><div style="font-size:0.8rem; color:#475569;">Bậc cao nhất / Giá TB</div><div style="font-size:1.05rem; font-weight:800; color:#15803d;">Bậc ' + highestTier + ' • ' + fmtVnd(avg) + '/kWh</div></div>';
+      document.getElementById('tierTableWrap').innerHTML =
+        '<table style="width:100%; border-collapse:collapse; font-size:0.88rem; background:#fff; border-radius:10px; overflow:hidden;">' +
+        '<thead><tr style="background:#e2e8f0; color:#1e293b;"><th style="padding:8px; text-align:left;">Bậc thang</th><th style="padding:8px; text-align:right;">Đơn giá</th><th style="padding:8px; text-align:right;">Sản lượng</th><th style="padding:8px; text-align:right;">Thành tiền</th><th style="padding:8px;">Tỉ trọng</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table>';
+    }
+    updateBill();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

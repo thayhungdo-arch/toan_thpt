@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ QUỸ ĐẠO HÀNH TINH, ĐỊNH VỊ LORAN & CHẢO VỆ TINH PARABOL</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 KNTT • Chủ đề 22 • Mô phỏng Ba đường Conic</div>
+    <div class="hero-title">KHÁM PHÁ QUỸ ĐẠO HÀNH TINH, ĐỊNH VỊ LORAN & CHẢO VỆ TINH PARABOL</div>
+    <div class="hero-sub">Chuyển đổi trực tiếp giữa 3 mô hình Elip – Hypebol – Parabol để thấy kỳ diệu của tiêu điểm trong thiên văn & viễn thông!</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Ba đường conic không chỉ là những lát cắt hình nón cổ điển mà là nền tảng của cả vũ trụ và công nghệ hiện đại: **Elip** mô tả quỹ đạo các hành tinh quanh Mặt Trời (định luật Kepler I); **Hypebol** được dùng trong hệ thống định vị vô tuyến LORAN dựa trên hiệu thời gian truyền sóng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mo>|</mo><mi>M</mi><msub><mi>F</mi><mn>1</mn></msub><mo>-</mo><mi>M</mi><msub><mi>F</mi><mn>2</mn></msub><mo>|</mo><mo>=</mo><mn>2</mn><mi>a</mi></math>; và **Parabol** là hình dạng của mọi chảo thu sóng vệ tinh nhờ tính chất hội tụ mọi tia song song về đúng một tiêu điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math>!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div class="lab-box">
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn btn-primary" id="btn-elip" onclick="setConicMode('elip')">🪐 Elip (Quỹ đạo hành tinh)</button>
+        <button class="btn btn-accent" id="btn-hyp" onclick="setConicMode('hyp')">📡 Hypebol (Định vị LORAN)</button>
+        <button class="btn btn-warm" id="btn-par" onclick="setConicMode('par')">🛰️ Parabol (Chảo vệ tinh)</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0;">
+        <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+          <label id="lbl-p1">Tham số 1: <strong id="v-p1">5</strong><br><input type="range" id="sl-p1" min="3" max="7" step="1" value="5" style="width:100%" oninput="drawConic()"></label>
+        </div>
+        <div style="background:#fff; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1;">
+          <label id="lbl-p2">Tham số 2: <strong id="v-p2">3</strong><br><input type="range" id="sl-p2" min="2" max="6" step="1" value="3" style="width:100%" oninput="drawConic()"></label>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <svg id="svg-conic" viewBox="0 0 380 260" style="width:100%; max-width:460px; background:#0f172a; border-radius:12px;"></svg>
+      </div>
+      <div id="out-conic" style="margin-top:10px; padding:12px; border-radius:10px; background:#eff6ff; font-weight:600;"></div>
+    </div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Mặt Trời nằm tại một tiêu điểm của quỹ đạo elip <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><mn>100</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>64</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math> (đơn vị: triệu km). Khoảng cách từ tâm quỹ đạo đến Mặt Trời bằng</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math> triệu km.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>8</mn></math> triệu km.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> triệu km.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>12</mn></math> triệu km.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Một chảo thu sóng parabol có mặt cắt <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>20</mn><mi>x</mi></math> (đơn vị: cm). Đầu thu tín hiệu cần đặt tại tiêu điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>F</mi></math> cách đỉnh chảo bao nhiêu cm?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>20</mn></math> cm.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>10</mn></math> cm.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn></math> cm.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2,5</mn></math> cm.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Trong hệ thống định vị vô tuyến LORAN, một con tàu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> đo được hiệu khoảng cách đến hai trạm phát <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub><mo>,</mo><msub><mi>F</mi><mn>2</mn></msub></math> luôn không đổi và bằng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn></math> km (với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><mn>10</mn></math> km). Tàu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> đang nằm trên một đường conic nào?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> Đường tròn.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> Đường Elip.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> Đường Parabol.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> Đường Hypebol.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Định luật Kepler I (1609) khẳng định mọi hành tinh chuyển động quanh Mặt Trời theo quỹ đạo Elip với Mặt Trời nằm tại một tiêu điểm.</p><p style="margin-bottom:6px;">• Tính chất quang học của Parabol được ứng dụng rộng rãi trong chảo ăng-ten vệ tinh, kính thiên văn phản xạ, đèn pha ô tô và bếp năng lượng mặt trời.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>100</mn><mo>,</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mn>64</mn><mo>⇒</mo><mi>c</mi><mo>=</mo><msqrt><mrow><mn>100</mn><mo>-</mo><mn>64</mn></mrow></msqrt><mo>=</mo><mn>6</mn></math> triệu km."},{"correctIndex":2,"explainHtml":"Ta có <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn><mi>p</mi><mo>=</mo><mn>20</mn><mo>⇒</mo><mi>p</mi><mo>=</mo><mn>10</mn><mo>⇒</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>5</mn></math> cm."},{"correctIndex":3,"explainHtml":"Tập hợp các điểm có hiệu khoảng cách <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mo>|</mo><mi>M</mi><msub><mi>F</mi><mn>1</mn></msub><mo>-</mo><mi>M</mi><msub><mi>F</mi><mn>2</mn></msub><mo>|</mo><mo>=</mo><mn>2</mn><mi>a</mi></math> không đổi (với <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mn>2</mn><mi>a</mi><mo>&lt;</mo><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub></math>) chính là đường Hypebol."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    var conicMode = 'elip';
+    function setConicMode(m){
+      conicMode = m;
+      var s1 = document.getElementById('sl-p1'), s2 = document.getElementById('sl-p2');
+      if(m === 'elip'){
+        s1.min=4; s1.max=7; s1.value=5;
+        s2.min=2; s2.max=6; s2.value=3;
+      } else if(m === 'hyp'){
+        s1.min=2; s1.max=5; s1.value=3;
+        s2.min=2; s2.max=5; s2.value=4;
+      } else {
+        s1.min=2; s1.max=8; s1.value=4;
+        s2.min=1; s2.max=5; s2.value=3;
+      }
+      drawConic();
+    }
+    function drawConic(){
+      var p1 = +document.getElementById('sl-p1').value;
+      var p2 = +document.getElementById('sl-p2').value;
+      var svg = '', info = '';
+      var cx = 190, cy = 130, sc = 22;
+
+      if(conicMode === 'elip'){
+        if(p2 >= p1){ p2 = p1 - 1; document.getElementById('sl-p2').value = p2; }
+        document.getElementById('lbl-p1').childNodes[0].textContent = 'Bán trục lớn a = ';
+        document.getElementById('lbl-p2').childNodes[0].textContent = 'Bán trục nhỏ b = ';
+        document.getElementById('v-p1').textContent = p1;
+        document.getElementById('v-p2').textContent = p2;
+        var c = Math.sqrt(p1*p1 - p2*p2);
+        var mx = cx + p1*sc*Math.cos(0.9), my = cy - p2*sc*Math.sin(0.9);
+        svg = '<line x1="0" y1="'+cy+'" x2="380" y2="'+cy+'" stroke="#334155"/>'
+          + '<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="260" stroke="#334155"/>'
+          + '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+(p1*sc)+'" ry="'+(p2*sc)+'" fill="none" stroke="#38bdf8" stroke-width="2.5"/>'
+          + '<circle cx="'+(cx-c*sc)+'" cy="'+cy+'" r="7" fill="#facc15"/>'
+          + '<circle cx="'+(cx+c*sc)+'" cy="'+cy+'" r="4" fill="#94a3b8"/>'
+          + '<line x1="'+(cx-c*sc)+'" y1="'+cy+'" x2="'+mx+'" y2="'+my+'" stroke="#fde047" stroke-dasharray="4,3"/>'
+          + '<line x1="'+(cx+c*sc)+'" y1="'+cy+'" x2="'+mx+'" y2="'+my+'" stroke="#fde047" stroke-dasharray="4,3"/>'
+          + '<circle cx="'+mx+'" cy="'+my+'" r="6" fill="#22c55e"/>'
+          + '<text x="'+(cx-c*sc-18)+'" y="'+(cy+20)+'" fill="#facc15" font-size="11">Mặt Trời F1</text>'
+          + '<text x="'+(mx+8)+'" y="'+(my-4)+'" fill="#4ade80" font-size="11">Hành tinh M</text>';
+        info = '🪐 <strong>Elip (E): x²/'+(p1*p1)+' + y²/'+(p2*p2)+' = 1</strong><br>'
+          + 'Tiêu cự 2c = '+(2*c).toFixed(2)+' • Tổng khoảng cách MF₁ + MF₂ = 2a = <strong>'+(2*p1)+'</strong> (luôn không đổi tại mọi vị trí hành tinh!).';
+      } else if(conicMode === 'hyp'){
+        document.getElementById('lbl-p1').childNodes[0].textContent = 'Bán trục thực a = ';
+        document.getElementById('lbl-p2').childNodes[0].textContent = 'Bán trục ảo b = ';
+        document.getElementById('v-p1').textContent = p1;
+        document.getElementById('v-p2').textContent = p2;
+        var ch = Math.sqrt(p1*p1 + p2*p2);
+        var ptsR = [], ptsL = [];
+        for(var t=-1.35; t<=1.35; t+=0.1){
+          var x = p1*Math.cosh(t), y = p2*Math.sinh(t);
+          ptsR.push((cx+x*sc).toFixed(1)+','+(cy-y*sc).toFixed(1));
+          ptsL.push((cx-x*sc).toFixed(1)+','+(cy-y*sc).toFixed(1));
+        }
+        var xm = cx + p1*Math.cosh(0.7)*sc, ym = cy - p2*Math.sinh(0.7)*sc;
+        svg = '<line x1="0" y1="'+cy+'" x2="380" y2="'+cy+'" stroke="#334155"/>'
+          + '<line x1="'+cx+'" y1="0" x2="'+cx+'" y2="260" stroke="#334155"/>'
+          + '<polyline points="'+ptsR.join(' ')+'" fill="none" stroke="#c084fc" stroke-width="2.5"/>'
+          + '<polyline points="'+ptsL.join(' ')+'" fill="none" stroke="#c084fc" stroke-width="2.5"/>'
+          + '<circle cx="'+(cx-ch*sc)+'" cy="'+cy+'" r="5" fill="#f97316"/>'
+          + '<circle cx="'+(cx+ch*sc)+'" cy="'+cy+'" r="5" fill="#f97316"/>'
+          + '<line x1="'+(cx-ch*sc)+'" y1="'+cy+'" x2="'+xm+'" y2="'+ym+'" stroke="#fdba74" stroke-dasharray="4,3"/>'
+          + '<line x1="'+(cx+ch*sc)+'" y1="'+cy+'" x2="'+xm+'" y2="'+ym+'" stroke="#fdba74" stroke-dasharray="4,3"/>'
+          + '<circle cx="'+xm+'" cy="'+ym+'" r="6" fill="#38bdf8"/>'
+          + '<text x="'+(xm+8)+'" y="'+(ym-4)+'" fill="#38bdf8" font-size="11">Tàu biển M</text>';
+        info = '📡 <strong>Hypebol (H): x²/'+(p1*p1)+' - y²/'+(p2*p2)+' = 1</strong><br>'
+          + 'Tiêu cự 2c = '+(2*ch).toFixed(2)+' • Hiệu khoảng cách |MF₁ - MF₂| = 2a = <strong>'+(2*p1)+'</strong> giúp định vị chính xác tàu biển.';
+      } else {
+        document.getElementById('lbl-p1').childNodes[0].textContent = 'Tham số tiêu p = ';
+        document.getElementById('lbl-p2').childNodes[0].textContent = 'Độ cao tia sóng y = ';
+        document.getElementById('v-p1').textContent = p1;
+        document.getElementById('v-p2').textContent = p2;
+        var ox = 85, oy = 130, psc = 22;
+        var ptsP = [];
+        for(var y=-5; y<=5; y+=0.25){
+          var x = (y*y)/(2*p1);
+          ptsP.push((ox+x*psc).toFixed(1)+','+(oy-y*psc).toFixed(1));
+        }
+        var fx = ox + (p1/2)*psc;
+        var dirx = ox - (p1/2)*psc;
+        var hx = ox + (p2*p2/(2*p1))*psc, hy = oy - p2*psc;
+        svg = '<line x1="0" y1="'+oy+'" x2="380" y2="'+oy+'" stroke="#334155"/>'
+          + '<line x1="'+dirx+'" y1="10" x2="'+dirx+'" y2="250" stroke="#94a3b8" stroke-dasharray="5,4"/>'
+          + '<polyline points="'+ptsP.join(' ')+'" fill="none" stroke="#fbbf24" stroke-width="3"/>'
+          + '<line x1="370" y1="'+hy+'" x2="'+hx+'" y2="'+hy+'" stroke="#38bdf8" stroke-width="2"/>'
+          + '<line x1="'+hx+'" y1="'+hy+'" x2="'+fx+'" y2="'+oy+'" stroke="#4ade80" stroke-width="2"/>'
+          + '<circle cx="'+fx+'" cy="'+oy+'" r="6" fill="#ef4444"/>'
+          + '<text x="'+(fx-10)+'" y="'+(oy+22)+'" fill="#fca5a5" font-size="11">Đầu thu F('+(p1/2)+'; 0)</text>';
+        info = '🛰️ <strong>Parabol (P): y² = '+(2*p1)+'x</strong><br>'
+          + 'Tiêu điểm F('+(p1/2)+'; 0), đường chuẩn Δ: x = -'+(p1/2)+'. Mọi tia sóng song song trục Ox đều phản xạ hội tụ đúng về tiêu điểm F!';
+      }
+      document.getElementById('svg-conic').innerHTML = svg;
+      document.getElementById('out-conic').innerHTML = info;
+    }
+    setConicMode('elip');
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

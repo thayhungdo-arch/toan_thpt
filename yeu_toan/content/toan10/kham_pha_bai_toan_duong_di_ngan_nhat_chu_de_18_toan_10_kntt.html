@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>KHÁM PHÁ: BÀI TOÁN NỐI DÂY ĐIỆN & NGHIỆM NGOẠI LAI</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #7c3aed;
+      --warm: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, #eff6ff 0%, #f5f3ff 50%, #ecfeff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 12px;
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(30, 58, 138, 0.12);
+      overflow: hidden;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #7c3aed 100%);
+      color: #fff;
+      padding: 22px 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-title { font-size: 1.45rem; font-weight: 900; line-height: 1.3; }
+    .hero-sub { font-size: 0.94rem; opacity: 0.94; margin-top: 6px; }
+    .content { padding: 18px; }
+    .card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .story-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fcd34d;
+    }
+    .sec-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lab-box {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .btn {
+      padding: 10px 16px;
+      min-height: 42px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-warm { background: var(--warm); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid #cbd5e1; }
+    .quiz-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-top: 7px;
+      border-radius: 9px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .opt-btn.is-ok { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: 700; }
+    .opt-btn.is-bad { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+    .fb-box {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fb-box.ok { display: block; background: #dcfce7; color: #166534; }
+    .fb-box.bad { display: block; background: #fee2e2; color: #991b1b; }
+    .trophy-banner {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fef9c3 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .trophy-banner.show { display: block; }
+    .connect-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border-color: #bfdbfe;
+    }
+    math { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 1.05em; }
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .hero-title { font-size: 1.22rem; }
+      .content { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="hero">
+    <div class="hero-badge">Toán 10 • Chủ đề 18 • Ứng dụng thực tế</div>
+    <div class="hero-title">KHÁM PHÁ: BÀI TOÁN NỐI DÂY ĐIỆN & NGHIỆM NGOẠI LAI</div>
+    <div class="hero-sub">Trực quan hóa phương trình chứa căn √(x² + h²) + (L - x) = T và lý do phải loại nghiệm ngoại lai</div>
+  </header>
+
+  <main class="content">
+    <section class="card story-card">
+      <div class="sec-title">🌟 Bạn có biết? — Câu chuyện Toán học &amp; Thực tế</div>
+      <div><p style="margin-bottom:8px;">Một kỹ sư điện lực cần kéo dây cáp từ trạm biến áp <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> (cách bờ sông thẳng một khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi></math>) đến một điểm nối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> trên bờ sông, rồi đi dọc bờ sông đến nhà máy <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math> (cách hình chiếu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi></math> của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> một khoảng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math>).</p><p style="margin-bottom:8px;">Khi tổng chiều dài dây cáp có sẵn là <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math>, vị trí điểm nối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> (cách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi></math> một đoạn <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi></math>) thỏa mãn phương trình chứa căn thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt><mo>+</mo><mo>(</mo><mi>L</mi><mo>-</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>T</mi></math>, hay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mi>x</mi><mo>+</mo><mo>(</mo><mi>T</mi><mo>-</mo><mi>L</mi><mo>)</mo></math>.</p><p style="margin-bottom:8px;">Hãy kéo thanh trượt bên dưới để xem tổng chiều dài dây biến đổi thế nào và điều gì xảy ra nếu tổng chiều dài <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math> nhỏ hơn khoảng cách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi></math> (xuất hiện nghiệm ngoại lai)!</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🎮 Trạm Thí Nghiệm Tương Tác (Hãy bấm nút &amp; kéo thanh trượt để khám phá!)</div>
+      <div class="lab-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Khoảng cách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mi>A</mi><mi>H</mi></math>: <span id="val-h">4</span> km</div>
+        <input id="sl-h" type="range" min="2" max="6" step="1" value="4" style="width:100%;" oninput="updateLab18()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#1e3a8a;">Đoạn bờ sông <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mi>H</mi><mi>B</mi></math>: <span id="val-L">10</span> km</div>
+        <input id="sl-L" type="range" min="6" max="14" step="1" value="10" style="width:100%;" oninput="updateLab18()">
+      </label>
+      <label style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #cbd5e1;">
+        <div style="font-weight:700;color:#0f766e;">Vị trí điểm nối <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mi>H</mi><mi>M</mi></math>: <span id="val-x">3.0</span> km</div>
+        <input id="sl-x" type="range" min="0" max="10" step="0.5" value="3" style="width:100%;" oninput="updateLab18()">
+      </label>
+      <label style="background:#fef3c7;padding:10px;border-radius:10px;border:1px solid #f59e0b;">
+        <div style="font-weight:700;color:#92400e;">Chiều dài dây mục tiêu <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi></math>: <span id="val-T">12</span> km</div>
+        <input id="sl-T" type="range" min="8" max="18" step="0.5" value="12" style="width:100%;" oninput="updateLab18()">
+      </label>
+    </div>
+    <svg id="svg18" viewBox="0 0 420 200" style="width:100%;max-height:220px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;display:block;margin-bottom:12px;"></svg>
+    <div id="res18" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:12px;font-size:0.95rem;line-height:1.6;"></div>
+  </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-title">🧩 Thử Thách Nhanh: Giải Mã Bí Mật Toán Học</div>
+      <div id="quiz-container"><div class="quiz-item" id="eq-0"><div style="font-weight:700;">Thử thách 1: Với <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>4</mn><mtext> km</mtext></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mn>10</mn><mtext> km</mtext></math>, để tổng chiều dài dây <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>M</mi><mo>+</mo><mi>M</mi><mi>B</mi><mo>=</mo><mn>12</mn><mtext> km</mtext></math> thì điểm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>M</mi></math> cách <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>H</mi></math> bao nhiêu km?</div><button class="opt-btn" onclick="checkExploreQuiz(0, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>3</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>2</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(0, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn><mtext> km</mtext></math>.</button><div class="fb-box" id="eq-fb-0"></div></div>
+<div class="quiz-item" id="eq-1"><div style="font-weight:700;">Thử thách 2: Vì sao khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>=</mo><mn>9</mn><mtext> km</mtext></math> và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>L</mi><mo>=</mo><mn>10</mn><mtext> km</mtext></math>, phép bình phương hai vế của <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn></mrow></msqrt><mo>=</mo><mi>x</mi><mo>-</mo><mn>1</mn></math> cho nghiệm <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>=</mo><mo>-</mo><mn>7,5</mn></math> nhưng phải loại?</div><button class="opt-btn" onclick="checkExploreQuiz(1, 0, this)"><strong>A.</strong> Vì khi đó vế phải <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>-</mo><mn>1</mn><mo>&lt;</mo><mn>0</mn></math> (nghiệm ngoại lai) và <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>x</mi><mo>&lt;</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 1, this)"><strong>B.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn><mo>&lt;</mo><mn>0</mn></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 2, this)"><strong>C.</strong> Vì phương trình bậc hai vô nghiệm.</button><button class="opt-btn" onclick="checkExploreQuiz(1, 3, this)"><strong>D.</strong> Vì <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>T</mi><mo>&gt;</mo><mi>L</mi></math>.</button><div class="fb-box" id="eq-fb-1"></div></div>
+<div class="quiz-item" id="eq-2"><div style="font-weight:700;">Thử thách 3: Chiều dài dây ngắn nhất nối từ <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi></math> đến <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>B</mi></math> (đi thẳng <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>A</mi><mi>B</mi></math>) khi <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mi>h</mi><mo>=</mo><mn>3</mn><mtext> km</mtext><mo>,</mo><mi>L</mi><mo>=</mo><mn>4</mn><mtext> km</mtext></math> bằng bao nhiêu?</div><button class="opt-btn" onclick="checkExploreQuiz(2, 0, this)"><strong>A.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>5</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 1, this)"><strong>B.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>7</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 2, this)"><strong>C.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>6</mn><mtext> km</mtext></math>.</button><button class="opt-btn" onclick="checkExploreQuiz(2, 3, this)"><strong>D.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mn>4,5</mn><mtext> km</mtext></math>.</button><div class="fb-box" id="eq-fb-2"></div></div></div>
+      <div class="trophy-banner" id="trophy-banner">
+        <div style="font-size:2rem;">🏆🎉</div>
+        <div style="font-weight:900; font-size:1.1rem; color:#15803d;">XUẤT SẮC! EM ĐÃ ĐẠT DANH HIỆU "NHÀ THÁM HIỂM TOÁN HỌC"!</div>
+        <div id="trophy-sub" style="font-size:0.9rem; color:#166534; margin-top:4px;"></div>
+      </div>
+    </section>
+
+    <section class="card connect-card">
+      <div class="sec-title">💡 Kết Nối Kiến Thức Bài Học</div>
+      <div><p style="margin-bottom:6px;">• Phương trình chứa căn thức <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><msqrt><mrow><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi></mrow></msqrt><mo>=</mo><mi>d</mi><mi>x</mi><mo>+</mo><mi>e</mi></math> xuất hiện tự nhiên trong mọi bài toán đo khoảng cách theo định lí Pythagore.</p><p style="margin-bottom:6px;">• Luôn nhớ kiểm tra điều kiện vế phải không âm và miền giá trị thực tế của ẩn để tránh nhận nhầm nghiệm ngoại lai.</p></div>
+    </section>
+  </main>
+
+  <footer>Khám phá Toán học &amp; Ứng dụng thực tế • Thiết kế bởi Skill nhan_ban_chude (GDPT 2018 – Kết Nối Tri Thức)</footer>
+</div>
+
+<script>
+/* === QUIZ DATA START === */
+const EXPLORE_QUIZ = [{"correctIndex":0,"explainHtml":"Ta giải <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn></mrow></msqrt><mo>=</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>⇒</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>4</mn><mo>⇒</mo><mi>x</mi><mo>=</mo><mn>3</mn><mtext> km</mtext></math>."},{"correctIndex":0,"explainHtml":"Vế trái <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>16</mn></mrow></msqrt><mo>&gt;</mo><mn>0</mn></math> nhưng với <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mo>-</mo><mn>7,5</mn></math> thì vế phải <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>-</mo><mn>1</mn><mo>=</mo><mo>-</mo><mn>8,5</mn><mo>&lt;</mo><mn>0</mn></math>, đây là nghiệm ngoại lai sinh ra khi bình phương."},{"correctIndex":0,"explainHtml":"Khi <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>M</mi><mo>equiv</mo><mi>B</mi></math> (<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>x</mi><mo>=</mo><mn>4</mn></math>), độ dài dây là <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mi>A</mi><mi>B</mi><mo>=</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5</mn><mtext> km</mtext></math>."}];
+/* === QUIZ DATA END === */
+
+var solvedMap = {};
+function checkExploreQuiz(qIdx, optIdx, btn) {
+  var q = EXPLORE_QUIZ[qIdx];
+  if (!q) return;
+  var parent = document.getElementById('eq-' + qIdx);
+  if (parent) {
+    parent.querySelectorAll('.opt-btn').forEach(function(b) { b.classList.remove('is-ok', 'is-bad'); });
+  }
+  var fb = document.getElementById('eq-fb-' + qIdx);
+  if (optIdx === q.correctIndex) {
+    btn.classList.add('is-ok');
+    fb.className = 'fb-box ok';
+    fb.innerHTML = '🎉 Chuẩn không cần chỉnh! ' + (q.explainHtml || '');
+    solvedMap[qIdx] = true;
+    var doneCount = Object.keys(solvedMap).length;
+    if (doneCount === EXPLORE_QUIZ.length && EXPLORE_QUIZ.length > 0) {
+      var tr = document.getElementById('trophy-banner');
+      var sub = document.getElementById('trophy-sub');
+      if (sub) sub.innerText = 'Em đã giải mã thành công ' + doneCount + '/' + EXPLORE_QUIZ.length + ' thử thách của chủ đề này!';
+      if (tr) tr.classList.add('show');
+    }
+  } else {
+    btn.classList.add('is-bad');
+    fb.className = 'fb-box bad';
+    fb.innerHTML = '💡 Suýt trúng rồi! Em thử bấm tương tác ở Trạm Thí Nghiệm phía trên rồi chọn lại nhé!';
+  }
+}
+
+/* === LAB SCRIPT START === */
+
+    function updateLab18() {
+      var h = parseFloat(document.getElementById('sl-h').value);
+      var L = parseFloat(document.getElementById('sl-L').value);
+      var slX = document.getElementById('sl-x');
+      slX.max = L;
+      var x = Math.min(parseFloat(slX.value), L);
+      slX.value = x;
+      var T = parseFloat(document.getElementById('sl-T').value);
+
+      document.getElementById('val-h').innerText = h;
+      document.getElementById('val-L').innerText = L;
+      document.getElementById('val-x').innerText = x.toFixed(1);
+      document.getElementById('val-T').innerText = T.toFixed(1);
+
+      var am = Math.sqrt(x * x + h * h);
+      var mb = L - x;
+      var total = am + mb;
+
+      // Giải phương trình sqrt(x^2 + h^2) = x + (T - L)
+      var d = T - L;
+      var statusHtml = '';
+      if (Math.abs(d) < 1e-9) {
+        statusHtml = '<span style="color:#b91c1c;font-weight:700;">Vô nghiệm!</span> Vì T = L nên √(x² + h²) = x là vô lí (h > 0).';
+      } else {
+        var xSol = (h * h - d * d) / (2 * d);
+        var rhs = xSol + d;
+        var valid = (rhs >= 0) && (xSol >= 0) && (xSol <= L);
+        if (valid) {
+          statusHtml = '<span style="color:#15803d;font-weight:700;">Nghiệm thỏa mãn:</span> x = ' + xSol.toFixed(2) + ' km (thỏa mãn 0 ≤ x ≤ ' + L + ' và vế phải = ' + rhs.toFixed(2) + ' ≥ 0).';
+        } else {
+          statusHtml = '<span style="color:#b91c1c;font-weight:700;">Nghiệm ngoại lai / ngoài đoạn HB!</span> Bình phương ra x = ' + xSol.toFixed(2) + ' km nhưng vế phải x + (T - L) = ' + rhs.toFixed(2) + ' (hoặc x không thuộc [0; ' + L + ']).';
+        }
+      }
+
+      var scaleX = 320 / L;
+      var scaleY = 120 / 6;
+      var hx = 50, hy = 160;
+      var ax = hx, ay = hy - h * scaleY;
+      var bx = hx + L * scaleX, by = hy;
+      var mx = hx + x * scaleX, my = hy;
+
+      document.getElementById('svg18').innerHTML =
+        '<rect x="0" y="160" width="420" height="40" fill="#dbeafe"/>' +
+        '<line x1="20" y1="160" x2="400" y2="160" stroke="#0284c7" stroke-width="3"/>' +
+        '<line x1="' + ax + '" y1="' + ay + '" x2="' + hx + '" y2="' + hy + '" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="2"/>' +
+        '<line x1="' + ax + '" y1="' + ay + '" x2="' + mx + '" y2="' + my + '" stroke="#dc2626" stroke-width="3.5"/>' +
+        '<line x1="' + mx + '" y1="' + my + '" x2="' + bx + '" y2="' + by + '" stroke="#0f766e" stroke-width="4"/>' +
+        '<circle cx="' + ax + '" cy="' + ay + '" r="6" fill="#1d4ed8"/><text x="' + (ax - 22) + '" y="' + (ay + 4) + '" font-size="13" font-weight="700" fill="#1e3a8a">A</text>' +
+        '<circle cx="' + hx + '" cy="' + hy + '" r="4" fill="#475569"/><text x="' + (hx - 6) + '" y="' + (hy + 18) + '" font-size="12" font-weight="700" fill="#475569">H</text>' +
+        '<circle cx="' + mx + '" cy="' + my + '" r="6" fill="#dc2626"/><text x="' + (mx - 6) + '" y="' + (my + 18) + '" font-size="13" font-weight="700" fill="#dc2626">M</text>' +
+        '<circle cx="' + bx + '" cy="' + by + '" r="6" fill="#0f766e"/><text x="' + (bx - 4) + '" y="' + (by + 18) + '" font-size="13" font-weight="700" fill="#0f766e">B</text>';
+
+      document.getElementById('res18').innerHTML =
+        '<div><strong>Tại x = ' + x.toFixed(1) + ' km:</strong> AM = ' + am.toFixed(2) + ' km, MB = ' + mb.toFixed(2) + ' km ⇒ Tổng dây = <strong>' + total.toFixed(2) + ' km</strong>.</div>' +
+        '<div style="margin-top:6px;"><strong>Giải phương trình với T = ' + T.toFixed(1) + ' km:</strong> ' + statusHtml + '</div>';
+    }
+    updateLab18();
+  
+/* === LAB SCRIPT END === */
+</script>
+</body>
+</html>

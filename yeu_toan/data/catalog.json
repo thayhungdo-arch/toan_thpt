@@ -1,6 +1,6 @@
 {
   "appName": "Yeu Toan",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "updatedAt": "2026-12-04",
   "teacher": {
     "name": "Thầy Hưng",
@@ -13,11 +13,11 @@
   },
   "pinnedByGrade": {
     "10": {
-      "title": "Chủ đề 1: Mệnh đề – Lí thuyết & Dạng bài",
-      "subtitle": "Toán 10 Tập 1 • Đầy đủ 14 Chủ đề (mỗi Chủ đề gồm 4 phần chuẩn)",
-      "url": "./content/toan10/tu_hoc_toan_10_chu_de_1_menh_de_kntt.html",
+      "title": "Chủ đề 15: Hàm số – Lí thuyết & Dạng bài (HK II)",
+      "subtitle": "Toán 10 (Cả năm HK1 + HK2) • Đầy đủ 27 Chủ đề (81 bài HTML)",
+      "url": "./content/toan10/tu_hoc_toan_10_chu_de_15_ham_so_kntt.html",
       "category": "theory",
-      "badge": "14 Chủ đề"
+      "badge": "Đủ 27 Chủ đề"
     },
     "11": {
       "title": "Chủ đề 1: Giá trị lượng giác của góc lượng giác",
@@ -37,9 +37,9 @@
   "weeklyChallenge": {
     "10": {
       "week": "Tuần 1",
-      "title": "Weekly Maths Challenge – Lớp 10: Bài Toán Chiếc Mũ Tù Nhân",
-      "desc": "Thử thách tư duy logic Mệnh đề cực cuốn dành cho khối 10 (+50 XP)!",
-      "url": "./content/toan10/bai_toan_chiec_mu_tu_nhan_menh_de_toan_10.html",
+      "title": "Weekly Maths Challenge – Lớp 10: Nghịch Lí Ngày Sinh & Quỹ Đạo Hành Tinh",
+      "desc": "Thử thách khám phá Toán học ứng dụng cực cuốn dành cho khối 10 (+50 XP)!",
+      "url": "./content/toan10/kham_pha_nghich_li_ngay_sinh_va_rut_bi_chu_de_27_toan_10_kntt.html",
       "xp": 50
     },
     "11": {
@@ -89,7 +89,7 @@
             {
               "id": "10-cd1-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 1",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_1_menh_de_toan_10_kntt.html"
             }
           ]
@@ -121,7 +121,7 @@
             {
               "id": "10-cd2-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 2",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_2_tap_hop_toan_10_kntt.html"
             }
           ]
@@ -153,7 +153,7 @@
             {
               "id": "10-cd3-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 3",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_3_bpt_bac_nhat_hai_an_toan_10_kntt.html"
             }
           ]
@@ -185,7 +185,7 @@
             {
               "id": "10-cd4-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 4",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_4_he_bpt_bac_nhat_hai_an_toan_10_kntt.html"
             }
           ]
@@ -217,7 +217,7 @@
             {
               "id": "10-cd5-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 5",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_5_gia_tri_luong_giac_toan_10_kntt.html"
             }
           ]
@@ -249,7 +249,7 @@
             {
               "id": "10-cd6-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 6",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_6_he_thuc_luong_tam_giac_toan_10_kntt.html"
             }
           ]
@@ -281,7 +281,7 @@
             {
               "id": "10-cd7-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 7",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_7_khai_niem_mo_dau_vecto_toan_10_kntt.html"
             }
           ]
@@ -313,7 +313,7 @@
             {
               "id": "10-cd8-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 8",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_8_tong_va_hieu_hai_vecto_toan_10_kntt.html"
             }
           ]
@@ -345,7 +345,7 @@
             {
               "id": "10-cd9-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 9",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_9_tich_vecto_voi_mot_so_toan_10_kntt.html"
             }
           ]
@@ -377,7 +377,7 @@
             {
               "id": "10-cd10-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 10",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_10_vecto_trong_mptd_toan_10_kntt.html"
             }
           ]
@@ -409,7 +409,7 @@
             {
               "id": "10-cd11-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 11",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_11_tich_vo_huong_toan_10_kntt.html"
             }
           ]
@@ -441,7 +441,7 @@
             {
               "id": "10-cd12-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 12",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_12_so_gan_dung_sai_so_toan_10_kntt.html"
             }
           ]
@@ -473,7 +473,7 @@
             {
               "id": "10-cd13-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 13",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_13_do_xu_the_trung_tam_toan_10_kntt.html"
             }
           ]
@@ -505,64 +505,426 @@
             {
               "id": "10-cd14-exam",
               "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 14",
-              "meta": "Luyện thi chuẩn GDPT 2018 • Chấm điểm tức thì",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
               "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_14_do_do_phan_tan_toan_10_kntt.html"
             }
           ]
         },
         {
-          "id": "10-c6",
+          "id": "10-cd15",
           "term": 2,
-          "code": "Chương VI",
-          "title": "Hàm số, đồ thị và ứng dụng",
-          "icon": "📈",
-          "theory": [],
-          "stem": [
+          "chapterGroup": "Chương VI. Hàm số, đồ thị và ứng dụng",
+          "code": "Chủ đề 15",
+          "title": "Hàm số",
+          "icon": "💡",
+          "theory": [
             {
-              "id": "10-c6-s1",
-              "title": "Quỹ đạo Parabol – Phun nước nghệ thuật",
-              "meta": "Mô phỏng Canvas 2D • Tương tác trực tiếp",
-              "url": "./content/sim_parabol_10.html"
+              "id": "10-cd15-theory",
+              "title": "Chủ đề 15: Hàm số – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_15_ham_so_kntt.html"
             }
           ],
-          "exam": []
-        },
-        {
-          "id": "10-c7",
-          "term": 2,
-          "code": "Chương VII",
-          "title": "Phương pháp tọa độ trong mặt phẳng",
-          "icon": "🧭",
-          "theory": [],
-          "stem": [],
+          "stem": [
+            {
+              "id": "10-cd15-stem",
+              "title": "BIỂU GIÁ ĐIỆN BẬC THANG & HÀM SỐ CHO BỞI NHIỀU CÔNG THỨC",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 15",
+              "url": "./content/toan10/kham_pha_bieu_gia_dien_bac_thang_chu_de_15_toan_10_kntt.html"
+            }
+          ],
           "exam": [
             {
-              "id": "10-c7-e1",
-              "title": "Tự luận AI: Tọa độ Vectơ trong mặt phẳng",
-              "meta": "Tự luận chấm AI • Biểu điểm chi tiết",
-              "url": "../tu_luan_toadovt.html"
+              "id": "10-cd15-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 15",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_15_ham_so_toan_10_kntt.html"
             }
           ]
         },
         {
-          "id": "10-c8",
+          "id": "10-cd16",
           "term": 2,
-          "code": "Chương VIII",
-          "title": "Đại số tổ hợp",
-          "icon": "🎲",
-          "theory": [],
-          "stem": [],
-          "exam": []
+          "chapterGroup": "Chương VI. Hàm số, đồ thị và ứng dụng",
+          "code": "Chủ đề 16",
+          "title": "Hàm số bậc hai",
+          "icon": "🌉",
+          "theory": [
+            {
+              "id": "10-cd16-theory",
+              "title": "Chủ đề 16: Hàm số bậc hai – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_16_ham_so_bac_hai_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd16-stem",
+              "title": "QUỸ ĐẠO PARABOL & THIẾT KẾ CỔNG VÒM",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 16",
+              "url": "./content/toan10/kham_pha_quy_dao_parabol_va_cong_vong_chu_de_16_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd16-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 16",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_16_ham_so_bac_hai_toan_10_kntt.html"
+            }
+          ]
         },
         {
-          "id": "10-c9",
+          "id": "10-cd17",
           "term": 2,
-          "code": "Chương IX",
-          "title": "Tính xác suất theo định nghĩa cổ điển",
-          "icon": "🎯",
-          "theory": [],
-          "stem": [],
-          "exam": []
+          "chapterGroup": "Chương VI. Hàm số, đồ thị và ứng dụng",
+          "code": "Chủ đề 17",
+          "title": "Dấu của tam thức bậc hai",
+          "icon": "💹",
+          "theory": [
+            {
+              "id": "10-cd17-theory",
+              "title": "Chủ đề 17: Dấu của tam thức bậc hai – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_17_dau_tam_thuc_bac_hai_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd17-stem",
+              "title": "TỐI ƯU LỢI NHUẬN KINH DOANH BẰNG XÉT DẤU TAM THỨC BẬC HAI",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 17",
+              "url": "./content/toan10/kham_pha_toi_uu_loi_nhuan_va_tam_thuc_chu_de_17_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd17-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 17",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_17_dau_tam_thuc_bac_hai_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd18",
+          "term": 2,
+          "chapterGroup": "Chương VI. Hàm số, đồ thị và ứng dụng",
+          "code": "Chủ đề 18",
+          "title": "Phương trình quy về phương trình bậc hai",
+          "icon": "🛣️",
+          "theory": [
+            {
+              "id": "10-cd18-theory",
+              "title": "Chủ đề 18: Phương trình quy về phương trình bậc hai – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_18_pt_quy_ve_pt_bac_hai_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd18-stem",
+              "title": "BÀI TOÁN NỐI DÂY ĐIỆN & NGHIỆM NGOẠI LAI",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 18",
+              "url": "./content/toan10/kham_pha_bai_toan_duong_di_ngan_nhat_chu_de_18_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd18-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 18",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_18_pt_quy_ve_pt_bac_hai_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd19",
+          "term": 2,
+          "chapterGroup": "Chương VII. Phương pháp tọa độ trong mặt phẳng",
+          "code": "Chủ đề 19",
+          "title": "Phương trình đường thẳng",
+          "icon": "✈️",
+          "theory": [
+            {
+              "id": "10-cd19-theory",
+              "title": "Chủ đề 19: Phương trình đường thẳng – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_19_phuong_trinh_duong_thang_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd19-stem",
+              "title": "MÀN HÌNH RADAR & QUỸ ĐẠO TÀU BAY",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 19",
+              "url": "./content/toan10/kham_pha_radar_va_quy_dao_tau_bay_chu_de_19_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd19-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 19",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_19_phuong_trinh_duong_thang_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd20",
+          "term": 2,
+          "chapterGroup": "Chương VII. Phương pháp tọa độ trong mặt phẳng",
+          "code": "Chủ đề 20",
+          "title": "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách",
+          "icon": "⚓",
+          "theory": [
+            {
+              "id": "10-cd20-theory",
+              "title": "Chủ đề 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_20_vi_tri_goc_khoang_cach_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd20-stem",
+              "title": "KHOẢNG CÁCH AN TOÀN HÀNG HẢI & GÓC GIAO LỘ",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 20",
+              "url": "./content/toan10/kham_pha_khoang_cach_an_toan_hang_hai_chu_de_20_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd20-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 20",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_20_vi_tri_goc_khoang_cach_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd21",
+          "term": 2,
+          "chapterGroup": "Chương VII. Phương pháp tọa độ trong mặt phẳng",
+          "code": "Chủ đề 21",
+          "title": "Đường tròn trong mặt phẳng tọa độ",
+          "icon": "📡",
+          "theory": [
+            {
+              "id": "10-cd21-theory",
+              "title": "Chủ đề 21: Đường tròn trong mặt phẳng tọa độ – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_21_duong_tron_trong_mptd_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd21-stem",
+              "title": "KHÁM PHÁ VÙNG PHỦ SÓNG TRẠM PHÁT 5G & ĐƯỜNG TRÒN TỌA ĐỘ",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 21",
+              "url": "./content/toan10/kham_pha_vung_phu_song_tram_phat_5g_chu_de_21_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd21-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 21",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_21_duong_tron_trong_mptd_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd22",
+          "term": 2,
+          "chapterGroup": "Chương VII. Phương pháp tọa độ trong mặt phẳng",
+          "code": "Chủ đề 22",
+          "title": "Ba đường Conic",
+          "icon": "🪐",
+          "theory": [
+            {
+              "id": "10-cd22-theory",
+              "title": "Chủ đề 22: Ba đường Conic – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_22_ba_duong_conic_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd22-stem",
+              "title": "KHÁM PHÁ QUỸ ĐẠO HÀNH TINH, ĐỊNH VỊ LORAN & CHẢO VỆ TINH PARABOL",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 22",
+              "url": "./content/toan10/kham_pha_quy_dao_hanh_tinh_va_chao_ve_tinh_chu_de_22_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd22-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 22",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_22_ba_duong_conic_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd23",
+          "term": 2,
+          "chapterGroup": "Chương VIII. Đại số tổ hợp",
+          "code": "Chủ đề 23",
+          "title": "Quy tắc đếm",
+          "icon": "🔐",
+          "theory": [
+            {
+              "id": "10-cd23-theory",
+              "title": "Chủ đề 23: Quy tắc đếm – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_23_quy_tac_dem_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd23-stem",
+              "title": "KHÁM PHÁ SỨC MẠNH MẬT KHẨU & ĐẾM BIỂN SỐ XE BẰNG QUY TẮC ĐẾM",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 23",
+              "url": "./content/toan10/kham_pha_mat_khau_va_bien_so_xe_chu_de_23_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd23-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 23",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_23_quy_tac_dem_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd24",
+          "term": 2,
+          "chapterGroup": "Chương VIII. Đại số tổ hợp",
+          "code": "Chủ đề 24",
+          "title": "Hoán vị, chỉnh hợp và tổ hợp",
+          "icon": "🏆",
+          "theory": [
+            {
+              "id": "10-cd24-theory",
+              "title": "Chủ đề 24: Hoán vị, chỉnh hợp và tổ hợp – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_24_hoan_vi_chinh_hop_to_hop_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd24-stem",
+              "title": "KHÁM PHÁ XẾP LỊCH THI ĐẤU, BẦU BAN CÁN SỰ & XỔ SỐ VIETLOTT",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 24",
+              "url": "./content/toan10/kham_pha_xep_lich_thi_dau_va_xo_so_chu_de_24_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd24-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 24",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_24_hoan_vi_chinh_hop_to_hop_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd25",
+          "term": 2,
+          "chapterGroup": "Chương VIII. Đại số tổ hợp",
+          "code": "Chủ đề 25",
+          "title": "Nhị thức Newton",
+          "icon": "🔺",
+          "theory": [
+            {
+              "id": "10-cd25-theory",
+              "title": "Chủ đề 25: Nhị thức Newton – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_25_nhi_thuc_newton_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd25-stem",
+              "title": "TAM GIÁC PASCAL & BẢNG GALTON: VẺ ĐẸP CỦA NHỊ THỨC NEWTON",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 25",
+              "url": "./content/toan10/kham_pha_tam_giac_pascal_va_bang_galton_chu_de_25_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd25-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 25",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_25_nhi_thuc_newton_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd26",
+          "term": 2,
+          "chapterGroup": "Chương IX. Tính xác suất theo định nghĩa cổ điển",
+          "code": "Chủ đề 26",
+          "title": "Biến cố và định nghĩa cổ điển của xác suất",
+          "icon": "🎲",
+          "theory": [
+            {
+              "id": "10-cd26-theory",
+              "title": "Chủ đề 26: Biến cố và định nghĩa cổ điển của xác suất – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_26_bien_co_xac_suat_co_dien_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd26-stem",
+              "title": "MÔ PHỎNG TUNG XÚC XẮC & ĐỒNG XU: TỪ THỰC NGHIỆM ĐẾN XÁC SUẤT CỔ ĐIỂN",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 26",
+              "url": "./content/toan10/kham_pha_mo_phong_tung_xuc_xac_va_dong_xu_chu_de_26_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd26-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 26",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_26_bien_co_xac_suat_co_dien_toan_10_kntt.html"
+            }
+          ]
+        },
+        {
+          "id": "10-cd27",
+          "term": 2,
+          "chapterGroup": "Chương IX. Tính xác suất theo định nghĩa cổ điển",
+          "code": "Chủ đề 27",
+          "title": "Thực hành tính xác suất theo định nghĩa cổ điển",
+          "icon": "🎂",
+          "theory": [
+            {
+              "id": "10-cd27-theory",
+              "title": "Chủ đề 27: Thực hành tính xác suất theo định nghĩa cổ điển – Tự học & Phân dạng",
+              "meta": "Lí thuyết trọng tâm + Ví dụ minh họa + Sinh bài tập tương tự",
+              "url": "./content/toan10/tu_hoc_toan_10_chu_de_27_thuc_hanh_tinh_xac_suat_kntt.html"
+            }
+          ],
+          "stem": [
+            {
+              "id": "10-cd27-stem",
+              "title": "NGHỊCH LÍ NGÀY SINH & BÀI TOÁN RÚT BI: SỨC MẠNH CỦA BIẾN CỐ ĐỐI",
+              "meta": "Mô phỏng Toán tương tác • Chủ đề 27",
+              "url": "./content/toan10/kham_pha_nghich_li_ngay_sinh_va_rut_bi_chu_de_27_toan_10_kntt.html"
+            }
+          ],
+          "exam": [
+            {
+              "id": "10-cd27-exam",
+              "title": "Đề luyện 20 câu Trắc nghiệm – Chủ đề 27",
+              "meta": "Luyện thi chuẩn GDPT 2018 • 30 phút • Chấm điểm tức thì",
+              "url": "./content/toan10/de_luyen_20_cau_trac_nghiem_chu_de_27_thuc_hanh_tinh_xac_suat_toan_10_kntt.html"
+            }
+          ]
         }
       ]
     },
