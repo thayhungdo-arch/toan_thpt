@@ -441,6 +441,17 @@
     </div>
   </div>
 
+  <!-- REFERRAL / INSTALL VERIFY MODAL (3 LAYERS ANTI-CHEAT) -->
+  <div class="modal-bg" id="referral-modal" onclick="if(event.target===this) closeModal('referral-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">🎁 Xác nhận cài App Yeu Toan</div>
+        <button class="close-btn" onclick="closeModal('referral-modal')">Đóng</button>
+      </div>
+      <div id="referral-body"></div>
+    </div>
+  </div>
+
   <!-- TEACHER PORTAL MODAL (PASSCODE 008397) -->
   <div class="modal-bg" id="teacher-modal" onclick="if(event.target===this) closeModal('teacher-modal')">
     <div class="modal-box">
@@ -479,14 +490,50 @@
         lastActiveDate: '',
         completedIds: [],
         bookmarks: [],
-        doubts: []
+        doubts: [],
+        refCode: '',
+        deviceId: '',
+        openedCount: 0,
+        installVerified: false,
+        installVerifiedInfo: null
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...def, ...JSON.parse(raw) } : def;
+        const merged = raw ? { ...def, ...JSON.parse(raw) } : def;
+        if (!merged.deviceId) {
+          merged.deviceId = 'YT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+        }
+        return merged;
       } catch {
+        def.deviceId = 'YT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
         return def;
       }
+    }
+
+    function captureRefFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const r = (params.get('ref') || '').trim().toUpperCase();
+        if (r && /^CTV0[1-9]$|^CTV\d{1,3}$|^[A-Z0-9_-]{3,16}$/.test(r)) {
+          state.refCode = r;
+          saveState();
+        }
+      } catch {}
+    }
+
+    function isStandaloneApp() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function isZaloBrowser() {
+      return /Zalo/i.test(navigator.userAgent || '');
+    }
+
+    function getDevicePlatform() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS';
+      if (/Android/i.test(ua)) return 'Android';
+      return 'Desktop';
     }
 
     function saveState() {
@@ -591,6 +638,8 @@
 
     function openLesson(item) {
       currentViewerItem = item;
+      state.openedCount = (state.openedCount || 0) + 1;
+      saveState();
       document.getElementById('viewer-title').textContent = item.title;
       document.getElementById('viewer-frame').src = item.url;
       document.getElementById('viewer-ext').href = item.url;
@@ -687,17 +736,38 @@
         const pinned = CATALOG.pinnedByGrade[g];
         const challenge = CATALOG.weeklyChallenge[g];
         const q = (state.search || '').trim().toLowerCase();
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+        const isStandalone = isStandaloneApp();
+        const inZalo = isZaloBrowser();
 
         let html = '';
 
-        if (!isStandalone) {
+        if (inZalo && !isStandalone) {
+          html += `
+            <div class="install-banner" style="background:linear-gradient(135deg,#fef2f2,#fff7ed);border-color:#fca5a5;">
+              <div class="install-banner-text" style="color:#991b1b;">
+                <strong>⚠️ Đang mở trong Zalo!</strong><br/>Bấm dấu <strong>•••</strong> góc trên phải → chọn <strong>"Mở bằng Safari / Chrome"</strong> để cài App ra màn hình chính nhé!
+              </div>
+            </div>
+          `;
+        } else if (!isStandalone) {
           html += `
             <div class="install-banner">
               <div class="install-banner-text">
-                <strong>📲 Cài Yeu Toan lên điện thoại</strong><br/>Mở toàn màn hình, học nhanh &amp; tra công thức Offline.
+                <strong>📲 Cài Yeu Toan lên điện thoại</strong>${state.refCode ? ` <span class="tag tag-amber">Mã GT: ${esc(state.refCode)}</span>` : ''}<br/>Thêm ra màn hình chính để mở toàn màn hình &amp; xác nhận cài đặt.
               </div>
               <button class="btn-sm btn-primary" onclick="openInstallModal()">Cài ngay</button>
+            </div>
+          `;
+        }
+
+        if (!state.installVerified) {
+          html += `
+            <div class="install-banner" style="background:linear-gradient(135deg,#f0fdf4,#ecfeff);border-color:#86efac;">
+              <div class="install-banner-text" style="color:#166534;">
+                <strong>🎁 Xác nhận đã cài App (+30 XP)</strong>${state.refCode ? ` • Mã <strong>${esc(state.refCode)}</strong>` : ''}<br/>
+                ${isStandalone ? 'Em đang mở từ App! Bấm xác nhận để ghi nhận cho người giới thiệu.' : 'Cài App ra màn hình chính & mở thử 1 bài để mở khóa xác nhận.'}
+              </div>
+              <button class="btn-sm btn-primary" style="background:var(--success);" onclick="openReferralModal()">Xác nhận</button>
             </div>
           `;
         }
@@ -1215,6 +1285,126 @@
       }
     }
 
+    function openReferralModal() {
+      const box = document.getElementById('referral-body');
+      const standalone = isStandaloneApp();
+      const openedOk = (state.openedCount || 0) >= 1;
+      const canSubmit = standalone && openedOk && !state.installVerified;
+
+      if (state.installVerified) {
+        const info = state.installVerifiedInfo || {};
+        box.innerHTML = `
+          <div class="formula-card" style="background:#f0fdf4;border-color:#86efac;">
+            <div class="formula-name" style="color:#15803d;">✅ Thiết bị này đã xác nhận cài đặt thành công!</div>
+            <div style="font-size:0.82rem;color:#166534;line-height:1.6;">
+              • Học sinh: <strong>${esc(info.studentName || state.studentName)}</strong> (${esc(info.studentClass || state.studentClass)})<br/>
+              • Người giới thiệu: <strong>${esc(info.refCode || state.refCode || 'Tự cài')}</strong><br/>
+              • Mã thiết bị: <code>${esc(state.deviceId)}</code><br/>
+              • Thời gian: ${esc(info.time || '')}
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);">Mỗi điện thoại chỉ được xác nhận 1 lần duy nhất để đảm bảo công bằng cho các bạn CTV.</div>
+        `;
+        document.getElementById('referral-modal').classList.add('open');
+        return;
+      }
+
+      const ctvOptions = ['CTV01', 'CTV02', 'CTV03', 'CTV04', 'CTV05'];
+      const selectedRef = ctvOptions.includes(state.refCode) ? state.refCode : (state.refCode || 'CTV01');
+
+      box.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="formula-card">
+            <div class="formula-name">🛡️ Kiểm tra 3 lớp chống gian lận</div>
+            <div style="font-size:0.8rem;line-height:1.65;">
+              <div>${standalone ? '✅' : '❌'} <strong>Lớp 1a:</strong> Mở từ biểu tượng App trên màn hình chính ${standalone ? '(Đạt)' : '(Chưa cài ra MH chính)'}</div>
+              <div>${openedOk ? '✅' : '❌'} <strong>Lớp 1b:</strong> Đã mở thử ít nhất 1 bài học / mô phỏng ${openedOk ? '(Đạt)' : '(Hãy mở thử 1 bài trước)'}</div>
+              <div>✅ <strong>Lớp 2:</strong> Mã thiết bị duy nhất <code>${esc(state.deviceId)}</code> (${getDevicePlatform()})</div>
+            </div>
+          </div>
+
+          ${!standalone ? `
+            <button class="btn-sm btn-primary" style="padding:10px;" onclick="closeModal('referral-modal'); openInstallModal();">
+              📲 Xem cách cài Yeu Toan ra màn hình chính (2 bước)
+            </button>
+          ` : ''}
+
+          <div style="display:flex;flex-direction:column;gap:8px;opacity:${canSubmit ? '1' : '0.55'};">
+            <label style="font-size:0.78rem;font-weight:700;">Mã CTV giới thiệu cho em:</label>
+            <select id="ref-ctv" class="doubt-select" ${canSubmit ? '' : 'disabled'}>
+              ${ctvOptions.map(c => `<option value="${c}" ${selectedRef === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input id="ref-name" class="doubt-input" placeholder="Họ và tên thật của em (vd: Nguyễn Minh Anh)" value="${esc(state.studentName)}" ${canSubmit ? '' : 'disabled'} />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <input id="ref-class" class="doubt-input" placeholder="Lớp (vd: 10A1)" value="${esc(state.studentClass)}" ${canSubmit ? '' : 'disabled'} />
+              <input id="ref-phone4" class="doubt-input" inputmode="numeric" maxlength="4" placeholder="4 số cuối SĐT" ${canSubmit ? '' : 'disabled'} />
+            </div>
+            <button id="btn-ref-submit" class="btn-sm btn-primary" style="padding:11px;font-size:0.86rem;background:${canSubmit ? 'var(--success)' : '#94a3b8'};" onclick="submitReferral()" ${canSubmit ? '' : 'disabled'}>
+              ${canSubmit ? '✅ Xác nhận đã cài App (+30 XP)' : '🔒 Hoàn thành 2 bước Lớp 1 ở trên để mở khóa'}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('referral-modal').classList.add('open');
+    }
+
+    async function submitReferral() {
+      if (!isStandaloneApp()) { showToast('❌ Em cần mở từ icon App trên màn hình chính!'); return; }
+      if ((state.openedCount || 0) < 1) { showToast('❌ Hãy mở thử ít nhất 1 bài học trước nhé!'); return; }
+      if (state.installVerified) { showToast('Thiết bị này đã xác nhận rồi!'); return; }
+
+      const refCode = (document.getElementById('ref-ctv').value || '').trim().toUpperCase();
+      const studentName = (document.getElementById('ref-name').value || '').trim();
+      const studentClass = (document.getElementById('ref-class').value || '').trim().toUpperCase();
+      const phone4 = (document.getElementById('ref-phone4').value || '').trim();
+
+      if (studentName.length < 3) { showToast('Em hãy nhập đầy đủ Họ và tên thật!'); return; }
+      if (studentClass.length < 2) { showToast('Em hãy nhập đúng Lớp (vd: 10A1, 11D2)!'); return; }
+      if (!/^\d{4}$/.test(phone4)) { showToast('Em hãy nhập đúng 4 chữ số cuối SĐT!'); return; }
+
+      const btn = document.getElementById('btn-ref-submit');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang gửi xác nhận...';
+
+      const payload = {
+        action: 'verify_install',
+        timestamp: new Date().toLocaleString('vi-VN'),
+        studentName,
+        studentClass,
+        phone4,
+        refCode,
+        deviceId: state.deviceId,
+        platform: getDevicePlatform(),
+        screen: window.screen.width + 'x' + window.screen.height,
+        standalone: true
+      };
+
+      const webhook = (CATALOG && CATALOG.teacher && CATALOG.teacher.referralWebhookUrl) || '';
+      if (webhook) {
+        try {
+          await fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (e) {}
+      }
+
+      state.studentName = studentName;
+      state.studentClass = studentClass;
+      state.refCode = refCode;
+      state.installVerified = true;
+      state.installVerifiedInfo = {
+        studentName, studentClass, phone4, refCode,
+        time: payload.timestamp
+      };
+      saveState();
+      addXp(30, '🎉 Xác nhận cài đặt thành công! (+30 XP)');
+      openReferralModal();
+      render();
+    }
+
     function exportCatalogJson() {
       const blob = new Blob([JSON.stringify(CATALOG, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -1233,6 +1423,7 @@
     });
 
     async function init() {
+      captureRefFromUrl();
       updateStreak();
       updateHeader();
       try {
