@@ -495,7 +495,8 @@
         deviceId: '',
         openedCount: 0,
         installVerified: false,
-        installVerifiedInfo: null
+        installVerifiedInfo: null,
+        installPingedMode: ''
       };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1245,6 +1246,14 @@
 
       box.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="formula-card" style="background:linear-gradient(135deg,#f0fdf4,#eff6ff);border-color:#93c5fd;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <div class="formula-name" style="margin:0;">📱 Thống kê điện thoại cài App (Realtime)</div>
+              <button class="btn-sm btn-primary" style="padding:5px 10px;font-size:0.74rem;" onclick="loadInstallStats(true)">🔄 Tải lại</button>
+            </div>
+            <div id="install-stats-box">${renderInstallStatsHtml()}</div>
+          </div>
+
           <div class="formula-card">
             <div class="formula-name">📊 Tổng quan kho tài liệu hiện tại</div>
             <div style="font-size:0.82rem;">${counts}</div>
@@ -1280,6 +1289,7 @@
       if (val === pass) {
         teacherUnlocked = true;
         renderTeacherBody();
+        loadInstallStats(true);
       } else {
         showToast('❌ Mật khẩu chưa đúng!');
       }
@@ -1367,6 +1377,14 @@
       btn.textContent = '⏳ Đang gửi xác nhận...';
 
       const payload = {
+        examId: 'yeu_toan_app_installs',
+        examCode: 'CTV_VERIFIED',
+        name: studentName,
+        className: studentClass,
+        submittedAt: new Date().toLocaleString('vi-VN'),
+        timeSpent: getDevicePlatform(),
+        scores: { p1: 0, p2: 0, p3: 0, p4: 0, total: 1 },
+        errorSummary: [refCode || 'TU_CAI', state.deviceId, getDevicePlatform(), phone4].join(' | '),
         action: 'verify_install',
         timestamp: new Date().toLocaleString('vi-VN'),
         studentName,
@@ -1376,10 +1394,11 @@
         deviceId: state.deviceId,
         platform: getDevicePlatform(),
         screen: window.screen.width + 'x' + window.screen.height,
-        standalone: true
+        standalone: true,
+        verified: true
       };
 
-      const webhook = (CATALOG && CATALOG.teacher && CATALOG.teacher.referralWebhookUrl) || '';
+      const webhook = getInstallWebhookUrl();
       if (webhook) {
         try {
           await fetch(webhook, {
@@ -1395,6 +1414,7 @@
       state.studentClass = studentClass;
       state.refCode = refCode;
       state.installVerified = true;
+      state.installPingedMode = 'app';
       state.installVerifiedInfo = {
         studentName, studentClass, phone4, refCode,
         time: payload.timestamp
@@ -1403,6 +1423,191 @@
       addXp(30, '🎉 Xác nhận cài đặt thành công! (+30 XP)');
       openReferralModal();
       render();
+    }
+
+    const INSTALL_EXAM_ID = 'yeu_toan_app_installs';
+    const DEFAULT_INSTALL_WEBHOOK = 'https://script.google.com/macros/s/AKfycbwwKfQVuuJaJoOhTfY3UjMKXkJpj1-2Y2ep2GoVTZv5jweklTdzG-1I8KlDfmWFkD8tMQ/exec';
+    let installStatsState = { loading: false, error: '', summary: null };
+
+    function getInstallWebhookUrl() {
+      return (CATALOG && CATALOG.teacher && CATALOG.teacher.referralWebhookUrl) || DEFAULT_INSTALL_WEBHOOK;
+    }
+
+    function autoReportInstall(forceApp) {
+      if (location.protocol === 'file:') return;
+      const webhook = getInstallWebhookUrl();
+      if (!webhook) return;
+      const isApp = Boolean(forceApp || isStandaloneApp());
+      const targetMode = isApp ? 'app' : 'web';
+      if (state.installPingedMode === 'app') return;
+      if (state.installPingedMode === 'web' && targetMode === 'web') return;
+
+      const platform = getDevicePlatform();
+      const nowStr = new Date().toLocaleString('vi-VN');
+      const payload = {
+        examId: INSTALL_EXAM_ID,
+        examCode: isApp ? 'APP_PWA' : 'WEB_VISIT',
+        name: state.studentName || state.deviceId,
+        className: state.studentClass || platform,
+        submittedAt: nowStr,
+        timeSpent: platform,
+        scores: { p1: 0, p2: 0, p3: 0, p4: 0, total: isApp ? 1 : 0 },
+        errorSummary: [state.refCode || 'TU_CAI', state.deviceId, platform, isApp ? 'APP' : 'WEB'].join(' | '),
+        action: isApp ? 'auto_install_app' : 'auto_web_visit',
+        deviceId: state.deviceId,
+        platform: platform,
+        screen: (window.screen && window.screen.width ? (window.screen.width + 'x' + window.screen.height) : ''),
+        standalone: isApp,
+        refCode: state.refCode || '',
+        studentName: state.studentName || '',
+        studentClass: state.studentClass || '',
+        verified: Boolean(state.installVerified)
+      };
+
+      state.installPingedMode = targetMode;
+      saveState();
+      try {
+        fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function summarizeInstallRows(rows) {
+      const byDevice = new Map();
+      (rows || []).forEach(r => {
+        if (!r) return;
+        const parts = String(r.errorSummary || '').split('|').map(s => s.trim());
+        const devId = r.deviceId || parts[1] || r.name || ('UNKNOWN-' + Math.random());
+        const platform = r.platform || parts[2] || r.timeSpent || 'Khác';
+        const isApp = Boolean(r.standalone || r.examCode === 'APP_PWA' || r.examCode === 'CTV_VERIFIED' || (r.scores && Number(r.scores.total) >= 1));
+        const isVerified = Boolean(r.verified || r.examCode === 'CTV_VERIFIED');
+        const refCode = r.refCode || (parts[0] && parts[0] !== 'TU_CAI' ? parts[0] : '');
+        const stuName = r.studentName || (r.name && !String(r.name).startsWith('YT-') ? r.name : '');
+        const stuClass = r.studentClass || (r.className && !['iOS', 'Android', 'Desktop'].includes(r.className) ? r.className : '');
+        const time = r.submittedAt || r.timestamp || '';
+
+        const prev = byDevice.get(devId);
+        if (!prev) {
+          byDevice.set(devId, { devId, platform, isApp, isVerified, refCode, stuName, stuClass, time });
+        } else {
+          if (isApp) prev.isApp = true;
+          if (isVerified) prev.isVerified = true;
+          if (refCode) prev.refCode = refCode;
+          if (stuName) prev.stuName = stuName;
+          if (stuClass) prev.stuClass = stuClass;
+          if (platform && platform !== 'Khác') prev.platform = platform;
+          if (time) prev.time = time;
+        }
+      });
+
+      const all = Array.from(byDevice.values());
+      const installed = all.filter(d => d.isApp);
+      const webOnly = all.filter(d => !d.isApp);
+      const verified = all.filter(d => d.isVerified);
+      const iosCount = installed.filter(d => d.platform === 'iOS').length;
+      const androidCount = installed.filter(d => d.platform === 'Android').length;
+      const desktopCount = installed.filter(d => d.platform !== 'iOS' && d.platform !== 'Android').length;
+
+      const byRef = {};
+      verified.forEach(d => {
+        const k = d.refCode || 'Tự cài';
+        byRef[k] = (byRef[k] || 0) + 1;
+      });
+
+      return { totalUnique: all.length, installedCount: installed.length, webOnlyCount: webOnly.length, verifiedCount: verified.length, iosCount, androidCount, desktopCount, byRef, devices: all.reverse() };
+    }
+
+    function renderInstallStatsHtml() {
+      if (installStatsState.loading) {
+        return '<div style="font-size:0.8rem;color:var(--primary);font-weight:600;">⏳ Đang tải số liệu điện thoại từ Google Sheets...</div>';
+      }
+      if (installStatsState.error) {
+        return `<div style="font-size:0.8rem;color:#b91c1c;">⚠️ ${esc(installStatsState.error)}</div>`;
+      }
+      const s = installStatsState.summary;
+      if (!s) {
+        return '<div style="font-size:0.78rem;color:var(--muted);">Bấm "🔄 Tải lại" để xem số điện thoại đã cài App.</div>';
+      }
+      const refTags = Object.keys(s.byRef).length
+        ? Object.entries(s.byRef).map(([k, v]) => `<span style="display:inline-block;background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:2px 8px;font-size:0.74rem;margin:2px 4px 2px 0;"><strong>${esc(k)}</strong>: ${v}</span>`).join('')
+        : '<span style="font-size:0.74rem;color:var(--muted);">Chưa có lượt xác nhận CTV.</span>';
+
+      const recentRows = s.devices.slice(0, 6).map(d =>
+        `<div style="font-size:0.74rem;padding:4px 0;border-bottom:1px dashed #cbd5e1;">
+          <strong>${d.isApp ? '📱 App' : '🌐 Web'}</strong> (${esc(d.platform)}) • ${esc(d.stuName || d.devId)}${d.stuClass ? ' (' + esc(d.stuClass) + ')' : ''}${d.refCode ? ' • <b>' + esc(d.refCode) + '</b>' : ''} <span style="color:var(--muted);">— ${esc(d.time)}</span>
+        </div>`
+      ).join('');
+
+      return `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;text-align:center;">
+          <div style="background:#fff;border:1.5px solid #86efac;border-radius:10px;padding:8px 4px;">
+            <div style="font-size:1.35rem;font-weight:900;color:#15803d;">${s.installedCount}</div>
+            <div style="font-size:0.7rem;color:#166534;font-weight:700;">Đã cài App</div>
+          </div>
+          <div style="background:#fff;border:1.5px solid #bfdbfe;border-radius:10px;padding:8px 4px;">
+            <div style="font-size:1.35rem;font-weight:900;color:#1d4ed8;">${s.webOnlyCount}</div>
+            <div style="font-size:0.7rem;color:#1e40af;font-weight:700;">Mở qua Web</div>
+          </div>
+          <div style="background:#fff;border:1.5px solid #fde68a;border-radius:10px;padding:8px 4px;">
+            <div style="font-size:1.35rem;font-weight:900;color:#b45309;">${s.verifiedCount}</div>
+            <div style="font-size:0.7rem;color:#92400e;font-weight:700;">Xác nhận CTV</div>
+          </div>
+        </div>
+        <div style="font-size:0.76rem;color:#334155;margin-bottom:6px;">
+          📲 Chi tiết máy đã cài App: <strong>iPhone/iPad: ${s.iosCount}</strong> • <strong>Android: ${s.androidCount}</strong> • <strong>Máy tính: ${s.desktopCount}</strong>
+        </div>
+        <div style="margin-bottom:6px;">${refTags}</div>
+        ${recentRows ? `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;margin-bottom:6px;"><div style="font-size:0.74rem;font-weight:700;margin-bottom:3px;">Thiết bị mới nhất:</div>${recentRows}</div>` : ''}
+        <button class="btn-sm btn-soft" style="width:100%;padding:7px;font-size:0.76rem;" onclick="exportInstallStatsCSV()">⬇️ Tải danh sách thiết bị (.csv)</button>
+      `;
+    }
+
+    async function loadInstallStats(forceRefresh) {
+      const webhook = getInstallWebhookUrl();
+      if (!webhook) {
+        installStatsState = { loading: false, error: 'Chưa cấu hình link Google Sheets.', summary: null };
+        const box = document.getElementById('install-stats-box');
+        if (box) box.innerHTML = renderInstallStatsHtml();
+        return;
+      }
+      installStatsState.loading = true;
+      installStatsState.error = '';
+      const box = document.getElementById('install-stats-box');
+      if (box) box.innerHTML = renderInstallStatsHtml();
+      try {
+        const url = webhook + (webhook.indexOf('?') === -1 ? '?' : '&') + 'examId=' + encodeURIComponent(INSTALL_EXAM_ID);
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (!data || data.status !== 'ok' || !Array.isArray(data.submissions)) {
+          throw new Error((data && data.message) || 'Không đọc được dữ liệu Google Sheets');
+        }
+        installStatsState = { loading: false, error: '', summary: summarizeInstallRows(data.submissions) };
+      } catch (e) {
+        installStatsState = { loading: false, error: 'Chưa tải được dữ liệu (' + (e.message || 'Lỗi mạng') + ')', summary: null };
+      }
+      const boxAfter = document.getElementById('install-stats-box');
+      if (boxAfter) boxAfter.innerHTML = renderInstallStatsHtml();
+    }
+
+    function exportInstallStatsCSV() {
+      const s = installStatsState.summary;
+      if (!s || !s.devices.length) { showToast('Chưa có dữ liệu thiết bị để tải!'); return; }
+      const header = ['STT', 'Trang thai', 'He dieu hanh', 'Ma thiet bi', 'Ho ten', 'Lop', 'Ma CTV', 'Thoi gian'];
+      const lines = [header.join(',')];
+      s.devices.forEach((d, idx) => {
+        const row = [idx + 1, d.isApp ? 'Da cai App' : 'Mo Web', d.platform, d.devId, d.stuName, d.stuClass, d.refCode, d.time]
+          .map(v => '"' + String(v || '').replace(/"/g, '""') + '"');
+        lines.push(row.join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'thong_ke_cai_app_yeu_toan.csv';
+      a.click();
     }
 
     function exportCatalogJson() {
@@ -1420,6 +1625,10 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      autoReportInstall(true);
     });
 
     async function init() {
@@ -1443,6 +1652,7 @@
           document.getElementById('main-content').innerHTML = `<div class="empty-box">Không tải được dữ liệu danh mục. Em hãy kiểm tra kết nối mạng và tải lại trang nhé!</div>`;
         }
       }
+      autoReportInstall(false);
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
