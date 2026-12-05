@@ -1,6 +1,6 @@
 {
   "appName": "Yeu Toan",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "updatedAt": "2026-12-05",
   "teacher": {
     "name": "Thầy Hưng",
@@ -10,7 +10,7 @@
     "qrNote": "Cảm ơn các em học sinh & quý phụ huynh đã yêu mến App Yeu Toan! Một hộp sữa nhỏ tiếp thêm động lực để thầy tạo thật nhiều mô phỏng STEM và bài tập hay hơn nữa ❤️",
     "resultsUrl": "",
     "doubtWebhookUrl": "",
-    "referralWebhookUrl": "https://script.google.com/macros/s/AKfycbwwKfQVuuJaJoOhTfY3UjMKXkJpj1-2Y2ep2GoVTZv5jweklTdzG-1I8KlDfmWFkD8tMQ/exec"
+    "referralWebhookUrl": "https://script.google.com/macros/s/AKfycbyt37Owft5v0MB-ymZ5okuPdthBfl-yb_qBTrW3-uABerL7xq3uut6Fycs6mI4KLsA8/exec"
   },
   "pinnedByGrade": {
     "10": {
