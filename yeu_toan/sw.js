@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yeu-toan-v1796380155756';
+const CACHE_NAME = 'yeu-toan-v1796468284432';
 const CORE_ASSETS = [
   './',
   './index.html',

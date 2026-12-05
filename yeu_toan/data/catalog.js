@@ -1,6 +1,6 @@
 window.YEU_TOAN_CATALOG = {
   "appName": "Yeu Toan",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "updatedAt": "2026-12-04",
   "teacher": {
     "name": "Thầy Hưng",
@@ -9,7 +9,8 @@ window.YEU_TOAN_CATALOG = {
     "qrTitle": "Mua sữa cho con thầy Hưng 🍼",
     "qrNote": "Cảm ơn các em học sinh & quý phụ huynh đã yêu mến App Yeu Toan! Một hộp sữa nhỏ tiếp thêm động lực để thầy tạo thật nhiều mô phỏng STEM và bài tập hay hơn nữa ❤️",
     "resultsUrl": "",
-    "doubtWebhookUrl": ""
+    "doubtWebhookUrl": "",
+    "referralWebhookUrl": ""
   },
   "pinnedByGrade": {
     "10": {
